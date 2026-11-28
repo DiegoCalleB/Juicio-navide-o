@@ -35,9 +35,14 @@ export function RoyalLanding({ locale, now }: { billing?: BillingInfo; locale: L
           <p className="mx-auto mt-3 max-w-[22rem] text-[15px] leading-relaxed text-[#fff6dc]/75 lg:mx-0 lg:mt-5 lg:max-w-lg lg:text-[19px]">
             {r(hero.subtitle)}
           </p>
-          <Link href="/diario-de-chispa" className="mt-5 flex min-h-12 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10 lg:text-[17px]">
-            Lee el diario de Chispa
+          <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10">
+            Abre el portal de tu peque · 3 días gratis
           </Link>
+          <p className="mt-2 text-[12.5px] text-[#fff6dc]/65">Sin tarjeta · solo el nombre de pila · se borra solo</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[14px] lg:justify-start">
+            <Link href="/prueba" className="font-semibold text-[#f6d77a] underline underline-offset-2">Cómo funciona y por qué es privado</Link>
+            <Link href="/diario-de-chispa" className="text-[#fff6dc]/75 underline underline-offset-2">Lee el diario de Chispa</Link>
+          </div>
           <ul aria-label="Rincones del Polo Norte" className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
             {([['chistes', 'Chistes del elfo'], ['adivinanzas', 'Adivinanzas'], ['renos', 'Los renos'], ['mapa', 'El mapa']] as const).map(([id, label]) => (
               <li key={id}>
@@ -52,6 +57,10 @@ export function RoyalLanding({ locale, now }: { billing?: BillingInfo; locale: L
             Un mensaje {demo.deName}
           </h2>
           <DemoChat embedded character={demo} childName="Lucía" initial={demoFor(demoGroup)} />
+          <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
+            Quiero que {demo.shortName} le escriba a mi peque
+          </Link>
+          <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">3 días gratis · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
         </section>
         </div>
 

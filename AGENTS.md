@@ -36,6 +36,9 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
   «Condiciones de uso» se ven siempre en la portada y en el diario; `/mayores` va directo a la cuenta de cabeza. La API ya no mira la
   cookie de edad. Quedan sin uso `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts` y `app/api/mayores/edad`; las pruebas `magia`,
   `polish` y `metricas` aún asumen la pregunta y hay que actualizarlas.
+- **Embudo de conversión (decisión del dueño, 2026-11-28):** la portada lleva un botón principal a `/crear` («3 días gratis»), un enlace a `/prueba`
+  («Cómo funciona y por qué es privado») y otro botón tras el chat de ejemplo. `/crear` y `/precios` abren con un bloque de confianza (solo nombre de pila,
+  enlace privado, se borra solo, sin tarjeta). Solo afirmar lo que ya dicen `/prueba` y `/privacidad`.
 - **Puerta de adultos (APAGADA, decisión del dueño 2026-11-28):** `gateEnabled()` en `lib/adultGate.ts` devuelve `false`, así que el middleware
   no redirige y `/mayores` enseña directamente la zona de cuenta. Todo el código de la cuenta de cabeza de 5 s (`lib/adultGate.ts`, `lib/gateLock.ts`,
   `app/api/mayores/*`, `GateForm`) sigue ahí por si se quiere reactivar.

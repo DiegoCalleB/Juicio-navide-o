@@ -28,6 +28,16 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
           <Link href="/precios" className="min-h-10 rounded-full px-2 py-2 text-[13px] font-semibold text-[#f6d77a]/85 underline underline-offset-2">Precios</Link>
         </nav>
         <PassWelcome />
+        <section aria-label="Tu peque, protegido" className="mb-4 rounded-2xl border border-[#7ee2a8]/30 bg-[#7ee2a8]/[.07] p-4">
+          <p className="text-[14.5px] font-bold text-[#bff3d6]">Antes de escribir su nombre</p>
+          <ul className="mt-2 space-y-1 text-[13.5px] leading-snug text-[#fff6dc]/85">
+            <li>✓ Solo el nombre de pila: nunca apellidos, dirección ni teléfono.</li>
+            <li>✓ Sin cuenta ni contraseña. Su enlace es privado: solo entra quien tú elijas.</li>
+            <li>✓ Se borra solo a los 45 días o pasadas las fiestas, y puedes pedir que se borre antes.</li>
+            <li>✓ 3 días gratis, sin tarjeta.</li>
+          </ul>
+          <Link href="/prueba" className="mt-2.5 inline-flex min-h-10 items-center text-[13.5px] font-semibold text-[#f6d77a] underline underline-offset-2">Ver cómo funciona, paso a paso</Link>
+        </section>
         <section id="crear" aria-label="Abrir el portal">
           <CreateRoomForm billing={billing} defaultCharacter={heroFor(siteNow()).defaultCharacter} initialCharacter={initialCharacter} />
         </section>
