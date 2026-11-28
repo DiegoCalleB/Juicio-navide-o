@@ -97,7 +97,7 @@ export function RoyalLanding({ locale, now, age = null }: { billing?: BillingInf
             <Link href="/crear" className="mx-auto mt-4 flex min-h-14 max-w-md items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
               Crear el portal de mi peque
             </Link>
-            <p className="mt-2 text-center text-[13px] text-[#fff6dc]/60">Privado y sin cuentas. <Link href="/prueba" className="underline underline-offset-2">Ver cómo funciona</Link></p>
+            <p className="mt-2 text-center text-[13px] text-[#fff6dc]/60">Privado y sin cuentas. <Link href="/guia" className="underline underline-offset-2">Ver cómo funciona, paso a paso</Link></p>
           </section>
         )}
 

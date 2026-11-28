@@ -25,7 +25,10 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
         <nav className="mb-5 flex items-center justify-between">
           <Link href="/" className="min-h-10 rounded-full border border-white/15 px-3 py-2 text-[13px] font-semibold text-[#fff6dc]/80 active:scale-95">← Inicio</Link>
           <p className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</p>
-          <Link href="/precios" className="min-h-10 rounded-full px-2 py-2 text-[13px] font-semibold text-[#f6d77a]/85 underline underline-offset-2">Precios</Link>
+          <span className="flex items-center">
+            <Link href="/guia" className="min-h-10 rounded-full px-2 py-2 text-[13px] font-semibold text-[#f6d77a]/85 underline underline-offset-2">Guía</Link>
+            <Link href="/precios" className="min-h-10 rounded-full px-2 py-2 text-[13px] font-semibold text-[#f6d77a]/85 underline underline-offset-2">Precios</Link>
+          </span>
         </nav>
         <PassWelcome />
         <section id="crear" aria-label="Abrir el portal">

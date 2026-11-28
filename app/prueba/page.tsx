@@ -135,6 +135,8 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
         </section>
 
         <p className="mt-8 text-center">
+          <Link href="/guia" className="text-[14px] font-semibold text-[#f6d77a] underline underline-offset-2">Ver la guía paso a paso</Link>
+          <span className="mx-3 text-[#fff6dc]/30">·</span>
           <Link href="/mayores" className="text-[13px] text-[#fff6dc]/55 underline underline-offset-2">Volver a mi cuenta</Link>
         </p>
       </div>

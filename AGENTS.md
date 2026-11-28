@@ -50,7 +50,7 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
   preguntado la edad y la respuesta es de mayor. Antes de la puerta nunca aparecen
   «mayores», «adultos», «mamás y papás», «zona secreta» ni nada que despierte curiosidad (tampoco en el manifiesto,
   los atajos de la app o el título de la pestaña): la puerta se llama «Acceso a la cuenta». La prueba `magia` lo vigila.
-- **Zona de mayores (detrás de la puerta):** `/crear`, `/precios`, `/ideas-elfo/*`, `/familia/*`, `/paje/*`,
+- **Zona de mayores (detrás de la puerta):** `/crear`, `/precios`, `/guia` (la guía paso a paso de cómo funciona, que explica que los mensajes los escribe el padre), `/ideas-elfo/*`, `/familia/*`, `/paje/*`,
   `/pase/*`, `/privacidad`, `/terminos`, `/demo/*`. Para añadir una ruta, ponla en `ADULT_PATHS` y en el
   `matcher` del middleware. Las instrucciones nunca se comparten en redes desde la web (sin botones de compartir).
 

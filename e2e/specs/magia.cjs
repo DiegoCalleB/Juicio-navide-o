@@ -119,7 +119,7 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
   check('sitemap: solo el mundo mágico (sin ideas, crear, precios…)', !/ideas-elfo|crear|precios|mayores|privacidad|terminos/.test(sm));
 
   // ── La zona de mayores no se abre sin la puerta
-  const adultPaths = ['/crear', '/precios', '/prueba', '/ideas-elfo', '/ideas-elfo/10', '/ideas-elfo/sin-tiempo', '/privacidad', '/terminos', panelLink, ...(familyLink ? [familyLink.replace(/^https?:\/\/[^/]+/, '')] : [])];
+  const adultPaths = ['/crear', '/precios', '/prueba', '/guia', '/ideas-elfo', '/ideas-elfo/10', '/ideas-elfo/sin-tiempo', '/privacidad', '/terminos', panelLink, ...(familyLink ? [familyLink.replace(/^https?:\/\/[^/]+/, '')] : [])];
   let allGated = true; const leaks = [];
   for (const p of adultPaths) {
     await kid.goto(BASE + p, { waitUntil: 'domcontentloaded' });
@@ -170,6 +170,8 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
   await passAge(p2);
   await p2.waitForURL(/\/crear$/, { timeout: 15000 });
   check('al decir que es mayor, entra directo donde iba (/crear), sin cuenta de cabeza', await p2.locator('#child').isVisible() && (await p2.locator('#gate-answer').count()) === 0);
+  await p2.goto(BASE + '/guia', { waitUntil: 'networkidle' });
+  check('la guía (para quien ya contestó su edad) explica los 5 pasos y lleva a crear el portal', await p2.getByRole('heading', { name: 'Cómo funciona, paso a paso' }).isVisible() && (await p2.locator('ol li').count()) >= 5 && (await p2.getByRole('link', { name: 'Crear el portal de mi peque' }).count()) >= 1);
   await p2.goto(BASE + '/mayores', { waitUntil: 'networkidle' });
   check('dentro, la zona de mayores muestra su menú', await p2.getByRole('link', { name: /Abrir un portal/ }).isVisible() && await p2.getByRole('link', { name: 'Privacidad' }).isVisible());
   await p2.screenshot({ path: S + '/mg3-zona.png' });
