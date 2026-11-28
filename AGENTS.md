@@ -36,9 +36,9 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
   «Condiciones de uso» se ven siempre en la portada y en el diario; `/mayores` va directo a la cuenta de cabeza. La API ya no mira la
   cookie de edad. Quedan sin uso `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts` y `app/api/mayores/edad`; las pruebas `magia`,
   `polish` y `metricas` aún asumen la pregunta y hay que actualizarlas.
-- **Puerta de adultos:** `/mayores` pide una cuenta de cabeza con 5 s (comprobada en el servidor con un token
-  firmado; 3 fallos seguidos bloquean el dispositivo y 9 la conexión, con bloqueos cada vez más largos: 15 min, 1 h, 24 h). La sesión es una cookie firmada que caduca a los 30 min sin uso y al
-  cerrar el navegador. Código: `lib/adultGate.ts`, `lib/gateLock.ts`, `middleware.ts`, `app/api/mayores/*`, `app/mayores/page.tsx`.
+- **Puerta de adultos (APAGADA, decisión del dueño 2026-11-28):** `gateEnabled()` en `lib/adultGate.ts` devuelve `false`, así que el middleware
+  no redirige y `/mayores` enseña directamente la zona de cuenta. Todo el código de la cuenta de cabeza de 5 s (`lib/adultGate.ts`, `lib/gateLock.ts`,
+  `app/api/mayores/*`, `GateForm`) sigue ahí por si se quiere reactivar.
 - **Disuadir a los peques:** lo más vistoso de la portada es mágico (el diario de Chispa, el chat de ejemplo, los
   rincones del Polo Norte) y el acceso de los mayores son dos enlaces normales pero aburridos («Mi cuenta» arriba a la
   derecha y «Condiciones de uso» abajo, 13-15 px, nunca dorados ni grandes) que solo se pintan si Chispa ya ha

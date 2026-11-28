@@ -30,9 +30,10 @@ export function answerSeconds(): number {
   return process.env.ROOMS_STORE === 'memory' && t >= 1 && t <= 120 ? t : GATE_ANSWER_SECONDS;
 }
 
-/** Solo las pruebas automáticas (almacén en memoria) pueden apagar la puerta. En producción, siempre activa. */
+/** Decisión del dueño (2026-11-28): la puerta de 5 s está apagada, sin fricciones. Para volver a activarla, devuelve la condición antigua:
+ *  `return !(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory');` */
 export function gateEnabled(): boolean {
-  return !(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory');
+  return false;
 }
 
 function secret(): string {
