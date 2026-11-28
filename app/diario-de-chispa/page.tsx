@@ -4,7 +4,6 @@ import { BRAND } from '@/lib/brand';
 import { siteNow } from '@/lib/clock';
 import { diaryFor } from '@/lib/elfDiary';
 import { elfArt } from '@/lib/elfArt';
-import { currentAge } from '@/lib/ageServer';
 import { trackEntry } from '@/lib/metrics';
 import { ShareBar } from '@/components/features/ShareBar';
 
@@ -20,7 +19,6 @@ export const metadata: Metadata = {
 export default async function DiarioPage({ searchParams }: { searchParams: Promise<{ src?: string }> }) {
   await trackEntry('diario_vista', (await searchParams).src);
   const { mode, entries } = diaryFor(siteNow());
-  const age = await currentAge();
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#0d2b3a] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -64,7 +62,7 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
         <footer className="mt-10 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav className="flex justify-center gap-5">
             <Link href="/" className="underline-offset-2 hover:underline">Inicio</Link>
-            {age === 'ok' && <Link href="/mayores" className="underline-offset-2 hover:underline">Mi cuenta</Link>}
+            <Link href="/mayores" className="underline-offset-2 hover:underline">Mi cuenta</Link>
           </nav>
         </footer>
       </article>

@@ -32,14 +32,10 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 
 - **Mundo mágico (público):** `/` (portada) y `/diario-de-chispa` (lo que Chispa cuenta que hizo, noche a noche,
   sin instrucciones). Metadatos, vista previa (OG), manifiesto, sitemap y robots: neutros.
-- **Chispa pregunta la edad (en la portada):** a quien llega sin haber contestado, la portada le enseña a Chispa con su
-  cara: «¡Hola! Soy Chispa. ¿Cuántos años tienes?» (un peque no le miente al elfo). Menos de 18: Chispa le ofrece un
-  chiste, y los enlaces para los mayores no aparecen nunca en ese dispositivo (30 días); la API de la cuenta responde 403
-  y no puede volver a contestar con otra edad. 18 o más: no se le lleva a ningún sitio; la portada se vuelve a pintar con
-  los dos enlaces discretos («Mi cuenta» y «Condiciones de uso») y «Mi cuenta» va directo a la cuenta de cabeza.
-  Quien entra directo a `/mayores` sin contestar ve la misma pregunta de Chispa ahí. Solo se guarda una cookie firmada
-  («mayor»/«menor»), nunca la edad. Código: `app/api/mayores/edad`, `lib/ageServer.ts`, `ChispaEdadTarjeta.tsx` (portada),
-  `components/features/gate/EdadChispa.tsx` (`/mayores`). Nunca «mayores» ni «padres» en esos textos.
+- **Sin pregunta de edad (decisión del dueño, 2026-11-28):** se quitó la pregunta de Chispa para eliminar fricciones. «Mi cuenta» y
+  «Condiciones de uso» se ven siempre en la portada y en el diario; `/mayores` va directo a la cuenta de cabeza. La API ya no mira la
+  cookie de edad. Quedan sin uso `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts` y `app/api/mayores/edad`; las pruebas `magia`,
+  `polish` y `metricas` aún asumen la pregunta y hay que actualizarlas.
 - **Puerta de adultos:** `/mayores` pide una cuenta de cabeza con 5 s (comprobada en el servidor con un token
   firmado; 3 fallos seguidos bloquean el dispositivo y 9 la conexión, con bloqueos cada vez más largos: 15 min, 1 h, 24 h). La sesión es una cookie firmada que caduca a los 30 min sin uso y al
   cerrar el navegador. Código: `lib/adultGate.ts`, `lib/gateLock.ts`, `middleware.ts`, `app/api/mayores/*`, `app/mayores/page.tsx`.
