@@ -8,30 +8,34 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 // Zona de mayores (detrás de la pregunta de edad): la guía completa de cómo funciona. Nunca en el mundo público.
 export const metadata: Metadata = { title: 'Guía paso a paso', robots: { index: false, follow: false } };
 
-const PASOS: { n: string; t: string; d: string; extra?: string }[] = [
+const PASOS: { n: string; t: string; d: string; extra?: string; imgs?: { src: string; alt: string; cap: string }[] }[] = [
   {
     n: '1',
     t: 'Abres el portal de tu peque',
     d: 'Tarda un minuto. Solo pides el nombre de pila de tu peque y eliges quién le escribe: Papá Noel, los Reyes Magos, el elfo Chispa o el Ratoncito Pérez.',
     extra: 'Al terminar tienes dos cosas: el enlace de tu peque y tu panel, que es donde tú mandas.',
+    imgs: [{ src: '/guia/1-nombre.webp', alt: 'Primer paso del formulario: el nombre de pila del peque', cap: 'Su nombre' }, { src: '/guia/2-personaje.webp', alt: 'Segundo paso: elegir al personaje', cap: 'Su personaje' }],
   },
   {
     n: '2',
     t: 'Le das su enlace privado',
     d: 'Es un enlace largo y secreto, solo suyo. Lo abre en su móvil o tablet y encuentra a su personaje esperándole: el sello se rompe y le saluda por su nombre.',
     extra: 'No hay cuentas, ni contraseñas, ni cámara. Quien no tenga el enlace no puede entrar.',
+    imgs: [{ src: '/guia/3-portal-abierto.webp', alt: 'Pantalla de portal abierto, con el enlace del peque y el botón del panel', cap: 'Tu enlace y tu panel' }],
   },
   {
     n: '3',
     t: 'Tú escribes lo que le cuenta el personaje',
     d: 'Desde tu panel escribes los mensajes, con su nombre, sus gustos y sus anécdotas: su perro, su cole, lo que ha hecho esta semana. Tú decides qué le dices y cuándo le llega.',
     extra: 'Si vas con prisa, tienes mensajes ya preparados que puedes cambiar. También puedes programar uno para más tarde o para una hora especial.',
+    imgs: [{ src: '/guia/4-panel.webp', alt: 'El panel: el mensaje del peque y la respuesta que escribes', cap: 'Tu panel' }],
   },
   {
     n: '4',
     t: 'Él lo recibe como magia',
     d: 'Le llega por chat y, si quieres, con la voz del personaje. Para tu peque, Papá Noel o Chispa le escriben de verdad.',
     extra: 'Los mensajes con voz son opcionales: los activas tú cuando quieras que suene el personaje.',
+    imgs: [{ src: '/guia/5-chat.webp', alt: 'El chat del peque con la respuesta de Papá Noel', cap: 'Lo que ve el peque' }],
   },
   {
     n: '5',
@@ -103,6 +107,17 @@ export default async function GuiaPage() {
                   <span className="block text-[17px] font-bold">{p.t}</span>
                   <span className="mt-1 block text-[14.5px] leading-snug text-[#fff6dc]/85">{p.d}</span>
                   {p.extra && <span className="mt-1.5 block text-[13.5px] leading-snug text-[#fff6dc]/65">{p.extra}</span>}
+                  {p.imgs && (
+                    <span className="mt-3 flex flex-wrap gap-3">
+                      {p.imgs.map((im) => (
+                        <figure key={im.src} className="w-[44%] min-w-[130px] max-w-[200px]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={im.src} alt={im.alt} width={390} height={844} loading="lazy" className="block h-auto w-full rounded-xl border border-white/15" />
+                          <figcaption className="mt-1 text-center text-[12px] text-[#fff6dc]/60">{im.cap}</figcaption>
+                        </figure>
+                      ))}
+                    </span>
+                  )}
                 </span>
               </li>
             ))}
