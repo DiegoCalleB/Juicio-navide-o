@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
-import { GATE_COOKIE, gateEnabled, newChallenge, safeNext, sessionValid } from '@/lib/adultGate';
+import { redirect } from 'next/navigation';
+import { AGE_COOKIE, GATE_COOKIE, ageStatus, gateEnabled, safeNext, sessionValid } from '@/lib/adultGate';
 import { track } from '@/lib/metrics';
 import { billingInfo } from '@/lib/billing';
-import { GateForm } from '@/components/features/gate/GateForm';
+import { EdadChispa } from '@/components/features/gate/EdadChispa';
 import { CloseZone } from '@/components/features/gate/CloseZone';
 import { MyRooms } from '@/components/features/royal-chat/MyRooms';
 import { InstallApp } from '@/components/features/InstallApp';
@@ -17,11 +18,17 @@ export default async function MayoresPage({ searchParams }: { searchParams: Prom
   const { next } = await searchParams;
   const open = !gateEnabled() || (await sessionValid((await cookies()).get(GATE_COOKIE)?.value));
 
+  // Con la sesión abierta y un destino pedido (venía de /crear, /precios…), se le lleva allí sin parar en el menú.
+  if (open && next && safeNext(next) !== '/mayores') redirect(safeNext(next));
+
   if (!open) {
-    await track('mayores_puerta', { src: 'web' });
+    // Chispa pregunta la edad; quien dice ser menor se queda ahí. Quien dice ser mayor entra directo.
+    const age = await ageStatus((await cookies()).get(AGE_COOKIE)?.value);
+    if (age === 'ok') redirect(`/api/mayores/entrar?next=${encodeURIComponent(safeNext(next))}`);
+    await track('mayores_edad', { src: 'web' });
     return (
       <main className="fixed inset-0 z-40 grid place-items-center overflow-y-auto bg-[#120c22] px-6 py-10">
-        <GateForm initial={await newChallenge()} next={safeNext(next)} />
+        <EdadChispa initialMinor={age === 'menor'} />
       </main>
     );
   }

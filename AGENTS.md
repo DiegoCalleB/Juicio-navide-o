@@ -32,23 +32,22 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 
 - **Mundo mágico (público):** `/` (portada) y `/diario-de-chispa` (lo que Chispa cuenta que hizo, noche a noche,
   sin instrucciones). Metadatos, vista previa (OG), manifiesto, sitemap y robots: neutros.
-- **Sin pregunta de edad (decisión del dueño, 2026-11-28):** se quitó la pregunta de Chispa para eliminar fricciones. «Mi cuenta» y
-  «Condiciones de uso» se ven siempre en la portada y en el diario; `/mayores` va directo a la cuenta de cabeza. La API ya no mira la
-  cookie de edad. Quedan sin uso `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts` y `app/api/mayores/edad`; las pruebas `magia`,
-  `polish` y `metricas` aún asumen la pregunta y hay que actualizarlas.
+- **Sin pregunta de edad ni puerta (decisión del dueño, 2026-11-28):** se quitaron la pregunta de Chispa y la puerta de adultos para eliminar fricciones.
+  `gateEnabled()` en `lib/adultGate.ts` devuelve `false`: el middleware no redirige, «Mi cuenta» y «Condiciones de uso» se ven siempre y
+  `/mayores` enseña la zona de cuenta directamente. Para reactivarla, devuelve la condición antigua de `gateEnabled()`
+  (`!(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory')`) y vuelve a pintar `ChispaEdadTarjeta`.
+  Sin uso: `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts`, `app/api/mayores/{edad,entrar}`. Las pruebas e2e `magia`, `landing`, `polish`
+  y `metricas` aún asumen la pregunta y la puerta, y hay que actualizarlas.
 - **Embudo de conversión (decisión del dueño, 2026-11-28):** la portada lleva un botón principal a `/crear` («3 días gratis»), un enlace a `/prueba`
-  («Cómo funciona y por qué es privado») y otro botón tras el chat de ejemplo. `/crear` y `/precios` abren con un bloque de confianza (solo nombre de pila,
-  enlace privado, se borra solo, sin tarjeta). Solo afirmar lo que ya dicen `/prueba` y `/privacidad`.
-- **Puerta de adultos (APAGADA, decisión del dueño 2026-11-28):** `gateEnabled()` en `lib/adultGate.ts` devuelve `false`, así que el middleware
-  no redirige y `/mayores` enseña directamente la zona de cuenta. Todo el código de la cuenta de cabeza de 5 s (`lib/adultGate.ts`, `lib/gateLock.ts`,
-  `app/api/mayores/*`, `GateForm`) sigue ahí por si se quiere reactivar.
+  («Cómo funciona y por qué es privado»), los pasos «Así de fácil» y otro botón tras el chat de ejemplo. `/crear` y `/precios` abren con un bloque de
+  confianza (solo nombre de pila, enlace privado, se borra solo, sin tarjeta). Solo afirmar lo que ya dicen `/prueba` y `/privacidad`.
 - **Disuadir a los peques:** lo más vistoso de la portada es mágico (el diario de Chispa, el chat de ejemplo, los
   rincones del Polo Norte) y el acceso de los mayores son dos enlaces normales pero aburridos («Mi cuenta» arriba a la
   derecha y «Condiciones de uso» abajo, 13-15 px, nunca dorados ni grandes) que solo se pintan si Chispa ya ha
   preguntado la edad y la respuesta es de mayor. Antes de la puerta nunca aparecen
   «mayores», «adultos», «mamás y papás», «zona secreta» ni nada que despierte curiosidad (tampoco en el manifiesto,
   los atajos de la app o el título de la pestaña): la puerta se llama «Acceso a la cuenta». La prueba `magia` lo vigila.
-- **Zona de mayores (detrás de la puerta):** `/crear`, `/precios`, `/ideas-elfo/*`, `/familia/*`, `/paje/*`,
+- **Zona de mayores (detrás de la puerta):** `/crear`, `/precios`, `/guia` (la guía paso a paso de cómo funciona, que explica que los mensajes los escribe el padre), `/ideas-elfo/*`, `/familia/*`, `/paje/*`,
   `/pase/*`, `/privacidad`, `/terminos`, `/demo/*`. Para añadir una ruta, ponla en `ADULT_PATHS` y en el
   `matcher` del middleware. Las instrucciones nunca se comparten en redes desde la web (sin botones de compartir).
 
@@ -68,3 +67,21 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 - Los secretos (Railway, Stripe, claves de API) los pone el usuario; nunca pedirlos ni verlos en el chat.
 - Nada que parezca «hecho con IA» a la vista: sin avisos de IA ni ✨ decorativos en la interfaz.
 - Métricas (`lib/metrics.ts`, `/metricas`): solo contadores propios sin cookies ni terceros; nunca guardar IP, edad ni datos de niños. El panel va con `METRICS_TOKEN` y no se enlaza ni indexa.
+
+## Marketing: el listón (decisión del dueño)
+
+**Objetivo:** que la estrategia de marketing digital de Línea Mágica sea de nivel sobresaliente (matrícula de honor): rigurosa,
+medible y bien documentada, y que sirva también como caso de estudio para el máster de marketing digital con IA del dueño.
+Es una exigencia de calidad, no una promesa de resultados: nunca se inventan cifras ni se prometen ventas.
+
+Toda propuesta de marketing (planes, calendarios, vídeos, anuncios, textos) debe traer, además de las piezas:
+
+1. **Público y mensaje:** a quién habla (padres, 25-45, España), qué problema resuelve y una frase única de valor.
+2. **Embudo con métricas reales:** de «han entrado» a «han comprado», con las cifras del panel `/metricas`, por red y por vídeo (`?src=`).
+3. **Hipótesis y experimentos:** qué se prueba (gancho, nombre, regalo, hora, formato), cómo se mide y qué decisión se toma con el resultado.
+4. **Calendario y recursos:** quién hace qué, cuánto tiempo y cuánto cuesta (créditos de generación, anuncios).
+5. **Riesgos y límites:** plataformas (restricciones de anuncios, enlaces), legal (RGPD, menores) y la REGLA DE ORO.
+6. **Registro de aprendizaje:** al cerrar cada semana, anotar qué funcionó, qué no y qué se repite, con datos.
+
+Reglas que no se saltan por el marketing: la magia ante todo (sin explicar el truco en público), sin niños reales en pantalla,
+sin datos personales ni de niños, y honestidad con los padres (lo que se promete en el anuncio existe en el producto).

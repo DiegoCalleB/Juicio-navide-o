@@ -2,9 +2,9 @@
  * Puerta de la zona de mayores (ver la REGLA DE ORO en AGENTS.md).
  *
  * Todo lo que explica cómo funciona la magia (crear el portal, precios, instrucciones de las trastadas,
- * paneles de los padres, textos legales) está detrás de esta puerta. Para entrar hay que resolver de
- * cabeza una cuenta sencilla para un adulto, en poco tiempo (como las «parental gates» de las apps
- * infantiles). La respuesta se comprueba en el servidor y la sesión caduca tras 30 min sin uso.
+ * paneles de los padres, textos legales) está detrás de esta puerta. Para entrar basta con que Chispa
+ * haya oído una edad de mayor (cookie firmada, nunca se guarda la edad); quien dice ser menor no entra.
+ * La sesión caduca tras 30 min sin uso.
  *
  * Funciona en el middleware (edge) y en el servidor: solo Web Crypto, sin módulos de Node.
  */
@@ -12,26 +12,16 @@
 export const GATE_COOKIE = 'lm_mayores';
 /** Sin usar la zona de mayores durante este tiempo, la puerta se vuelve a cerrar. */
 export const GATE_IDLE_MS = 30 * 60_000;
-/** Tiempo para contestar la cuenta (el servidor da unos segundos de margen por la red). */
-export const GATE_ANSWER_SECONDS = 5;
-const ANSWER_GRACE_MS = 3_000;
 
 /** Rutas que solo se ven tras la puerta. */
-export const ADULT_PATHS = ['/crear', '/precios', '/prueba', '/ideas-elfo', '/familia', '/paje', '/pase', '/privacidad', '/terminos', '/demo'];
+export const ADULT_PATHS = ['/crear', '/precios', '/prueba', '/guia', '/ideas-elfo', '/familia', '/paje', '/pase', '/privacidad', '/terminos', '/demo'];
 
 export function isAdultPath(pathname: string): boolean {
   if (/\/manifest\.webmanifest$/.test(pathname)) return false; // el navegador lo pide sin pasar por la puerta
   return ADULT_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
-/** Segundos para contestar. Solo las pruebas automáticas (almacén en memoria) pueden alargarlos; en producción, siempre 5. */
-export function answerSeconds(): number {
-  const t = Number(process.env.ADULT_GATE_SECONDS);
-  return process.env.ROOMS_STORE === 'memory' && t >= 1 && t <= 120 ? t : GATE_ANSWER_SECONDS;
-}
-
-/** Decisión del dueño (2026-11-28): la puerta de 5 s está apagada, sin fricciones. Para volver a activarla, devuelve la condición antigua:
- *  `return !(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory');` */
+/** Solo las pruebas automáticas (almacén en memoria) pueden apagar la puerta. En producción, siempre activa. */
 export function gateEnabled(): boolean {
   return false;
 }
@@ -98,54 +88,6 @@ export const sessionCookie = (value: string) => ({
   path: '/',
   // Sin maxAge: se borra al cerrar el navegador. Además, el servidor la da por caducada a los 30 min sin uso.
 });
-
-// ── Pregunta ──────────────────────────────────────────────────────────────
-
-export interface Challenge {
-  question: string;
-  token: string;
-  seconds: number;
-}
-
-function rand(min: number, max: number): number {
-  const a = new Uint32Array(1);
-  crypto.getRandomValues(a);
-  return min + (a[0]! % (max - min + 1));
-}
-
-/** Una cuenta que un adulto resuelve de cabeza en unos segundos y un niño pequeño no. */
-export async function newChallenge(now = Date.now()): Promise<Challenge> {
-  let question: string;
-  let answer: number;
-  const kind = rand(0, 2);
-  if (kind === 0) {
-    const a = rand(12, 19), b = rand(2, 4);
-    question = `${a} × ${b}`;
-    answer = a * b;
-  } else if (kind === 1) {
-    const a = rand(31, 79), b = rand(11, 29);
-    question = `${a} − ${b}`;
-    answer = a - b;
-  } else {
-    const a = rand(21, 59), b = rand(14, 38);
-    question = `${a} + ${b}`;
-    answer = a + b;
-  }
-  const seconds = answerSeconds();
-  const exp = now + seconds * 1000 + ANSWER_GRACE_MS;
-  const nonce = b64url(crypto.getRandomValues(new Uint8Array(9)).buffer);
-  const token = `${nonce}.${exp}.${await sign(`challenge|${nonce}|${exp}|${answer}`)}`;
-  return { question, token, seconds };
-}
-
-export async function checkAnswer(token: string, answer: string, now = Date.now()): Promise<'ok' | 'wrong' | 'expired'> {
-  const [nonce, expStr, sig] = token.split('.');
-  if (!nonce || !expStr || !sig) return 'wrong';
-  if (now > Number(expStr)) return 'expired';
-  const n = answer.trim().replace(/\s+/g, '');
-  if (!/^-?\d{1,4}$/.test(n)) return 'wrong';
-  return same(sig, await sign(`challenge|${nonce}|${expStr}|${Number(n)}`)) ? 'ok' : 'wrong';
-}
 
 /** Solo se permite volver a rutas internas (nunca a otra web). */
 export function safeNext(next: string | null | undefined): string {
