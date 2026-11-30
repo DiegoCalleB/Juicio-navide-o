@@ -58,12 +58,12 @@ const CONFIANZA = [
   ['Se borra solo', 'Las conversaciones, con sus fotos y audios, se eliminan a los 45 días o pasadas las fiestas.'],
 ];
 
-const PREGUNTAS = [
+const preguntas = (pagos: boolean) => [
   ['¿Quién escribe los mensajes?', 'Tú. Lo haces desde tu panel, con tu estilo, y los dice el personaje. Solo lee el chat quien tenga su enlace privado.'],
   ['¿Tengo que estar delante todo el tiempo?', 'No. Puedes preparar mensajes, programarlos y contestar cuando puedas.'],
   ['¿Qué pasa si mi peque me pregunta algo difícil?', 'Tú lo ves antes de contestar. Tienes todo el tiempo que necesites para pensar la respuesta.'],
-  ['¿Hace falta tarjeta para probarlo?', 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.'],
-  ['¿Es una suscripción?', 'No. Es un pago único y no hay nada que cancelar.'],
+  ['¿Hace falta tarjeta para probarlo?', pagos ? 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.' : 'No. Es gratis esta Navidad y no hace falta tarjeta.'],
+  ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : 'No. No hay nada que pagar ni que cancelar.'],
   ['¿Para qué edades?', 'Pensado para peques que aún creen en la magia de la Navidad y de los Reyes. Tú conoces mejor que nadie qué le va a hacer ilusión a tu peque.'],
 ];
 
@@ -94,7 +94,7 @@ export default async function GuiaPage() {
             Tu peque recibe un chat mágico con su personaje favorito. Tú le das voz. Todo en 5 pasos y en menos de un minuto para empezar.
           </p>
           <div className="mx-auto mt-5 max-w-sm">{cta}</div>
-          <p className="mt-2 text-[13px] text-[#fff6dc]/60">3 días gratis, sin tarjeta.</p>
+          <p className="mt-2 text-[13px] text-[#fff6dc]/60">{billing.enabled ? '3 días gratis, sin tarjeta.' : 'Gratis esta Navidad, sin tarjeta.'}</p>
         </header>
 
         <section aria-labelledby="pasos" className="mt-9">
@@ -163,7 +163,8 @@ export default async function GuiaPage() {
           </p>
         </section>
 
-        <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
+        {billing.enabled ? (
+<section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
           <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Primero pruébalo gratis</h2>
           <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">
             3 días sin pagar nada, sin tarjeta. Si te gusta, sigues hasta el 20 de enero con el Pase de Navidad
@@ -172,11 +173,18 @@ export default async function GuiaPage() {
           </p>
           <div className="mx-auto mt-4 max-w-sm">{cta}</div>
         </section>
+        ) : (
+          <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
+            <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Gratis esta Navidad</h2>
+            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
+            <div className="mx-auto mt-4 max-w-sm">{cta}</div>
+          </section>
+        )}
 
         <section aria-labelledby="faq" className="mt-10">
           <h2 id="faq" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">Preguntas rápidas</h2>
           <div className="space-y-2">
-            {PREGUNTAS.map(([q, a]) => (
+            {preguntas(billing.enabled).map(([q, a]) => (
               <details key={q} className="group rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3">
                 <summary className="cursor-pointer list-none text-[15px] font-semibold marker:content-none">{q}</summary>
                 <p className="mt-2 text-[13.5px] leading-snug text-[#fff6dc]/75">{a}</p>

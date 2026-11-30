@@ -8,7 +8,7 @@ import { isMemoryStore } from '@/services/room-store';
  *  - Prueba gratis: 1 portal, texto y fotos durante 3 días.
  *  - Pase de Navidad: pago único (3,99 €; 2,99 € en Black Friday; se cambia con PASS_PRICE_CENTS), salas ilimitadas
  *    (tope suave de 10), válido hasta el 20 de enero.
- * Todo está apagado mientras no haya STRIPE_SECRET_KEY: la app sigue siendo gratis y sin límites.
+ * Todo está apagado mientras no haya STRIPE_SECRET_KEY, o mientras PAYMENTS_OFF=1: la app es gratis y sin límites.
  */
 
 export const TRIAL_DAYS = 3;
@@ -35,6 +35,8 @@ export function trialMs(): number {
 
 /** Cobros activos: hay clave de Stripe (o el simulador de pruebas). */
 export function paymentsEnabled(): boolean {
+  // Interruptor para ir gratis «de momento» sin tocar las claves de Stripe: PAYMENTS_OFF=1 apaga los cobros y los límites de la prueba.
+  if (process.env.PAYMENTS_OFF === '1') return false;
   return isStripeFake() || /^(sk|rk)_/.test(process.env.STRIPE_SECRET_KEY ?? '');
 }
 

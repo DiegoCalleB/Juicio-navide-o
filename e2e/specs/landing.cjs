@@ -31,7 +31,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await scrollContainer.evaluate(el => el.scrollTo(0, 0));
   const crearCta = page.getByRole('link', { name: 'Crear el portal de mi peque' }).first();
   const crearBox = await crearCta.boundingBox();
-  check('quien ya es mayor ve «Crear el portal de mi peque» sin bajar, con la prueba gratis a la vista', crearBox && crearBox.y + crearBox.height <= vh && await page.getByText('Pruébalo 3 días gratis, sin tarjeta.').isVisible(), crearBox && Math.round(crearBox.y) + 'px');
+  check('quien ya es mayor ve «Crear el portal de mi peque» sin bajar, con la prueba gratis a la vista', crearBox && crearBox.y + crearBox.height <= vh && await page.getByText('Gratis esta Navidad, sin tarjeta.').isVisible(), crearBox && Math.round(crearBox.y) + 'px');
   const cta = page.getByRole('link', { name: 'Lee el diario de Chispa' });
   const ctaBox = await cta.boundingBox();
   check('el botón del diario de Chispa se ve sin bajar', ctaBox && ctaBox.y + ctaBox.height <= vh, ctaBox && Math.round(ctaBox.y) + 'px');

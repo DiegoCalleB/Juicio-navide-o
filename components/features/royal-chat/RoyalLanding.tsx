@@ -10,7 +10,7 @@ import { LocaleSwitch } from './LocaleSwitch';
 import type { BillingInfo } from './PassOffer';
 import { demoFor } from './demoData';
 
-export function RoyalLanding({ locale, now, age = null }: { billing?: BillingInfo; locale: Locale; now: Date; age?: AgeKind | null }) {
+export function RoyalLanding({ billing, locale, now, age = null }: { billing?: BillingInfo; locale: Locale; now: Date; age?: AgeKind | null }) {
   // REGLA DE ORO (AGENTS.md): la portada es pública y la puede ver un peque. Solo magia: ni cómo funciona,
   // ni precios, ni quién escribe. Todo eso vive tras la puerta (/mayores). El botón vistoso lleva al diario de Chispa
   // y el acceso de los mayores son dos enlaces normales pero aburridos («Mi cuenta» arriba y «Condiciones de uso» abajo) que solo aparecen cuando Chispa ha preguntado la edad y la respuesta es de mayor.
@@ -50,7 +50,7 @@ export function RoyalLanding({ locale, now, age = null }: { billing?: BillingInf
               <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[17px] font-extrabold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10">
                 Crear el portal de mi peque
               </Link>
-              <p className="mt-2 text-[13.5px] text-[#fff6dc]/70">Pruébalo 3 días gratis, sin tarjeta.</p>
+              <p className="mt-2 text-[13.5px] text-[#fff6dc]/70">{billing?.enabled === false ? 'Gratis esta Navidad, sin tarjeta.' : 'Pruébalo 3 días gratis, sin tarjeta.'}</p>
               <Link href="/diario-de-chispa" className="mt-3 inline-flex min-h-10 items-center text-[14px] font-semibold text-[#f6d77a]/90 underline underline-offset-2">Lee el diario de Chispa</Link>
             </>
           ) : (

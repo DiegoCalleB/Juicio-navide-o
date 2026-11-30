@@ -64,6 +64,8 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 
 ## Otras reglas del proyecto
 
+- Pagos: la web puede ir en «modo gratis» con `PAYMENTS_OFF=1` (decisión del dueño, 30-nov: de momento todo gratis). Apaga los cobros y los límites de la prueba, y los textos pasan a «Gratis esta Navidad». Se vuelve a cobrar quitando la variable (las claves de Stripe no se tocan). Prueba: `PAYMENTS_OFF=1 node e2e/run.cjs gratis`.
+
 - Voces siempre en castellano de España. Nunca acento latinoamericano.
 - Web/PWA solo. Sin nombres, datos ni fotos de niños fuera de lo necesario; nunca niños en pantalla en redes.
 - No crear PRs sin que se pidan. Sin cambios destructivos en Supabase sin confirmación.

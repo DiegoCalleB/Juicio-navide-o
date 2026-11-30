@@ -21,8 +21,12 @@ export default async function PreciosPage() {
           <p className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</p>
           <span className="w-16" />
         </nav>
-        <PricingSection billing={billing} />
-        {!billing.enabled && <p className="text-center text-[15px] text-[#fff6dc]/80">Ahora mismo es gratis.</p>}
+        {billing.enabled ? <PricingSection billing={billing} /> : (
+          <section className="mx-auto max-w-md rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-6 text-center">
+            <h1 className="font-serif text-[28px] text-[#f6d77a]">Gratis esta Navidad</h1>
+            <p className="mt-2 text-[15px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
+          </section>
+        )}
         <p className="mt-6 text-center">
           <Link href="/crear" className="inline-flex min-h-12 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 font-bold text-[#2a0f4a]">Abrir el portal de mi peque</Link>
         </p>
