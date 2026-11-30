@@ -30,6 +30,8 @@ export function RoyalLanding({ billing, locale, now, age = null }: { billing?: B
         )}
         <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-8">
         <header className="mb-6 text-center lg:mb-0 lg:text-left">
+          {/* Chispa pregunta la edad lo primero: es la puerta a todo lo demás (casi nadie la contestaba cuando estaba abajo). */}
+          {age === null && <ChispaEdadTarjeta prominent />}
           <div className="flex items-center justify-center gap-2.5 lg:justify-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-128.png" width={44} height={44} alt="" className="size-11 shrink-0 rounded-full shadow-[0_2px_14px_rgba(246,215,122,.25)]" />
@@ -65,7 +67,6 @@ export function RoyalLanding({ billing, locale, now, age = null }: { billing?: B
               </li>
             ))}
           </ul>
-          {age === null && <ChispaEdadTarjeta />}
         </header>
 
         <section aria-labelledby="demo-title" className="mb-8 lg:mx-auto lg:mb-0 lg:w-full lg:max-w-[26rem]">
