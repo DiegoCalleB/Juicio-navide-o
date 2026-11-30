@@ -6,6 +6,8 @@ import { InAppCamera } from './InAppCamera';
 
 interface Props {
   onPick: (file: File) => void;
+  /** Solo en el panel de los padres: permite elegir también un vídeo. */
+  onPickVideo?: (file: File) => void;
   disabled?: boolean;
   className?: string;
   iconClassName?: string;
@@ -17,12 +19,13 @@ interface Props {
  * Botón de foto con dos caminos: hacer una foto con la cámara (dentro de la web, para que Android
  * no cierre Chrome por falta de memoria; si no se puede, la cámara del móvil) o elegir una imagen guardada.
  */
-export function PhotoPicker({ onPick, disabled, className, iconClassName = 'size-6', label = 'Enviar una foto' }: Props) {
+export function PhotoPicker({ onPick, onPickVideo, disabled, className, iconClassName = 'size-6', label = 'Enviar una foto' }: Props) {
   const [open, setOpen] = useState(false);
   const [camera, setCamera] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -47,6 +50,9 @@ export function PhotoPicker({ onPick, disabled, className, iconClassName = 'size
   return (
     <div ref={rootRef} className="relative shrink-0">
       <input ref={galleryRef} type="file" accept="image/*" onChange={picked} className="sr-only" tabIndex={-1} aria-hidden data-testid="photo-input" />
+      {onPickVideo && (
+        <input ref={videoRef} type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; setOpen(false); if (f) onPickVideo(f); }} className="sr-only" tabIndex={-1} aria-hidden data-testid="video-input" />
+      )}
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" onChange={picked} className="sr-only" tabIndex={-1} aria-hidden data-testid="camera-input" />
       <button type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} disabled={disabled} onClick={() => setOpen((o) => !o)} className={className}>
         <IconCamera className={iconClassName} />
@@ -62,6 +68,11 @@ export function PhotoPicker({ onPick, disabled, className, iconClassName = 'size
           <button type="button" role="menuitem" onClick={() => galleryRef.current?.click()} className="flex min-h-12 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-[15px] font-semibold active:bg-black/5">
             <span aria-hidden className="text-xl">🖼️</span> Elegir una foto
           </button>
+          {onPickVideo && (
+            <button type="button" role="menuitem" onClick={() => videoRef.current?.click()} className="flex min-h-12 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-[15px] font-semibold active:bg-black/5">
+              <span aria-hidden className="text-xl">🎬</span> Elegir un vídeo
+            </button>
+          )}
         </div>
       )}
       {camera && (

@@ -1,0 +1,47 @@
+// Vídeos en el chat: los padres (como el personaje) mandan un vídeo; el peque lo ve en su chat y en pantalla completa.
+const { execSync } = require('node:child_process');
+const fs = require('node:fs');
+const { OUT: S, FIX, BASE, launch, ensureChar, childLinkOf, openChild } = require('../_lib.cjs');
+const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
+(async () => {
+  fs.mkdirSync(FIX, { recursive: true });
+  const clip = FIX + '/trastada.mp4';
+  if (!fs.existsSync(clip)) execSync(`ffmpeg -loglevel error -y -f lavfi -i testsrc=duration=2:size=360x640:rate=24 -pix_fmt yuv420p -movflags +faststart ${clip}`);
+  const b = await launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const parent = await ctx.newPage();
+  await parent.goto(BASE + '/crear', { waitUntil: 'networkidle', timeout: 120000 });
+  await parent.fill('#child', 'Lucía'); await parent.getByRole('checkbox').check();
+  await ensureChar(parent); await parent.getByRole('button', { name: /Abrir el portal/ }).click();
+  await parent.waitForSelector('text=El portal está abierto', { timeout: 30000 });
+  const pajeHref = await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href');
+  const childLink = await childLinkOf(parent);
+  const childToken = childLink.split('/r/')[1];
+  await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
+  const child = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await openChild(child, childLink);
+
+  await parent.getByRole('button', { name: /Adjuntar una foto o un vídeo/ }).click();
+  check('panel: el menú ofrece «Elegir un vídeo»', await parent.getByRole('menuitem', { name: /Elegir un vídeo/ }).isVisible());
+  await parent.getByTestId('video-input').setInputFiles(clip);
+  await parent.waitForSelector('text=Vídeo listo', { timeout: 10000 });
+  await parent.fill('#reply', '¡Mira mi concierto!');
+  await parent.getByRole('button', { name: /Enviar vídeo como/ }).click();
+  await child.getByRole('button', { name: 'Ver el vídeo' }).waitFor({ timeout: 20000 });
+  check('peque: el vídeo llega a su chat, con su pie', await child.getByText('¡Mira mi concierto!').isVisible());
+  await child.getByRole('button', { name: 'Ver el vídeo' }).click();
+  const dlg = child.getByRole('dialog', { name: 'Vídeo' });
+  check('peque: al tocarlo se abre en pantalla completa', await dlg.isVisible());
+  const ok = await child.waitForFunction(() => { const v = document.querySelector('[role=dialog][aria-label="Vídeo"] video'); return !!v && v.readyState >= 1 && v.videoWidth > 0; }, null, { timeout: 15000 }).then(() => true, () => false);
+  check('peque: el vídeo carga y se puede reproducir', ok);
+  await child.screenshot({ path: S + '/v1-video-pantalla-completa.png' });
+  await child.getByRole('button', { name: 'Cerrar' }).click();
+  check('peque: se cierra y vuelve al chat', (await dlg.count()) === 0);
+  check('panel: el vídeo también se ve en el panel', (await parent.locator('video[src*="videos/"]').count()) >= 1);
+  const asChild = await fetch(`${BASE}/api/rooms/${childToken}/video`, { method: 'POST', body: (() => { const f = new FormData(); f.append('video', new Blob([fs.readFileSync(clip)], { type: 'video/mp4' }), 'v.mp4'); return f; })() });
+  check('el peque no puede mandar vídeos (403)', asChild.status === 403, String(asChild.status));
+  const fake = await fetch(`${BASE}/api/rooms/${pajeHref.split('/paje/')[1]}/video`, { method: 'POST', body: (() => { const f = new FormData(); f.append('video', new Blob([Buffer.from('no soy un vídeo de verdad')], { type: 'video/mp4' }), 'v.mp4'); return f; })() });
+  check('un archivo que no es vídeo se rechaza', fake.status >= 400, String(fake.status));
+  console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
+  await b.close(); process.exit(results.every(Boolean) ? 0 : 1);
+})().catch((e) => { console.error('CRASH', e.message); process.exit(2); });

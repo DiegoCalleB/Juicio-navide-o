@@ -15,6 +15,9 @@ export function toChatMessage(m: RoomMessageDTO): ChatMessage | null {
   if (m.kind === 'voice') {
     return { ...base, kind: 'voice', duration: m.duration ?? 5, seed: seedFrom(m.id), src: m.audioUrl };
   }
+  if (m.kind === 'video') {
+    return m.videoUrl ? { ...base, kind: 'video', caption: m.text ?? '', src: m.videoUrl } : null;
+  }
   if (m.kind === 'photo') {
     return m.imageUrl ? { ...base, kind: 'photo', caption: m.text ?? '', src: m.imageUrl } : null;
   }

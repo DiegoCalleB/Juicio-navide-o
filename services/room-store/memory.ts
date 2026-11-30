@@ -70,6 +70,7 @@ export class MemoryRoomStore implements RoomStore {
       body: m.body ?? null,
       audioPath: m.audioPath ?? null,
       imagePath: m.imagePath ?? null,
+      videoPath: m.videoPath ?? null,
       durationS: m.durationS ?? null,
       effect: m.effect ?? null,
       deliverAt: m.deliverAt ?? now,
@@ -269,7 +270,7 @@ export class MemoryRoomStore implements RoomStore {
   }
 
   async updateMessageBody(roomId: string, messageId: string, body: string | null, nowIso: string): Promise<MessageRecord | null> {
-    const rec = (state().messages.get(roomId) ?? []).find((m) => m.id === messageId && m.sender === 'king' && (m.kind === 'text' || m.kind === 'photo'));
+    const rec = (state().messages.get(roomId) ?? []).find((m) => m.id === messageId && m.sender === 'king' && (m.kind === 'text' || m.kind === 'photo' || m.kind === 'video'));
     if (!rec) return null;
     rec.body = body;
     rec.editedAt = nowIso;
@@ -291,6 +292,7 @@ export class MemoryRoomStore implements RoomStore {
     for (const m of state().messages.get(roomId) ?? []) {
       if (m.audioPath) out.push({ bucket: 'voices', path: m.audioPath });
       if (m.imagePath) out.push({ bucket: 'media', path: m.imagePath });
+      if (m.videoPath) out.push({ bucket: 'videos', path: m.videoPath });
     }
     return out;
   }

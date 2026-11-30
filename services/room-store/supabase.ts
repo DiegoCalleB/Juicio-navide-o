@@ -22,7 +22,7 @@ const toPass = (r: PassRow): PassRecord => ({
 });
 
 const SIGNED_URL_TTL = 60 * 60;
-const BUCKETS: Bucket[] = ['voices', 'media'];
+const BUCKETS: Bucket[] = ['voices', 'media', 'videos'];
 
 interface MessageRow {
   id: string;
@@ -32,6 +32,7 @@ interface MessageRow {
   body: string | null;
   audio_path: string | null;
   image_path: string | null;
+  video_path: string | null;
   duration_s: number | null;
   effect: 'surprise' | null;
   deliver_at: string;
@@ -39,7 +40,7 @@ interface MessageRow {
   edited_at: string | null;
 }
 
-const MESSAGE_COLUMNS = 'id, room_id, sender, kind, body, audio_path, image_path, duration_s, effect, deliver_at, created_at, edited_at';
+const MESSAGE_COLUMNS = 'id, room_id, sender, kind, body, audio_path, image_path, video_path, duration_s, effect, deliver_at, created_at, edited_at';
 
 const isRateLimit = (err: { message: string } | null) => !!err && err.message.includes('RATE_LIMIT');
 
@@ -51,6 +52,7 @@ const toRecord = (r: MessageRow): MessageRecord => ({
   body: r.body,
   audioPath: r.audio_path,
   imagePath: r.image_path,
+  videoPath: r.video_path,
   durationS: r.duration_s === null ? null : Number(r.duration_s),
   effect: r.effect,
   deliverAt: r.deliver_at,
@@ -204,6 +206,7 @@ export class SupabaseRoomStore implements RoomStore {
       body: m.body ?? null,
       audio_path: m.audioPath ?? null,
       image_path: m.imagePath ?? null,
+      video_path: m.videoPath ?? null,
       duration_s: m.durationS ?? null,
       effect: m.effect ?? null,
     };
@@ -306,7 +309,7 @@ export class SupabaseRoomStore implements RoomStore {
       .eq('id', messageId)
       .eq('room_id', roomId)
       .eq('sender', 'king')
-      .in('kind', ['text', 'photo'])
+      .in('kind', ['text', 'photo', 'video'])
       .select(MESSAGE_COLUMNS)
       .maybeSingle<MessageRow>();
     if (error) throw new Error('No se pudo editar el mensaje.');
@@ -325,12 +328,13 @@ export class SupabaseRoomStore implements RoomStore {
   }
 
   async listFilePaths(roomId: string): Promise<{ bucket: Bucket; path: string }[]> {
-    const { data, error } = await getAdminClient().from('room_messages').select('audio_path, image_path').eq('room_id', roomId);
+    const { data, error } = await getAdminClient().from('room_messages').select('audio_path, image_path, video_path').eq('room_id', roomId);
     if (error) throw new Error('No se pudieron listar los archivos.');
     const out: { bucket: Bucket; path: string }[] = [];
-    for (const r of (data ?? []) as { audio_path: string | null; image_path: string | null }[]) {
+    for (const r of (data ?? []) as { audio_path: string | null; image_path: string | null; video_path: string | null }[]) {
       if (r.audio_path) out.push({ bucket: 'voices', path: r.audio_path });
       if (r.image_path) out.push({ bucket: 'media', path: r.image_path });
+      if (r.video_path) out.push({ bucket: 'videos', path: r.video_path });
     }
     return out;
   }

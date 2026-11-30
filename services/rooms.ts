@@ -149,9 +149,10 @@ export async function listMessages(room: Room, role: Role): Promise<RoomMessageD
   const store = getRoomStore();
   const records = await store.listMessages(room.id, { deliveredOnly: role === 'child' });
 
-  const [voiceUrls, mediaUrls] = await Promise.all([
+  const [voiceUrls, mediaUrls, videoUrls] = await Promise.all([
     store.signedUrls('voices', records.flatMap((m) => (m.audioPath ? [m.audioPath] : []))),
     store.signedUrls('media', records.flatMap((m) => (m.imagePath ? [m.imagePath] : []))),
+    store.signedUrls('videos', records.flatMap((m) => (m.videoPath ? [m.videoPath] : []))),
   ]);
 
   const now = Date.now();
@@ -159,6 +160,7 @@ export async function listMessages(room: Room, role: Role): Promise<RoomMessageD
     const dto: RoomMessageDTO = { id: m.id, from: m.sender === 'king' ? 'king' : m.sender, kind: m.kind, at: m.deliverAt };
     if (m.audioPath) dto.audioUrl = voiceUrls.get(m.audioPath);
     if (m.imagePath) dto.imageUrl = mediaUrls.get(m.imagePath);
+    if (m.videoPath) dto.videoUrl = videoUrls.get(m.videoPath);
     if (m.effect) dto.effect = m.effect;
     if (m.durationS !== null) dto.duration = m.durationS;
     // El niño nunca ve el texto de las notas de voz del personaje (solo el audio).
@@ -185,9 +187,16 @@ const IMAGE_TYPES: Record<string, { ext: 'webp' | 'jpg'; magic: (b: Buffer) => b
   'image/jpeg': { ext: 'jpg', magic: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
 };
 
+const VIDEO_TYPES: Record<string, { ext: 'mp4' | 'mov' | 'webm'; magic: (b: Buffer) => boolean }> = {
+  'video/mp4': { ext: 'mp4', magic: (b) => b.subarray(4, 8).toString('latin1') === 'ftyp' },
+  'video/quicktime': { ext: 'mov', magic: (b) => ['ftyp', 'moov', 'wide', 'mdat', 'free'].includes(b.subarray(4, 8).toString('latin1')) },
+  'video/webm': { ext: 'webm', magic: (b) => b.subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3])) },
+};
+
 const baseMime = (mime: string) => mime.split(';')[0]?.trim().toLowerCase() ?? '';
 export const normalizeAudioType = (mime: string) => (baseMime(mime) in AUDIO_TYPES ? baseMime(mime) : null);
 export const normalizeImageType = (mime: string) => (baseMime(mime) in IMAGE_TYPES ? baseMime(mime) : null);
+export const normalizeVideoType = (mime: string) => (baseMime(mime) in VIDEO_TYPES ? baseMime(mime) : null);
 
 // ── Escritura ────────────────────────────────────────────────────────────
 
@@ -227,6 +236,34 @@ export async function addPhoto(
     body: caption,
     deliverAt:
       role === 'parent' ? (scheduledAt ?? (delayMinutes > 0 ? new Date(Date.now() + delayMinutes * 60_000).toISOString() : undefined)) : undefined,
+  });
+  notify(room, rec);
+}
+
+/** Vídeo de los padres, como el personaje (la trastada de la noche, un saludo…). El niño no puede mandar vídeos. */
+export async function addVideo(
+  room: Room,
+  video: Buffer,
+  mime: string,
+  caption: string | null,
+  delayMinutes: ReplyDelay = 0,
+  scheduledAt?: string,
+): Promise<void> {
+  assertOpen(room);
+  const type = normalizeVideoType(mime);
+  const spec = type ? VIDEO_TYPES[type] : undefined;
+  if (!type || !spec || !spec.magic(video)) throw new RoomError('INVALID_FILE');
+
+  const path = `${room.id}/${randomUUID()}.${spec.ext}`;
+  const store = getRoomStore();
+  await store.uploadFile('videos', path, video, type);
+  const rec = await store.insertMessage({
+    roomId: room.id,
+    sender: 'king',
+    kind: 'video',
+    videoPath: path,
+    body: caption,
+    deliverAt: scheduledAt ?? (delayMinutes > 0 ? new Date(Date.now() + delayMinutes * 60_000).toISOString() : undefined),
   });
   notify(room, rec);
 }
@@ -415,6 +452,7 @@ export async function eraseMessage(room: Room, messageId: string): Promise<boole
   if (!row) return false;
   if (row.audioPath) await store.removeFile('voices', row.audioPath).catch(() => undefined);
   if (row.imagePath) await store.removeFile('media', row.imagePath).catch(() => undefined);
+  if (row.videoPath) await store.removeFile('videos', row.videoPath).catch(() => undefined);
   publishRefresh(room.id);
   return true;
 }
@@ -423,7 +461,7 @@ export async function eraseMessage(room: Room, messageId: string): Promise<boole
 export async function editMessage(room: Room, messageId: string, text: string): Promise<'ok' | 'not_found' | 'invalid'> {
   const store = getRoomStore();
   const rec = await store.getMessage(room.id, messageId);
-  if (!rec || rec.sender !== 'king' || (rec.kind !== 'text' && rec.kind !== 'photo')) return 'not_found';
+  if (!rec || rec.sender !== 'king' || (rec.kind !== 'text' && rec.kind !== 'photo' && rec.kind !== 'video')) return 'not_found';
   if (rec.kind === 'text' && !text) return 'invalid';
   const updated = await store.updateMessageBody(room.id, messageId, text || null, new Date().toISOString());
   if (!updated) return 'not_found';

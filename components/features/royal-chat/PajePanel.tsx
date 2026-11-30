@@ -5,7 +5,7 @@ import { vibrate } from '@/lib/haptics';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 import { compressForChat } from '@/lib/image';
-import { REPLY_DELAYS, TRIAL_VOICE_MESSAGES, type ReplyDelay, type RoomMessageDTO } from '@/lib/royal';
+import { MAX_VIDEO_BYTES, REPLY_DELAYS, TRIAL_VOICE_MESSAGES, type ReplyDelay, type RoomMessageDTO } from '@/lib/royal';
 import { IconCamera, IconClose, IconFilm, IconSeal } from './icons';
 import { fmtTime, seedFrom, voiceFollowUps, type ApiResult } from './mapping';
 import { ReactionCamera } from './ReactionCamera';
@@ -89,6 +89,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [delay, setDelay] = useState<ReplyDelay>(0);
   const [mode, setMode] = useState<'voice' | 'text'>(KING_VOICE_ENABLED ? 'voice' : 'text');
   const [photo, setPhoto] = useState<{ blob: Blob; url: string } | null>(null);
+  const [video, setVideo] = useState<{ file: File; url: string } | null>(null);
   const [sending, setSending] = useState(false);
   type Tone = 'ok' | 'warn' | 'error';
   const [notice, setNotice] = useState<{ tone: Tone; msg: string } | null>(null);
@@ -227,8 +228,19 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     void fetch(`/api/rooms/${token}/typing`, { method: 'POST' }).catch(() => undefined);
   };
 
+  const pickVideoFile = (file: File) => {
+    setNotice(null);
+    if (file.size > MAX_VIDEO_BYTES) {
+      setNotice({ tone: 'error', msg: 'El vídeo es demasiado grande (máximo 25 MB). Prueba con uno más corto, de menos de un minuto.' });
+      return;
+    }
+    setPhoto(null);
+    setVideo({ file, url: URL.createObjectURL(file) });
+  };
+
   const pickPhotoFile = async (file: File) => {
     setNotice(null);
+    setVideo(null);
     try {
       const blob = await compressForChat(file);
       setPhoto({ blob, url: URL.createObjectURL(blob) });
@@ -287,7 +299,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     }
   };
 
-  const canSend = (text.trim().length > 0 || photo !== null) && !sending;
+  const canSend = (text.trim().length > 0 || photo !== null || video !== null) && !sending;
 
   const send = async () => {
     if (!canSend) return;
@@ -304,7 +316,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     setNotice(null);
     try {
       let res: Response;
-      if (photo) {
+      if (video) {
+        const form = new FormData();
+        form.append('video', video.file, video.file.name || 'video');
+        form.append('caption', text.trim());
+        form.append('delayMinutes', scheduledAt ? '0' : String(delay));
+        if (scheduledAt) form.append('scheduledAt', scheduledAt);
+        res = await fetch(`/api/rooms/${token}/video`, { method: 'POST', body: form });
+      } else if (photo) {
         const form = new FormData();
         form.append('image', photo.blob, 'foto');
         form.append('caption', text.trim());
@@ -319,11 +338,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         });
       }
       const json = (await res.json().catch(() => null)) as ApiResult<{ delivered: 'voice' | 'text'; fallback?: 'limit' | 'unavailable' | 'trial' }> | null;
-      if (!json) throw new Error(res.status === 413 ? 'La foto es demasiado grande.' : `No se pudo enviar (error ${res.status}). Inténtalo de nuevo.`);
+      if (!json) throw new Error(res.status === 413 ? (video ? 'El vídeo es demasiado grande (máximo 25 MB).' : 'La foto es demasiado grande.') : `No se pudo enviar (error ${res.status}). Inténtalo de nuevo.`);
       if (!json.ok) throw new Error(json.error?.message ?? 'No se pudo enviar.');
       setText('');
       setBeforePolish(null);
       setPhoto(null);
+      setVideo(null);
       // Tras programar, el siguiente mensaje vuelve a enviarse al momento (así no se programa otro sin querer).
       setWhenCustom(false);
       setWhenValue('');
@@ -877,6 +897,16 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             ))}
           </div>
 
+          {video && (
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-2">
+              <video src={video.url} muted playsInline preload="metadata" className="size-14 rounded-xl bg-black object-cover" />
+              <p className="flex-1 text-[13px] text-[#e8f1ff]/80">Vídeo listo. El texto de abajo irá como pie del vídeo.</p>
+              <button type="button" aria-label="Quitar el vídeo" onClick={() => setVideo(null)} className="grid size-9 place-items-center rounded-full bg-white/10">
+                <IconClose className="size-5" />
+              </button>
+            </div>
+          )}
+
           {photo && (
             <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -903,13 +933,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 setText(e.target.value);
                 signalTyping();
               }}
-              placeholder={photo ? 'Pie de foto (opcional)…' : `Escribe el mensaje de ${short}…`}
+              placeholder={video ? 'Pie del vídeo (opcional)…' : photo ? 'Pie de foto (opcional)…' : `Escribe el mensaje de ${short}…`}
               className="w-full resize-none rounded-2xl border border-white/15 bg-[#0a1220] px-3.5 py-3 pr-12 text-[15px] text-[#e8f1ff] placeholder:text-[#e8f1ff]/35 focus:border-[#5eead4] focus:outline-none"
             />
             <div className="absolute right-2 top-2">
               <PhotoPicker
                 onPick={pickPhotoFile}
-                label="Adjuntar una foto"
+                onPickVideo={pickVideoFile}
+                label="Adjuntar una foto o un vídeo"
                 className="grid size-9 place-items-center rounded-full text-[#5eead4] active:bg-white/10"
               />
             </div>
@@ -1057,7 +1088,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           >
             {sending
               ? voiceNow ? `Grabando la voz de ${short}…` : 'Enviando…'
-              : photo ? `Enviar foto como ${short}` : voiceNow ? `Enviar con la voz de ${short}` : `Enviar como ${short}`}
+              : video ? `Enviar vídeo como ${short}` : photo ? `Enviar foto como ${short}` : voiceNow ? `Enviar con la voz de ${short}` : `Enviar como ${short}`}
           </button>
         </footer>
         )}
@@ -1148,7 +1179,7 @@ function PanelMessage({
   const [asking, setAsking] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(m.text ?? '');
-  const editable = m.from !== 'child' && !m.pending && (m.kind === 'text' || m.kind === 'photo');
+  const editable = m.from !== 'child' && !m.pending && (m.kind === 'text' || m.kind === 'photo' || m.kind === 'video');
   if (m.from === 'system') {
     return <p className="mx-auto w-fit max-w-[90%] rounded-xl bg-white/5 px-3 py-1.5 text-center text-[11.5px] text-[#e8f1ff]/50">Aviso automático enviado: “{m.text}”</p>;
   }
@@ -1164,7 +1195,10 @@ function PanelMessage({
             <img src={m.imageUrl} alt={m.text || 'Foto'} loading="lazy" decoding="async" className="max-h-60 w-full object-cover" />
           </button>
         )}
-        {m.text && (m.kind === 'text' || m.kind === 'photo') && <p className="mt-1 whitespace-pre-line text-[15px] leading-snug">{m.text}</p>}
+        {m.kind === 'video' && m.videoUrl && (
+          <video src={`${m.videoUrl}#t=0.1`} controls playsInline preload="metadata" className="block max-h-72 w-56 rounded-xl bg-black" />
+        )}
+        {m.text && (m.kind === 'text' || m.kind === 'photo' || m.kind === 'video') && <p className="mt-1 whitespace-pre-line text-[15px] leading-snug">{m.text}</p>}
         {m.kind === 'voice' && !child && m.text && <p className="mt-1.5 border-t border-black/10 pt-1.5 text-[13px] leading-snug text-[#5b3a1e]">“{m.text}”</p>}
         <p className="mt-1 text-right text-[10.5px] opacity-60">{m.pending ? `Se entregará ${fmtWhen(m.at)}` : fmtTime(m.at)}</p>
         {m.pending && !child && (
