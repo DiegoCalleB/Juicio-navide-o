@@ -3,6 +3,7 @@ import { BRAND, heroFor } from '@/lib/brand';
 import { CHARACTERS, resolveCharacter } from '@/lib/characters';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { DemoChat } from './DemoChat';
+import { DonateCard } from './DonateCard';
 import { DiarioEnPortada } from './DiarioEnPortada';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
@@ -23,7 +24,10 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 lg:max-w-6xl lg:px-10 lg:pt-6">
         <div className="mb-3 flex items-center justify-between lg:mb-0">
           <LocaleSwitch />
-          <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
+          <div className="flex items-center gap-4">
+            {billing?.donations && <a href="#donar" className="inline-flex min-h-10 items-center px-1 text-[13.5px] font-semibold text-[#f6d77a] underline-offset-2 hover:underline">{locale === 'en' ? '💛 Donate' : '💛 Colaborar'}</a>}
+            <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
+          </div>
         </div>
         <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-8">
         <header className="mb-6 text-center lg:mb-0 lg:text-left">
@@ -60,7 +64,10 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           </ul>
         </header>
 
-        <div className="mb-8 lg:mb-0 lg:mx-auto lg:w-full lg:max-w-[26rem]"><LandingVideo /></div>
+        <div className="mb-8 lg:mb-0 lg:mx-auto lg:w-full lg:max-w-[26rem]">
+          <LandingVideo />
+          {billing?.donations && <DonateCard publico id="donar" className="mx-auto mt-4 max-w-[17rem] scroll-mt-4 text-left lg:max-w-none" />}
+        </div>
 
         <section aria-labelledby="demo-title" className="mb-8 lg:mx-auto lg:mb-0 lg:w-full lg:max-w-[26rem]">
           <h2 id="demo-title" className="mb-2.5 text-center text-[12px] font-semibold uppercase tracking-widest text-[#fff6dc]/55">

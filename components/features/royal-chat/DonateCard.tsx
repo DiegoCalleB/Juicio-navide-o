@@ -9,7 +9,7 @@ import type { ApiResult } from './mapping';
  * «Ayúdanos a mantener la magia»: donativo voluntario con Stripe. Solo en la zona de los padres, solo si DONATIONS_ON=1.
  * Honesto: hoy es gratis; el donativo ayuda a cubrir costes y no da ninguna ventaja.
  */
-export function DonateCard({ roomToken, compact = false, className = '' }: { roomToken?: string; compact?: boolean; className?: string }) {
+export function DonateCard({ roomToken, compact = false, publico = false, id, className = '' }: { roomToken?: string; compact?: boolean; publico?: boolean; id?: string; className?: string }) {
   const L = useChoose();
   const [amount, setAmount] = useState<number>(DONATION_PRESETS[1]);
   const [custom, setCustom] = useState('');
@@ -46,10 +46,12 @@ export function DonateCard({ roomToken, compact = false, className = '' }: { roo
   }
 
   return (
-    <section aria-label={L('Donativo', 'Donation')} className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
+    <section id={id} aria-label={L('Donativo', 'Donation')} className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
       <p className="text-[15px] font-bold text-[#f6d77a]">{L('💛 Ayúdanos a mantener la magia', '💛 Help us keep the magic going')}</p>
       <p className="mt-1 opacity-85">
-        {L('Ahora mismo Línea Mágica es gratis. Mantenerla tiene costes: servidores, las voces de los personajes y el resto de herramientas que hacen que funcione. Si os está haciendo ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free right now. Keeping it running has costs: servers, the characters\' voices and the other tools that make it work. If you are enjoying it, a donation helps us carry on.')}
+        {publico
+          ? L('De momento Línea Mágica es gratis, pero mantenerla tiene costes. Si os hace ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free for now, but keeping it running has costs. If you like it, a donation helps us carry on.')
+          : L('Ahora mismo Línea Mágica es gratis. Mantenerla tiene costes: servidores, las voces de los personajes y el resto de herramientas que hacen que funcione. Si os está haciendo ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free right now. Keeping it running has costs: servers, the characters\' voices and the other tools that make it work. If you are enjoying it, a donation helps us carry on.')}
       </p>
       <div role="radiogroup" aria-label={L('Importe', 'Amount')} className="mt-3 flex flex-wrap gap-1.5">
         {DONATION_PRESETS.map((c) => (

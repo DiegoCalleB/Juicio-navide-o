@@ -6,6 +6,14 @@ const ON = process.env.DONATIONS_ON === '1';
 (async () => {
   const b = await launch();
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  const home = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await home.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
+  const hc = home.getByRole('region', { name: 'Donativo' });
+  check(ON ? 'la portada muestra el donativo y el enlace «Colaborar» arriba' : 'apagado: la portada no ofrece donar', ON ? (await hc.isVisible()) && (await home.getByRole('link', { name: /Colaborar/ }).isVisible()) : (await hc.count()) === 0);
+  if (ON) {
+    const t = await hc.innerText();
+    check('el texto de la portada no menciona voces ni nada técnico', !/\b(voz|voces|IA|servidores)\b/i.test(t), t.slice(0, 120));
+  }
   await p.goto(BASE + '/crear', { waitUntil: 'networkidle', timeout: 120000 });
   await p.fill('#child', 'Lucía'); await p.getByRole('checkbox').check();
   await ensureChar(p); await p.getByRole('button', { name: /Abrir el portal/ }).click();
