@@ -4,33 +4,45 @@ import { useRouter } from 'next/navigation';
 import { useLocale } from '@/components/LocaleProvider';
 import { LOCALE_COOKIE, LOCALES, type Locale } from '@/lib/i18n';
 
-/** Selector discreto de variante de idioma. Guarda la preferencia en una cookie funcional de 1 año. */
-export function LocaleSwitch() {
+const SHORT: Record<Locale, string> = { es: 'ES', 'es-419': 'LATAM', en: 'EN' };
+
+/**
+ * Selector de idioma, a mano en la parte de arriba. El español (España o Latinoamérica) guarda su preferencia en una
+ * cookie funcional de 1 año; el inglés tiene su propia portada (/en), así que elegirlo lleva allí.
+ */
+export function LocaleSwitch({ className = '' }: { className?: string }) {
   const current = useLocale();
   const router = useRouter();
 
   const choose = (id: Locale) => {
     if (id === current) return;
+    if (id === 'en') {
+      router.push('/en');
+      return;
+    }
     try {
       document.cookie = `${LOCALE_COOKIE}=${id}; path=/; max-age=31536000; samesite=lax`;
     } catch {
       /* sin cookies: se queda el idioma detectado */
     }
-    router.refresh();
+    if (current === 'en') router.push('/');
+    else router.refresh();
   };
 
   return (
-    <div role="radiogroup" aria-label="Idioma" className="mx-auto flex w-fit gap-1 rounded-full border border-white/15 bg-black/20 p-1 text-[12.5px]">
+    <div role="radiogroup" aria-label="Language / Idioma" className={`flex w-fit gap-0.5 rounded-full border border-white/15 bg-black/25 p-0.5 text-[12px] ${className}`}>
       {LOCALES.map((l) => (
         <button
           key={l.id}
           type="button"
           role="radio"
           aria-checked={current === l.id}
+          aria-label={l.label}
+          title={l.label}
           onClick={() => choose(l.id)}
-          className={`rounded-full px-3 py-1 font-semibold transition-colors ${current === l.id ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'text-[#fff6dc]/70'}`}
+          className={`min-h-8 rounded-full px-2.5 font-bold transition-colors ${current === l.id ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'text-[#fff6dc]/75'}`}
         >
-          <span aria-hidden>{l.flag}</span> {l.label}
+          <span aria-hidden>{l.flag}</span> {SHORT[l.id]}
         </button>
       ))}
     </div>

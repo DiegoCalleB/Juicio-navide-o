@@ -20,7 +20,8 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 lg:max-w-6xl lg:px-10 lg:pt-6">
-        <div className="mb-3 flex justify-end lg:mb-0">
+        <div className="mb-3 flex items-center justify-between lg:mb-0">
+          <LocaleSwitch />
           <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
         </div>
         <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-8">
@@ -98,7 +99,6 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
         <DiarioEnPortada now={now} />
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
-          <LocaleSwitch />
           <nav aria-label="Más" className="flex justify-center">
             <Link href="/terminos" className="inline-flex min-h-10 items-center text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
           </nav>

@@ -6,6 +6,15 @@ const SPANISH = /Escr[ií]beme|¡Hola|L[ií]nea m[aá]gica con|Toca para abrir|A
   const b = await launch();
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   const parent = await ctx.newPage();
+  await parent.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
+  const bar = parent.getByRole('radiogroup', { name: /Language/ });
+  check('selector de idioma arriba de la portada', await bar.isVisible() && (await bar.boundingBox()).y < 120);
+  await bar.getByRole('radio', { name: 'English' }).click();
+  await parent.waitForURL('**/en', { timeout: 20000 });
+  check('elegir English lleva a /en', parent.url().endsWith('/en'));
+  await parent.getByRole('radiogroup', { name: /Language/ }).getByRole('radio', { name: 'España' }).click();
+  await parent.waitForURL((u) => u.pathname === '/', { timeout: 20000 });
+  check('elegir España desde /en vuelve a la portada en español', true);
   await parent.goto(BASE + '/en', { waitUntil: 'networkidle', timeout: 120000 });
   check('portada /en en inglés', (await parent.locator('h1').first().innerText()).includes('mischievous elf'));
   check('la portada no usa el truco (sin «parents write» en el titular)', !/parents? (write|reply)/i.test(await parent.locator('h1').first().innerText()));

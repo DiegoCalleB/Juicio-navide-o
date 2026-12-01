@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { track } from '@/lib/metrics';
+import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
@@ -24,6 +25,9 @@ export default async function EnglishHome() {
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 lg:max-w-3xl lg:pt-14">
+        <div className="mb-4 flex justify-start">
+          <LocaleSwitch />
+        </div>
         <header className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[.25em] text-[#f6d77a]">Línea Mágica</p>
           <h1 className="mt-3 font-serif text-[34px] leading-tight lg:text-[44px]">Santa and a mischievous elf are ready to write to your little one</h1>
