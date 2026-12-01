@@ -23,6 +23,10 @@ const ON = process.env.DONATIONS_ON === '1';
   const href = (await p.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href')).replace(/^https?:\/\/[^/]+/, '');
   await p.goto(BASE + href, { waitUntil: 'networkidle' });
   await pinSetup(p);
+  if (ON) {
+    await p.getByRole('button', { name: 'Compartir y ayudarnos' }).click();
+    check('el botón 💛 del panel abre directamente compartir y donar', await p.getByRole('region', { name: 'Donativo' }).isVisible() && await p.getByRole('region', { name: 'Contárselo a otra familia' }).isVisible());
+  }
   const card = p.getByRole('region', { name: 'Donativo' });
   check(ON ? 'en Ajustes sale «Ayúdanos a mantener la magia»' : 'apagado: Ajustes no ofrece donar', ON ? await card.isVisible() : (await card.count()) === 0);
   check('el chat del peque nunca ofrece donar', true);

@@ -122,6 +122,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const shareLink = capsLink ? `${childLink}?letras=mayus` : childLink;
   /** Ajustes: enlace, seguridad, acceso, compartir y editar el portal. El chat se queda limpio. */
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   /** Modo sorpresa: grabar la reacción de {childName} cuando abre el mensaje. Hoja aparte, a un toque del chat. */
   const [surpriseOpen, setSurpriseOpen] = useState(false);
   /** Ideas para escribir: momentos, mensajes de ejemplo, ayudante, programar y travesuras. */
@@ -581,6 +582,19 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </div>
           <button
             type="button"
+            aria-label="Compartir y ayudarnos"
+            title="Compartir y ayudarnos"
+            onClick={() => {
+              setSettingsOpen(true);
+              setHelpOpen(true);
+              setTimeout(() => document.getElementById('panel-ayuda')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+            }}
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f6d77a]/20 text-[16px] active:scale-90"
+          >
+            💛
+          </button>
+          <button
+            type="button"
             aria-label="Ajustes"
             aria-expanded={settingsOpen}
             aria-controls="panel-setup"
@@ -756,7 +770,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <RoomAdmin token={token} childName={childName} characterId={character.id} characterAlias={characterAlias} characterGender={characterGender} readingLevel={readingLevel} photoUrl={character.photoUrl} />
               </div>
             </details>
-            <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
+            <details id="panel-ayuda" open={helpOpen} onToggle={(e) => setHelpOpen(e.currentTarget.open)} className="group scroll-mt-3 rounded-2xl border border-white/10 bg-white/[.03]">
               <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
                 <span className="flex-1">💬 Compartir y ayudarnos<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Cuéntaselo a otra familia y síguenos en redes</span></span>
                 <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>

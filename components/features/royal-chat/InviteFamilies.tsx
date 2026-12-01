@@ -14,7 +14,7 @@ export function InviteFamilies({ className = '' }: { className?: string }) {
     setCanNative(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
   }, []);
 
-  const text = '🧝 Esta Navidad el elfo travieso y Papá Noel pueden escribirle a tu peque. Es totalmente gratis:';
+  const text = '🧝 Esta Navidad el elfo travieso y Papá Noel pueden escribirle a tu peque. Gratis por ahora:';
   const url = `${origin || 'https://www.lineamagica.es'}/?src=wa`;
   const share = async () => {
     try {
@@ -27,7 +27,7 @@ export function InviteFamilies({ className = '' }: { className?: string }) {
   return (
     <section aria-label="Contárselo a otra familia" className={`rounded-2xl border border-[#25d366]/35 bg-[#25d366]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
       <p className="font-semibold text-[#7ee2a8]">¿Conoces a otra familia con peques?</p>
-      <p className="mt-0.5 opacity-75">Mándales el enlace por WhatsApp: es gratis para todos.</p>
+      <p className="mt-0.5 opacity-75">Mándales el enlace por WhatsApp: gratis por ahora para todos.</p>
       <div className="mt-2.5 flex gap-2">
         <a
           href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}
