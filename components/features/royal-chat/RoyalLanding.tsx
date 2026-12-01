@@ -4,6 +4,7 @@ import { CHARACTERS, resolveCharacter } from '@/lib/characters';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { DemoChat } from './DemoChat';
 import { DiarioEnPortada } from './DiarioEnPortada';
+import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import type { BillingInfo } from './PassOffer';
 import { demoFor } from './demoData';
@@ -70,6 +71,8 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">{billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'} · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
         </section>
         </div>
+
+        <LandingVideo />
 
         {(
           <section aria-labelledby="pasos-title" className="mb-8">
