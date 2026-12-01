@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 
 const TITLE = '9 trastadas del elfo que solo se pueden hacer con Línea Mágica';
+const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 const CTA_HREF = '/crear?personaje=duende_chispa';
 
 // Zona de mayores: explica cómo se monta la magia. Nunca en redes, sin vista previa de enlace y fuera de los buscadores.
@@ -103,6 +104,33 @@ const IDEAS: Idea[] = [
     funcion: 'Modo sorpresa + voz + programado',
     mensaje: 'Esta noche tengo que volver al Polo Norte. Gracias por cuidarme, {nombre}. Nos vemos el año que viene.',
   },
+  {
+    id: 'adivinanza',
+    emoji: '🧩',
+    title: 'La adivinanza de buenos días',
+    vive: 'Cada mañana Chispa le deja una adivinanza por el chat. La respuesta es el sitio donde hoy está el elfo.',
+    prepara: 'Esconde al elfo y escribe o programa la adivinanza. Si se atasca, dale una segunda pista en directo.',
+    funcion: 'Mensaje programado + chat en directo',
+    mensaje: 'Soy blanco, frío y hago ruido cuando me abres. Cerca de mí hay algo con ojos rojos y gorro. ¿Dónde estoy?',
+  },
+  {
+    id: 'pistas-encadenadas',
+    emoji: '🗺️',
+    title: 'Pistas encadenadas',
+    vive: 'Chispa le manda una pista, y cuando la resuelve le llega la siguiente, hasta llegar a una sorpresa final.',
+    prepara: 'Prepara 3 o 4 pistas con antelación, deja un papelito en cada sitio y ve soltando la siguiente desde el panel cuando lo encuentre.',
+    funcion: 'Mensajes + fotos + chat en directo',
+    mensaje: '¡Muy bien! Has encontrado la primera. La segunda está donde nadie se atreve a mirar: debajo de lo que huele a pan.',
+  },
+  {
+    id: 'carta-papa-noel',
+    emoji: '✉️',
+    title: 'Chispa le lleva su carta a Papá Noel',
+    vive: 'Chispa le cuenta que ha entregado su carta y le manda una foto de la carta sobre la maleta, «lista para volar al Polo Norte».',
+    prepara: 'Haz una foto de la carta de tu peque sobre la maleta del elfo y mándala a la hora de dormir.',
+    funcion: 'Foto + mensaje',
+    mensaje: 'Tu carta ya está en mi maleta. Mañana sale en el trineo con prioridad. ¡Qué bien escribes!',
+  },
 ];
 
 export default function ConLaAppPage() {
@@ -117,7 +145,7 @@ export default function ConLaAppPage() {
 
         <header>
           <p className="text-[11px] font-bold uppercase tracking-[.25em] text-[#f6d77a]">Ideas para ti</p>
-          <h1 className="mt-2 font-serif text-[32px] leading-[1.1] sm:text-[40px]">9 trastadas que solo se pueden hacer con Línea Mágica</h1>
+          <h1 className="mt-2 font-serif text-[32px] leading-[1.1] sm:text-[40px]">12 trastadas que solo se pueden hacer con Línea Mágica</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">
             Un elfo que solo cambia de sitio es genial. Pero si además le escribe, le habla, le manda fotos y vídeos y le da pistas, es
             mucho más. Estas ideas usan el móvil y tu panel para que la magia dure todo el día.
@@ -145,6 +173,22 @@ export default function ConLaAppPage() {
             <li>Si tu peque contesta, tómate tu tiempo. Que Chispa «tarde un poquito» también es de magia.</li>
             <li>Combina dos o tres funciones en una misma trastada: foto, voz y cuenta atrás hacen una mañana inolvidable.</li>
           </ul>
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-[#f6d77a]/30 bg-[#1d0b3a]/70 p-5">
+          <h2 className="font-serif text-2xl text-[#f6d77a]">¿Se te ha ocurrido otra?</h2>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#fff6dc]/80">
+            Seguro que a ti se te ocurren trastadas que a nosotros no. Cuéntanos cómo has usado el móvil y Línea Mágica para sorprender a tu
+            peque y la próxima vez que salga la lista, puede que aparezca la tuya.
+          </p>
+          {CONTACT ? (
+            <a
+              href={`mailto:${CONTACT}?subject=${encodeURIComponent('Mi idea de trastada')}`}
+              className="mt-4 inline-flex min-h-11 items-center rounded-2xl border border-[#f6d77a]/50 px-5 font-bold text-[#f6d77a] active:scale-[0.98]"
+            >
+              Mandar mi idea
+            </a>
+          ) : null}
         </section>
 
         <section className="mt-8 rounded-3xl border-2 border-[#f6d77a]/60 bg-gradient-to-b from-[#f6d77a]/[.13] to-transparent p-6 text-center">
