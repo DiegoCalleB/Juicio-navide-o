@@ -50,8 +50,8 @@ export function DonateCard({ roomToken, compact = false, publico = false, id, cl
       <p className="text-[15px] font-bold text-[#f6d77a]">{L('💛 Ayúdanos a mantener la magia', '💛 Help us keep the magic going')}</p>
       <p className="mt-1 opacity-85">
         {publico
-          ? L('De momento Línea Mágica es gratis, pero mantenerla tiene costes. Si os hace ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free for now, but keeping it running has costs. If you like it, a donation helps us carry on.')
-          : L('Ahora mismo Línea Mágica es gratis. Mantenerla tiene costes: servidores, las voces de los personajes y el resto de herramientas que hacen que funcione. Si os está haciendo ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free right now. Keeping it running has costs: servers, the characters\' voices and the other tools that make it work. If you are enjoying it, a donation helps us carry on.')}
+          ? L('De momento Línea Mágica es gratis, pero mantenerla tiene costes y lleva muchísimo tiempo y trabajo. Si os hace ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free for now, but keeping it running has costs and takes a great deal of time and work. If you like it, a donation helps us carry on.')
+          : L('Ahora mismo Línea Mágica es gratis. Mantenerla tiene costes (servidores, las voces de los personajes y el resto de herramientas) y además lleva muchísimo tiempo y trabajo. Si os está haciendo ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free right now. Keeping it running has costs (servers, the characters\' voices and the other tools) and takes a great deal of time and work too. If you are enjoying it, a donation helps us carry on.')}
       </p>
       <div role="radiogroup" aria-label={L('Importe', 'Amount')} className="mt-3 flex flex-wrap gap-1.5">
         {DONATION_PRESETS.map((c) => (
