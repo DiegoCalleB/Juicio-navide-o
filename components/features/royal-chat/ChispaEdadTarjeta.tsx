@@ -9,7 +9,7 @@ import { useState } from 'react';
  * menor, Chispa le ofrece un chiste y los enlaces para los mayores no aparecen nunca en ese dispositivo.
  * Si dice ser mayor, la portada vuelve a pintarse con esos enlaces discretos (no se le lleva a ninguna parte).
  */
-export function ChispaEdadTarjeta() {
+export function ChispaEdadTarjeta({ prominent = false }: { prominent?: boolean }) {
   const router = useRouter();
   const [age, setAge] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
@@ -35,9 +35,9 @@ export function ChispaEdadTarjeta() {
   };
 
   return (
-    <section aria-label="Chispa pregunta" className="mt-4 flex items-center gap-3 rounded-2xl border border-[#f6d77a]/25 bg-white/[.04] p-3 text-left lg:max-w-md">
+    <section aria-label="Chispa pregunta" className={prominent ? 'mx-auto mb-5 flex max-w-sm items-center gap-3 rounded-2xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/10 p-3.5 text-left shadow-lg lg:mx-0' : 'mt-4 flex items-center gap-3 rounded-2xl border border-[#f6d77a]/25 bg-white/[.04] p-3 text-left lg:max-w-md'}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/elfo/chispa.jpg" width={56} height={56} alt="Chispa, el elfo" className="size-14 shrink-0 rounded-full border border-[#f6d77a]/50 object-cover" />
+      <img src="/elfo/chispa.jpg" width={56} height={56} alt="Chispa, el elfo" className={`shrink-0 rounded-full border border-[#f6d77a]/50 object-cover ${prominent ? 'size-16' : 'size-14'}`} />
       {minor ? (
         <div className="min-w-0 text-[14px] leading-snug text-[#fff6dc]/85" data-testid="chispa-tarjeta-despedida">
           ¡Qué bien! ¿Quieres que te cuente un chiste?{' '}
@@ -45,7 +45,7 @@ export function ChispaEdadTarjeta() {
         </div>
       ) : (
         <form onSubmit={submit} className="min-w-0 flex-1">
-          <label htmlFor="edad-portada" className="block text-[14px] font-semibold leading-snug text-[#fff6dc]">
+          <label htmlFor="edad-portada" className={`block font-semibold leading-snug text-[#fff6dc] ${prominent ? 'text-[16px]' : 'text-[14px]'}`}>
             ¡Hola! Soy Chispa. ¿Cuántos años tienes?
           </label>
           <div className="mt-1.5 flex gap-2">
@@ -56,9 +56,9 @@ export function ChispaEdadTarjeta() {
               inputMode="numeric"
               pattern="[0-9]*"
               autoComplete="off"
-              className="min-h-10 w-20 rounded-xl border border-white/20 bg-[#16112a] px-3 text-center text-lg tabular-nums text-[#f3ecff] focus:border-[#f6d77a] focus:outline-none"
+              className={`w-20 rounded-xl border border-white/20 bg-[#16112a] px-3 text-center text-lg tabular-nums text-[#f3ecff] focus:border-[#f6d77a] focus:outline-none ${prominent ? 'min-h-12' : 'min-h-10'}`}
             />
-            <button type="submit" disabled={!age || busy} className="min-h-10 rounded-xl bg-[#f6d77a] px-4 text-[14px] font-bold text-[#24123f] disabled:opacity-40 active:scale-95">
+            <button type="submit" disabled={!age || busy} className={`rounded-xl bg-[#f6d77a] px-4 font-bold text-[#24123f] disabled:opacity-40 active:scale-95 ${prominent ? 'min-h-12 text-[15px]' : 'min-h-10 text-[14px]'}`}>
               {busy ? '…' : 'Contarle'}
             </button>
           </div>

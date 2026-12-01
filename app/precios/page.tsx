@@ -21,11 +21,21 @@ export default async function PreciosPage() {
           <p className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</p>
           <span className="w-16" />
         </nav>
-        <PricingSection billing={billing} />
-        {!billing.enabled && <p className="text-center text-[15px] text-[#fff6dc]/80">Ahora mismo es gratis.</p>}
+        {billing.enabled ? <PricingSection billing={billing} /> : (
+          <section className="mx-auto max-w-md rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-6 text-center">
+            <h1 className="font-serif text-[28px] text-[#f6d77a]">Gratis esta Navidad</h1>
+            <p className="mt-2 text-[15px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
+          </section>
+        )}
         <ul className="mx-auto mt-6 max-w-md space-y-1.5 rounded-2xl border border-[#7ee2a8]/30 bg-[#7ee2a8]/[.07] p-4 text-[13.5px] leading-snug text-[#fff6dc]/85">
-          <li>✓ Primero 3 días gratis, sin tarjeta.</li>
-          <li>✓ Pago único: no es una suscripción y no hay nada que cancelar.</li>
+          {billing.enabled ? (
+            <>
+              <li>✓ Primero 3 días gratis, sin tarjeta.</li>
+              <li>✓ Pago único: no es una suscripción y no hay nada que cancelar.</li>
+            </>
+          ) : (
+            <li>✓ Gratis esta Navidad, sin tarjeta.</li>
+          )}
           <li>✓ Solo el nombre de pila de tu peque, enlace privado y todo se borra solo.</li>
         </ul>
         <p className="mt-5 text-center">

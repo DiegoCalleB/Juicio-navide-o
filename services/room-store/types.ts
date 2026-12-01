@@ -1,6 +1,6 @@
-export type Bucket = 'voices' | 'media';
+export type Bucket = 'voices' | 'media' | 'videos';
 export type Sender = 'child' | 'king' | 'system';
-export type MessageKind = 'text' | 'voice' | 'photo';
+export type MessageKind = 'text' | 'voice' | 'photo' | 'video';
 
 export interface RoomRecord {
   id: string;
@@ -63,6 +63,7 @@ export interface MessageRecord {
   body: string | null;
   audioPath: string | null;
   imagePath: string | null;
+  videoPath: string | null;
   durationS: number | null;
   effect: 'surprise' | null;
   deliverAt: string;
@@ -78,6 +79,7 @@ export interface NewMessage {
   body?: string | null;
   audioPath?: string | null;
   imagePath?: string | null;
+  videoPath?: string | null;
   durationS?: number | null;
   effect?: 'surprise' | null;
   deliverAt?: string;

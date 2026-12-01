@@ -71,6 +71,7 @@ export function RoyalChat({
   const [hint, setHint] = useState(false);
   const [draft, setDraft] = useState('');
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [videoBox, setVideoBox] = useState<string | null>(null);
   const kingShort = character.shortName;
   const { theme } = character;
   const [tapped, setTapped] = useState(0);
@@ -183,6 +184,7 @@ export function RoyalChat({
               message={m}
               character={character}
               onOpenPhoto={setLightbox}
+              onOpenVideo={setVideoBox}
               followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.src : undefined })) : undefined}
             />
           ))}
@@ -301,6 +303,15 @@ export function RoyalChat({
         </form>
         )}
 
+        {videoBox && (
+          <div role="dialog" aria-modal="true" aria-label="Vídeo" className="fixed inset-0 z-50 grid place-items-center bg-black">
+            <video src={videoBox} autoPlay controls playsInline className="max-h-full max-w-full" />
+            <button type="button" aria-label="Cerrar" onClick={() => setVideoBox(null)} className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] grid size-11 place-items-center rounded-full bg-white/15 text-white">
+              <IconClose className="size-6" />
+            </button>
+          </div>
+        )}
+
         {lightbox && (
           <div role="dialog" aria-modal="true" aria-label="Foto" className="absolute inset-0 z-30 grid place-items-center bg-black/90 p-3" onClick={() => setLightbox(null)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -315,7 +326,7 @@ export function RoyalChat({
   );
 }
 
-function Bubble({ message, character, onOpenPhoto, followUps }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; followUps?: { id: string; src: string }[] }) {
+function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[] }) {
   if (message.from === 'system' && message.kind === 'text') {
     return (
       <div className="flex animate-pop justify-start">
@@ -333,7 +344,7 @@ function Bubble({ message, character, onOpenPhoto, followUps }: { message: ChatM
 
   return (
     <div className={`flex ${mine ? 'animate-pop justify-end' : 'justify-start'}`}>
-      <div className={`relative max-w-[82%] shadow-md ${shell} ${message.kind === 'photo' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}>
+      <div className={`relative max-w-[82%] shadow-md ${shell} ${message.kind === 'photo' || message.kind === 'video' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}>
         {!mine && message.kind === 'text' && <Sparkles />}
         {message.kind === 'text' && <p className={`whitespace-pre-line leading-snug ${mine ? 'text-[15px]' : 'text-[16.5px]'}`}>{message.text}</p>}
         {message.kind === 'voice' && <VoiceNote id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={character} src={message.src} />}
@@ -347,6 +358,19 @@ function Bubble({ message, character, onOpenPhoto, followUps }: { message: ChatM
             ) : (
               <div className="overflow-hidden rounded-xl"><OrientPhoto /></div>
             )}
+            {message.caption && <figcaption className="px-2 pb-1 pt-1.5 text-[14px] leading-snug">{message.caption}</figcaption>}
+          </figure>
+        )}
+        {message.kind === 'video' && (
+          <figure className="w-64">
+            <button type="button" onClick={() => onOpenVideo?.(message.src)} className="relative block w-full overflow-hidden rounded-xl bg-black" aria-label="Ver el vídeo">
+              <video src={`${message.src}#t=0.1`} muted playsInline preload="metadata" className="max-h-80 w-full object-cover" />
+              <span aria-hidden className="absolute inset-0 grid place-items-center">
+                <span className="grid size-16 place-items-center rounded-full bg-black/45 ring-2 ring-white/80 backdrop-blur-sm">
+                  <span className="ml-1 block size-0 border-y-[12px] border-l-[20px] border-y-transparent border-l-white" />
+                </span>
+              </span>
+            </button>
             {message.caption && <figcaption className="px-2 pb-1 pt-1.5 text-[14px] leading-snug">{message.caption}</figcaption>}
           </figure>
         )}

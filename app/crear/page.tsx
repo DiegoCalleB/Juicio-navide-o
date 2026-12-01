@@ -37,7 +37,7 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
             <li>✓ Solo el nombre de pila: nunca apellidos, dirección ni teléfono.</li>
             <li>✓ Sin cuenta ni contraseña. Su enlace es privado: solo entra quien tú elijas.</li>
             <li>✓ Se borra solo a los 45 días o pasadas las fiestas, y puedes pedir que se borre antes.</li>
-            <li>✓ 3 días gratis, sin tarjeta.</li>
+            <li>✓ {billing.enabled ? '3 días gratis, sin tarjeta.' : 'Gratis esta Navidad, sin tarjeta.'}</li>
           </ul>
           <Link href="/prueba" className="mt-2.5 inline-flex min-h-10 items-center text-[13.5px] font-semibold text-[#f6d77a] underline underline-offset-2">Ver cómo funciona, paso a paso</Link>
         </section>

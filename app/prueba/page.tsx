@@ -23,11 +23,11 @@ const CONFIANZA = [
   ['Tú mandas', 'Puedes cambiar su enlace cuando quieras y pedir que se borre una conversación en cualquier momento.'],
 ];
 
-const PREGUNTAS = [
+const preguntas = (pagos: boolean) => [
   ['¿Quién escribe los mensajes?', 'Tú. Los mensajes los escribes tú desde tu panel, con tu estilo, y los dice el personaje. Solo entra al chat quien tenga su enlace privado: no hay cuentas ni forma de buscar a nadie.'],
   ['¿Qué datos guardáis?', 'El nombre de pila, el personaje elegido y los mensajes de la conversación. Nada más. Todo se borra solo a los 45 días o pasadas las fiestas.'],
-  ['¿Hace falta tarjeta para probarlo?', 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.'],
-  ['¿Es una suscripción?', 'No. Es un pago único y no hay nada que cancelar.'],
+  ['¿Hace falta tarjeta para probarlo?', pagos ? 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.' : 'No. Es gratis esta Navidad y no hace falta tarjeta.'],
+  ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : 'No. No hay nada que pagar ni que cancelar.'],
 ];
 
 export default async function PruebaPage({ searchParams }: { searchParams: Promise<{ src?: string }> }) {
@@ -36,7 +36,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
   const billing = billingInfo();
   const cta = (
     <Link href="/crear" className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
-      Pruébalo gratis 3 días
+      {billing.enabled ? 'Pruébalo gratis 3 días' : 'Empieza gratis'}
     </Link>
   );
   return (
@@ -55,7 +55,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
 
         <header className="text-center">
           <h1 className="font-serif text-[30px] leading-tight text-[#fff6dc] lg:text-[44px]">Papá Noel le escribe a tu peque esta Navidad</h1>
-          <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-snug text-[#fff6dc]/80">Un chat mágico, privado y 100 % personalizado: tú escribes lo que dice. Pruébalo 3 días gratis.</p>
+          <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-snug text-[#fff6dc]/80">Un chat mágico, privado y 100 % personalizado: tú escribes lo que dice. {billing.enabled ? 'Pruébalo 3 días gratis.' : 'Es gratis esta Navidad.'}</p>
           <div className="mx-auto mt-5 max-w-sm">{cta}</div>
         </header>
 
@@ -111,7 +111,8 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
           </p>
         </section>
 
-        <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
+        {billing.enabled ? (
+<section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
           <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Primero pruébalo gratis</h2>
           <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">
             3 días sin pagar nada, sin tarjeta. Si te gusta, sigues hasta el 20 de enero con el Pase de Navidad
@@ -121,11 +122,18 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
           </p>
           <div className="mx-auto mt-4 max-w-sm">{cta}</div>
         </section>
+        ) : (
+          <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
+            <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Gratis esta Navidad</h2>
+            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
+            <div className="mx-auto mt-4 max-w-sm">{cta}</div>
+          </section>
+        )}
 
         <section aria-labelledby="faq" className="mt-10">
           <h2 id="faq" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">Preguntas rápidas</h2>
           <div className="space-y-2">
-            {PREGUNTAS.map(([q, a]) => (
+            {preguntas(billing.enabled).map(([q, a]) => (
               <details key={q} className="group rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3">
                 <summary className="cursor-pointer list-none text-[15px] font-semibold marker:content-none">{q}</summary>
                 <p className="mt-2 text-[13.5px] leading-snug text-[#fff6dc]/75">{a}</p>

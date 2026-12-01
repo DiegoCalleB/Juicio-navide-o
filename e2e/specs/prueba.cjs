@@ -11,7 +11,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   check('explica los 3 pasos', (await p.locator('ol li').count()) === 3 && await p.getByText('Abres su portal').isVisible() && await p.getByText('Le das su enlace').isVisible());
   check('dice por qué es privado (5 puntos)', (await p.locator('section[aria-labelledby="seguro"] li').count()) === 5);
   check('enseña lo que recibe el peque (vídeo de la respuesta de Papá Noel)', (await p.locator('video[src="/prueba/carta-lucia.mp4"]').count()) === 1);
-  check('hay botón «Pruébalo gratis 3 días» que lleva a crear el portal', (await p.getByRole('link', { name: 'Pruébalo gratis 3 días' }).first().getAttribute('href')) === '/crear');
+  check('hay botón «Empieza gratis» que lleva a crear el portal', (await p.getByRole('link', { name: 'Empieza gratis' }).first().getAttribute('href')) === '/crear');
   await p.screenshot({ path: require('../_lib.cjs').OUT + '/prueba-top.png' }); await p.locator('[data-scroll-root]').evaluate((e) => e.scrollTo(0, 1300)); await p.screenshot({ path: require('../_lib.cjs').OUT + '/prueba-mid.png' });
   const txt = await p.locator('body').innerText();
   check('no pide tarjeta para la prueba', /sin tarjeta/i.test(txt));

@@ -6,10 +6,12 @@ export type ReplyDelay = (typeof REPLY_DELAYS)[number];
 export interface RoomMessageDTO {
   id: string;
   from: 'child' | 'king' | 'system';
-  kind: 'text' | 'voice' | 'photo';
+  kind: 'text' | 'voice' | 'photo' | 'video';
   text?: string;
   audioUrl?: string;
   imageUrl?: string;
+  /** Vídeo que mandan los padres como el personaje (p. ej. la trastada de la noche). */
+  videoUrl?: string;
   /** Efecto especial en el móvil del niño (modo sorpresa). */
   effect?: 'surprise';
   duration?: number;
@@ -24,3 +26,5 @@ export const TRIAL_VOICE_MESSAGES = 3;
 export const MAX_VOICE_SECONDS = 60;
 export const MAX_VOICE_BYTES = 2 * 1024 * 1024;
 export const MAX_PHOTO_BYTES = 1.5 * 1024 * 1024;
+/** Vídeos de los padres (como el personaje): sin recomprimir en el móvil, así que el límite es generoso. */
+export const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
