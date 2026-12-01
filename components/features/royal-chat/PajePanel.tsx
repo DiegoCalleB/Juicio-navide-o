@@ -87,7 +87,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [messages, setMessages] = useState<RoomMessageDTO[]>([]);
   const [text, setText] = useState('');
   const [delay, setDelay] = useState<ReplyDelay>(0);
-  const [mode, setMode] = useState<'voice' | 'text'>(KING_VOICE_ENABLED ? 'voice' : 'text');
+  const [mode, setMode] = useState<'voice' | 'text'>('text'); // por defecto sin voz (decisión del dueño, 2-dic: ahorra ElevenLabs); la voz se elige a mano
   const [photo, setPhoto] = useState<{ blob: Blob; url: string } | null>(null);
   const [video, setVideo] = useState<{ file: File; url: string } | null>(null);
   const [sending, setSending] = useState(false);
