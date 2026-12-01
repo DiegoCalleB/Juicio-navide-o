@@ -1,0 +1,37 @@
+/**
+ * Textos fijos del móvil del peque en euskera (portal de Olentzero): clave = texto en español de España tal cual está en el código.
+ * Escritos a mano, en euskera batua sencillo. Lo que no esté aquí se ve en castellano. Solo lo que ve el niño: nada técnico.
+ */
+export const EU_UI: Record<string, string> = {
+  '¡Uy! Se ha perdido tu mensaje por el camino. Inténtalo otra vez.': 'Ai! Zure mezua bidean galdu da. Saiatu berriro.',
+  'Se ha perdido el camino': 'Bidea galdu da',
+  'La nieve ha tapado el sendero hasta mí. Pídele a tu familia que te enseñe el camino otra vez.': 'Elurrak estali du niregana datorren bidea. Eskatu zure familiari bidea berriro erakusteko.',
+  'Toca para abrir': 'Ukitu irekitzeko',
+  'grabando un audio…': 'audio bat grabatzen…',
+  'escribiendo…': 'idazten…',
+  'Letras en mayúsculas': 'Letra larriak',
+  'Conversación': 'Elkarrizketa',
+  'Me alegra mucho que me escribas.': 'Pozik nago idazten didazulako.',
+  'Escríbeme, mándame un dibujo o mantén pulsado el botón dorado para hablarme.': 'Idatzi iezadazu, bidali marrazki bat edo eduki sakatuta botoi urrezkoa niri hitz egiteko.',
+  'Se ha cortado la línea mágica… ¡enseguida vuelve!': 'Lerro magikoa moztu da… Laster itzuliko da!',
+  'Suelta para enviar': 'Askatu bidaltzeko',
+  'Enviando tu mensaje…': 'Zure mezua bidaltzen…',
+  'Enviar una foto': 'Bidali argazki bat',
+  'Mantén pulsado el botón dorado': 'Eduki sakatuta botoi urrezkoa',
+  'Mantén pulsado para grabar una nota de voz': 'Eduki sakatuta ahots-oharra grabatzeko',
+  'Vídeo': 'Bideoa',
+  'Cerrar': 'Itxi',
+  'Ver el vídeo': 'Ikusi bideoa',
+  'Pausar nota de voz': 'Gelditu ahots-oharra',
+  'Reproducir nota de voz': 'Entzun ahots-oharra',
+  'Toca otra vez': 'Ukitu berriro',
+  'Hacer una foto': 'Atera argazki bat',
+  'Elegir una foto': 'Aukeratu argazki bat',
+  'Elegir un vídeo': 'Aukeratu bideo bat',
+  'Cámara': 'Kamera',
+  'Abriendo la cámara…': 'Kamera irekitzen…',
+  'Usar la cámara del móvil': 'Erabili telefonoaren kamera',
+  'Cancelar': 'Utzi',
+  'Hacer la foto': 'Atera argazkia',
+  'Cambiar de cámara': 'Aldatu kamera',
+};

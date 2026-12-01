@@ -203,7 +203,8 @@ export const normalizeVideoType = (mime: string) => (baseMime(mime) in VIDEO_TYP
 // ── Escritura ────────────────────────────────────────────────────────────
 
 /** Voz generada: apagada en los portales en inglés (decisión del dueño: en inglés, sin voces de IA). */
-const voiceOn = (room: Room): boolean => KING_VOICE_ENABLED && room.locale !== 'en';
+/** Sin voz sintética en inglés, catalán ni euskera: las voces son solo en castellano de España. */
+const voiceOn = (room: Room): boolean => KING_VOICE_ENABLED && (room.locale === 'es' || room.locale === 'es-419');
 
 /** Notifica a los conectados y deja constancia del retraso si lo hay. */
 function notify(room: Room, rec: MessageRecord): void {

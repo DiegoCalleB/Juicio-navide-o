@@ -1,3 +1,4 @@
+import type { Locale } from '@/lib/i18n';
 import 'server-only';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { isStripeFake } from '@/lib/billing';
@@ -73,7 +74,7 @@ export async function createCheckoutSession(opts: {
   /** Si el precio es el de la campaña de Black Friday (se nombra así en el recibo). */
   blackFriday?: boolean;
   /** Idioma de la pantalla de pago de Stripe. */
-  locale?: 'es' | 'es-419' | 'en';
+  locale?: Locale;
 }): Promise<CheckoutSession> {
   if (isStripeFake()) {
     const id = `cs_fake_${randomBytes(12).toString('hex')}`;
@@ -83,7 +84,7 @@ export async function createCheckoutSession(opts: {
   }
   const f = new URLSearchParams();
   f.set('mode', 'payment');
-  f.set('locale', opts.locale ?? 'es');
+  f.set('locale', opts.locale === 'en' ? 'en' : 'es');
   f.set('success_url', opts.successUrl);
   f.set('cancel_url', opts.cancelUrl);
   f.set('line_items[0][quantity]', '1');
@@ -102,7 +103,7 @@ export async function createCheckoutSession(opts: {
 }
 
 /** Donativo voluntario: un pago único sin contrapartida. No lleva códigos promocionales ni crea ningún pase. */
-export async function createDonationSession(opts: { amountCents: number; successUrl: string; cancelUrl: string; locale?: 'es' | 'es-419' | 'en'; metadata?: Record<string, string> }): Promise<CheckoutSession> {
+export async function createDonationSession(opts: { amountCents: number; successUrl: string; cancelUrl: string; locale?: Locale; metadata?: Record<string, string> }): Promise<CheckoutSession> {
   const metadata = { kind: 'donation', ...(opts.metadata ?? {}) };
   if (isStripeFake()) {
     const id = `cs_fake_${randomBytes(12).toString('hex')}`;
@@ -113,7 +114,7 @@ export async function createDonationSession(opts: { amountCents: number; success
   const en = opts.locale === 'en';
   const f = new URLSearchParams();
   f.set('mode', 'payment');
-  f.set('locale', opts.locale ?? 'es');
+  f.set('locale', opts.locale === 'en' ? 'en' : 'es');
   f.set('success_url', opts.successUrl);
   f.set('cancel_url', opts.cancelUrl);
   f.set('submit_type', 'donate');
