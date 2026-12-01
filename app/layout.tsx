@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES' },
   twitter: { card: 'summary_large_image' },
   appleWebApp: { capable: true, title: 'Línea Mágica', statusBarStyle: 'black-translucent' },
+  authors: [{ name: 'Línea Mágica' }],
+  creator: 'Línea Mágica',
+  other: { copyright: '© 2026 Línea Mágica. Todos los derechos reservados.', rights: 'Todos los derechos reservados' },
   formatDetection: { telephone: false },
 };
 

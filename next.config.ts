@@ -70,6 +70,9 @@ const config: NextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=()' },
+          // Reserva de derechos frente a la minería de datos y el entrenamiento de IA (no afecta al buscador).
+          { key: 'tdm-reservation', value: '1' },
+          { key: 'X-Robots-Tag', value: 'noai, noimageai' },
         ],
       },
       {
