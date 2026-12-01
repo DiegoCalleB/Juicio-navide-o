@@ -123,6 +123,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [settingsOpen, setSettingsOpen] = useState(false);
   /** Modo sorpresa: grabar la reacción de {childName} cuando abre el mensaje. Hoja aparte, a un toque del chat. */
   const [surpriseOpen, setSurpriseOpen] = useState(false);
+  /** Ideas para escribir: momentos, mensajes de ejemplo, ayudante, programar y travesuras. */
+  const [ideasSheet, setIdeasSheet] = useState(false);
   const rec = useReactionRecorder();
   const [momentId, setMomentId] = useState(character.moments[0]?.id ?? 'charla');
 
@@ -785,18 +787,15 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               <p className="mt-1 text-[#e8f1ff]/80"><strong className="font-semibold">Monta esta noche:</strong> {todayMischief.idea}</p>
               <p className="mt-1 text-[12px] text-[#e8f1ff]/55">Después haz una foto, escribe lo que quieras y prográmalo para la mañana.</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => setIdeasOpen(true)} className="min-h-10 flex-1 rounded-xl border border-white/20 font-semibold text-[#e8f1ff]/85 active:scale-[0.98]">
-                  Otras ideas
-                </button>
-                <button type="button" onClick={() => setIdeasOpen('quick')} className="min-h-10 flex-1 rounded-xl border border-[#f6d77a]/50 font-semibold text-[#f6d77a] active:scale-[0.98]">
-                  ⚡ Sin tiempo
-                </button>
                 <button
                   type="button"
                   onClick={() => setText(fillChild(todayMischief.suggestion, childName).slice(0, MAX_CHARS))}
-                  className="col-span-2 min-h-10 rounded-xl border border-[#5eead4]/50 font-bold text-[#5eead4] active:scale-[0.98]"
+                  className="min-h-10 rounded-xl border border-[#5eead4]/50 font-bold text-[#5eead4] active:scale-[0.98]"
                 >
                   Ver una sugerencia de mensaje
+                </button>
+                <button type="button" onClick={() => setIdeasOpen(true)} className="min-h-10 rounded-xl border border-white/20 font-semibold text-[#e8f1ff]/85 active:scale-[0.98]">
+                  Más ideas
                 </button>
               </div>
             </section>
@@ -819,6 +818,70 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           )}
           <div ref={endRef} />
         </div>
+        )}
+
+        {ideasSheet && !settingsOpen && (
+          <div role="dialog" aria-label="Ideas para escribir" className="absolute inset-x-0 bottom-0 z-30 max-h-[80%] space-y-2.5 overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#121d33] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <p className="min-w-0 flex-1 font-serif text-[20px] leading-tight">💡 Ideas para escribir</p>
+              <button type="button" aria-label="Cerrar" onClick={() => setIdeasSheet(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
+            </div>
+          {readingLevel === 'learning' && (
+            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">✏️ Aprende a leer: frases cortas. Lo verá en MAYÚSCULAS.</p>
+          )}
+          {readingLevel === 'no' && (
+            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">📖 Aún no lee: que se lo lean en voz alta.</p>
+          )}
+          <div role="tablist" aria-label="Momento" className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
+            {character.moments.map((mo) => (
+              <button
+                key={mo.id}
+                type="button"
+                role="tab"
+                aria-selected={momentId === mo.id}
+                onClick={() => setMomentId(mo.id)}
+                className={`shrink-0 rounded-full px-3 py-1 text-[12px] font-bold transition-colors ${momentId === mo.id ? 'bg-[#5eead4] text-[#04302b]' : 'bg-white/8 text-[#e8f1ff]/70'}`}
+              >
+                {mo.label}
+              </button>
+            ))}
+          </div>
+          {activeMoment?.tip && <p className="text-[12px] leading-snug text-[#5eead4]/85">💡 {activeMoment.tip}</p>}
+          <ul className="space-y-1.5" aria-label="Mensajes para elegir">
+            {(activeMoment?.replies ?? []).map((tpl) => fillChild(tpl, childName)).map((q) => (
+              <li key={q}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setText(q.slice(0, MAX_CHARS));
+                    setIdeasSheet(false);
+                  }}
+                  className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-left text-[13px] leading-snug text-[#e8f1ff]/90 active:bg-white/10"
+                >
+                  {q}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {assistant && !access.locked && (
+            <AssistantBox token={token} childName={childName} characterShort={short} onPick={(t) => { setText(t.slice(0, MAX_CHARS)); setIdeasSheet(false); }} />
+          )}
+          <div className="flex flex-wrap gap-2 pt-1">
+            {character.plans.length > 0 && (
+              <button type="button" onClick={() => { setIdeasSheet(false); setPlanner(true); }} className="min-h-10 flex-1 rounded-xl border border-[#5eead4]/50 px-3 text-[12.5px] font-bold text-[#5eead4]">
+                📅 Programar
+              </button>
+            )}
+            <button type="button" aria-expanded={surpriseOpen} onClick={() => { setIdeasSheet(false); setSurpriseOpen(true); }} className="min-h-10 flex-1 rounded-xl border border-[#f6d77a]/50 px-3 text-[12.5px] font-bold text-[#f6d77a]">
+              🎁 Modo sorpresa
+            </button>
+            {character.mischief && (
+              <button type="button" onClick={() => { setIdeasSheet(false); setIdeasOpen(true); }} className="min-h-10 flex-1 rounded-xl border border-[#5eead4]/50 px-3 text-[12.5px] font-bold text-[#5eead4]">
+                🧝 Ideas de travesuras
+              </button>
+            )}
+          </div>
+          </div>
         )}
 
         {surpriseOpen && !settingsOpen && (
@@ -903,46 +966,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         </footer>
         ) : (
         <footer className="space-y-2.5 border-t border-white/10 bg-[#121d33] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
-          <div role="tablist" aria-label="Momento" className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
-            {character.moments.map((mo) => (
-              <button
-                key={mo.id}
-                type="button"
-                role="tab"
-                aria-selected={momentId === mo.id}
-                onClick={() => setMomentId(mo.id)}
-                className={`shrink-0 rounded-full px-3 py-1 text-[12px] font-bold transition-colors ${momentId === mo.id ? 'bg-[#5eead4] text-[#04302b]' : 'bg-white/8 text-[#e8f1ff]/70'}`}
-              >
-                {mo.label}
-              </button>
-            ))}
-            {character.plans.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setPlanner(true)}
-                className="shrink-0 rounded-full border border-[#5eead4]/50 px-3 py-1 text-[12px] font-bold text-[#5eead4]"
-              >
-                📅 Programar
-              </button>
-            )}
-            <button
-              type="button"
-              aria-expanded={surpriseOpen}
-              onClick={() => setSurpriseOpen((v) => !v)}
-              className="shrink-0 rounded-full border border-[#f6d77a]/50 px-3 py-1 text-[12px] font-bold text-[#f6d77a]"
-            >
-              🎁 Modo sorpresa
-            </button>
-            {character.mischief && (
-              <button
-                type="button"
-                onClick={() => setIdeasOpen(true)}
-                className="shrink-0 rounded-full border border-[#5eead4]/50 px-3 py-1 text-[12px] font-bold text-[#5eead4]"
-              >
-                💡 Ideas de travesuras
-              </button>
-            )}
-          </div>
           {photoWaiting && (
             <div className="rounded-2xl border border-[#5eead4]/35 bg-[#5eead4]/[.08] p-2.5">
               <p className="px-1 text-[12px] font-bold text-[#5eead4]">📸 {childName} ha enviado una foto o dibujo. Responde con ilusión:</p>
@@ -960,26 +983,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               </div>
             </div>
           )}
-          {activeMoment?.tip && !text.trim() && <p className="truncate text-[11.5px] leading-snug text-[#5eead4]/80" title={activeMoment.tip}>💡 {activeMoment.tip}</p>}
-          {readingLevel === 'learning' && (
-            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">✏️ Aprende a leer: frases cortas. Lo verá en MAYÚSCULAS.</p>
-          )}
-          {readingLevel === 'no' && (
-            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">📖 Aún no lee: que se lo lean en voz alta.</p>
-          )}
-          <div className={`-mx-3 gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] ${text.trim() ? 'hidden' : 'flex'}`}>
-            {(activeMoment?.replies ?? []).map((tpl) => fillChild(tpl, childName)).map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => setText(q.slice(0, MAX_CHARS))}
-                className="max-w-[14rem] shrink-0 truncate rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[12.5px] text-[#e8f1ff]/85 active:bg-white/10"
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-
           {video && (
             <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-2">
               <video src={video.url} muted playsInline preload="metadata" className="size-14 rounded-xl bg-black object-cover" />
@@ -1001,9 +1004,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
           )}
 
-          {assistant && !access.locked && (
-            <AssistantBox token={token} childName={childName} characterShort={short} onPick={(t) => setText(t.slice(0, MAX_CHARS))} />
-          )}
 
           <div className="relative">
             <label htmlFor="reply" className="sr-only">Mensaje de {character.name}</label>
@@ -1092,19 +1092,29 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
           )}
 
+          <div className="flex gap-2">
           <button
             type="button"
             aria-label={`Opciones de envío: cuándo llega (${whenCustom ? 'otro día' : DELAY_LABEL[delay]})`}
             aria-expanded={optsOpen}
             aria-controls="send-opts"
             onClick={() => setOptsOpen((v) => !v)}
-            className="flex min-h-10 w-full items-center gap-2 rounded-xl bg-white/5 px-3 text-left text-[12.5px] font-semibold text-[#e8f1ff]/80"
+            className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white/5 px-3 text-left text-[12.5px] font-semibold text-[#e8f1ff]/80"
           >
             <span className="flex-1 truncate">
               🕐 Cuándo llega · {whenCustom ? 'Otro día' : DELAY_LABEL[delay]}
             </span>
             <span aria-hidden className={`transition-transform ${optsOpen ? 'rotate-180' : ''}`}>▾</span>
           </button>
+          <button
+            type="button"
+            aria-expanded={ideasSheet}
+            onClick={() => setIdeasSheet(true)}
+            className="min-h-10 shrink-0 rounded-xl border border-[#f6d77a]/50 bg-[#f6d77a]/10 px-3.5 text-[12.5px] font-bold text-[#f6d77a] active:scale-95"
+          >
+            💡 Ideas
+          </button>
+          </div>
           <div id="send-opts" hidden={!optsOpen} className="space-y-2.5">
           <div className="flex items-center gap-2">
             <span className="w-14 text-[12px] text-[#e8f1ff]/60">Llega en</span>

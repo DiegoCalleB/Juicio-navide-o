@@ -100,11 +100,23 @@ async function pinSetup(page) {
   for (let i = 0; i < 8 && (await closed.count()) > 0; i++) await closed.first().click();
 }
 
-/** Abre la hoja del Modo sorpresa (grabar la reacción y «Empezar la sorpresa»). */
+/** Abre la hoja «💡 Ideas» del panel (momentos, mensajes de ejemplo, ayudante, programar, travesuras y modo sorpresa). */
+async function openIdeas(page) {
+  const d = page.getByRole('dialog', { name: 'Ideas para escribir' });
+  for (let i = 0; i < 6 && !(await d.isVisible()); i++) {
+    await page.getByRole('button', { name: '💡 Ideas', exact: true }).click();
+    await d.waitFor({ timeout: 1500 }).catch(() => {});
+  }
+  await d.waitFor({ timeout: 5000 });
+}
+
+/** Abre la hoja del Modo sorpresa (grabar la reacción y «Empezar la sorpresa»), pasando por «💡 Ideas». */
 async function openSurprise(page) {
-  const t = page.getByRole('button', { name: /Modo sorpresa/ }).first();
-  if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click();
-  await page.getByRole('dialog', { name: 'Modo sorpresa' }).waitFor({ timeout: 10000 });
+  const d = page.getByRole('dialog', { name: 'Modo sorpresa' });
+  if (await d.isVisible()) return;
+  await openIdeas(page);
+  await page.getByRole('dialog', { name: 'Ideas para escribir' }).getByRole('button', { name: /Modo sorpresa/ }).click();
+  await d.waitFor({ timeout: 10000 });
 }
 
 /** Cierra los Ajustes del panel y vuelve al chat. */
@@ -143,4 +155,4 @@ async function ensureChar(page) {
   await page.locator('label', { hasText: 'Desde el Polo Norte, con sus renos' }).first().click();
 }
 
-module.exports = { BASE, OUT, FIX, launch, adultCookie, ageCookie, adultFetch, ensureFixtures, openChild, pinSetup, closeSetup, openSurprise, childLinkOf, familyLinkOf, ensureChar, nextStep };
+module.exports = { BASE, OUT, FIX, launch, adultCookie, ageCookie, adultFetch, ensureFixtures, openChild, pinSetup, closeSetup, openIdeas, openSurprise, childLinkOf, familyLinkOf, ensureChar, nextStep };

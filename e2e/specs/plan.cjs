@@ -1,4 +1,4 @@
-const { openSurprise, closeSetup, pinSetup, OUT: S, FIX, BASE, launch, openChild, ensureFixtures, ensureChar } = require('../_lib.cjs');
+const { openIdeas, openSurprise, closeSetup, pinSetup, OUT: S, FIX, BASE, launch, openChild, ensureFixtures, ensureChar } = require('../_lib.cjs');
 const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok: !!ok, extra }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  → ' + extra : '')); };
@@ -55,6 +55,7 @@ const pad = (n) => String(n).padStart(2, '0');
   const when = new Date(Date.now() + 2 * 60_000);
   const hhmm = `${pad(when.getHours())}:${pad(when.getMinutes())}`;
   const today = `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())}`;
+  await openIdeas(parent);
   await parent.getByRole('button', { name: /Programar/ }).first().click();
   const dlg = parent.getByRole('dialog', { name: 'Programar mensajes' });
   check('se abre la hoja de programación con Nochebuena y Mañana de Navidad', await dlg.getByRole('tab', { name: 'Nochebuena' }).isVisible() && await dlg.getByRole('tab', { name: 'Mañana de Navidad' }).isVisible());

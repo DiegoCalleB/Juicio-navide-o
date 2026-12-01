@@ -1,4 +1,4 @@
-const { pinSetup, OUT: S, FIX, BASE, launch, ensureFixtures, ensureChar , nextStep } = require('../_lib.cjs');
+const { openIdeas, pinSetup, OUT: S, FIX, BASE, launch, ensureFixtures, ensureChar , nextStep } = require('../_lib.cjs');
 const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 const pad = (n) => String(n).padStart(2, '0');
@@ -28,6 +28,7 @@ const pad = (n) => String(n).padStart(2, '0');
   const parentToken = pajeHref.split('/paje/')[1], childToken = childLink.split('/r/')[1];
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
   check('panel: "Contestas como Elfa Chispita a Lucía"', await parent.getByText('Contestas como Elfa Chispita a Lucía').isVisible());
+  await openIdeas(parent);
   const tabs = (await parent.getByRole('tab').allInnerTexts()).join('|');
   check('plantillas del elfo', tabs === 'Primer saludo|Travesuras|Me has pillado|Charla', tabs);
   await parent.getByRole('tab', { name: 'Primer saludo' }).click();
@@ -48,6 +49,7 @@ const pad = (n) => String(n).padStart(2, '0');
   check('el niño no ve ayudantes, otros personajes ni marcas sin rellenar', (await child.locator('body').innerText()).match(/Quesito|Cascabel|Zafiro|ayudante|Ratoncito|Melchor|\{(elf|o|el|un|del|Elfo)\}/i) === null);
 
   // Ideas de travesuras: los padres eligen idea, escriben ellos y programan
+  await openIdeas(parent);
   await parent.getByRole('button', { name: /Ideas de travesuras/ }).click();
   const ideas = parent.getByRole('dialog', { name: 'Ideas de travesuras' });
   check('hay 24 ideas de travesuras', (await ideas.getByRole('button', { name: /Usar esta idea/ }).count()) === 24);
@@ -58,7 +60,8 @@ const pad = (n) => String(n).padStart(2, '0');
   const sug = await parent.inputValue('#reply');
   check('la sugerencia es opcional, editable y con el nombre del niño', sug.includes('Lucía') && !/\{/.test(sug), sug.slice(0, 70));
   // Sin tiempo: trastadas exprés que rellenan el mensaje al momento (en femenino y con su nombre)
-  await parent.getByRole('button', { name: '⚡ Sin tiempo' }).click();
+  await parent.getByRole('button', { name: 'Más ideas' }).click();
+  await parent.getByRole('tab', { name: '⚡ Sin tiempo' }).click();
   const quick = parent.getByRole('dialog', { name: 'Ideas de travesuras' });
   check('pestaña "Sin tiempo" con 15 trastadas exprés', (await quick.getByRole('button', { name: 'Usar su mensaje' }).count()) === 15 && (await quick.getByRole('tab', { name: '⚡ Sin tiempo' }).getAttribute('aria-selected')) === 'true');
   await quick.getByRole('button', { name: 'Usar su mensaje' }).first().click();

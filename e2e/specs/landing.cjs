@@ -1,4 +1,4 @@
-const { openSurprise, OUT: S, FIX, BASE, launch, ensureChar } = require('../_lib.cjs');
+const { openIdeas, openSurprise, OUT: S, FIX, BASE, launch, ensureChar } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch(['--no-sandbox']);
@@ -53,6 +53,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await panel.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
   await panel.waitForTimeout(500);
   check('el panel pide mantener la pantalla encendida', (await panel.evaluate(() => window.__wl)) >= 1);
+  await openIdeas(panel);
   const tabs = await panel.getByRole('tab').allInnerTexts();
   check('momentos de Papá Noel: Primer saludo, Cosas del taller, Preguntas, Charla, Nochebuena, Mañana de Navidad', tabs.join('|') === 'Primer saludo|Cosas del taller|Preguntas|Charla|Nochebuena|Mañana de Navidad', tabs.join('|'));
   await panel.getByRole('tab', { name: 'Mañana de Navidad' }).click();

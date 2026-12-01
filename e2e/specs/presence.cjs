@@ -1,4 +1,4 @@
-const { OUT: S, BASE, launch, ensureChar } = require('../_lib.cjs');
+const { openIdeas, OUT: S, BASE, launch, ensureChar } = require('../_lib.cjs');
 const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok: !!ok, extra }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  → ' + extra : '')); };
@@ -32,6 +32,7 @@ const check = (name, ok, extra = '') => { results.push({ name, ok: !!ok, extra }
   check('padres: el título avisa con 🎁', (await parent.title()).includes('🎁'));
   await parent.screenshot({ path: S + '/pr1-opened.png' });
   await parent.getByRole('button', { name: 'Primer saludo' }).first().click();
+  await openIdeas(parent);
   check('el atajo "Primer saludo" selecciona esa plantilla', await parent.getByRole('tab', { name: 'Primer saludo', selected: true }).isVisible().catch(() => false));
 
   const post = async (path) => (await fetch(`${BASE}/api/rooms/${path}`, { method: 'POST' })).status;
