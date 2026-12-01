@@ -371,7 +371,7 @@ export async function previewVoice(room: Room, text: string): Promise<{ ok: true
   const hit = cache.get(key);
   if (hit && hit.exp > Date.now()) return { ok: true, audio: hit.synth.audio };
   try {
-    const synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender });
+    const synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender, roomId: room.id, kind: 'preview' });
     const now = Date.now();
     for (const [k, v] of cache) if (v.exp <= now) cache.delete(k);
     cache.set(key, { synth, exp: now + PREVIEW_TTL_MS });
@@ -416,7 +416,7 @@ export async function addKingReply(
     previewCache().delete(previewKey(room, text));
   } else {
     try {
-      synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender });
+      synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender, roomId: room.id, kind: 'reply' });
     } catch (err) {
       console.error('[voice]', err instanceof VoiceError ? err.message : err);
       return sendText(err instanceof VoiceError && err.kind === 'quota' ? 'limit' : 'unavailable');
@@ -459,7 +459,7 @@ export async function greetingAudioUrl(room: Room): Promise<string | null> {
     const path = greetingPath(room);
     try {
       if (!(await store.fileExists('voices', path))) {
-        const { audio } = await synthesizeKingVoice(room.character, line, { trusted: true, gender: room.characterGender });
+        const { audio } = await synthesizeKingVoice(room.character, line, { trusted: true, gender: room.characterGender, roomId: room.id, kind: 'saludo' });
         await store.uploadFile('voices', path, audio, 'audio/mpeg').catch((e) => {
           if (!/exist|duplicate/i.test(String(e))) throw e; // otra petición lo subió a la vez
         });

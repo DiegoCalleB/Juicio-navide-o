@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { cookieValid, METRICS_COOKIE, metricsToken } from '@/lib/metricsAuth';
 import { madridDay, readBusiness, readMetrics, type MetricRow } from '@/lib/metrics';
 import { getSiteUrl } from '@/lib/site';
+import { creditsPerChar, readVoiceSpend, type SpendRow } from '@/lib/spend';
+import { voiceLimits } from '@/lib/voice';
 import { MetricasLogin } from './Login';
 import { MetricasLogout } from './Logout';
 
@@ -34,6 +36,40 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
   } catch (e) {
     problem = e instanceof Error ? e.message : 'Error leyendo las métricas';
   }
+
+  // Gasto de voz por portal (ElevenLabs): solo cuenta desde que se activó el registro.
+  let spend: SpendRow[] = [];
+  let spendToday: SpendRow[] = [];
+  let spendProblem = '';
+  try {
+    const startOfToday = new Date(`${today}T00:00:00+01:00`).toISOString();
+    [spend, spendToday] = await Promise.all([readVoiceSpend(new Date(`${from}T00:00:00+01:00`).toISOString()), readVoiceSpend(startOfToday)]);
+  } catch (e) {
+    spendProblem = e instanceof Error ? e.message : 'Error leyendo el gasto de voz';
+  }
+  const cpc = creditsPerChar();
+  const spendChars = spend.reduce((n, r) => n + r.chars, 0);
+  const spendTodayChars = spendToday.reduce((n, r) => n + r.chars, 0);
+  const byRoom = new Map<string, { chars: number; calls: number }>();
+  const byKind = new Map<string, number>();
+  for (const r of spend) {
+    const x = byRoom.get(r.roomId) ?? { chars: 0, calls: 0 };
+    x.chars += r.chars;
+    x.calls += r.calls;
+    byRoom.set(r.roomId, x);
+    byKind.set(r.kind, (byKind.get(r.kind) ?? 0) + r.chars);
+  }
+  const roomsRanked = [...byRoom.entries()].sort((a, b) => b[1].chars - a[1].chars);
+  const roomsWithVoice = roomsRanked.length;
+  const KIND_NAMES: Record<string, string> = { reply: 'Respuestas de los padres', preview: 'Escuchar antes de enviar', saludo: 'Saludo al abrir el portal' };
+  const BUCKETS: [string, (n: number) => boolean][] = [
+    ['Menos de 500 caracteres', (n) => n < 500],
+    ['De 500 a 2.000', (n) => n >= 500 && n < 2000],
+    ['De 2.000 a 5.000', (n) => n >= 2000 && n < 5000],
+    ['Más de 5.000', (n) => n >= 5000],
+  ];
+  const dailyCap = voiceLimits().dailyChars;
+  const fmt = (n: number) => Math.round(n).toLocaleString('es-ES');
 
   const sum = (event: string, f: 'total' | 'uniq', day?: string) =>
     rows.filter((r) => r.event === event && (!day || r.day === day)).reduce((n, r) => n + r[f], 0);
@@ -123,6 +159,61 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
                 </li>
               ))}
             </ul>
+          )}
+        </section>
+
+        <section aria-label="Gasto de voz" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Gasto de voz por portal</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">
+            Caracteres sintetizados por ElevenLabs, últimos {days} días. Los créditos son una estimación ({cpc} por carácter; ajusta VOICE_CREDITS_PER_CHAR comparando con tu saldo real).
+            Solo cuenta desde que se activó el registro; no guarda textos ni nombres.
+          </p>
+          {spendProblem ? (
+            <p role="alert" className="rounded-xl border border-[#ff9a9a]/40 bg-[#ff9a9a]/10 p-3 text-[13px]">No se ha podido leer el gasto de voz: {spendProblem}</p>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <Card t="Caracteres" v={fmt(spendChars)} s={`≈ ${fmt(spendChars * cpc)} créditos`} />
+                <Card t="Hoy" v={fmt(spendTodayChars)} s={`tope diario ${fmt(dailyCap)} (${Math.round((spendTodayChars / dailyCap) * 100)} %)`} />
+                <Card t="Portales con voz" v={roomsWithVoice} s={sumBiz(biz.portales) ? `de ${sumBiz(biz.portales)} creados` : undefined} />
+                <Card t="Media por portal" v={roomsWithVoice ? fmt(spendChars / roomsWithVoice) : 0} s={roomsWithVoice ? `≈ ${fmt((spendChars / roomsWithVoice) * cpc)} créditos` : 'caracteres'} />
+              </div>
+
+              {roomsWithVoice > 0 && (
+                <>
+                  <h3 className="mb-1.5 mt-5 text-[14px] font-semibold text-white/80">En qué se gasta</h3>
+                  <ul className="space-y-1.5">
+                    {[...byKind.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => (
+                      <li key={k} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-2.5 text-[14.5px]">
+                        <span>{KIND_NAMES[k] ?? k}</span>
+                        <span className="tabular-nums">{fmt(n)} <span className="text-[12px] text-white/50">({Math.round((n / spendChars) * 100)} %)</span></span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <h3 className="mb-1.5 mt-5 text-[14px] font-semibold text-white/80">Cuántos portales gastan cuánto</h3>
+                  <ul className="space-y-1.5">
+                    {BUCKETS.map(([label, test]) => (
+                      <li key={label} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-2.5 text-[14.5px]">
+                        <span>{label}</span>
+                        <span className="tabular-nums">{roomsRanked.filter(([, v]) => test(v.chars)).length}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <h3 className="mb-1.5 mt-5 text-[14px] font-semibold text-white/80">Los 10 portales que más gastan</h3>
+                  <ol className="space-y-1.5">
+                    {roomsRanked.slice(0, 10).map(([id, v], i) => (
+                      <li key={id} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-2.5 text-[14.5px]">
+                        <span><span className="text-white/40">{i + 1}.</span> portal <code className="text-white/70">{id.slice(0, 8)}</code> <span className="text-[12px] text-white/50">· {v.calls} audios</span></span>
+                        <span className="tabular-nums">{fmt(v.chars)} <span className="text-[12px] text-white/50">({Math.round((v.chars / spendChars) * 100)} %)</span></span>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+              {roomsWithVoice === 0 && <p className="mt-3 text-[13px] text-white/50">Aún no hay audios registrados en este periodo.</p>}
+            </>
           )}
         </section>
 
