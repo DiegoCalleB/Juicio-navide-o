@@ -24,13 +24,13 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   const found = await findRoomByToken(token, { allowLocked: true });
   if (!found || found.role !== 'parent') notFound();
   // Con PIN: sin desbloquear no se envía NINGÚN dato del portal (ni el nombre del peque).
-  if (found.locked) return <PinGate token={token} />;
+  if (found.locked) return <PinGate token={token} lang={found.room.locale === 'en' ? 'en' : 'es'} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;
   const character = { ...resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale }), photoUrl: avatarSrc(found.room, token) };
   if (found.room.locale === 'en') {
     return (
       <LocaleProvider locale="en">
-        <PanelEn token={token} childLink={childLink} character={character} childName={found.room.childName} />
+        <PanelEn token={token} childLink={childLink} character={character} childName={found.room.childName} hasPin={found.room.hasPin} characterAlias={found.room.characterAlias} />
       </LocaleProvider>
     );
   }
