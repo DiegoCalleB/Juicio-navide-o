@@ -56,3 +56,26 @@ export async function readVoiceSpend(sinceIso: string): Promise<SpendRow[]> {
     roomId: r.room_id, kind: r.kind, calls: Number(r.calls), chars: Number(r.chars), lastAt: r.last_at,
   }));
 }
+
+export interface AudioRoomRow { roomId: string; kingCount: number; kingSeconds: number; childCount: number; childSeconds: number }
+
+/** Histórico: audios y segundos por portal, sacados de los mensajes (vale también para lo anterior al registro de gasto). */
+export async function readAudioByRoom(): Promise<{ rooms: AudioRoomRow[]; totalRooms: number }> {
+  if (isMemoryStore()) return { rooms: [], totalRooms: 0 };
+  const db = getAdminClient();
+  const acc = new Map<string, AudioRoomRow>();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from('room_messages').select('room_id,sender,duration_s').not('audio_path', 'is', null).range(from, from + 999);
+    if (error) throw new Error(error.message);
+    for (const m of (data ?? []) as { room_id: string; sender: string; duration_s: number | null }[]) {
+      const r = acc.get(m.room_id) ?? { roomId: m.room_id, kingCount: 0, kingSeconds: 0, childCount: 0, childSeconds: 0 };
+      if (m.sender === 'king') { r.kingCount += 1; r.kingSeconds += Number(m.duration_s ?? 0); }
+      else { r.childCount += 1; r.childSeconds += Number(m.duration_s ?? 0); }
+      acc.set(m.room_id, r);
+    }
+    if (!data || data.length < 1000) break;
+  }
+  const { count, error } = await db.from('rooms').select('id', { count: 'exact', head: true });
+  if (error) throw new Error(error.message);
+  return { rooms: [...acc.values()], totalRooms: count ?? 0 };
+}

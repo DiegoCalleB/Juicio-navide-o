@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { cookieValid, METRICS_COOKIE, metricsToken } from '@/lib/metricsAuth';
 import { madridDay, readBusiness, readMetrics, type MetricRow } from '@/lib/metrics';
 import { getSiteUrl } from '@/lib/site';
-import { creditsPerChar, readVoiceSpend, type SpendRow } from '@/lib/spend';
+import { creditsPerChar, readAudioByRoom, readVoiceSpend, type AudioRoomRow, type SpendRow } from '@/lib/spend';
 import { voiceLimits } from '@/lib/voice';
 import { MetricasLogin } from './Login';
 import { MetricasLogout } from './Logout';
@@ -47,6 +47,26 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
   } catch (e) {
     spendProblem = e instanceof Error ? e.message : 'Error leyendo el gasto de voz';
   }
+  let audioRooms: AudioRoomRow[] = [];
+  let totalRooms = 0;
+  let audioProblem = '';
+  try {
+    ({ rooms: audioRooms, totalRooms } = await readAudioByRoom());
+  } catch (e) {
+    audioProblem = e instanceof Error ? e.message : 'Error leyendo los audios';
+  }
+  const audioRanked = audioRooms.filter((r) => r.kingCount > 0).sort((a, b) => b.kingCount - a.kingCount);
+  const audioKingTotal = audioRanked.reduce((n, r) => n + r.kingCount, 0);
+  const audioKingSecs = audioRanked.reduce((n, r) => n + r.kingSeconds, 0);
+  const audioChildTotal = audioRooms.reduce((n, r) => n + r.childCount, 0);
+  const audioChildSecs = audioRooms.reduce((n, r) => n + r.childSeconds, 0);
+  const AUDIO_BUCKETS: [string, (n: number) => boolean][] = [
+    ['Sin voz del personaje', (n) => n === 0],
+    ['1 o 2 audios', (n) => n >= 1 && n <= 2],
+    ['De 3 a 5', (n) => n >= 3 && n <= 5],
+    ['De 6 a 10', (n) => n >= 6 && n <= 10],
+    ['Más de 10', (n) => n > 10],
+  ];
   const cpc = creditsPerChar();
   const spendChars = spend.reduce((n, r) => n + r.chars, 0);
   const spendTodayChars = spendToday.reduce((n, r) => n + r.chars, 0);
@@ -213,6 +233,45 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
                 </>
               )}
               {roomsWithVoice === 0 && <p className="mt-3 text-[13px] text-white/50">Aún no hay audios registrados en este periodo.</p>}
+            </>
+          )}
+        </section>
+
+        <section aria-label="Audios por portal" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Audios y minutos por portal</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">Histórico completo (sale de los mensajes, no solo desde que se registra el gasto). «Personaje» es la voz de ElevenLabs, que cuesta; «niño» son sus notas de voz, que no.</p>
+          {audioProblem ? (
+            <p role="alert" className="rounded-xl border border-[#ff9a9a]/40 bg-[#ff9a9a]/10 p-3 text-[13px]">No se han podido leer los audios: {audioProblem}</p>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <Card t="Audios del personaje" v={audioKingTotal} s={`${Math.round((audioKingSecs / 60) * 10) / 10} minutos`} />
+                <Card t="Audios del niño" v={audioChildTotal} s={`${Math.round((audioChildSecs / 60) * 10) / 10} minutos`} />
+                <Card t="Portales con voz" v={audioRanked.length} s={`de ${totalRooms}`} />
+                <Card t="Media por portal" v={totalRooms ? Math.round((audioKingTotal / totalRooms) * 10) / 10 : 0} s="audios del personaje" />
+              </div>
+              <h3 className="mb-1.5 mt-5 text-[14px] font-semibold text-white/80">Cuántos portales tienen cuántos audios</h3>
+              <ul className="space-y-1.5">
+                {AUDIO_BUCKETS.map(([label, test]) => (
+                  <li key={label} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-2.5 text-[14.5px]">
+                    <span>{label}</span>
+                    <span className="tabular-nums">{test(0) ? Math.max(0, totalRooms - audioRanked.length) : audioRanked.filter((r) => test(r.kingCount)).length}</span>
+                  </li>
+                ))}
+              </ul>
+              {audioRanked.length > 0 && (
+                <>
+                  <h3 className="mb-1.5 mt-5 text-[14px] font-semibold text-white/80">Los 10 portales con más audios del personaje</h3>
+                  <ol className="space-y-1.5">
+                    {audioRanked.slice(0, 10).map((r, i) => (
+                      <li key={r.roomId} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-2.5 text-[14.5px]">
+                        <span><span className="text-white/40">{i + 1}.</span> portal <code className="text-white/70">{r.roomId.slice(0, 8)}</code> <span className="text-[12px] text-white/50">· niño: {r.childCount} audios</span></span>
+                        <span className="tabular-nums">{r.kingCount} <span className="text-[12px] text-white/50">({Math.round((r.kingSeconds / 60) * 10) / 10} min · {Math.round((r.kingCount / Math.max(1, audioKingTotal)) * 100)} %)</span></span>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
             </>
           )}
         </section>
