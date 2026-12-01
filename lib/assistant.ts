@@ -20,7 +20,9 @@ const PERSONA: Record<CharacterId, string> = {
   duende_chispa: 'un elfo navideño travieso, divertido y cómplice; llega del Polo Norte, hace travesuras cada noche y se esconde en un sitio nuevo cada mañana.',
 };
 
+/** `ASSISTANT_OFF=1` lo apaga sin tocar la clave (p. ej. si Gemini se queda sin saldo): el botón desaparece del panel. */
 export function assistantEnabled(): boolean {
+  if (process.env.ASSISTANT_OFF === '1') return false;
   return isAssistantFake() || (process.env.GEMINI_API_KEY ?? '').trim().length >= 10;
 }
 
