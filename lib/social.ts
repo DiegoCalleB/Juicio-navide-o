@@ -5,8 +5,8 @@
 export type SocialId = 'instagram' | 'facebook' | 'tiktok' | 'youtube';
 
 export const SOCIAL: { id: SocialId; name: string; url: string }[] = [
-  { id: 'instagram', name: 'Instagram', url: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM ?? '' },
-  { id: 'facebook', name: 'Facebook', url: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK ?? '' },
+  { id: 'instagram', name: 'Instagram', url: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM ?? 'https://www.instagram.com/lineamagica.es/' },
+  { id: 'facebook', name: 'Facebook', url: process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK ?? 'https://www.facebook.com/p/L%C3%ADnea-M%C3%A1gica-61596262727749/' },
   { id: 'tiktok', name: 'TikTok', url: process.env.NEXT_PUBLIC_SOCIAL_TIKTOK ?? 'https://www.tiktok.com/@linea.mgica' },
-  { id: 'youtube', name: 'YouTube', url: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE ?? '' },
+  { id: 'youtube', name: 'YouTube', url: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE ?? 'https://www.youtube.com/channel/UCpfx1ajaddx2fccESOYhEgg' },
 ];

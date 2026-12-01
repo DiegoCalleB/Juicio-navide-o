@@ -4,6 +4,7 @@
  * Sin secretos: este archivo viaja al cliente.
  */
 import { regionalizeDeep, type Locale } from '@/lib/i18n';
+import { EN_PROFILES } from '@/lib/characters.en';
 
 export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
@@ -605,6 +606,19 @@ export type ElfGender = 'm' | 'f';
  */
 export function resolveCharacter(c: CharacterProfile, opts?: { alias?: string | null; gender?: string | null; locale?: Locale }): CharacterProfile {
   const locale = opts?.locale ?? 'es';
+  if (locale === 'en') {
+    // Inglés: textos escritos a mano (lib/characters.en.ts). Sin género; el elfo se llama «Sparkle» si la familia no le pone nombre.
+    const en = { ...c, ...(EN_PROFILES[c.id] ?? {}) } as CharacterProfile;
+    if (c.group !== 'duende') return en;
+    const alias = opts?.alias?.trim() || 'Sparkle';
+    const fill = (v: unknown): unknown => {
+      if (typeof v === 'string') return v.replaceAll('{elf}', alias);
+      if (Array.isArray(v)) return v.map(fill);
+      if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, fill(x)]));
+      return v;
+    };
+    return fill(en) as CharacterProfile;
+  }
   if (c.group !== 'duende') return regionalizeDeep(c, locale);
   const alias = opts?.alias?.trim() || 'Chispa';
   const f = opts?.gender === 'f';

@@ -202,6 +202,9 @@ export const normalizeVideoType = (mime: string) => (baseMime(mime) in VIDEO_TYP
 
 // ── Escritura ────────────────────────────────────────────────────────────
 
+/** Voz generada: apagada en los portales en inglés (decisión del dueño: en inglés, sin voces de IA). */
+const voiceOn = (room: Room): boolean => KING_VOICE_ENABLED && room.locale !== 'en';
+
 /** Notifica a los conectados y deja constancia del retraso si lo hay. */
 function notify(room: Room, rec: MessageRecord): void {
   publishRefresh(room.id, rec.deliverAt);
@@ -359,7 +362,7 @@ async function voiceAllowance(room: Room, text: string): Promise<'ok' | 'trial' 
 /** Escucha previa para los padres: genera el audio (sin enviarlo) y lo guarda unos minutos para reutilizarlo al enviar. */
 export async function previewVoice(room: Room, text: string): Promise<{ ok: true; audio: Buffer } | { ok: false; reason: 'trial' | 'limit' | 'unavailable' | 'empty' }> {
   assertOpen(room);
-  if (!KING_VOICE_ENABLED) return { ok: false, reason: 'unavailable' };
+  if (!voiceOn(room)) return { ok: false, reason: 'unavailable' };
   if (!prepareSpeechText(text)) return { ok: false, reason: 'empty' };
   const allowed = await voiceAllowance(room, text);
   if (allowed !== 'ok') return { ok: false, reason: allowed };
@@ -399,7 +402,7 @@ export async function addKingReply(
   };
 
   // La sorpresa siempre va por escrito (la pantalla especial muestra el texto).
-  if (mode === 'text' || !KING_VOICE_ENABLED || effect === 'surprise') return sendText();
+  if (mode === 'text' || !voiceOn(room) || effect === 'surprise') return sendText();
   if (!prepareSpeechText(text)) return sendText();
 
   // Prueba gratis: unos pocos mensajes con voz. Topes de coste: por sala y diario global. Si no, por escrito.
@@ -445,7 +448,7 @@ const greetingInFlight = (): Map<string, Promise<string | null>> => {
 };
 
 export async function greetingAudioUrl(room: Room): Promise<string | null> {
-  if (!KING_VOICE_ENABLED) return null;
+  if (!voiceOn(room)) return null;
   const line = greetingNameLine(room.character, room.childName);
   if (!line) return null;
   const inflight = greetingInFlight();

@@ -1,5 +1,6 @@
 'use client';
 
+import { useChoose } from '@/components/LocaleProvider';
 import { useEffect, useRef, useState } from 'react';
 import { IconCamera } from './icons';
 import { InAppCamera } from './InAppCamera';
@@ -20,6 +21,7 @@ interface Props {
  * no cierre Chrome por falta de memoria; si no se puede, la cámara del móvil) o elegir una imagen guardada.
  */
 export function PhotoPicker({ onPick, onPickVideo, disabled, className, iconClassName = 'size-6', label = 'Enviar una foto' }: Props) {
+  const L = useChoose();
   const [open, setOpen] = useState(false);
   const [camera, setCamera] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -63,14 +65,14 @@ export function PhotoPicker({ onPick, onPickVideo, disabled, className, iconClas
               setOpen(false);
               setCamera(true);
             }} className="flex min-h-12 w-full items-center gap-3 px-4 text-left text-[15px] font-semibold active:bg-black/5">
-            <span aria-hidden className="text-xl">📷</span> Hacer una foto
+            <span aria-hidden className="text-xl">📷</span> {L('Hacer una foto', 'Take a photo')}
           </button>
           <button type="button" role="menuitem" onClick={() => galleryRef.current?.click()} className="flex min-h-12 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-[15px] font-semibold active:bg-black/5">
-            <span aria-hidden className="text-xl">🖼️</span> Elegir una foto
+            <span aria-hidden className="text-xl">🖼️</span> {L('Elegir una foto', 'Choose a photo')}
           </button>
           {onPickVideo && (
             <button type="button" role="menuitem" onClick={() => videoRef.current?.click()} className="flex min-h-12 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-[15px] font-semibold active:bg-black/5">
-              <span aria-hidden className="text-xl">🎬</span> Elegir un vídeo
+              <span aria-hidden className="text-xl">🎬</span> {L('Elegir un vídeo', 'Choose a video')}
             </button>
           )}
         </div>

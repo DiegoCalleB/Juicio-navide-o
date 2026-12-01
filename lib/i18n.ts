@@ -1,14 +1,18 @@
 /**
- * Idiomas y variantes. Hoy: español de España ('es') y español de Latinoamérica ('es-419').
+ * Idiomas y variantes: español de España ('es'), español de Latinoamérica ('es-419') e inglés ('en').
  * El texto fuente está escrito en español de España; la variante latinoamericana se obtiene
  * con un diccionario de palabras (regionalize). Añadir otro idioma (p. ej. inglés) significará
  * añadir un catálogo de textos aparte: esta es la puerta de entrada (detección, cookie, sala).
+ * El inglés NO se elige por Accept-Language (muchos navegadores españoles van en inglés): solo por cookie o por /en.
  */
-export type Locale = 'es' | 'es-419';
+import { EN_UI } from '@/lib/ui.en';
+
+export type Locale = 'es' | 'es-419' | 'en';
 
 export const LOCALES: { id: Locale; label: string; flag: string }[] = [
   { id: 'es', label: 'España', flag: '🇪🇸' },
   { id: 'es-419', label: 'Latinoamérica', flag: '🌎' },
+  { id: 'en', label: 'English', flag: '🇬🇧' },
 ];
 
 export const DEFAULT_LOCALE: Locale = 'es';
@@ -16,7 +20,7 @@ export const DEFAULT_LOCALE: Locale = 'es';
 export const LOCALE_COOKIE = 'lm-locale';
 
 export function parseLocale(v: unknown): Locale | null {
-  return v === 'es' || v === 'es-419' ? v : null;
+  return v === 'es' || v === 'es-419' || v === 'en' ? v : null;
 }
 
 /**
@@ -85,6 +89,7 @@ function matchCase(from: string, to: string): string {
 /** Adapta un texto escrito en español de España al español de Latinoamérica. Para 'es' no cambia nada. */
 export function regionalize(text: string, locale: Locale): string {
   if (locale === 'es' || !text) return text;
+  if (locale === 'en') return EN_UI[text.trim()] ? text.replace(text.trim(), EN_UI[text.trim()] as string) : text;
   let out = text;
   for (const [from, to] of PHRASES) {
     out = out.replace(new RegExp(from, 'gi'), (m) => matchCase(m, to));
@@ -94,7 +99,7 @@ export function regionalize(text: string, locale: Locale): string {
 
 /** Aplica regionalize a todas las cadenas de un objeto (personajes, listas de frases…). */
 export function regionalizeDeep<T>(value: T, locale: Locale): T {
-  if (locale === 'es') return value;
+  if (locale === 'es' || locale === 'en') return value;
   const walk = (v: unknown): unknown => {
     if (typeof v === 'string') return regionalize(v, locale);
     if (Array.isArray(v)) return v.map(walk);

@@ -28,7 +28,7 @@ import { SchedulePlanner } from './SchedulePlanner';
 import { useReactionRecorder } from './useReactionRecorder';
 import { useRoomEvents } from './useRoomEvents';
 import { VoiceNote } from './VoiceNote';
-import { R, useRegional } from '@/components/LocaleProvider';
+import { R, useLocale, useRegional } from '@/components/LocaleProvider';
 
 const MAX_CHARS = 300;
 const COUNTDOWN_SECONDS = 5;
@@ -69,6 +69,7 @@ function timeLeft(iso: string): string {
 
 /** Panel secreto de los padres: ven lo que escribe el niño y contestan como el personaje. */
 export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false }: PajePanelProps) {
+  const locale = useLocale();
   useAutoLock(hasPin, token);
   const r = useRegional();
   const [access, setAccess] = useState<Access>({ plan: 'free', trialEndsAt: null, locked: false });
@@ -559,7 +560,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   // Prueba gratis: unos pocos mensajes con voz (el servidor también lo comprueba).
   const voiceUsed = messages.filter((m) => m.from === 'king' && m.kind === 'voice').length;
   const trialVoiceLeft = access.plan === 'trial' ? Math.max(0, TRIAL_VOICE_MESSAGES - voiceUsed) : null;
-  const voiceAvailable = KING_VOICE_ENABLED && !access.locked && trialVoiceLeft !== 0;
+  const voiceAvailable = KING_VOICE_ENABLED && locale !== 'en' && !access.locked && trialVoiceLeft !== 0;
   const voiceNow = voiceAvailable && mode === 'voice' && !photo;
 
   return (

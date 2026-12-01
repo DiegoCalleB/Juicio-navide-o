@@ -1,5 +1,6 @@
 'use client';
 
+import { useChoose } from '@/components/LocaleProvider';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as player from '@/lib/voicePlayer';
 import { IconPause, IconPlay } from './icons';
@@ -35,6 +36,7 @@ interface VoiceNoteProps {
 
 /** Nota de voz: onda determinista; con `src` reproduce audio real (progreso vía rAF). */
 export function VoiceNote({ id, followUps, duration, seed, mine, character, src }: VoiceNoteProps) {
+  const L = useChoose();
   const bars = useMemo(() => waveform(seed), [seed]);
   const real = Boolean(src && id);
   const [simPlaying, setSimPlaying] = useState(false);
@@ -103,7 +105,7 @@ export function VoiceNote({ id, followUps, duration, seed, mine, character, src 
       <button
         type="button"
         onClick={toggle}
-        aria-label={playing ? 'Pausar nota de voz' : 'Reproducir nota de voz'}
+        aria-label={playing ? L('Pausar nota de voz', 'Pause voice note') : L('Reproducir nota de voz', 'Play voice note')}
         className="grid size-9 shrink-0 place-items-center rounded-full transition-transform active:scale-90"
         style={{ color: inkColor }}
       >
@@ -117,7 +119,7 @@ export function VoiceNote({ id, followUps, duration, seed, mine, character, src 
           <span className="absolute top-1/2 size-3 -translate-y-1/2 rounded-full shadow" style={{ background: inkColor, left: `calc(${progress * 100}% - 6px)` }} />
         </div>
         <p className={`mt-0.5 text-[11px] tabular-nums ${mine ? 'text-[#3a2208]/70' : 'text-[#5b3a1e]/70'}`}>
-          {failed ? 'Toca otra vez' : fmt(shown)}
+          {failed ? L('Toca otra vez', 'Tap again') : fmt(shown)}
         </p>
       </div>
     </div>

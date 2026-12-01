@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { playChime } from '@/lib/chime';
 import { vibrate } from '@/lib/haptics';
 import type { CharacterProfile } from '@/lib/characters';
@@ -227,7 +228,9 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
     void fetch(`/api/rooms/${token}/typing`, { method: 'POST' }).catch(() => undefined);
   }, [token]);
 
-  const oops = '¡Uy! Se ha perdido tu mensaje por el camino. Inténtalo otra vez.';
+  const L = useChoose();
+  const locale = useLocale();
+  const oops = L('¡Uy! Se ha perdido tu mensaje por el camino. Inténtalo otra vez.', 'Oops! Your message got lost on the way. Please try again.');
 
   /** Envío optimista: se muestra al instante y se sustituye por el del servidor. */
   const send = async (optimistic: ChatMessage, request: () => Promise<Response>) => {
@@ -245,7 +248,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
       if (!body.ok) throw new FriendlyError(body.error?.message ?? oops);
       await refresh();
     } catch (err) {
-      setNotice(err instanceof FriendlyError ? err.message : oops);
+      setNotice(err instanceof FriendlyError && locale !== 'en' ? err.message : oops);
     } finally {
       setLocal((l) => l.filter((m) => m.id !== optimistic.id));
       setSending(false);
@@ -295,8 +298,8 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
 
   if (gone) {
     return (
-      <StateScreen title="Se ha perdido el camino">
-        <p>La nieve ha tapado el sendero hasta mí. Pídele a tu familia que te enseñe el camino otra vez.</p>
+      <StateScreen title={L('Se ha perdido el camino', 'The path is lost')}>
+        <p>{L('La nieve ha tapado el sendero hasta mí. Pídele a tu familia que te enseñe el camino otra vez.', 'The snow has covered the path to me. Ask your family to show you the way again.')}</p>
       </StateScreen>
     );
   }
@@ -317,7 +320,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
       reconnecting={offline}
       caps={caps}
       onToggleCaps={toggleCaps}
-      closedNote={locked ? `${character.shortName} se ha ido a preparar la magia. ¡Muy pronto volverá a escribirte!` : null}
+      closedNote={locked ? L(`${character.shortName} se ha ido a preparar la magia. ¡Muy pronto volverá a escribirte!`, `${character.shortName} has gone to get the magic ready. They'll write to you again very soon!`) : null}
     />
     {introOpen && <NorthPoleIntro token={token} character={character} childName={childName} onOpen={() => setIntroOpen(false)} />}
     {surprise && !introOpen && <SurpriseReveal character={character} childName={childName} text={surprise} onClose={() => setSurprise(null)} />}

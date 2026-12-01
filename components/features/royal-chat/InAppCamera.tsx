@@ -1,5 +1,6 @@
 'use client';
 
+import { useChoose } from '@/components/LocaleProvider';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface Props {
@@ -16,6 +17,7 @@ const MAX_SIDE = 1920;
  * Chrome se cierre por falta de memoria y la foto se pierda; aquí la página nunca sale de primer plano.
  */
 export function InAppCamera({ onShot, onClose, onSystemCamera }: Props) {
+  const L = useChoose();
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [facing, setFacing] = useState<'environment' | 'user'>('environment');
@@ -96,7 +98,7 @@ export function InAppCamera({ onShot, onClose, onSystemCamera }: Props) {
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Cámara" className="fixed inset-0 z-[60] flex flex-col bg-black text-white">
+    <div role="dialog" aria-modal="true" aria-label={L('Cámara', 'Camera')} className="fixed inset-0 z-[60] flex flex-col bg-black text-white">
       <div className="relative flex-1 overflow-hidden">
         <video
           ref={videoRef}
@@ -106,13 +108,13 @@ export function InAppCamera({ onShot, onClose, onSystemCamera }: Props) {
           data-testid="in-app-camera"
           className={`absolute inset-0 size-full object-contain ${facing === 'user' ? '-scale-x-100' : ''}`}
         />
-        {!ready && !failed && <p className="absolute inset-0 grid place-items-center text-[15px] opacity-70">Abriendo la cámara…</p>}
+        {!ready && !failed && <p className="absolute inset-0 grid place-items-center text-[15px] opacity-70">{L('Abriendo la cámara…', 'Opening the camera…')}</p>}
         {failed && (
           <div className="absolute inset-0 grid place-items-center p-6">
             <div className="max-w-xs space-y-3 text-center">
-              <p className="text-[15px] leading-snug">No se ha podido abrir la cámara aquí. Revisa el permiso de cámara del navegador o usa la cámara del móvil.</p>
+              <p className="text-[15px] leading-snug">{L('No se ha podido abrir la cámara aquí. Revisa el permiso de cámara del navegador o usa la cámara del móvil.', "The camera couldn't be opened here. Check the browser's camera permission or use your phone's camera.")}</p>
               <button type="button" onClick={onSystemCamera} className="min-h-12 w-full rounded-2xl bg-white font-bold text-black active:scale-[0.98]">
-                Usar la cámara del móvil
+                {L('Usar la cámara del móvil', 'Use my phone camera')}
               </button>
             </div>
           </div>
@@ -120,18 +122,18 @@ export function InAppCamera({ onShot, onClose, onSystemCamera }: Props) {
       </div>
       <div className="flex items-center justify-between gap-4 px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
         <button type="button" onClick={onClose} className="min-h-12 min-w-20 rounded-xl px-3 text-[15px] font-semibold active:bg-white/10">
-          Cancelar
+          {L('Cancelar', 'Cancel')}
         </button>
         <button
           type="button"
-          aria-label="Hacer la foto"
+          aria-label={L('Hacer la foto', 'Take the photo')}
           onClick={shoot}
           disabled={!ready || busy}
           className="size-[4.5rem] rounded-full border-4 border-white bg-white/90 shadow-lg transition-transform active:scale-90 disabled:opacity-40"
         />
         <button
           type="button"
-          aria-label="Cambiar de cámara"
+          aria-label={L('Cambiar de cámara', 'Switch camera')}
           onClick={() => setFacing((f) => (f === 'environment' ? 'user' : 'environment'))}
           disabled={failed}
           className="min-h-12 min-w-20 rounded-xl px-3 text-[24px] active:bg-white/10 disabled:opacity-30"

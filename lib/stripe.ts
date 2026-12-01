@@ -73,7 +73,7 @@ export async function createCheckoutSession(opts: {
   /** Si el precio es el de la campaña de Black Friday (se nombra así en el recibo). */
   blackFriday?: boolean;
   /** Idioma de la pantalla de pago de Stripe. */
-  locale?: 'es' | 'es-419';
+  locale?: 'es' | 'es-419' | 'en';
 }): Promise<CheckoutSession> {
   if (isStripeFake()) {
     const id = `cs_fake_${randomBytes(12).toString('hex')}`;

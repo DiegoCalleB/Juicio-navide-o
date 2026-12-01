@@ -20,7 +20,7 @@ export interface RoomRecord {
   trialEndsAt: string | null;
   /** Pase de Navidad que desbloqueal portal (null = sin pase). */
   passId: string | null;
-  /** Variante de idioma: 'es' o 'es-419'. */
+  /** Variante de idioma: 'es', 'es-419' o 'en'. */
   locale: string;
   /** Huella del enlace de familia (null = sala sin familia). */
   familyHash: string | null;
