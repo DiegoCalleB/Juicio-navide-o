@@ -8,7 +8,7 @@ Sin cifras inventadas: todo objetivo se mide en `/metricas` (contadores propios)
 - **Frase única de valor:** «Que Chispa le escriba esta noche a tu peque».
 - **Promesa (solo lo que existe):** «Pruébalo gratis, sin tarjeta» (cierto con cobros activados y en modo gratis).
 
-## 2. Anatomía del vídeo (v3: 28,4 s, 9:16)
+## 2. Anatomía del vídeo (v4: 29,4 s, 9:16)
 | Tiempo | Qué ocurre | Función de marketing |
 |---|---|---|
 | 0–3,5 s | Chispa pide silencio + texto grande | **Gancho** (curiosidad en el primer fotograma, 3 variantes) |
@@ -25,7 +25,7 @@ Misma pieza, 3 ganchos; se publican a la misma hora y con el mismo pie de foto:
 3. «Chispa ha sacado el móvil. Esto va a ser bueno» (humor)
 
 - **Hipótesis:** el gancho de beneficio (2) llevará más entradas por visualización que los otros dos.
-- **Medida:** entradas por enlace (`?src=ig-v3-gancho1|2|3`) ÷ visualizaciones del vídeo en Instagram; después, `/crear` y salas creadas en `/metricas`.
+- **Medida:** entradas por enlace (`?src=ig-v4-gancho1|2|3`) ÷ visualizaciones del vídeo en Instagram; después, `/crear` y salas creadas en `/metricas`.
 - **Decisión:** tras 48 h (o el mismo nº de visualizaciones), repetir el gancho ganador en 2 vídeos nuevos y retirar el peor. Con pocas entradas, no decidir: es casualidad.
 - **Siguientes pruebas (una cada vez):** hora de publicación, texto del botón, mensaje del chat.
 

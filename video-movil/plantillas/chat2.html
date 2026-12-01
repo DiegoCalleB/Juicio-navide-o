@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'Inter Display',Inter,sans-serif;background:#120822}
+.bg{position:absolute;inset:-60px;background:url(bg.jpg) center/cover;filter:blur(26px) brightness(.55) saturate(1.2);animation:zoom 6s linear both}
+.phone{position:absolute;left:50%;top:170px;width:760px;height:1540px;margin-left:-380px;border-radius:110px;background:#0b0614;padding:26px;
+box-shadow:0 0 0 6px #2b2238,0 0 0 9px #5b4a6e,0 60px 140px rgba(0,0,0,.75),0 0 120px rgba(246,215,122,.18);animation:rise .8s cubic-bezier(.2,1.2,.4,1) both}
+.scr{position:relative;width:100%;height:100%;border-radius:86px;overflow:hidden;background:linear-gradient(180deg,#24104a,#160a2b 60%,#120822)}
+.island{position:absolute;top:26px;left:50%;width:210px;height:60px;margin-left:-105px;border-radius:40px;background:#000;z-index:3}
+.bar{position:absolute;top:30px;left:60px;right:60px;display:flex;justify-content:space-between;color:#fff;font-weight:700;font-size:30px}
+.head{position:absolute;top:120px;left:0;right:0;display:flex;align-items:center;gap:22px;padding:22px 40px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.head img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #f6d77a}
+.head b{display:block;color:#fff;font-size:44px}.head span{color:#9be3a4;font-size:28px;font-weight:600}
+.msgs{position:absolute;top:290px;left:36px;right:36px;display:flex;flex-direction:column;gap:26px}
+.b{background:#fff;color:#241a3d;border-radius:38px 38px 38px 10px;padding:32px 38px;font-size:46px;line-height:1.22;font-weight:650;max-width:620px;opacity:0;transform:translateY(24px) scale(.96);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.b small{display:block;font-size:24px;color:#8a7fa8;margin-top:12px;font-weight:500}
+.dots{background:#fff;border-radius:38px 38px 38px 10px;padding:32px 40px;width:180px;display:flex;gap:14px;opacity:0}
+.dots i{width:22px;height:22px;border-radius:50%;background:#8a7fa8;animation:d 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes d{50%{transform:translateY(-12px);opacity:.4}}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes on{to{opacity:1}}
+@keyframes off{to{opacity:0;height:0;padding:0;margin:0}}
+@keyframes rise{from{transform:translateY(160px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+#d1{animation:on 0s .6s forwards,off 0s 1.9s forwards}
+#m1{animation:pop .45s 1.9s forwards}
+#d2{animation:on 0s 3.0s forwards,off 0s 4.0s forwards}
+#m2{animation:pop .45s 4.0s forwards}
+</style>
+<div class="bg"></div>
+<div class="phone"><div class="scr"><div class="island"></div>
+<div class="bar"><span>21:47</span><span>●●● ▮</span></div>
+<div class="head"><img src="chispa.jpg"><div><b>Chispa 🧝</b><span>● en línea</span></div></div>
+<div class="msgs">
+<div class="dots" id="d1"><i></i><i></i><i></i></div>
+<div class="b" id="m1">¡Pssst! 🤫 He escondido una llave dorada. Busca dónde duerme el oso 🔑<small>21:47</small></div>
+<div class="dots" id="d2"><i></i><i></i><i></i></div>
+<div class="b" id="m2">Cuando la encuentres, cuéntamelo 😉<small>21:47</small></div>
+</div></div></div>
