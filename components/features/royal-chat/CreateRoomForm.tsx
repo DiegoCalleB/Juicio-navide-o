@@ -19,6 +19,7 @@ import { InviteFamilies } from './InviteFamilies';
 import { SocialInvite } from './SocialInvite';
 import { InstallApp } from '@/components/features/InstallApp';
 import { R, useLocale, useRegional } from '@/components/LocaleProvider';
+import type { Locale } from '@/lib/i18n';
 
 const CARD = 'rounded-3xl border border-white/10 bg-[#1d0b3a]/80 p-5 shadow-2xl backdrop-blur';
 
@@ -36,6 +37,11 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
   const [alias, setAlias] = useState('');
   const [gender, setGender] = useState<'m' | 'f'>('m');
   const [reading, setReading] = useState<Reading>('yes');
+  /** Idioma en el que habla el personaje (Olentzero: castellano o euskera · Tió de Nadal: castellano o catalán). */
+  const [speech, setSpeech] = useState<'es' | 'ca' | 'eu'>('es');
+  const speechOptions: ('es' | 'ca' | 'eu')[] = characterId === 'olentzero' ? ['es', 'eu'] : characterId === 'tio_nadal' ? ['es', 'ca'] : ['es'];
+  const effectiveSpeech = speechOptions.includes(speech) ? speech : 'es';
+  const roomLocale: Locale = effectiveSpeech === 'es' ? locale : effectiveSpeech;
   const [consent, setConsent] = useState(false);
   const [trialUsed, setTrialUsed] = useState(false);
   const [plan, setPlan] = useState<'free' | 'trial' | 'pass'>('free');
@@ -110,7 +116,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
     const isElf = characterId === 'duende_chispa';
     kids.push({
       name: childName.trim(), characterId, reading, alias, gender,
-      payload: { ...base, childName, characterId, readingLevel: reading, ...(isElf ? { characterAlias: alias.trim() || undefined, characterGender: gender } : {}) },
+      payload: { ...base, locale: roomLocale, childName, characterId, readingLevel: reading, ...(isElf ? { characterAlias: alias.trim() || undefined, characterGender: gender } : {}) },
     });
     for (const x of extras) {
       if (!x.characterId) {
@@ -298,7 +304,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
               </div>
             </div>
   );
-  const picked = characterId ? resolveCharacter(CHARACTERS[characterId], { alias, gender, locale }) : null;
+  const picked = characterId ? resolveCharacter(CHARACTERS[characterId], { alias, gender, locale: roomLocale }) : null;
 
   return (
     <>
@@ -395,6 +401,26 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
               </button>
             </div>
             {elfBlock}
+            {speechOptions.length > 1 && (
+              <div className="mt-2 space-y-2 rounded-2xl border border-[#f6d77a]/25 bg-[#f6d77a]/[.05] p-4">
+                <p className="text-sm font-semibold text-[#fff6dc]/90">¿En qué idioma le habla?</p>
+                <div role="radiogroup" aria-label="Idioma del personaje" className="flex gap-2">
+                  {speechOptions.map((o) => (
+                    <button
+                      key={o}
+                      type="button"
+                      role="radio"
+                      aria-checked={effectiveSpeech === o}
+                      onClick={() => setSpeech(o)}
+                      className={`min-h-11 flex-1 rounded-2xl border text-[14px] font-bold ${effectiveSpeech === o ? 'border-[#f6d77a] bg-[#f6d77a]/15 text-[#fff6dc]' : 'border-white/10 bg-white/[.03] text-[#fff6dc]/70'}`}
+                    >
+                      {o === 'es' ? 'Castellano' : o === 'eu' ? 'Euskera' : 'Català'}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[12px] text-[#fff6dc]/60">Los mensajes que le salgan a tu peque, y los que prepares con un toque, irán en ese idioma. Tú escribes los tuyos como quieras.</p>
+              </div>
+            )}
           </>
         )}
         {pickerOpen && CHARACTER_GROUPS.map((group) => (

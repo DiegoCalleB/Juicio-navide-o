@@ -17,6 +17,8 @@ const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
   gaspar: 'DDpfIxnPLRqm8Yhvf5Ou', // «Linea Magica - Rey Gaspar»: diseñada a medida, cálida y bondadosa (15-nov)
   baltasar: 'LdvLRu0MKMGFvQ4uNHdR', // «Linea Magica - Rey Baltasar»: diseñada a medida, muy grave y aterciopelada (15-nov)
   duende_chispa: 'GaI7phBFmsSUxElvPx8l', // «Linea Magica - Elfo Chispa»: diseñada a medida, muy aguda y traviesa (15-nov)
+  olentzero: 'QtPMrakdgePQIUwOX7Ut', // provisional (voz de Arconte, grave): hay que elegir una propia; solo suena en castellano
+  tio_nadal: 'GaI7phBFmsSUxElvPx8l', // provisional (voz aguda y traviesa de Chispa): hay que elegir una propia; solo suena en castellano
   raton_perez: 'gD1IexrzCvsXPHUuT0s3', // Sara Martín – castellana, joven (elegida el 15-nov)
 };
 

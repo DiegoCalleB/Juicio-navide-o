@@ -248,7 +248,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
       if (!body.ok) throw new FriendlyError(body.error?.message ?? oops);
       await refresh();
     } catch (err) {
-      setNotice(err instanceof FriendlyError && locale !== 'en' ? err.message : oops);
+      setNotice(err instanceof FriendlyError && (locale === 'es' || locale === 'es-419') ? err.message : oops);
     } finally {
       setLocal((l) => l.filter((m) => m.id !== optimistic.id));
       setSending(false);
@@ -320,7 +320,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
       reconnecting={offline}
       caps={caps}
       onToggleCaps={toggleCaps}
-      closedNote={locked ? L(`${character.shortName} se ha ido a preparar la magia. ¡Muy pronto volverá a escribirte!`, `${character.shortName} has gone to get the magic ready. They'll write to you again very soon!`) : null}
+      closedNote={locked ? (character.kidUi?.closed ?? L(`${character.shortName} se ha ido a preparar la magia. ¡Muy pronto volverá a escribirte!`, `${character.shortName} has gone to get the magic ready. They'll write to you again very soon!`)) : null}
     />
     {introOpen && <NorthPoleIntro token={token} character={character} childName={childName} onOpen={() => setIntroOpen(false)} />}
     {surprise && !introOpen && <SurpriseReveal character={character} childName={childName} text={surprise} onClose={() => setSurprise(null)} />}

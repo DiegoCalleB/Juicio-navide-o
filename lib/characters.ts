@@ -5,8 +5,9 @@
  */
 import { regionalizeDeep, type Locale } from '@/lib/i18n';
 import { EN_PROFILES } from '@/lib/characters.en';
+import { OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
 
-export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf';
+export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
 
 export interface CharacterTheme {
@@ -92,7 +93,7 @@ export interface CharacterProfile {
   name: string;
   /** "Melchor", "Papá Noel" (para frases: "¡{short} te contestará pronto!") */
   shortName: string;
-  group: 'reyes' | 'noel' | 'raton' | 'duende';
+  group: 'reyes' | 'noel' | 'raton' | 'duende' | 'olentzero' | 'tio';
   /** Con quién habla el niño en frases como "solo X y {audience} pueden leerla". */
   audience: string;
   /** "de Papá Noel", "del Rey Melchor": para "tienes un mensaje …". */
@@ -126,11 +127,17 @@ export interface CharacterProfile {
   photoReplies: string[];
   /** Mensajes preparados por momento (Nochebuena, mañana de regalos…). `{child}` = nombre del niño. Solo datos. */
   moments: CharacterMoment[];
+  /** Solo en euskera/catalán: «desde el monte», en la cabecera del chat del peque. */
+  fromLabel?: string;
+  /** Solo en euskera/catalán: aviso bajo el título del chat. `{child}` = nombre. */
+  lineNote?: string;
+  /** Solo en euskera/catalán: textos del chat del peque con nombre del personaje. `{child}` = nombre. */
+  kidUi?: { hello: string; messageFor: string; writeTo: string; typing: string; recording: string; closed: string };
   /** Calendario de travesuras (el duende): un mensaje por mañana con idea de escena para los padres. */
   mischief?: MischiefCalendar;
 }
 
-export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa'] as const;
+export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal'] as const;
 export type CharacterId = (typeof CHARACTER_IDS)[number];
 
 const ORIENT = { bg: '#160a2b', sky: 'orient' as const, headerFrom: '#3b1466', headerTo: '#2a0f4a' };
@@ -363,6 +370,8 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     theme: { ...ORIENT, headerFrom: '#8a2330', headerTo: '#5d1620', ink: '#8a2330', robe: '#a8323a' },
     expiresDays: 45, holidayEnd: '01-20', ...ORIENT_EXTRAS, moments: kingMoments,
   },
+  olentzero: OLENTZERO,
+  tio_nadal: TIO_NADAL,
   raton_perez: {
     id: 'raton_perez',
     name: 'Ratoncito Pérez',
@@ -606,6 +615,18 @@ export type ElfGender = 'm' | 'f';
  */
 export function resolveCharacter(c: CharacterProfile, opts?: { alias?: string | null; gender?: string | null; locale?: Locale }): CharacterProfile {
   const locale = opts?.locale ?? 'es';
+  if (locale === 'ca' || locale === 'eu') {
+    // Lengua propia del personaje (Olentzero en euskera, el Tió en catalán): textos escritos a mano en characters.regional.ts.
+    const t = TONGUES[c.id]?.[locale];
+    if (!t) return c;
+    return {
+      ...c,
+      busyAck: t.busyAck, placeLabel: t.placeLabel, selfIntro: t.selfIntro, avatarTap: t.avatarTap, fromLabel: t.fromLabel, lineNote: t.lineNote, kidUi: t.kidUi,
+      intro: t.intro, typingQuips: t.typingQuips, photoReplies: t.photoReplies,
+      moments: c.moments.map((m) => ({ ...m, replies: t.moments[m.id] ?? m.replies })),
+      plans: c.plans.map((pl) => ({ ...pl, items: pl.items.map((it, i) => ({ ...it, text: t.plans[pl.id]?.[i] ?? it.text })) })),
+    };
+  }
   if (locale === 'en') {
     // Inglés: textos escritos a mano (lib/characters.en.ts). Sin género; el elfo se llama «Sparkle» si la familia no le pone nombre.
     const en = { ...c, ...(EN_PROFILES[c.id] ?? {}) } as CharacterProfile;
@@ -645,10 +666,12 @@ export function isCharacterId(value: string): value is CharacterId {
 }
 
 /** Personajes agrupados para el selector. */
-export const CHARACTER_GROUPS: { id: 'noel' | 'reyes' | 'raton' | 'duende'; label: string; ids: CharacterId[] }[] = [
+export const CHARACTER_GROUPS: { id: 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio'; label: string; ids: CharacterId[] }[] = [
   { id: 'duende', label: 'El elfo travieso', ids: ['duende_chispa'] },
   { id: 'noel', label: 'Papá Noel', ids: ['papa_noel'] },
   { id: 'reyes', label: 'Los Reyes Magos', ids: ['melchor', 'gaspar', 'baltasar'] },
+  { id: 'olentzero', label: 'Olentzero', ids: ['olentzero'] },
+  { id: 'tio', label: 'El Tió de Nadal', ids: ['tio_nadal'] },
   { id: 'raton', label: 'Cuando se cae un diente', ids: ['raton_perez'] },
 ];
 
