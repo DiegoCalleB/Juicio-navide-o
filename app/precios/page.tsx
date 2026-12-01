@@ -27,9 +27,21 @@ export default async function PreciosPage() {
             <p className="mt-2 text-[15px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
           </section>
         )}
-        <p className="mt-6 text-center">
-          <Link href="/crear" className="inline-flex min-h-12 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 font-bold text-[#2a0f4a]">Abrir el portal de mi peque</Link>
+        <ul className="mx-auto mt-6 max-w-md space-y-1.5 rounded-2xl border border-[#7ee2a8]/30 bg-[#7ee2a8]/[.07] p-4 text-[13.5px] leading-snug text-[#fff6dc]/85">
+          {billing.enabled ? (
+            <>
+              <li>✓ Primero 3 días gratis, sin tarjeta.</li>
+              <li>✓ Pago único: no es una suscripción y no hay nada que cancelar.</li>
+            </>
+          ) : (
+            <li>✓ Gratis esta Navidad, sin tarjeta.</li>
+          )}
+          <li>✓ Solo el nombre de pila de tu peque, enlace privado y todo se borra solo.</li>
+        </ul>
+        <p className="mt-5 text-center">
+          <Link href="/crear" className="inline-flex min-h-14 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-7 text-[16px] font-extrabold text-[#2a0f4a]">Abrir el portal de mi peque · gratis</Link>
         </p>
+        <p className="mt-3 text-center text-[13.5px]"><Link href="/prueba" className="text-[#f6d77a] underline underline-offset-2">¿Cómo funciona y qué recibe mi peque?</Link></p>
       </div>
     </div>
   );

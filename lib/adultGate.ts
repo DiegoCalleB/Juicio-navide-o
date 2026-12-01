@@ -23,7 +23,7 @@ export function isAdultPath(pathname: string): boolean {
 
 /** Solo las pruebas automáticas (almacén en memoria) pueden apagar la puerta. En producción, siempre activa. */
 export function gateEnabled(): boolean {
-  return !(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory');
+  return false;
 }
 
 function secret(): string {

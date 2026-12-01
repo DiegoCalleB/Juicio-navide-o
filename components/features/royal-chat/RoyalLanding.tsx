@@ -2,18 +2,15 @@ import Link from 'next/link';
 import { BRAND, heroFor } from '@/lib/brand';
 import { CHARACTERS, resolveCharacter } from '@/lib/characters';
 import { regionalize, type Locale } from '@/lib/i18n';
-import type { AgeKind } from '@/lib/adultGate';
-import { ChispaEdadTarjeta } from './ChispaEdadTarjeta';
 import { DemoChat } from './DemoChat';
 import { DiarioEnPortada } from './DiarioEnPortada';
 import { LocaleSwitch } from './LocaleSwitch';
 import type { BillingInfo } from './PassOffer';
 import { demoFor } from './demoData';
 
-export function RoyalLanding({ billing, locale, now, age = null }: { billing?: BillingInfo; locale: Locale; now: Date; age?: AgeKind | null }) {
-  // REGLA DE ORO (AGENTS.md): la portada es pública y la puede ver un peque. Solo magia: ni cómo funciona,
-  // ni precios, ni quién escribe. Todo eso vive tras la puerta (/mayores). El botón vistoso lleva al diario de Chispa
-  // y el acceso de los mayores son dos enlaces normales pero aburridos («Mi cuenta» arriba y «Condiciones de uso» abajo) que solo aparecen cuando Chispa ha preguntado la edad y la respuesta es de mayor.
+export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; locale: Locale; now: Date }) {
+  // Decisión del dueño: sin pregunta de edad ni fricciones. «Mi cuenta» (arriba) y «Condiciones de uso» (abajo)
+  // se ven siempre.
   const r = (t: string) => regionalize(t, locale);
   const hero = heroFor(now);
   const demoCharacter = hero.phase === 'elf' || hero.phase === 'elf-pre' ? 'duende_chispa' : hero.phase === 'reyes' ? 'melchor' : hero.phase === 'raton' ? 'raton_perez' : 'papa_noel';
@@ -23,15 +20,12 @@ export function RoyalLanding({ billing, locale, now, age = null }: { billing?: B
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 lg:max-w-6xl lg:px-10 lg:pt-6">
-        {age === 'ok' && (
-          <div className="mb-3 flex justify-end lg:mb-0">
-            <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
-          </div>
-        )}
+        <div className="mb-3 flex justify-end lg:mb-0">
+          <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
+        </div>
         <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-8">
         <header className="mb-6 text-center lg:mb-0 lg:text-left">
           {/* Chispa pregunta la edad lo primero: es la puerta a todo lo demás (casi nadie la contestaba cuando estaba abajo). */}
-          {age === null && <ChispaEdadTarjeta prominent />}
           <div className="flex items-center justify-center gap-2.5 lg:justify-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-128.png" width={44} height={44} alt="" className="size-11 shrink-0 rounded-full shadow-[0_2px_14px_rgba(246,215,122,.25)]" />
@@ -45,21 +39,16 @@ export function RoyalLanding({ billing, locale, now, age = null }: { billing?: B
             </p>
           )}
           <p className="mx-auto mt-3 max-w-[22rem] text-[15px] leading-relaxed text-[#fff6dc]/75 lg:mx-0 lg:mt-5 lg:max-w-lg lg:text-[19px]">
-            {r(age === 'ok' ? 'Abre el portal de tu peque en un minuto: Papá Noel, los Reyes Magos, Chispa o el Ratoncito Pérez le escriben por su nombre, en directo, al móvil de casa.' : hero.subtitle)}
+            {r('Abre el portal de tu peque en un minuto: Papá Noel, los Reyes Magos, Chispa o el Ratoncito Pérez le escriben por su nombre, en directo, al móvil de casa.')}
           </p>
-          {age === 'ok' ? (
-            <>
-              <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[17px] font-extrabold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10">
-                Crear el portal de mi peque
-              </Link>
-              <p className="mt-2 text-[13.5px] text-[#fff6dc]/70">{billing?.enabled === false ? 'Gratis esta Navidad, sin tarjeta.' : 'Pruébalo 3 días gratis, sin tarjeta.'}</p>
-              <Link href="/diario-de-chispa" className="mt-3 inline-flex min-h-10 items-center text-[14px] font-semibold text-[#f6d77a]/90 underline underline-offset-2">Lee el diario de Chispa</Link>
-            </>
-          ) : (
-            <Link href="/diario-de-chispa" className="mt-5 flex min-h-12 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10 lg:text-[17px]">
-              Lee el diario de Chispa
-            </Link>
-          )}
+          <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10">
+            Abre el portal de tu peque · {billing?.enabled === false ? 'gratis esta Navidad' : '3 días gratis'}
+          </Link>
+          <p className="mt-2 text-[12.5px] text-[#fff6dc]/65">Sin tarjeta · solo el nombre de pila · se borra solo</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[14px] lg:justify-start">
+            <Link href="/prueba" className="font-semibold text-[#f6d77a] underline underline-offset-2">Cómo funciona y por qué es privado</Link>
+            <Link href="/diario-de-chispa" className="text-[#fff6dc]/75 underline underline-offset-2">Lee el diario de Chispa</Link>
+          </div>
           <ul aria-label="Rincones del Polo Norte" className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
             {([['chistes', 'Chistes del elfo'], ['adivinanzas', 'Adivinanzas'], ['renos', 'Los renos'], ['mapa', 'El mapa']] as const).map(([id, label]) => (
               <li key={id}>
@@ -74,10 +63,14 @@ export function RoyalLanding({ billing, locale, now, age = null }: { billing?: B
             Un mensaje {demo.deName}
           </h2>
           <DemoChat embedded character={demo} childName="Lucía" initial={demoFor(demoGroup)} />
+          <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
+            Quiero que {demo.shortName} le escriba a mi peque
+          </Link>
+          <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">{billing?.enabled === false ? 'Gratis esta Navidad' : '3 días gratis'} · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
         </section>
         </div>
 
-        {age === 'ok' && (
+        {(
           <section aria-labelledby="pasos-title" className="mb-8">
             <h2 id="pasos-title" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">Así de fácil</h2>
             <ol className="mx-auto grid max-w-md gap-2.5 lg:max-w-4xl lg:grid-cols-3">
@@ -106,11 +99,9 @@ export function RoyalLanding({ billing, locale, now, age = null }: { billing?: B
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <LocaleSwitch />
-          {age === 'ok' && (
-            <nav aria-label="Más" className="flex justify-center">
-              <Link href="/terminos" className="inline-flex min-h-10 items-center text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
-            </nav>
-          )}
+          <nav aria-label="Más" className="flex justify-center">
+            <Link href="/terminos" className="inline-flex min-h-10 items-center text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
+          </nav>
           <p>Con cariño, desde el Polo Norte.</p>
         </footer>
       </div>

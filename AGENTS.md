@@ -32,18 +32,15 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 
 - **Mundo mágico (público):** `/` (portada) y `/diario-de-chispa` (lo que Chispa cuenta que hizo, noche a noche,
   sin instrucciones). Metadatos, vista previa (OG), manifiesto, sitemap y robots: neutros.
-- **Chispa pregunta la edad (en la portada):** a quien llega sin haber contestado, la portada le enseña a Chispa con su
-  cara: «¡Hola! Soy Chispa. ¿Cuántos años tienes?» (un peque no le miente al elfo). Menos de 18: Chispa le ofrece un
-  chiste, y los enlaces para los mayores no aparecen nunca en ese dispositivo (30 días); la API de la cuenta responde 403
-  y no puede volver a contestar con otra edad. 18 o más: no se le lleva a ningún sitio; la portada se vuelve a pintar con
-  los dos enlaces discretos («Mi cuenta» y «Condiciones de uso»), «Mi cuenta» entra directo a la cuenta y la portada pasa a enseñar para qué sirve (pasos «Así de fácil» y el botón «Crear el portal de mi peque», decisión del dueño: funcionalidad a la vista y guiada para quien ya dijo ser mayor). Quien aún no ha contestado solo ve magia.
-  Quien entra directo a `/mayores` sin contestar ve la misma pregunta de Chispa ahí. Solo se guarda una cookie firmada
-  («mayor»/«menor»), nunca la edad. Código: `app/api/mayores/edad`, `lib/ageServer.ts`, `ChispaEdadTarjeta.tsx` (portada),
-  `components/features/gate/EdadChispa.tsx` (`/mayores`). Nunca «mayores» ni «padres» en esos textos.
-- **Puerta de adultos:** `/mayores` no pide nada más que la pregunta de Chispa: quien ya ha contestado una edad de 18 o más entra
-  directo (sin cuentas de cabeza ni esperas; decisión del dueño: «solo preguntar la edad»). La sesión es una cookie firmada que caduca
-  a los 30 min sin uso y al cerrar el navegador; quien dijo ser menor no entra en ese dispositivo. Código: `lib/adultGate.ts`,
-  `middleware.ts`, `app/api/mayores/{edad,entrar,salir}`, `app/mayores/page.tsx`.
+- **Sin pregunta de edad ni puerta (decisión del dueño, 2026-11-28):** se quitaron la pregunta de Chispa y la puerta de adultos para eliminar fricciones.
+  `gateEnabled()` en `lib/adultGate.ts` devuelve `false`: el middleware no redirige, «Mi cuenta» y «Condiciones de uso» se ven siempre y
+  `/mayores` enseña la zona de cuenta directamente. Para reactivarla, devuelve la condición antigua de `gateEnabled()`
+  (`!(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory')`) y vuelve a pintar `ChispaEdadTarjeta`.
+  Sin uso: `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts`, `app/api/mayores/{edad,entrar}`. Las pruebas e2e `magia`, `landing`, `polish`
+  y `metricas` aún asumen la pregunta y la puerta, y hay que actualizarlas.
+- **Embudo de conversión (decisión del dueño, 2026-11-28):** la portada lleva un botón principal a `/crear` («3 días gratis»), un enlace a `/prueba`
+  («Cómo funciona y por qué es privado»), los pasos «Así de fácil» y otro botón tras el chat de ejemplo. `/crear` y `/precios` abren con un bloque de
+  confianza (solo nombre de pila, enlace privado, se borra solo, sin tarjeta). Solo afirmar lo que ya dicen `/prueba` y `/privacidad`.
 - **Disuadir a los peques:** lo más vistoso de la portada es mágico (el diario de Chispa, el chat de ejemplo, los
   rincones del Polo Norte) y el acceso de los mayores son dos enlaces normales pero aburridos («Mi cuenta» arriba a la
   derecha y «Condiciones de uso» abajo, 13-15 px, nunca dorados ni grandes) que solo se pintan si Chispa ya ha

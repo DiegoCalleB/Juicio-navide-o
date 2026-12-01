@@ -326,7 +326,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
         <label htmlFor="child" className="block text-sm font-semibold text-[#fff6dc]/85">Nombre del niño o niña</label>
         <input id="child" value={childName} onChange={(e) => setChildName(e.target.value)} maxLength={30} autoComplete="off"
           placeholder="Lucía" className="min-h-12 w-full rounded-2xl border border-white/15 bg-[#120822] px-4 text-base text-[#fff6dc] placeholder:text-[#fff6dc]/30 focus:border-[#f6d77a] focus:outline-none" />
-        <p className="text-xs text-[#fff6dc]/50">Solo el nombre de pila. Nunca pedimos apellidos ni dirección.</p>
+        <p className="text-[12.5px] leading-snug text-[#fff6dc]/65">Solo el nombre de pila (puedes usar un apodo). Nunca pedimos apellidos ni dirección, y se borra solo. <Link href="/prueba" target="_blank" className="text-[#f6d77a] underline underline-offset-2">Cómo funciona</Link></p>
       </div>
 
       <fieldset className="space-y-1.5">

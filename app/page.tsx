@@ -5,7 +5,6 @@ import { RoyalLanding } from '@/components/features/royal-chat/RoyalLanding';
 import { isCharacterId } from '@/lib/characters';
 import { billingInfo } from '@/lib/billing';
 import { siteNow } from '@/lib/clock';
-import { currentAge } from '@/lib/ageServer';
 import { getRequestLocale } from '@/lib/i18n.server';
 import { trackEntry } from '@/lib/metrics';
 
@@ -32,8 +31,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   // Enlaces de pase (/?pase=…): el pase se activa en la zona de mayores, nunca en la portada pública.
   if (pase && /^[A-Za-z0-9_-]{20,80}$/.test(pase)) redirect(`/crear?pase=${pase}`);
   if (personaje && isCharacterId(personaje)) redirect(`/crear?personaje=${personaje}`);
-  const age = await currentAge();
   await trackEntry('landing', src);
-  if (age === null) await trackEntry('landing_nueva', src);
-  return <RoyalLanding billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} age={age} />;
+  return <RoyalLanding billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} />;
 }
