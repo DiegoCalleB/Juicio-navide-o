@@ -1,5 +1,5 @@
 // Idioma: detección por el navegador, selector manual y sala que manda su propio idioma.
-const { childLinkOf, familyLinkOf, ensureChar } = require('../_lib.cjs');
+const { pinSetup, childLinkOf, familyLinkOf, ensureChar } = require('../_lib.cjs');
 const { BASE, launch, openChild } = require('../_lib.cjs');
 const results = [];
 const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
@@ -47,7 +47,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
 
   const panel = await cEs.newPage();
   await panel.goto(panelLink, { waitUntil: 'networkidle' });
-  await panel.getByRole('button', { name: /Preparativos/ }).waitFor({ timeout: 15000 });
+  await pinSetup(panel);
   const t = await panel.locator('body').innerText();
   check('panel de sala latinoamericana: habla de "celular" aunque el navegador sea de España', /Enlace para el celular de Valentina/i.test(t.replace(/\s+/g, ' ')) || /celular de Valentina/i.test(t));
   check('panel: no aparece "móvil" suelto en el portal latinoamericana', !/\bmóvil/i.test(t.replace(/Zona secreta[^.]*/i, '')));
@@ -61,7 +61,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   const esPanel = local(await pEs.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href'));
   const panelEs = await cMx.newPage();
   await panelEs.goto(esPanel, { waitUntil: 'networkidle' });
-  await panelEs.getByRole('button', { name: /Preparativos/ }).waitFor({ timeout: 15000 });
+  await pinSetup(panelEs);
   const t2 = (await panelEs.locator('body').innerText()).replace(/\s+/g, ' ');
   check('panel de sala de España: sigue diciendo "móvil" en un navegador mexicano', /móvil de Lucía/i.test(t2));
 

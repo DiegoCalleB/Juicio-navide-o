@@ -1,4 +1,4 @@
-const { OUT: S, FIX, BASE, launch, openChild, ensureFixtures, ensureChar } = require('../_lib.cjs');
+const { openSurprise, closeSetup, pinSetup, OUT: S, FIX, BASE, launch, openChild, ensureFixtures, ensureChar } = require('../_lib.cjs');
 const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok: !!ok, extra }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  → ' + extra : '')); };
@@ -24,16 +24,20 @@ const pad = (n) => String(n).padStart(2, '0');
   const childToken = childLink.split('/r/')[1];
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
 
-  // ── 1. Preparativos plegables
-  const toggle = parent.getByRole('button', { name: /Preparativos/ });
-  check('sala nueva: los preparativos están abiertos', (await toggle.getAttribute('aria-expanded')) === 'true');
+  // ── 1. Chat limpio + Ajustes aparte
+  const guide = parent.getByRole('region', { name: 'Para empezar' });
+  check('sala nueva: sale la guía «Para empezar» en el chat', await guide.isVisible());
+  check('el chat no enseña los ajustes por defecto («Empezar la sorpresa» no se ve)', !(await parent.getByRole('button', { name: /Empezar la sorpresa/ }).isVisible()));
   await openChild(child, childLink, {});
   await parent.getByText('Lucía abrió el mensaje').first().waitFor({ timeout: 10000 });
-  check('al abrir el niño, los preparativos se pliegan solos', (await toggle.getAttribute('aria-expanded')) === 'false');
-  check('plegados: "Empezar la sorpresa" no se ve', !(await parent.getByRole('button', { name: /Empezar la sorpresa/ }).isVisible()));
-  await toggle.click();
-  check('se pueden volver a abrir a mano', await parent.getByRole('button', { name: /Empezar la sorpresa/ }).isVisible());
-  await toggle.click();
+  check('al abrir el niño, la guía «Para empezar» desaparece', (await guide.count()) === 0);
+  await openSurprise(parent);
+  check('en «Modo sorpresa» sí está «Empezar la sorpresa»', await parent.getByRole('button', { name: /Empezar la sorpresa/ }).isVisible());
+  await parent.getByRole('dialog', { name: 'Modo sorpresa' }).getByRole('button', { name: 'Cerrar' }).click();
+  check('al cerrar la hoja vuelve el chat limpio', !(await parent.getByRole('button', { name: /Empezar la sorpresa/ }).isVisible()));
+  await pinSetup(parent);
+  check('los ajustes se abren aparte del chat', await parent.locator('#panel-setup').isVisible());
+  await closeSetup(parent);
 
   // ── 3. Respuestas a fotos y dibujos
   await child.getByTestId('photo-input').setInputFiles(FIX + '/foto-nino.jpg');

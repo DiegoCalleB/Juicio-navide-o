@@ -11,7 +11,6 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await parent.waitForSelector('text=El portal está abierto');
   const pajeHref = await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href');
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
-  await pinSetup(parent);
 
   const open = parent.getByRole('button', { name: /Ayúdame a escribirlo/ });
   check('el panel ofrece «Ayúdame a escribirlo»', await open.isVisible());

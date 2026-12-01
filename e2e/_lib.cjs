@@ -86,12 +86,31 @@ async function openChild(page, link, opts = {}) {
   await page.waitForSelector('[aria-label="Mensaje de Papá Noel"]', { state: 'detached', timeout: 5000 }).catch(() => {});
 }
 
-/** Fija abiertos los "Preparativos" del panel (se pliegan solos cuando el niño abre o escribe). */
+/** Abre los Ajustes del panel (⚙️) y despliega todos sus grupos. El chat queda oculto mientras están abiertos: `closeSetup` vuelve a él. */
 async function pinSetup(page) {
-  const t = page.getByRole('button', { name: /Preparativos/ });
-  await t.waitFor({ timeout: 15000 });
-  if ((await t.getAttribute('aria-expanded')) === 'true') await t.click();
-  await t.click();
+  const g = page.getByRole('button', { name: 'Ajustes', exact: true });
+  await g.waitFor({ timeout: 15000 });
+  // el primer clic puede llegar antes de hidratar: se repite hasta que aparecen los ajustes
+  for (let i = 0; i < 8; i++) {
+    if ((await g.getAttribute('aria-expanded')) !== 'true') await g.click();
+    if (await page.locator('#panel-setup').waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
+  }
+  await page.locator('#panel-setup').waitFor({ timeout: 5000 });
+  const closed = page.locator('#panel-setup details:not([open]) > summary');
+  for (let i = 0; i < 8 && (await closed.count()) > 0; i++) await closed.first().click();
+}
+
+/** Abre la hoja del Modo sorpresa (grabar la reacción y «Empezar la sorpresa»). */
+async function openSurprise(page) {
+  const t = page.getByRole('button', { name: /Modo sorpresa/ }).first();
+  if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click();
+  await page.getByRole('dialog', { name: 'Modo sorpresa' }).waitFor({ timeout: 10000 });
+}
+
+/** Cierra los Ajustes del panel y vuelve al chat. */
+async function closeSetup(page) {
+  const g = page.getByRole('button', { name: 'Ajustes', exact: true });
+  if ((await g.getAttribute('aria-expanded')) === 'true') await g.click();
 }
 
 /** Enlace del móvil del niño en la pantalla de "sala creada" (ya no se muestra el enlace largo: va en un atributo). */
@@ -124,4 +143,4 @@ async function ensureChar(page) {
   await page.locator('label', { hasText: 'Desde el Polo Norte, con sus renos' }).first().click();
 }
 
-module.exports = { BASE, OUT, FIX, launch, adultCookie, ageCookie, adultFetch, ensureFixtures, openChild, pinSetup, childLinkOf, familyLinkOf, ensureChar, nextStep };
+module.exports = { BASE, OUT, FIX, launch, adultCookie, ageCookie, adultFetch, ensureFixtures, openChild, pinSetup, closeSetup, openSurprise, childLinkOf, familyLinkOf, ensureChar, nextStep };

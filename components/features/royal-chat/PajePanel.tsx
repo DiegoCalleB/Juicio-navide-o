@@ -119,8 +119,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [askRotate, setAskRotate] = useState(false);
   const [rotating, setRotating] = useState(false);
   const shareLink = capsLink ? `${childLink}?letras=mayus` : childLink;
-  /** null = automático: abierto al principio, plegado cuando el niño ya ha abierto o ha escrito. */
-  const [setupOpen, setSetupOpen] = useState<boolean | null>(null);
+  /** Ajustes: enlace, seguridad, acceso, compartir y editar el portal. El chat se queda limpio. */
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  /** Modo sorpresa: grabar la reacción de {childName} cuando abre el mensaje. Hoja aparte, a un toque del chat. */
+  const [surpriseOpen, setSurpriseOpen] = useState(false);
   const rec = useReactionRecorder();
   const [momentId, setMomentId] = useState(character.moments[0]?.id ?? 'charla');
 
@@ -216,6 +218,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     return () => document.removeEventListener('visibilitychange', reset);
   }, []);
   useEffect(() => {
+    if (messages.length === 0) return; // sin mensajes se queda arriba, con la guía «Para empezar» a la vista
     endRef.current?.scrollIntoView({ block: 'end' });
   }, [messages.length, childTyping]);
   useEffect(() => {
@@ -508,7 +511,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     return cal.days.find((x) => x.day === (pickedDay ?? n)) ?? null;
   })();
 
-  const setupVisible = setupOpen ?? (messages.length === 0 && !presence?.openedAt);
   const lastChild = [...messages].reverse().findIndex((m) => m.from === 'child');
   const lastKing = [...messages].reverse().findIndex((m) => m.from === 'king');
   const lastChildMsg = lastChild >= 0 ? [...messages].reverse()[lastChild] : undefined;
@@ -574,6 +576,18 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </p>
             <p className="truncate text-[15px] font-semibold">Contestas como {character.name} a {childName}</p>
           </div>
+          <button
+            type="button"
+            aria-label="Ajustes"
+            aria-expanded={settingsOpen}
+            aria-controls="panel-setup"
+            title="Ajustes"
+            onClick={() => setSettingsOpen((v) => !v)}
+            className={`relative grid size-9 shrink-0 place-items-center rounded-full text-[16px] active:scale-90 ${settingsOpen ? 'bg-[#5eead4] text-[#04302b]' : 'bg-white/10'}`}
+          >
+            ⚙️
+            {!hasPin && !settingsOpen && <span aria-hidden className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[#ff8a8c] ring-2 ring-[#121d33]" />}
+          </button>
           {hasPin && (
             <button
               type="button"
@@ -631,19 +645,18 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </div>
         )}
 
-        <div role="log" aria-label="Conversación" className="flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
-          <button
-            type="button"
-            aria-expanded={setupVisible}
-            aria-controls="panel-setup"
-            onClick={() => setSetupOpen(!setupVisible)}
-            className="flex min-h-11 w-full items-center gap-2 rounded-2xl border border-white/15 bg-white/[.04] px-3.5 text-left text-[13px] font-semibold text-[#5eead4]"
-          >
-            <span className="flex-1">Preparativos · enlace del niño y grabar su reacción</span>
-            <span aria-hidden className={`transition-transform ${setupVisible ? 'rotate-180' : ''}`}>▾</span>
-          </button>
-
-          <div id="panel-setup" hidden={!setupVisible} className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:space-y-0" onClickCapture={() => setSetupOpen((v) => v ?? true)} onFocusCapture={() => setSetupOpen((v) => v ?? true)}>
+        {settingsOpen ? (
+          <div id="panel-setup" className="flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
+            <div className="flex items-center gap-3">
+              <button type="button" onClick={() => setSettingsOpen(false)} aria-label="Volver al chat" className="min-h-10 rounded-full border border-white/20 px-3.5 text-[13px] font-bold text-[#e8f1ff]/85 active:scale-95">← Chat</button>
+              <h2 className="font-serif text-[22px] leading-tight">Ajustes</h2>
+            </div>
+            <details open className="group rounded-2xl border border-white/10 bg-white/[.03]">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">🔗 Enlace de {childName} y su reacción<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Pásale el enlace y graba lo que hace al abrir su mensaje</span></span>
+                <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="space-y-3 px-3 pb-3">
           <section className="rounded-2xl border border-[#5eead4]/25 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
             <p className="font-semibold text-[#5eead4]"><R>Enlace para el móvil de {childName}</R></p>
             <p className="mt-1 text-[#e8f1ff]/70"><R>Ábrelo en el móvil o la tablet que usará. No compartas esta página: es tu panel secreto.</R></p>
@@ -686,6 +699,137 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             )}
           </section>
 
+
+              </div>
+            </details>
+            <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">🔒 Seguridad<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">PIN para que tu peque no entre al panel</span></span>
+                <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="space-y-3 px-3 pb-3">
+          <PinSettings token={token} hasPin={hasPin} />
+              </div>
+            </details>
+            <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">💾 Guardar mi acceso<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Correo, instalar la app y guardar el panel</span></span>
+                <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="space-y-3 px-3 pb-3">
+          <EmailLink token={token} />
+          <InstallApp what="este panel" tone="panel" />
+          <section className="rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13px] leading-relaxed">
+            <p className="font-semibold text-[#e8f1ff]">Guarda este panel</p>
+            <p className="mt-1 text-[#e8f1ff]/70">{familyHref ? 'Es la llave de este portal. Para todos los portales de la familia, guarda el enlace de familia.' : 'Es tu única llave: si pierdes este enlace no se puede recuperar. Mándatelo para tenerlo a mano.'}</p>
+            {familyHref && (
+              <a href={familyHref} className="mt-2 grid min-h-10 place-items-center rounded-xl border border-[#f6d77a]/50 font-semibold text-[#f6d77a] active:scale-[0.98]">
+                ⭐ Ver el enlace de mi familia
+              </a>
+            )}
+            <div className="mt-2.5 flex gap-2">
+              <button type="button" onClick={savePanel} className="min-h-10 flex-1 rounded-xl bg-white/10 font-semibold text-[#e8f1ff] active:scale-[0.98]">
+                Copiar el del panel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = `mailto:?subject=${encodeURIComponent(`Mi panel de ${childName}`)}&body=${encodeURIComponent(window.location.href)}`;
+                }}
+                className="min-h-10 flex-1 rounded-xl border border-[#5eead4]/40 font-semibold text-[#5eead4] active:scale-[0.98]"
+              >
+                Enviármelo por correo
+              </button>
+            </div>
+          </section>
+              </div>
+            </details>
+            <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">🧝 {character.shortName} y el portal<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Nombre, foto de perfil, lectura y borrar el portal</span></span>
+                <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="space-y-3 px-3 pb-3">
+          <RoomAdmin token={token} childName={childName} characterId={character.id} characterAlias={characterAlias} characterGender={characterGender} readingLevel={readingLevel} photoUrl={character.photoUrl} />
+              </div>
+            </details>
+            <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">💬 Compartir y ayudarnos<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Cuéntaselo a otra familia y síguenos en redes</span></span>
+                <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="space-y-3 px-3 pb-3">
+          <InviteFamilies />
+          <SocialInvite />
+              </div>
+            </details>
+          </div>
+        ) : (
+        <div role="log" aria-label="Conversación" className="flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
+          {messages.length === 0 && !presence?.openedAt && (
+            <section aria-label="Para empezar" className="space-y-2.5 rounded-2xl border border-[#5eead4]/30 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
+              <p className="text-[15px] font-bold text-[#5eead4]">👋 Para empezar</p>
+              <ol className="list-decimal space-y-0.5 pl-5 text-[#e8f1ff]/80">
+                <li>Dale a {childName} su enlace, en su móvil o tablet.</li>
+                <li>Cuando lo abra, escribe aquí abajo el primer saludo como {short}.</li>
+              </ol>
+              <div className="flex gap-2">
+                <button type="button" onClick={copyLink} className="min-h-10 flex-1 rounded-xl bg-[#5eead4] px-3 font-bold text-[#04302b] active:scale-[0.98]">{copied ? '¡Copiado!' : 'Copiar su enlace'}</button>
+                <button type="button" onClick={() => setSettingsOpen(true)} className="min-h-10 rounded-xl border border-white/25 px-3 font-semibold active:scale-[0.98]">⚙️ Ajustes</button>
+              </div>
+            </section>
+          )}
+          {todayMischief && (
+            <section aria-label="Idea de travesura" className="rounded-2xl border border-[#5eead4]/35 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
+              <p className="font-semibold text-[#5eead4]">🧝 Idea de travesura · día {todayMischief.day}</p>
+              <p className="mt-1 text-[#e8f1ff]/80"><strong className="font-semibold">Monta esta noche:</strong> {todayMischief.idea}</p>
+              <p className="mt-1 text-[12px] text-[#e8f1ff]/55">Después haz una foto, escribe lo que quieras y prográmalo para la mañana.</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => setIdeasOpen(true)} className="min-h-10 flex-1 rounded-xl border border-white/20 font-semibold text-[#e8f1ff]/85 active:scale-[0.98]">
+                  Otras ideas
+                </button>
+                <button type="button" onClick={() => setIdeasOpen('quick')} className="min-h-10 flex-1 rounded-xl border border-[#f6d77a]/50 font-semibold text-[#f6d77a] active:scale-[0.98]">
+                  ⚡ Sin tiempo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setText(fillChild(todayMischief.suggestion, childName).slice(0, MAX_CHARS))}
+                  className="col-span-2 min-h-10 rounded-xl border border-[#5eead4]/50 font-bold text-[#5eead4] active:scale-[0.98]"
+                >
+                  Ver una sugerencia de mensaje
+                </button>
+              </div>
+            </section>
+          )}
+
+          {messages.length === 0 && (
+            <p className="py-8 text-center text-[14px] text-[#e8f1ff]/60">
+              Aún no hay mensajes. Cuando {childName} escriba, lo verás aquí al instante.
+            </p>
+          )}
+
+          {messages.map((m, i) => (
+            <PanelMessage key={m.id} m={m} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
+          ))}
+
+          {childTyping && (
+            <p role="status" className="animate-pop text-[13px] italic text-[#5eead4]">
+              {childName} está escribiendo…
+            </p>
+          )}
+          <div ref={endRef} />
+        </div>
+        )}
+
+        {surpriseOpen && !settingsOpen && (
+          <div role="dialog" aria-label="Modo sorpresa" className="max-h-[50%] shrink-0 space-y-3 overflow-y-auto border-t border-white/15 bg-[#0d1628] px-4 py-3">
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="font-serif text-[20px] leading-tight">🎁 Modo sorpresa</p>
+                <p className="mt-0.5 text-[12.5px] text-[#e8f1ff]/65">Escribe el mensaje abajo y pulsa «Empezar la sorpresa»: le llega a pantalla completa y puedes grabar su cara al abrirlo.</p>
+              </div>
+              <button type="button" aria-label="Cerrar" onClick={() => setSurpriseOpen(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
+            </div>
           <section className="rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13px] leading-relaxed">
             <p className="flex items-center gap-2 font-semibold text-[#5eead4]">
               <IconFilm className="size-5" /> Graba su reacción
@@ -740,85 +884,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               </div>
             )}
           </section>
-
-          <PinSettings token={token} hasPin={hasPin} />
-
-          <EmailLink token={token} />
-
-          <InstallApp what="este panel" tone="panel" />
-
-          <section className="rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13px] leading-relaxed">
-            <p className="font-semibold text-[#e8f1ff]">Guarda este panel</p>
-            <p className="mt-1 text-[#e8f1ff]/70">{familyHref ? 'Es la llave de este portal. Para todos los portales de la familia, guarda el enlace de familia.' : 'Es tu única llave: si pierdes este enlace no se puede recuperar. Mándatelo para tenerlo a mano.'}</p>
-            {familyHref && (
-              <a href={familyHref} className="mt-2 grid min-h-10 place-items-center rounded-xl border border-[#f6d77a]/50 font-semibold text-[#f6d77a] active:scale-[0.98]">
-                ⭐ Ver el enlace de mi familia
-              </a>
-            )}
-            <div className="mt-2.5 flex gap-2">
-              <button type="button" onClick={savePanel} className="min-h-10 flex-1 rounded-xl bg-white/10 font-semibold text-[#e8f1ff] active:scale-[0.98]">
-                Copiar el del panel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  window.location.href = `mailto:?subject=${encodeURIComponent(`Mi panel de ${childName}`)}&body=${encodeURIComponent(window.location.href)}`;
-                }}
-                className="min-h-10 flex-1 rounded-xl border border-[#5eead4]/40 font-semibold text-[#5eead4] active:scale-[0.98]"
-              >
-                Enviármelo por correo
-              </button>
-            </div>
-          </section>
-
-          <InviteFamilies />
-          <SocialInvite />
-
-          <RoomAdmin token={token} childName={childName} characterId={character.id} characterAlias={characterAlias} characterGender={characterGender} readingLevel={readingLevel} photoUrl={character.photoUrl} />
           </div>
+        )}
 
-          {todayMischief && (
-            <section aria-label="Idea de travesura" className="rounded-2xl border border-[#5eead4]/35 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
-              <p className="font-semibold text-[#5eead4]">🧝 Idea de travesura · día {todayMischief.day}</p>
-              <p className="mt-1 text-[#e8f1ff]/80"><strong className="font-semibold">Monta esta noche:</strong> {todayMischief.idea}</p>
-              <p className="mt-1 text-[12px] text-[#e8f1ff]/55">Después haz una foto, escribe lo que quieras y prográmalo para la mañana.</p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <button type="button" onClick={() => setIdeasOpen(true)} className="min-h-10 flex-1 rounded-xl border border-white/20 font-semibold text-[#e8f1ff]/85 active:scale-[0.98]">
-                  Otras ideas
-                </button>
-                <button type="button" onClick={() => setIdeasOpen('quick')} className="min-h-10 flex-1 rounded-xl border border-[#f6d77a]/50 font-semibold text-[#f6d77a] active:scale-[0.98]">
-                  ⚡ Sin tiempo
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setText(fillChild(todayMischief.suggestion, childName).slice(0, MAX_CHARS))}
-                  className="col-span-2 min-h-10 rounded-xl border border-[#5eead4]/50 font-bold text-[#5eead4] active:scale-[0.98]"
-                >
-                  Ver una sugerencia de mensaje
-                </button>
-              </div>
-            </section>
-          )}
-
-          {messages.length === 0 && (
-            <p className="py-8 text-center text-[14px] text-[#e8f1ff]/60">
-              Aún no hay mensajes. Cuando {childName} escriba, lo verás aquí al instante.
-            </p>
-          )}
-
-          {messages.map((m, i) => (
-            <PanelMessage key={m.id} m={m} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
-          ))}
-
-          {childTyping && (
-            <p role="status" className="animate-pop text-[13px] italic text-[#5eead4]">
-              {childName} está escribiendo…
-            </p>
-          )}
-          <div ref={endRef} />
-        </div>
-
-        {access.locked && billing ? (
+        {!settingsOpen && (access.locked && billing ? (
         <footer className="space-y-2 border-t border-white/10 bg-[#121d33] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
           <PassOffer
             billing={billing}
@@ -856,6 +925,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 📅 Programar
               </button>
             )}
+            <button
+              type="button"
+              aria-expanded={surpriseOpen}
+              onClick={() => setSurpriseOpen((v) => !v)}
+              className="shrink-0 rounded-full border border-[#f6d77a]/50 px-3 py-1 text-[12px] font-bold text-[#f6d77a]"
+            >
+              🎁 Modo sorpresa
+            </button>
             {character.mischief && (
               <button
                 type="button"
@@ -981,19 +1058,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 )}
               </p>
           )}
-          <button
-            type="button"
-            aria-expanded={optsOpen}
-            aria-controls="send-opts"
-            onClick={() => setOptsOpen((v) => !v)}
-            className="flex min-h-10 w-full items-center gap-2 rounded-xl bg-white/5 px-3 text-left text-[12.5px] font-semibold text-[#e8f1ff]/80"
-          >
-            <span className="flex-1 truncate">
-              Opciones de envío · {voiceNow ? '🎙️ Con voz' : '✏️ Texto'} · {whenCustom ? 'Otro día' : DELAY_LABEL[delay]}
-            </span>
-            <span aria-hidden className={`transition-transform ${optsOpen ? 'rotate-180' : ''}`}>▾</span>
-          </button>
-          <div id="send-opts" hidden={!optsOpen} className="space-y-2.5">
           {KING_VOICE_ENABLED && !photo && !access.locked && (
             <div className="space-y-1.5">
               {trialVoiceLeft !== 0 ? (
@@ -1028,6 +1092,20 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
           )}
 
+          <button
+            type="button"
+            aria-label={`Opciones de envío: cuándo llega (${whenCustom ? 'otro día' : DELAY_LABEL[delay]})`}
+            aria-expanded={optsOpen}
+            aria-controls="send-opts"
+            onClick={() => setOptsOpen((v) => !v)}
+            className="flex min-h-10 w-full items-center gap-2 rounded-xl bg-white/5 px-3 text-left text-[12.5px] font-semibold text-[#e8f1ff]/80"
+          >
+            <span className="flex-1 truncate">
+              🕐 Cuándo llega · {whenCustom ? 'Otro día' : DELAY_LABEL[delay]}
+            </span>
+            <span aria-hidden className={`transition-transform ${optsOpen ? 'rotate-180' : ''}`}>▾</span>
+          </button>
+          <div id="send-opts" hidden={!optsOpen} className="space-y-2.5">
           <div className="flex items-center gap-2">
             <span className="w-14 text-[12px] text-[#e8f1ff]/60">Llega en</span>
             <div role="radiogroup" aria-label="Cuándo llega la respuesta" className="flex flex-1 gap-1 rounded-xl bg-white/5 p-1">
@@ -1097,7 +1175,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               : video ? `Enviar vídeo como ${short}` : photo ? `Enviar foto como ${short}` : voiceNow ? `Enviar con la voz de ${short}` : `Enviar como ${short}`}
           </button>
         </footer>
-        )}
+        ))}
 
         {ideasOpen && <IdeasList character={character} selectedDay={todayMischief?.day ?? null} onPick={setPickedDay} onUseText={(t) => setText(fillChild(t, childName).slice(0, MAX_CHARS))} initialTab={ideasOpen === 'quick' ? 'quick' : 'nights'} onClose={() => setIdeasOpen(false)} />}
 

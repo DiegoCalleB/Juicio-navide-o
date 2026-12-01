@@ -1,4 +1,4 @@
-const { OUT: S, FIX, BASE, launch, ensureFixtures, ensureChar , nextStep } = require('../_lib.cjs');
+const { pinSetup, OUT: S, FIX, BASE, launch, ensureFixtures, ensureChar , nextStep } = require('../_lib.cjs');
 const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 const pad = (n) => String(n).padStart(2, '0');
@@ -100,8 +100,7 @@ const pad = (n) => String(n).padStart(2, '0');
   check('foto con fecha pasada → 400', (await fetch(`${BASE}/api/rooms/${parentToken}/photo`, { method: 'POST', body: form })).status === 400);
 
   // Cambiar el género y el nombre desdel portal
-  await parent.getByRole('button', { name: /Preparativos/ }).click().catch(() => {});
-  if ((await parent.getByLabel('Nombre de vuestro elfo').count()) === 0) await parent.getByRole('button', { name: /Preparativos/ }).click();
+  await pinSetup(parent);
   await parent.getByLabel('Nombre de vuestro elfo').fill('Trasto');
   await parent.getByRole('radio', { name: 'Es un elfo' }).click();
   await parent.getByRole('button', { name: 'Guardar cambios' }).click();

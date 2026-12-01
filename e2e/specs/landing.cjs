@@ -1,4 +1,4 @@
-const { OUT: S, FIX, BASE, launch, ensureChar } = require('../_lib.cjs');
+const { openSurprise, OUT: S, FIX, BASE, launch, ensureChar } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch(['--no-sandbox']);
@@ -59,6 +59,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   check('aparece el consejo del modo sorpresa', await panel.getByText(/modo sorpresa para el mensaje de abrir los regalos/).isVisible());
   await panel.getByRole('button', { name: /Ya puedes abrir los regalos, Lucía/ }).click();
   check('al elegir un mensaje, se rellena con el nombre del niño', (await panel.locator('#reply').inputValue()).includes('¡Ya puedes abrir los regalos, Lucía!'));
+  await openSurprise(panel);
   check('el botón de sorpresa se activa con ese mensaje', await panel.getByRole('button', { name: /Empezar la sorpresa/ }).isEnabled());
   await panel.screenshot({ path: S + '/l3-panel-moments.png' });
   check('sin errores de página ni consola', errs.length === 0, errs.slice(0, 3).map(x=>x.slice(0,1500)).join(' | '));

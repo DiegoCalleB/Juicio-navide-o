@@ -1,4 +1,4 @@
-const { OUT: S, FIX, BASE, launch, openChild, pinSetup, ensureChar } = require('../_lib.cjs');
+const { openSurprise, OUT: S, FIX, BASE, launch, openChild, pinSetup, ensureChar } = require('../_lib.cjs');
 const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
@@ -14,10 +14,10 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const pajeHref = await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href');
   const childLink = (await childLinkOf(parent));
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
-  await pinSetup(parent);
   await openChild(child, childLink, {});
   await parent.waitForSelector('[aria-label="Conectado en tiempo real"]');
 
+  await openSurprise(parent);
   const start = parent.getByRole('button', { name: /Empezar la sorpresa/ });
   check('botón de sorpresa desactivado sin mensaje', await start.isDisabled());
   check('la guía recomienda grabar con otro móvil', (await parent.getByText(/otro móvil/).count()) > 0);
@@ -50,6 +50,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
 
   // Cancelar la cuenta atrás
   await parent.fill('#reply', 'Sorpresa que se cancela');
+  await openSurprise(parent);
   await parent.getByRole('button', { name: /Empezar la sorpresa/ }).click();
   await parent.waitForSelector('[role=alertdialog]');
   await parent.getByRole('button', { name: 'Cancelar' }).click();
