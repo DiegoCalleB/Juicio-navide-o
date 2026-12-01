@@ -131,6 +131,60 @@ const IDEAS: Idea[] = [
     funcion: 'Foto + mensaje',
     mensaje: 'Tu carta ya está en mi maleta. Mañana sale en el trineo con prioridad. ¡Qué bien escribes!',
   },
+  {
+    id: 'video-bienvenida',
+    emoji: '🎥',
+    title: 'El vídeo de bienvenida',
+    vive: 'Le llega un vídeo corto: la cocina vacía y, de repente, Chispa aparece sentado en la mesa.',
+    prepara: 'Graba 5 segundos de la mesa vacía, pon al elfo y graba otros 5. Une los dos trozos y mándalo desde el panel.',
+    funcion: 'Vídeo',
+    mensaje: '¡Sorpresa! Acabo de llegar. ¿A que no me has visto aparecer?',
+  },
+  {
+    id: 'cuento-capitulos',
+    emoji: '📖',
+    title: 'El cuento por capítulos',
+    vive: 'Cada noche, un vídeo corto con un capítulo nuevo de las aventuras de Chispa. Quiere saber qué pasa mañana.',
+    prepara: 'Piensa una historia de 5 capítulos y graba o fotografía una escena sencilla cada noche. Prográmalos para la hora de dormir.',
+    funcion: 'Vídeo o foto + mensaje programado',
+    mensaje: 'Capítulo 2: Chispa descubre una puerta secreta detrás del árbol. ¿Quieres saber qué hay dentro? Mañana te lo cuento.',
+  },
+  {
+    id: 'amigo-del-polo',
+    emoji: '🧸',
+    title: 'Chispa presenta a un amigo',
+    vive: 'Un peluche de casa aparece junto al elfo y Chispa cuenta que viene del Polo Norte a pasar unos días.',
+    prepara: 'Elige un peluche, colócalo junto a Chispa y haz una foto. Escribe quién es y de dónde viene.',
+    funcion: 'Foto + mensaje',
+    mensaje: 'Te presento a mi amigo, que ha venido conmigo en el trineo. Dice que le encantan las galletas, así que cuidado con las tuyas.',
+  },
+  {
+    id: 'reto-semana',
+    emoji: '🏅',
+    title: 'El reto de la semana',
+    vive: 'Cada día, Chispa le da una misión pequeña (ayudar a poner la mesa, ordenar los zapatos) y le pide una foto como prueba.',
+    prepara: 'Manda la misión por la mañana. Cuando el peque envíe la foto, contesta con el agradecimiento de Chispa.',
+    funcion: 'Mensajes + fotos de ida y vuelta',
+    mensaje: 'Misión de hoy: ayudar a poner la mesa. Cuando lo termines, mándame una foto. ¡Papá Noel apunta todo!',
+  },
+  {
+    id: 'ruidos-del-polo',
+    emoji: '🔔',
+    title: 'Mensaje con ruidos del Polo Norte',
+    vive: 'Un audio de Chispa con cascabeles y viento de fondo, como si estuviera en el taller.',
+    prepara: 'Escribe lo que dice y envíalo con la voz del personaje. Los ruidos de fondo, si los quieres, los pones tú en un vídeo con sonido.',
+    funcion: 'Voz del personaje',
+    mensaje: 'Desde el taller de Papá Noel te mando un saludo. ¡Se oyen los martillos y los cascabeles!',
+  },
+  {
+    id: 'desde-otro-pais',
+    emoji: '🌍',
+    title: 'Chispa desde otro país',
+    vive: 'Una foto de un sitio con nieve y el mensaje «me he perdido en el viaje de vuelta».',
+    prepara: 'Busca una foto de nieve o un cartel de tu viaje, mándala y di dónde dice Chispa que está.',
+    funcion: 'Foto + mensaje',
+    mensaje: 'Me he perdido en el viaje de vuelta y he acabado en un sitio con mucha nieve. ¿Sabes dónde estoy?',
+  },
 ];
 
 export default function ConLaAppPage() {
@@ -145,7 +199,7 @@ export default function ConLaAppPage() {
 
         <header>
           <p className="text-[11px] font-bold uppercase tracking-[.25em] text-[#f6d77a]">Ideas para ti</p>
-          <h1 className="mt-2 font-serif text-[32px] leading-[1.1] sm:text-[40px]">12 trastadas que solo se pueden hacer con Línea Mágica</h1>
+          <h1 className="mt-2 font-serif text-[32px] leading-[1.1] sm:text-[40px]">18 trastadas que solo se pueden hacer con Línea Mágica</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">
             Un elfo que solo cambia de sitio es genial. Pero si además le escribe, le habla, le manda fotos y vídeos y le da pistas, es
             mucho más. Estas ideas usan el móvil y tu panel para que la magia dure todo el día.

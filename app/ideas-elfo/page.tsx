@@ -101,7 +101,7 @@ export default function IdeasElfoPage() {
           <span aria-hidden className="text-3xl">📱</span>
           <span className="min-w-0 flex-1">
             <span className="block font-bold text-[#f6d77a]">Trastadas con superpoderes</span>
-            <span className="block text-[13.5px] text-[#fff6dc]/75">12 ideas con fotos, vídeos, voz y cuenta atrás para que la magia dure todo el día.</span>
+            <span className="block text-[13.5px] text-[#fff6dc]/75">18 ideas con fotos, vídeos, voz y cuenta atrás para que la magia dure todo el día.</span>
           </span>
           <span aria-hidden className="text-[#f6d77a]">→</span>
         </Link>
