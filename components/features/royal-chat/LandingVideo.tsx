@@ -9,11 +9,15 @@ const REEL_ID = 'DgTIzgDI18-';
  * «Míralo en acción». No se carga nada de Instagram hasta pulsar: la portada sigue ligera y sin terceros.
  * Si Instagram no carga, queda el MP4 propio como respaldo.
  */
+function contar(ev: 'ver' | 'ig') {
+  try { void fetch('/api/video', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev }) }); } catch { /* nunca rompe */ }
+}
+
 export function LandingVideo() {
   const [modo, setModo] = useState<'cartel' | 'reel' | 'propio'>('cartel');
   const ver = () => {
     setModo('reel');
-    try { void fetch('/api/video', { method: 'POST', keepalive: true }); } catch { /* nunca rompe */ }
+    contar('ver');
   };
   return (
     <section aria-labelledby="video-title" className="text-center">
@@ -46,10 +50,18 @@ export function LandingVideo() {
           </video>
         )}
       </div>
+      <a
+        href={`https://www.instagram.com/reel/${REEL_ID}/`}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => contar('ig')}
+        className="mx-auto mt-3 flex min-h-11 w-full max-w-[17rem] items-center justify-center rounded-2xl border border-[#f6d77a]/50 px-4 text-[14.5px] font-semibold text-[#f6d77a]"
+      >
+        Cuéntanos qué te ha parecido en Instagram
+      </a>
       {modo === 'reel' && (
         <p className="mt-2 text-[12.5px] text-[#fff6dc]/60">
-          ¿No carga? <button type="button" onClick={() => setModo('propio')} className="underline underline-offset-2">Míralo aquí</button> ·{' '}
-          <a href={`https://www.instagram.com/reel/${REEL_ID}/`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Ábrelo en Instagram</a>
+          ¿No carga? <button type="button" onClick={() => setModo('propio')} className="underline underline-offset-2">Míralo aquí</button>
         </p>
       )}
     </section>

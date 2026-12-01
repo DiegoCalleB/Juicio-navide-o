@@ -1,10 +1,12 @@
+import type { NextRequest } from 'next/server';
 import { json } from '@/lib/http';
 import { track } from '@/lib/metrics';
 
 export const dynamic = 'force-dynamic';
 
-/** Cuenta que alguien pulsa «Ver el vídeo» en la portada. Sin cuerpo ni datos: solo un contador propio. */
-export async function POST() {
-  await track('video_ver');
+/** Cuenta una pulsación del vídeo de la portada («ver» o «comentar en Instagram»). Solo un contador propio, sin datos. */
+export async function POST(req: NextRequest) {
+  const b = (await req.json().catch(() => null)) as { ev?: unknown } | null;
+  await track(b?.ev === 'ig' ? 'video_ig_clic' : 'video_ver');
   return json({ ok: true });
 }
