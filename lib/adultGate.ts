@@ -14,7 +14,7 @@ export const GATE_COOKIE = 'lm_mayores';
 export const GATE_IDLE_MS = 30 * 60_000;
 
 /** Rutas que solo se ven tras la puerta. */
-export const ADULT_PATHS = ['/crear', '/precios', '/prueba', '/guia', '/ideas-elfo', '/familia', '/paje', '/pase', '/privacidad', '/terminos', '/demo'];
+export const ADULT_PATHS = ['/crear', '/en/start', '/precios', '/prueba', '/guia', '/ideas-elfo', '/familia', '/paje', '/pase', '/privacidad', '/terminos', '/demo'];
 
 export function isAdultPath(pathname: string): boolean {
   if (/\/manifest\.webmanifest$/.test(pathname)) return false; // el navegador lo pide sin pasar por la puerta

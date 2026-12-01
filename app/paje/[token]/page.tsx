@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { PajePanel } from '@/components/features/royal-chat/PajePanel';
+import { PanelEn } from '@/components/features/royal-chat/PanelEn';
 import { PinGate } from '@/components/features/royal-chat/PinGate';
 import { CHARACTERS, resolveCharacter } from '@/lib/characters';
 import { originFromHeaders } from '@/lib/site';
@@ -26,6 +27,13 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   if (found.locked) return <PinGate token={token} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;
   const character = { ...resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale }), photoUrl: avatarSrc(found.room, token) };
+  if (found.room.locale === 'en') {
+    return (
+      <LocaleProvider locale="en">
+        <PanelEn token={token} childLink={childLink} character={character} childName={found.room.childName} />
+      </LocaleProvider>
+    );
+  }
   return (
     <LocaleProvider locale={found.room.locale}>
     <PajePanel
