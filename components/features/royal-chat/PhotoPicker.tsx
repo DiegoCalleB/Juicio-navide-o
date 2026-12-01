@@ -26,6 +26,7 @@ export function PhotoPicker({ onPick, onPickVideo, disabled, className, iconClas
   const galleryRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLInputElement>(null);
+  const recordRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -47,11 +48,22 @@ export function PhotoPicker({ onPick, onPickVideo, disabled, className, iconClas
     if (file) onPick(file);
   };
 
+  const videoPicked = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    setOpen(false);
+    if (file) onPickVideo?.(file);
+  };
+
   return (
     <div ref={rootRef} className="relative shrink-0">
       <input ref={galleryRef} type="file" accept="image/*" onChange={picked} className="sr-only" tabIndex={-1} aria-hidden data-testid="photo-input" />
       {onPickVideo && (
-        <input ref={videoRef} type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; setOpen(false); if (f) onPickVideo(f); }} className="sr-only" tabIndex={-1} aria-hidden data-testid="video-input" />
+        <>
+          <input ref={videoRef} type="file" accept="video/mp4,video/quicktime,video/webm" onChange={videoPicked} className="sr-only" tabIndex={-1} aria-hidden data-testid="video-input" />
+          {/* Abre la cámara del móvil en modo vídeo; el archivo grabado sigue el mismo camino que uno elegido. */}
+          <input ref={recordRef} type="file" accept="video/*" capture="environment" onChange={videoPicked} className="sr-only" tabIndex={-1} aria-hidden data-testid="video-record-input" />
+        </>
       )}
       <input ref={cameraRef} type="file" accept="image/*" capture="environment" onChange={picked} className="sr-only" tabIndex={-1} aria-hidden data-testid="camera-input" />
       <button type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} disabled={disabled} onClick={() => setOpen((o) => !o)} className={className}>
@@ -68,6 +80,11 @@ export function PhotoPicker({ onPick, onPickVideo, disabled, className, iconClas
           <button type="button" role="menuitem" onClick={() => galleryRef.current?.click()} className="flex min-h-12 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-[15px] font-semibold active:bg-black/5">
             <span aria-hidden className="text-xl">🖼️</span> Elegir una foto
           </button>
+          {onPickVideo && (
+            <button type="button" role="menuitem" onClick={() => recordRef.current?.click()} className="flex min-h-12 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-[15px] font-semibold active:bg-black/5">
+              <span aria-hidden className="text-xl">🎥</span> Grabar un vídeo
+            </button>
+          )}
           {onPickVideo && (
             <button type="button" role="menuitem" onClick={() => videoRef.current?.click()} className="flex min-h-12 w-full items-center gap-3 border-t border-black/10 px-4 text-left text-[15px] font-semibold active:bg-black/5">
               <span aria-hidden className="text-xl">🎬</span> Elegir un vídeo
