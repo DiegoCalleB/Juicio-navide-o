@@ -31,6 +31,7 @@ Misma pieza, 3 ganchos; se publican a la misma hora y con el mismo pie de foto:
 
 ## 4. CTR y llamada a la acción
 - Enlace único de bio por vídeo (`?src=`) y pie de foto con la CTA en la 1.ª línea: «Pruébalo gratis, sin tarjeta · enlace en la bio».
+- Web en la tarjeta final: www.lineamagica.es (quien la teclee no lleva `?src=`: esas visitas no se atribuyen al vídeo, cuenta con ello al leer /metricas).
 - Comentario fijado: «¿Qué habrá escondido Chispa? Cuéntanoslo y etiquétanos 🗝️».
 - WhatsApp estado: mismo vídeo con `?src=wa-estado` y la CTA pegada en el texto del estado.
 - Medición de embudo: entradas → `/crear` → sala creada → primer mensaje enviado.
