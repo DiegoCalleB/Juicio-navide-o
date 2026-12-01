@@ -15,6 +15,7 @@ import { loadRooms, saveRoom } from '@/lib/myRooms';
 import { createRoomSchema } from '@/lib/schemas';
 import { RoyalAvatar } from './RoyalAvatar';
 import { InviteFamilies } from './InviteFamilies';
+import { SocialInvite } from './SocialInvite';
 import { InstallApp } from '@/components/features/InstallApp';
 import { R, useLocale, useRegional } from '@/components/LocaleProvider';
 
@@ -235,6 +236,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
 
         <InstallApp what="tus portales" tone="landing" />
         <InviteFamilies />
+        <SocialInvite />
 
         <div className="flex flex-col items-center gap-2 pt-1 text-[13.5px]">
           <button

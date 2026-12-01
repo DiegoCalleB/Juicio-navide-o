@@ -15,6 +15,7 @@ import { AssistantBox } from './AssistantBox';
 import { PhotoPicker } from './PhotoPicker';
 import { RoomAdmin } from './RoomAdmin';
 import { InviteFamilies } from './InviteFamilies';
+import { SocialInvite } from './SocialInvite';
 import { PassOffer, type BillingInfo } from './PassOffer';
 import { InstallApp } from '@/components/features/InstallApp';
 import { EmailLink } from './EmailLink';
@@ -770,6 +771,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </section>
 
           <InviteFamilies />
+          <SocialInvite />
 
           <RoomAdmin token={token} childName={childName} characterId={character.id} characterAlias={characterAlias} characterGender={characterGender} readingLevel={readingLevel} photoUrl={character.photoUrl} />
           </div>
