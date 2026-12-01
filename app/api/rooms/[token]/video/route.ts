@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { fail, guarded, json } from '@/lib/http';
-import { MAX_VIDEO_BYTES, REPLY_DELAYS, type ReplyDelay } from '@/lib/royal';
+import { MAX_VIDEO_BYTES, MAX_VIDEO_MB, REPLY_DELAYS, type ReplyDelay } from '@/lib/royal';
 import { scheduledAtSchema } from '@/lib/schemas';
 import { sanitizeText } from '@/lib/sanitize';
 import { addVideo, findRoomByToken, normalizeVideoType } from '@/services/rooms';
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
   const { token } = await params;
   return guarded('video', { key: 'video', max: 6, windowMs: 60_000, scope: token }, async () => {
     if (Number(req.headers.get('content-length') ?? '0') > MAX_VIDEO_BYTES + 64 * 1024) {
-      return fail('TOO_LARGE', 'El vídeo es demasiado grande (máximo 25 MB).', 413);
+      return fail('TOO_LARGE', `El vídeo es demasiado grande (máximo ${MAX_VIDEO_MB} MB).`, 413);
     }
     const found = await findRoomByToken(token);
     if (!found) return fail('NOT_FOUND', 'Enlace no encontrado', 404);
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     const form = await req.formData();
     const file = form.get('video');
     if (!(file instanceof Blob)) return fail('VALIDATION', 'Vídeo no válido.', 400);
-    if (file.size === 0 || file.size > MAX_VIDEO_BYTES) return fail('TOO_LARGE', 'El vídeo es demasiado grande (máximo 25 MB).', 413);
+    if (file.size === 0 || file.size > MAX_VIDEO_BYTES) return fail('TOO_LARGE', `El vídeo es demasiado grande (máximo ${MAX_VIDEO_MB} MB).`, 413);
     if (!normalizeVideoType(file.type)) return fail('VALIDATION', 'Formato de vídeo no compatible (usa MP4 o MOV).', 415);
 
     const caption = captionSchema.safeParse(form.get('caption') ?? '');

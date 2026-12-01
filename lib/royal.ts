@@ -27,4 +27,5 @@ export const MAX_VOICE_SECONDS = 60;
 export const MAX_VOICE_BYTES = 2 * 1024 * 1024;
 export const MAX_PHOTO_BYTES = 1.5 * 1024 * 1024;
 /** Vídeos de los padres (como el personaje): sin recomprimir en el móvil, así que el límite es generoso. */
-export const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
+export const MAX_VIDEO_MB = MAX_VIDEO_BYTES / (1024 * 1024);

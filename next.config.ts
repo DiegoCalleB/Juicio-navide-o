@@ -41,6 +41,8 @@ const config: NextConfig = {
   // Las pruebas E2E compilan en su propia carpeta para no mezclarse con el build de producción.
   distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
+  // El middleware cubre /api: sin esto Next solo copia los primeros 10 MB del cuerpo y cortaría los vídeos grandes.
+  experimental: { middlewareClientMaxBodySize: '110mb' },
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   async redirects() {

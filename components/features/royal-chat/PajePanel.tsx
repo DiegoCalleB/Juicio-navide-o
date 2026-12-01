@@ -5,7 +5,7 @@ import { vibrate } from '@/lib/haptics';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 import { compressForChat } from '@/lib/image';
-import { MAX_VIDEO_BYTES, REPLY_DELAYS, TRIAL_VOICE_MESSAGES, type ReplyDelay, type RoomMessageDTO } from '@/lib/royal';
+import { MAX_VIDEO_BYTES, MAX_VIDEO_MB, REPLY_DELAYS, TRIAL_VOICE_MESSAGES, type ReplyDelay, type RoomMessageDTO } from '@/lib/royal';
 import { IconCamera, IconClose, IconFilm, IconSeal } from './icons';
 import { fmtTime, seedFrom, voiceFollowUps, type ApiResult } from './mapping';
 import { ReactionCamera } from './ReactionCamera';
@@ -231,7 +231,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const pickVideoFile = (file: File) => {
     setNotice(null);
     if (file.size > MAX_VIDEO_BYTES) {
-      setNotice({ tone: 'error', msg: 'El vídeo es demasiado grande (máximo 25 MB). Prueba con uno más corto, de menos de un minuto.' });
+      setNotice({ tone: 'error', msg: `El vídeo es demasiado grande (máximo ${MAX_VIDEO_MB} MB). Prueba con uno más corto.` });
       return;
     }
     setPhoto(null);
@@ -338,7 +338,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         });
       }
       const json = (await res.json().catch(() => null)) as ApiResult<{ delivered: 'voice' | 'text'; fallback?: 'limit' | 'unavailable' | 'trial' }> | null;
-      if (!json) throw new Error(res.status === 413 ? (video ? 'El vídeo es demasiado grande (máximo 25 MB).' : 'La foto es demasiado grande.') : `No se pudo enviar (error ${res.status}). Inténtalo de nuevo.`);
+      if (!json) throw new Error(res.status === 413 ? (video ? `El vídeo es demasiado grande (máximo ${MAX_VIDEO_MB} MB).` : 'La foto es demasiado grande.') : `No se pudo enviar (error ${res.status}). Inténtalo de nuevo.`);
       if (!json.ok) throw new Error(json.error?.message ?? 'No se pudo enviar.');
       setText('');
       setBeforePolish(null);
