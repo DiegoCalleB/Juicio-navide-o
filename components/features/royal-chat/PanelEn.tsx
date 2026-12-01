@@ -5,6 +5,7 @@ import { compressToWebp, cropSquareWebp } from '@/lib/image';
 import { removeRoom } from '@/lib/myRooms';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import type { RoomMessageDTO } from '@/lib/royal';
+import { DonateCard } from './DonateCard';
 import { IdeasList } from './IdeasList';
 import { PhotoPicker } from './PhotoPicker';
 import { PinSettings } from './PinSettings';
@@ -22,7 +23,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '
  * Panel de los padres en inglés (versión compacta): ver la conversación, contestar como el personaje con texto o fotos,
  * ideas de mensajes, foto de perfil del personaje y enlace del peque. Sin voces generadas con IA.
  */
-export function PanelEn({ token, childLink, character, childName, hasPin = false, characterAlias = null }: { token: string; childLink: string; character: CharacterProfile; childName: string; hasPin?: boolean; characterAlias?: string | null }) {
+export function PanelEn({ token, childLink, character, childName, hasPin = false, characterAlias = null, donations = false }: { token: string; childLink: string; character: CharacterProfile; childName: string; hasPin?: boolean; characterAlias?: string | null; donations?: boolean }) {
   const [messages, setMessages] = useState<RoomMessageDTO[]>([]);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
@@ -258,6 +259,8 @@ export function PanelEn({ token, childLink, character, childName, hasPin = false
               </div>
             </div>
           </section>
+          {donations && <DonateCard roomToken={token} />}
+
           <PinSettings token={token} hasPin={hasPin} />
 
           <section aria-label="Edit the portal" className={BOX}>

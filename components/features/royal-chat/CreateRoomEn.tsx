@@ -5,13 +5,14 @@ import { useState } from 'react';
 import { createRoomAction } from '@/app/reyes/actions';
 import { CHARACTERS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import { saveRoom } from '@/lib/myRooms';
+import { DonateCard } from './DonateCard';
 import { RoyalAvatar } from './RoyalAvatar';
 
 const CHOICES: CharacterId[] = ['duende_chispa', 'papa_noel'];
 const CARD = 'rounded-3xl border border-white/10 bg-white/[.05] p-4';
 
 /** Abrir un portal en inglés: nombre de pila, quién escribe (Santa o el elfo) y consentimiento. Sin voz. */
-export function CreateRoomEn() {
+export function CreateRoomEn({ donations = false }: { donations?: boolean }) {
   const [name, setName] = useState('');
   const [characterId, setCharacterId] = useState<CharacterId>('duende_chispa');
   const [elfName, setElfName] = useState('');
@@ -99,6 +100,7 @@ export function CreateRoomEn() {
             <button type="button" onClick={() => copy(done.child)} className="min-h-10 rounded-xl bg-white/10 px-3 font-semibold active:scale-[0.98]">Copy</button>
           </div>
         </div>
+        {donations && <DonateCard compact />}
       </div>
     );
   }

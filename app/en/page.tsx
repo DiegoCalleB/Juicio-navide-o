@@ -31,7 +31,7 @@ export default async function EnglishHome() {
         <header className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[.25em] text-[#f6d77a]">Línea Mágica</p>
           <h1 className="mt-3 font-serif text-[34px] leading-tight lg:text-[44px]">Santa and a mischievous elf are ready to write to your little one</h1>
-          <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">A private chat, just for them, with real Christmas magic. Totally free this Christmas.</p>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">A private chat, just for them, with real Christmas magic. Totally free for now.</p>
           <Link href="/en/start" className="mx-auto mt-5 flex min-h-14 max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
             Create my child's magic portal
           </Link>

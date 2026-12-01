@@ -14,6 +14,7 @@ import { IdeasList } from './IdeasList';
 import { AssistantBox } from './AssistantBox';
 import { PhotoPicker } from './PhotoPicker';
 import { RoomAdmin } from './RoomAdmin';
+import { DonateCard } from './DonateCard';
 import { InviteFamilies } from './InviteFamilies';
 import { SocialInvite } from './SocialInvite';
 import { PassOffer, type BillingInfo } from './PassOffer';
@@ -761,6 +762,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
               </summary>
               <div className="space-y-3 px-3 pb-3">
+          {billing?.donations && <DonateCard roomToken={token} />}
           <InviteFamilies />
           <SocialInvite />
               </div>

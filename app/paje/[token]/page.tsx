@@ -8,7 +8,7 @@ import { PinGate } from '@/components/features/royal-chat/PinGate';
 import { CHARACTERS, resolveCharacter } from '@/lib/characters';
 import { originFromHeaders } from '@/lib/site';
 import { deriveChildToken } from '@/lib/tokens';
-import { billingInfo } from '@/lib/billing';
+import { billingInfo, donationsEnabled } from '@/lib/billing';
 import { assistantEnabled } from '@/lib/assistant';
 import { avatarSrc, findRoomByToken } from '@/services/rooms';
 
@@ -30,7 +30,7 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   if (found.room.locale === 'en') {
     return (
       <LocaleProvider locale="en">
-        <PanelEn token={token} childLink={childLink} character={character} childName={found.room.childName} hasPin={found.room.hasPin} characterAlias={found.room.characterAlias} />
+        <PanelEn token={token} childLink={childLink} character={character} childName={found.room.childName} hasPin={found.room.hasPin} characterAlias={found.room.characterAlias} donations={donationsEnabled()} />
       </LocaleProvider>
     );
   }

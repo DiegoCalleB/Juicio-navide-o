@@ -63,6 +63,10 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 
 - Pagos: la web puede ir en «modo gratis» con `PAYMENTS_OFF=1` (decisión del dueño, 30-nov: de momento todo gratis). Apaga los cobros y los límites de la prueba, y los textos pasan a «Gratis esta Navidad». Se vuelve a cobrar quitando la variable (las claves de Stripe no se tocan). Prueba: `PAYMENTS_OFF=1 node e2e/run.cjs gratis`.
 
+- Donativos (decisión del dueño, 1-dic): botón «Ayúdanos a mantener la magia» con Stripe (3, 5, 10 € u otra cantidad), **apagado** hasta `DONATIONS_ON=1` (necesita `STRIPE_SECRET_KEY`; es independiente de `PAYMENTS_OFF`). Solo en la zona de los padres (nunca en lo que ve el peque). Es voluntario y no da ventajas: nunca crea pases (el webhook ignora `metadata.kind=donation`). Texto honesto: «de momento es gratis», nunca «gratis esta Navidad». Antes de activarlo, consultar con un gestor (Hacienda, normas de Stripe sobre donaciones). Prueba: `STRIPE_FAKE=1 DONATIONS_ON=1 PAYMENTS_OFF=1 STRIPE_WEBHOOK_SECRET=whsec_e2e_test_secret_123456 node e2e/run.cjs donar`.
+- Ayudante de mensajes (Gemini): `ASSISTANT_OFF=1` lo apaga sin tocar la clave (apagado desde el 1-dic por falta de saldo).
+- Entornos: `desarrollo` (rama + servicio «Mensajeria-desarrollo» en Railway, almacén en memoria) y producción (rama `ccr-2a8d97cf-nbzebl` + `main`, Supabase real). Se prueba en desarrollo y se publica con fast-forward.
+
 - Voces siempre en castellano de España. Nunca acento latinoamericano.
 - Web/PWA solo. Sin nombres, datos ni fotos de niños fuera de lo necesario; nunca niños en pantalla en redes.
 - No crear PRs sin que se pidan. Sin cambios destructivos en Supabase sin confirmación.

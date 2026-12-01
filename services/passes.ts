@@ -38,6 +38,8 @@ export async function checkPassById(id: string): Promise<boolean> {
  */
 export async function fulfillCheckout(session: CheckoutSession): Promise<{ passToken: string } | null> {
   if (!session.paid) return null;
+  // Los donativos no desbloquean nada ni crean pases.
+  if (session.metadata.kind === 'donation') return null;
   const store = getRoomStore();
   const tokens = derivePassTokens(session.id);
   const expiresAt = passExpiresAt().toISOString();

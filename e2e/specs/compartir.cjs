@@ -1,5 +1,5 @@
 // Invitar a otra familia por WhatsApp: el botón sale en la zona de los padres y el texto solo cuenta la magia.
-const { OUT: S, BASE, launch, ensureChar } = require('../_lib.cjs');
+const { OUT: S, BASE, launch, ensureChar, pinSetup } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch();
@@ -22,7 +22,8 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await social.screenshot({ path: S + '/redes.png' });
   const paje = (await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href')).replace(/^https?:\/\/[^/]+/, '');
   await parent.goto(BASE + paje, { waitUntil: 'networkidle' });
-  check('también sale en el panel de los padres', await parent.getByRole('link', { name: 'Contárselo por WhatsApp' }).isVisible());
+  await pinSetup(parent);
+  check('también sale en el panel de los padres (Ajustes)', await parent.getByRole('link', { name: 'Contárselo por WhatsApp' }).isVisible());
   console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
   await b.close(); process.exit(results.every(Boolean) ? 0 : 1);
 })().catch((e) => { console.error('CRASH', e.message); process.exit(2); });

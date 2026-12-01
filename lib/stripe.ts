@@ -101,6 +101,32 @@ export async function createCheckoutSession(opts: {
   return toSession(await stripeFetch('checkout/sessions', { method: 'POST', form: f }));
 }
 
+/** Donativo voluntario: un pago único sin contrapartida. No lleva códigos promocionales ni crea ningún pase. */
+export async function createDonationSession(opts: { amountCents: number; successUrl: string; cancelUrl: string; locale?: 'es' | 'es-419' | 'en'; metadata?: Record<string, string> }): Promise<CheckoutSession> {
+  const metadata = { kind: 'donation', ...(opts.metadata ?? {}) };
+  if (isStripeFake()) {
+    const id = `cs_fake_${randomBytes(12).toString('hex')}`;
+    const s: CheckoutSession = { id, url: opts.successUrl.replace('{CHECKOUT_SESSION_ID}', id), paid: true, amountTotal: opts.amountCents, metadata, paymentIntent: `pi_fake_${id.slice(8)}`, email: null };
+    fakeSessions().set(id, s);
+    return s;
+  }
+  const en = opts.locale === 'en';
+  const f = new URLSearchParams();
+  f.set('mode', 'payment');
+  f.set('locale', opts.locale ?? 'es');
+  f.set('success_url', opts.successUrl);
+  f.set('cancel_url', opts.cancelUrl);
+  f.set('submit_type', 'donate');
+  f.set('line_items[0][quantity]', '1');
+  f.set('line_items[0][price_data][currency]', 'eur');
+  f.set('line_items[0][price_data][unit_amount]', String(opts.amountCents));
+  f.set('line_items[0][price_data][product_data][name]', en ? 'Voluntary donation · Línea Mágica' : 'Donativo voluntario · Línea Mágica');
+  f.set('line_items[0][price_data][product_data][description]', en ? 'Helps cover servers and the tools that keep Línea Mágica running.' : 'Ayuda a cubrir los servidores y las herramientas que mantienen Línea Mágica.');
+  f.set('custom_text[submit][message]', en ? 'Thank you! This is a voluntary donation: everything works the same with or without it.' : '¡Gracias! Es un donativo voluntario: todo funciona igual con o sin él.');
+  for (const [k, v] of Object.entries(metadata)) f.set(`metadata[${k}]`, v);
+  return toSession(await stripeFetch('checkout/sessions', { method: 'POST', form: f }));
+}
+
 export async function retrieveCheckoutSession(id: string): Promise<CheckoutSession | null> {
   if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(id)) return null;
   if (isStripeFake()) return fakeSessions().get(id) ?? null;

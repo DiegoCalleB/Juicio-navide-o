@@ -43,7 +43,7 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
             {r('Abre el portal de tu peque en un minuto: Papá Noel, los Reyes Magos, Chispa o el Ratoncito Pérez le escriben por su nombre, en directo, al móvil de casa.')}
           </p>
           <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10">
-            Abre el portal de tu peque · {billing?.enabled === false ? 'gratis esta Navidad' : '3 días gratis'}
+            Abre el portal de tu peque · {billing?.enabled === false ? 'gratis por ahora' : '3 días gratis'}
           </Link>
           <p className="mt-2 text-[12.5px] text-[#fff6dc]/65">Sin tarjeta · solo el nombre de pila · se borra solo</p>
           <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[14px] lg:justify-start">
@@ -67,7 +67,7 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
             Quiero que {demo.shortName} le escriba a mi peque
           </Link>
-          <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">{billing?.enabled === false ? 'Gratis esta Navidad' : '3 días gratis'} · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
+          <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">{billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'} · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
         </section>
         </div>
 

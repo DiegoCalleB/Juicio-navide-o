@@ -23,7 +23,7 @@ export default async function PreciosPage() {
         </nav>
         {billing.enabled ? <PricingSection billing={billing} /> : (
           <section className="mx-auto max-w-md rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-6 text-center">
-            <h1 className="font-serif text-[28px] text-[#f6d77a]">Gratis esta Navidad</h1>
+            <h1 className="font-serif text-[28px] text-[#f6d77a]">Gratis por ahora</h1>
             <p className="mt-2 text-[15px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
           </section>
         )}
@@ -34,7 +34,7 @@ export default async function PreciosPage() {
               <li>✓ Pago único: no es una suscripción y no hay nada que cancelar.</li>
             </>
           ) : (
-            <li>✓ Gratis esta Navidad, sin tarjeta.</li>
+            <li>✓ Gratis por ahora, sin tarjeta.</li>
           )}
           <li>✓ Solo el nombre de pila de tu peque, enlace privado y todo se borra solo.</li>
         </ul>

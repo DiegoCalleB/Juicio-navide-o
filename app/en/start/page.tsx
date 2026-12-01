@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
+import { donationsEnabled } from '@/lib/billing';
 import { track } from '@/lib/metrics';
 import { CreateRoomEn } from '@/components/features/royal-chat/CreateRoomEn';
 
@@ -24,10 +25,10 @@ export default async function StartPage() {
             <li>✓ First name only: never a surname, address or phone number.</li>
             <li>✓ No account or password. Their link is private: only people you choose can open it.</li>
             <li>✓ Deleted automatically after 45 days or after the holidays, and you can delete it sooner.</li>
-            <li>✓ Free this Christmas, no card needed.</li>
+            <li>✓ Free for now, no card needed.</li>
           </ul>
         </section>
-        <CreateRoomEn />
+        <CreateRoomEn donations={donationsEnabled()} />
       </div>
     </div>
   );
