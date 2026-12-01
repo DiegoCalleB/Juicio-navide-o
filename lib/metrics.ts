@@ -30,6 +30,7 @@ export const EVENTS = [
   'diario_vista', // diario de Chispa
   'polo_norte_vista', // rincón del Polo Norte
   'portal_nino', // un peque abre su portal
+  'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
 ] as const;

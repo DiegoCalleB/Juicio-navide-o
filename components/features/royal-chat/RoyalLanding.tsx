@@ -60,6 +60,8 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           </ul>
         </header>
 
+        <div className="mb-8 lg:mb-0 lg:mx-auto lg:w-full lg:max-w-[26rem]"><LandingVideo /></div>
+
         <section aria-labelledby="demo-title" className="mb-8 lg:mx-auto lg:mb-0 lg:w-full lg:max-w-[26rem]">
           <h2 id="demo-title" className="mb-2.5 text-center text-[12px] font-semibold uppercase tracking-widest text-[#fff6dc]/55">
             Un mensaje {demo.deName}
@@ -71,8 +73,6 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">{billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'} · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
         </section>
         </div>
-
-        <LandingVideo />
 
         {(
           <section aria-labelledby="pasos-title" className="mb-8">
