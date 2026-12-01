@@ -7,6 +7,6 @@ export const dynamic = 'force-dynamic';
 /** Cuenta una pulsación del vídeo de la portada («ver» o «comentar en Instagram»). Solo un contador propio, sin datos. */
 export async function POST(req: NextRequest) {
   const b = (await req.json().catch(() => null)) as { ev?: unknown } | null;
-  await track(b?.ev === 'ig' ? 'video_ig_clic' : 'video_ver');
+  await track(b?.ev === 'ig' ? 'video_ig_clic' : b?.ev === 'seguir' ? 'video_seguir_clic' : 'video_ver');
   return json({ ok: true });
 }

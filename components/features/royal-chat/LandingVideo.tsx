@@ -4,12 +4,13 @@ import { useState } from 'react';
 
 /** Reel de Instagram con el vídeo definitivo. Sus reproducciones suman en el reel. */
 const REEL_ID = 'DgYZrDuoFRF';
+const PERFIL = 'https://www.instagram.com/lineamagica.es/';
 
 /**
  * «Míralo en acción». No se carga nada de Instagram hasta pulsar: la portada sigue ligera y sin terceros.
  * Si Instagram no carga, queda el MP4 propio como respaldo.
  */
-function contar(ev: 'ver' | 'ig') {
+function contar(ev: 'ver' | 'ig' | 'seguir') {
   try { void fetch('/api/video', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev }) }); } catch { /* nunca rompe */ }
 }
 
@@ -50,15 +51,28 @@ export function LandingVideo() {
           </video>
         )}
       </div>
-      <a
-        href={`https://www.instagram.com/reel/${REEL_ID}/`}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => contar('ig')}
-        className="mx-auto mt-3 flex min-h-11 w-full max-w-[17rem] items-center justify-center rounded-2xl border border-[#f6d77a]/50 px-4 text-[14.5px] font-semibold text-[#f6d77a]"
-      >
-        Cuéntanos qué te ha parecido en Instagram
-      </a>
+      <div className="mx-auto mt-4 w-full max-w-[17rem] rounded-2xl border border-[#f6d77a]/40 bg-[#f6d77a]/[.07] p-3.5">
+        <p className="font-serif text-[17px] leading-snug text-[#fff6dc]">¿Te ha gustado? Ayúdanos a que la magia llegue a más casas</p>
+        <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Un comentario y un «me gusta» en Instagram nos ayudan muchísimo.</p>
+        <a
+          href={`https://www.instagram.com/reel/${REEL_ID}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => contar('ig')}
+          className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-4 text-[15px] font-extrabold text-[#2a0f4a] active:scale-[0.99]"
+        >
+          Comentar en Instagram
+        </a>
+        <a
+          href={PERFIL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => contar('seguir')}
+          className="mt-2 flex min-h-11 items-center justify-center rounded-xl border border-[#f6d77a]/50 px-4 text-[14px] font-semibold text-[#f6d77a]"
+        >
+          Seguir a Línea Mágica
+        </a>
+      </div>
       {modo === 'reel' && (
         <p className="mt-2 text-[12.5px] text-[#fff6dc]/60">
           ¿No carga? <button type="button" onClick={() => setModo('propio')} className="underline underline-offset-2">Míralo aquí</button>

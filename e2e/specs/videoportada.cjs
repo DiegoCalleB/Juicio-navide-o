@@ -20,8 +20,9 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const src = await p.locator('iframe').getAttribute('src');
   check('al pulsar carga el reel de Instagram', src === 'https://www.instagram.com/reel/DgYZrDuoFRF/embed/', src);
   check('la pulsación se cuenta (un solo aviso)', counted.length === 1, String(counted.length));
-  const com = p.getByRole('link', { name: /Cuéntanos qué te ha parecido en Instagram/ });
+  const com = p.getByRole('link', { name: 'Comentar en Instagram' });
   check('hay enlace para comentar en el reel de Instagram', (await com.getAttribute('href')) === 'https://www.instagram.com/reel/DgYZrDuoFRF/' && (await com.getAttribute('target')) === '_blank');
+  check('hay enlace para seguir el perfil', (await p.getByRole('link', { name: 'Seguir a Línea Mágica' }).getAttribute('href')) === 'https://www.instagram.com/lineamagica.es/');
   await p.screenshot({ path: S + '/vp1.png' });
   await p.getByRole('button', { name: 'Míralo aquí' }).click();
   check('queda el vídeo propio de respaldo', (await p.locator('video source').getAttribute('src')) === '/video/elfo-travieso.mp4');
