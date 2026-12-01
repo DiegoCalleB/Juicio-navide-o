@@ -768,7 +768,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
           </section>
 
-          <RoomAdmin token={token} childName={childName} characterId={character.id} characterAlias={characterAlias} characterGender={characterGender} readingLevel={readingLevel} />
+          <RoomAdmin token={token} childName={childName} characterId={character.id} characterAlias={characterAlias} characterGender={characterGender} readingLevel={readingLevel} photoUrl={character.photoUrl} />
           </div>
 
           {todayMischief && (

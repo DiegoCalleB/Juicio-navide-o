@@ -9,7 +9,7 @@ import { originFromHeaders } from '@/lib/site';
 import { deriveChildToken } from '@/lib/tokens';
 import { billingInfo } from '@/lib/billing';
 import { assistantEnabled } from '@/lib/assistant';
-import { findRoomByToken } from '@/services/rooms';
+import { avatarSrc, findRoomByToken } from '@/services/rooms';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
@@ -25,7 +25,7 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   // Con PIN: sin desbloquear no se envía NINGÚN dato del portal (ni el nombre del peque).
   if (found.locked) return <PinGate token={token} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;
-  const character = resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale });
+  const character = { ...resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale }), photoUrl: avatarSrc(found.room, token) };
   return (
     <LocaleProvider locale={found.room.locale}>
     <PajePanel

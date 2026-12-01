@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { cropSquareWebp } from '@/lib/image';
 import { removeRoom } from '@/lib/myRooms';
 import { CHARACTER_GROUPS, CHARACTERS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import type { ApiResult } from './mapping';
@@ -13,12 +14,15 @@ interface Props {
   characterAlias?: string | null;
   characterGender?: string | null;
   readingLevel?: Reading;
+  /** Foto de perfil propia ya puesta (si hay). */
+  photoUrl?: string;
 }
 
 type Reading = 'yes' | 'learning' | 'no';
 
 /** Editar el portal (nombre y personaje) y borrarla por completo. Lo ven solo los padres. */
-export function RoomAdmin({ token, childName, characterId, characterAlias = null, characterGender = null, readingLevel = 'yes' }: Props) {
+export function RoomAdmin({ token, childName, characterId, characterAlias = null, characterGender = null, readingLevel = 'yes', photoUrl }: Props) {
+  const fileRef = useRef<HTMLInputElement>(null);
   const locale = useLocale();
   const [reading, setReading] = useState<Reading>(readingLevel);
   const [name, setName] = useState(childName);
@@ -57,6 +61,39 @@ export function RoomAdmin({ token, childName, characterId, characterAlias = null
     }
   };
 
+  const uploadPhoto = async (file: File | undefined) => {
+    if (!file || busy) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const blob = await cropSquareWebp(file);
+      const form = new FormData();
+      form.set('image', blob, 'perfil.webp');
+      const res = await fetch(`/api/rooms/${token}/avatar`, { method: 'POST', body: form });
+      const json = (await res.json()) as ApiResult<null>;
+      if (!json.ok) throw new Error(json.error?.message ?? 'No se pudo guardar la foto.');
+      window.location.reload();
+    } catch (err) {
+      setMsg({ tone: 'error', text: err instanceof Error ? err.message : 'No se pudo guardar la foto.' });
+      setBusy(false);
+    }
+  };
+
+  const removePhoto = async () => {
+    if (busy) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch(`/api/rooms/${token}/avatar`, { method: 'DELETE' });
+      const json = (await res.json()) as ApiResult<null>;
+      if (!json.ok) throw new Error(json.error?.message ?? 'No se pudo quitar la foto.');
+      window.location.reload();
+    } catch (err) {
+      setMsg({ tone: 'error', text: err instanceof Error ? err.message : 'No se pudo quitar la foto.' });
+      setBusy(false);
+    }
+  };
+
   const erase = async () => {
     if (busy) return;
     setBusy(true);
@@ -77,6 +114,39 @@ export function RoomAdmin({ token, childName, characterId, characterAlias = null
     <div className="space-y-4 rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13px] leading-relaxed">
       <div className="space-y-2">
         <p className="font-semibold text-[#e8f1ff]">Editar el portal</p>
+        <div className="flex items-center gap-3 rounded-xl bg-black/20 p-2.5">
+          {photoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photoUrl} alt="Foto de perfil actual" width={56} height={56} className="size-14 shrink-0 rounded-full border-2 border-[#f2c94c] object-cover" />
+          ) : (
+            <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-dashed border-white/25 text-[22px]">📷</span>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-[12.5px] font-semibold text-[#e8f1ff]">Foto de perfil del chat</p>
+            <p className="text-[12px] text-[#e8f1ff]/65">Pon la foto de vuestro elfo (o de quien contesta) y {childName} la verá en el chat.</p>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} className="rounded-full bg-[#5eead4] px-3 py-1.5 text-[12.5px] font-bold text-[#04302b] disabled:opacity-40">
+                {photoUrl ? 'Cambiar foto' : 'Subir foto'}
+              </button>
+              {photoUrl && (
+                <button type="button" onClick={removePhoto} disabled={busy} className="rounded-full border border-white/20 px-3 py-1.5 text-[12.5px] font-semibold disabled:opacity-40">
+                  Quitar
+                </button>
+              )}
+            </div>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              aria-label="Elegir foto de perfil"
+              className="sr-only"
+              onChange={(e) => {
+                void uploadPhoto(e.target.files?.[0]);
+                e.target.value = '';
+              }}
+            />
+          </div>
+        </div>
         <label className="block">
           <span className="text-[12px] text-[#e8f1ff]/70">Nombre del peque</span>
           <input

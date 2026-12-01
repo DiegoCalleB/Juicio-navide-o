@@ -97,3 +97,24 @@ export async function compressForChat(file: File): Promise<Blob> {
     img.close();
   }
 }
+
+/** Recorta al centro en cuadrado (512 px) y recodifica a WebP: para la foto de perfil. */
+export async function cropSquareWebp(file: File, side = 512): Promise<Blob> {
+  if (!looksLikeImage(file)) throw new Error('El archivo no es una imagen.');
+  if (file.size > MAX_INPUT_BYTES) throw new Error('La imagen supera 10 MB.');
+  const img = await decodeImage(file);
+  try {
+    const s = Math.min(img.width, img.height);
+    const canvas = document.createElement('canvas');
+    canvas.width = side;
+    canvas.height = side;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Tu navegador no soporta canvas.');
+    ctx.drawImage(img.source, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, side, side);
+    const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/webp', 0.85));
+    if (!blob || blob.type !== 'image/webp') throw new Error('No se pudo preparar la imagen.');
+    return blob;
+  } finally {
+    img.close();
+  }
+}

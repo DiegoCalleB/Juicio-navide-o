@@ -15,13 +15,13 @@ const PORTRAITS = new Set(['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_
  * cuanto más grande se pinta. Si algún personaje no tuviera retrato, se dibuja el vector de siempre.
  */
 export function RoyalAvatar({ character, size = 40 }: { character: CharacterProfile; size?: number }) {
-  if (!PORTRAITS.has(character.id)) return <RoyalAvatarVector character={character} size={size} />;
+  if (!character.photoUrl && !PORTRAITS.has(character.id)) return <RoyalAvatarVector character={character} size={size} />;
   const big = size >= 64;
   const ring = size >= 100 ? 4 : size >= 64 ? 3 : 2;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/icons/characters/${character.id}-${big ? 512 : 192}.png`}
+      src={character.photoUrl ?? `/icons/characters/${character.id}-${big ? 512 : 192}.png`}
       width={size}
       height={size}
       alt={`Avatar de ${character.name}`}

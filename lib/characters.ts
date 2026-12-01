@@ -98,6 +98,8 @@ export interface CharacterProfile {
   deName: string;
   tagline: string;
   avatar: AvatarKind;
+  /** Foto de perfil propia que ha puesto la familia (si no hay, se usa el retrato de siempre). */
+  photoUrl?: string;
   theme: CharacterTheme;
   /** Días mínimos que vive el portal antes de borrarse. */
   expiresDays: number;

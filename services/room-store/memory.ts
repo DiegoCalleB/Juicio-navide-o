@@ -41,6 +41,7 @@ export class MemoryRoomStore implements RoomStore {
       familyName: room.familyName ?? null,
       parentPin: room.parentPin ?? null,
       pinRecovery: room.pinRecovery ?? null,
+      avatarPath: null,
       trialEndsAt: room.trialEndsAt ?? null,
       passId: room.passId ?? null,
       creatorHash: room.creatorHash,
@@ -277,13 +278,14 @@ export class MemoryRoomStore implements RoomStore {
     return rec;
   }
 
-  async updateRoom(roomId: string, patch: { childName?: string; characterId?: string; characterAlias?: string | null; characterGender?: string | null }): Promise<boolean> {
+  async updateRoom(roomId: string, patch: { childName?: string; characterId?: string; characterAlias?: string | null; characterGender?: string | null; avatarPath?: string | null }): Promise<boolean> {
     const row = state().rooms.get(roomId);
     if (!row) return false;
     if (patch.childName !== undefined) row.childName = patch.childName;
     if (patch.characterId !== undefined) row.characterId = patch.characterId;
     if (patch.characterAlias !== undefined) row.characterAlias = patch.characterAlias;
     if (patch.characterGender !== undefined) row.characterGender = patch.characterGender;
+    if (patch.avatarPath !== undefined) row.avatarPath = patch.avatarPath;
     return true;
   }
 

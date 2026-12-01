@@ -32,6 +32,8 @@ export interface RoomRecord {
   parentPin: string | null;
   /** Huella del código de rescate del PIN. */
   pinRecovery: string | null;
+  /** Foto de perfil propia del personaje (ruta en el bucket 'media'); null = la de siempre. */
+  avatarPath: string | null;
   expiresAt: string;
 }
 
@@ -136,7 +138,7 @@ export interface RoomStore {
   /** Cambia el texto de un mensaje del personaje (texto o pie de foto). Devuelve la fila o null. */
   updateMessageBody(roomId: string, messageId: string, body: string | null, nowIso: string): Promise<MessageRecord | null>;
   /** Cambia el nombre y/o el personaje del portal. */
-  updateRoom(roomId: string, patch: { childName?: string; characterId?: string; characterAlias?: string | null; characterGender?: string | null }): Promise<boolean>;
+  updateRoom(roomId: string, patch: { childName?: string; characterId?: string; characterAlias?: string | null; characterGender?: string | null; avatarPath?: string | null }): Promise<boolean>;
   /** Rutas de todos los archivos del portal (también de mensajes no entregados). */
   listFilePaths(roomId: string): Promise<{ bucket: Bucket; path: string }[]>;
   /** Borral portal y sus mensajes (los archivos se borran antes con removeFile). */
