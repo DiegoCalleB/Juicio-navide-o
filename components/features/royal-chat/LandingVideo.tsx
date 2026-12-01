@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 /** Reel de Instagram con el vídeo definitivo. Sus reproducciones suman en el reel. */
-const REEL_ID = 'DgTIzgDI18-';
+const REEL_ID = 'DgYZrDuoFRF';
 
 /**
  * «Míralo en acción». No se carga nada de Instagram hasta pulsar: la portada sigue ligera y sin terceros.
