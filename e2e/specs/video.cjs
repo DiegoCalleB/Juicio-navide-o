@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { childLinkOf, familyLinkOf, ensureChar } = require('../_lib.cjs');
-const { OUT: S, FIX, BASE, launch, openChild, pinSetup } = require('../_lib.cjs');
+const { OUT: S, FIX, BASE, launch, openChild, openSurprise } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 
 async function setup(browser, { perm }) {
@@ -14,7 +14,6 @@ async function setup(browser, { perm }) {
   const pajeHref = await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href');
   const childLink = (await childLinkOf(parent));
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
-  await pinSetup(parent);
   await openChild(child, childLink, {});
   await parent.waitForSelector('[aria-label="Conectado en tiempo real"]');
   return { parent, child, errs };
@@ -25,13 +24,16 @@ async function setup(browser, { perm }) {
   const b = await launch(['--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream']);
   const { parent, child, errs } = await setup(b, { perm: true });
 
+  await openSurprise(parent);
   check('selector "Con otro móvil / Con este móvil" visible', await parent.getByRole('radio', { name: 'Con este móvil' }).isVisible());
   check('por defecto: "otro móvil"', (await parent.getByRole('radio', { name: 'Con otro móvil' }).getAttribute('aria-checked')) === 'true');
+  await openSurprise(parent);
   await parent.getByRole('radio', { name: 'Con este móvil' }).click();
   check('explica que el vídeo no se sube a ningún sitio', await parent.getByText(/no se sube a ningún sitio/).first().isVisible());
   await parent.screenshot({ path: S + '/r1-parent-option.png' });
 
   await parent.fill('#reply', 'Lucía, ¡tengo una sorpresa preparada para ti!');
+  await openSurprise(parent);
   await parent.getByRole('button', { name: /Empezar la sorpresa/ }).click();
   await parent.waitForSelector('[role=dialog][aria-label="Cámara para grabar la reacción"]', { timeout: 10000 });
   check('se abre la cámara con la cuenta atrás', true);
@@ -81,6 +83,7 @@ async function setup(browser, { perm }) {
   check('tras descartar vuelve al panel', (await parent.locator('[aria-label="Tu vídeo"]').count()) === 0 && await parent.locator('#reply').isVisible());
 
   // Cancelar la cuenta atrás con cámara
+  await openSurprise(parent);
   await parent.fill('#reply', 'Sorpresa que se cancela'); await parent.getByRole('button', { name: /Empezar la sorpresa/ }).click();
   await parent.waitForSelector('[aria-label="Cámara para grabar la reacción"]');
   await parent.getByRole('button', { name: 'Cancelar' }).click();
@@ -92,8 +95,10 @@ async function setup(browser, { perm }) {
   // ── B. Sin permisos: debe explicarlo y NO arrancar la cuenta atrás
   const b2 = await launch(['--no-sandbox']);
   const s2 = await setup(b2, { perm: false });
+  await openSurprise(s2.parent);
   await s2.parent.getByRole('radio', { name: 'Con este móvil' }).click();
   await s2.parent.fill('#reply', 'Mensaje de prueba sin permisos');
+  await openSurprise(s2.parent);
   await s2.parent.getByRole('button', { name: /Empezar la sorpresa/ }).click();
   await s2.parent.waitForSelector('text=No se ha encontrado una cámara', { timeout: 8000 }).then(() => check('sin cámara en el dispositivo: mensaje claro', true)).catch(() => check('sin cámara en el dispositivo: mensaje claro', false));
   await s2.parent.waitForTimeout(6500);
@@ -105,8 +110,10 @@ async function setup(browser, { perm }) {
   const b3 = await launch(['--no-sandbox']);
   const s3 = await setup(b3, { perm: false });
   await s3.parent.evaluate(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('denegado', 'NotAllowedError')); });
+  await openSurprise(s3.parent);
   await s3.parent.getByRole('radio', { name: 'Con este móvil' }).click();
   await s3.parent.fill('#reply', 'Mensaje con permiso denegado');
+  await openSurprise(s3.parent);
   await s3.parent.getByRole('button', { name: /Empezar la sorpresa/ }).click();
   await s3.parent.waitForSelector('text=Permite el acceso a la cámara y al micrófono', { timeout: 8000 }).then(() => check('permiso denegado: explica cómo permitirlo', true)).catch(() => check('permiso denegado: explica cómo permitirlo', false));
   await s3.parent.waitForTimeout(6500);

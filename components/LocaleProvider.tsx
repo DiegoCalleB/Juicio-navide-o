@@ -18,6 +18,12 @@ export function useRegional(): (text: string) => string {
   return useCallback((text: string) => regionalize(text, locale), [locale]);
 }
 
+/** `L('texto en español', 'text in English')`: elige según el idioma actual (el español pasa por regionalize). */
+export function useChoose(): (es: string, en: string) => string {
+  const locale = useLocale();
+  return useCallback((es: string, en: string) => (locale === 'en' ? en : regionalize(es, locale)), [locale]);
+}
+
 /** Adapta al idioma actual todo el texto que envuelve (también el de elementos anidados como <strong>). */
 export function R({ children }: { children: ReactNode }) {
   const locale = useLocale();

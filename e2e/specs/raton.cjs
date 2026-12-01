@@ -1,4 +1,4 @@
-const { OUT: S, BASE, launch, openChild, ensureChar , nextStep } = require('../_lib.cjs');
+const { openIdeas, OUT: S, BASE, launch, openChild, ensureChar , nextStep } = require('../_lib.cjs');
 const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
@@ -21,6 +21,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const childLink = (await childLinkOf(parent));
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
   check('panel: "Contestas como Ratoncito Pérez a Lucía"', await parent.getByText('Contestas como Ratoncito Pérez a Lucía').isVisible());
+  await openIdeas(parent);
   const tabs = (await parent.getByRole('tab').allInnerTexts()).join('|');
   check('plantillas del Ratoncito', tabs === 'Primer saludo|Se cayó el diente|Cuidar los dientes|Esa noche|A la mañana siguiente|Charla', tabs);
 
@@ -38,6 +39,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await child.waitForTimeout(2500);
   check('el niño no recibe ningún mensaje automático (solo lo que contestan los padres)', (await child.locator('body').innerText()).search(/he recibido tu mensaje/i) === -1);
   check('el niño nunca ve "Papá Noel" ni "Polo Norte"', (await child.locator('body').innerText()).match(/Papá Noel|Polo Norte|duende|Quesito|ayudante/i) === null);
+  await openIdeas(parent);
   await parent.getByRole('tab', { name: 'Primer saludo' }).click();
   await parent.getByRole('button', { name: /Quic, quic! ¿Lucía\?/ }).first().click();
   await parent.getByRole('button', { name: /Enviar como Ratoncito Pérez/ }).click();
@@ -45,6 +47,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   check('el niño recibe la respuesta del Ratoncito con su nombre', true);
   await child.waitForTimeout(800); await child.screenshot({ path: S + '/rp4-reply.png' });
 
+  await openIdeas(parent);
   await parent.getByRole('button', { name: /Programar/ }).first().click();
   const dlg = parent.getByRole('dialog', { name: 'Programar mensajes' });
   check('programar: "Esta noche" y "Mañana por la mañana"', await dlg.getByRole('tab', { name: 'Esta noche' }).isVisible() && await dlg.getByRole('tab', { name: 'Mañana por la mañana' }).isVisible());

@@ -13,6 +13,8 @@ export interface BillingInfo {
   launchNote: string | null;
   /** Campaña activa (p. ej. Black Friday): etiqueta y último día, ya escrito ("lunes 30 de noviembre"). */
   campaign: { label: string; until: string } | null;
+  /** Donativos voluntarios activos (DONATIONS_ON=1). */
+  donations?: boolean;
 }
 
 /**

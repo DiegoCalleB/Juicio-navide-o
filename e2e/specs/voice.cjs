@@ -1,5 +1,5 @@
 // Voz real con ElevenLabs (gasta pocos créditos): npm run test:e2e -- --voice
-const { OUT: S, BASE, launch, openChild, pinSetup, ensureChar } = require('../_lib.cjs');
+const { openSurprise, OUT: S, BASE, launch, openChild, pinSetup, ensureChar } = require('../_lib.cjs');
 const { childLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
@@ -14,7 +14,6 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const pajeHref = await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href');
   const childLink = (await childLinkOf(parent));
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
-  await pinSetup(parent);
 
   // 1) Saludo con el nombre al abrir el sello
   const greetResp = child.waitForResponse((r) => r.url().includes('/greeting'), { timeout: 60000 });
@@ -66,6 +65,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
 
   // 4) La sorpresa va por texto y no gasta voz
   await parent.fill('#reply', 'Sorpresa por escrito aunque esté la voz activa');
+  await openSurprise(parent);
   await parent.getByRole('button', { name: /Empezar la sorpresa/ }).click();
   await child.waitForSelector('[role=dialog][aria-label="Mensaje de Papá Noel"]', { timeout: 15000 });
   check('la sorpresa se entrega como texto con su pantalla especial', await child.getByText('Sorpresa por escrito').first().isVisible());

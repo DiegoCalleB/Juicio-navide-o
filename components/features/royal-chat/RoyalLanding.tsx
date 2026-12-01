@@ -3,7 +3,9 @@ import { BRAND, heroFor } from '@/lib/brand';
 import { CHARACTERS, resolveCharacter } from '@/lib/characters';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { DemoChat } from './DemoChat';
+import { DonateCard } from './DonateCard';
 import { DiarioEnPortada } from './DiarioEnPortada';
+import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import type { BillingInfo } from './PassOffer';
 import { demoFor } from './demoData';
@@ -20,8 +22,12 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 lg:max-w-6xl lg:px-10 lg:pt-6">
-        <div className="mb-3 flex justify-end lg:mb-0">
-          <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
+        <div className="mb-3 flex items-center justify-between lg:mb-0">
+          <LocaleSwitch />
+          <div className="flex items-center gap-4">
+            {billing?.donations && <a href="#donar" className="inline-flex min-h-10 items-center px-1 text-[13.5px] font-semibold text-[#f6d77a] underline-offset-2 hover:underline">{locale === 'en' ? '💛 Donate' : '💛 Colaborar'}</a>}
+            <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
+          </div>
         </div>
         <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-16 lg:py-8">
         <header className="mb-6 text-center lg:mb-0 lg:text-left">
@@ -42,7 +48,7 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
             {r('Abre el portal de tu peque en un minuto: Papá Noel, los Reyes Magos, Chispa o el Ratoncito Pérez le escriben por su nombre, en directo, al móvil de casa.')}
           </p>
           <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10">
-            Abre el portal de tu peque · {billing?.enabled === false ? 'gratis esta Navidad' : '3 días gratis'}
+            Abre el portal de tu peque · {billing?.enabled === false ? 'gratis por ahora' : '3 días gratis'}
           </Link>
           <p className="mt-2 text-[12.5px] text-[#fff6dc]/65">Sin tarjeta · solo el nombre de pila · se borra solo</p>
           <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[14px] lg:justify-start">
@@ -58,6 +64,11 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           </ul>
         </header>
 
+        <div className="mb-8 lg:mb-0 lg:mx-auto lg:w-full lg:max-w-[26rem]">
+          <LandingVideo />
+          {billing?.donations && <DonateCard publico id="donar" className="mx-auto mt-4 max-w-[17rem] scroll-mt-4 text-left lg:max-w-none" />}
+        </div>
+
         <section aria-labelledby="demo-title" className="mb-8 lg:mx-auto lg:mb-0 lg:w-full lg:max-w-[26rem]">
           <h2 id="demo-title" className="mb-2.5 text-center text-[12px] font-semibold uppercase tracking-widest text-[#fff6dc]/55">
             Un mensaje {demo.deName}
@@ -66,7 +77,7 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
             Quiero que {demo.shortName} le escriba a mi peque
           </Link>
-          <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">{billing?.enabled === false ? 'Gratis esta Navidad' : '3 días gratis'} · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
+          <p className="mt-2 text-center text-[12.5px] text-[#fff6dc]/65">{billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'} · sin tarjeta · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
         </section>
         </div>
 
@@ -98,7 +109,6 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
         <DiarioEnPortada now={now} />
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
-          <LocaleSwitch />
           <nav aria-label="Más" className="flex justify-center">
             <Link href="/terminos" className="inline-flex min-h-10 items-center text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
           </nav>

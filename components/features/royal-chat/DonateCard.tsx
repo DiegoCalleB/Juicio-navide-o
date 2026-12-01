@@ -1,0 +1,76 @@
+'use client';
+
+import { useState } from 'react';
+import { useChoose } from '@/components/LocaleProvider';
+import { DONATION_MAX_CENTS, DONATION_MIN_CENTS, DONATION_PRESETS } from '@/lib/donations';
+import type { ApiResult } from './mapping';
+
+/**
+ * «Ayúdanos a mantener la magia»: donativo voluntario con Stripe. Solo en la zona de los padres, solo si DONATIONS_ON=1.
+ * Honesto: hoy es gratis; el donativo ayuda a cubrir costes y no da ninguna ventaja.
+ */
+export function DonateCard({ roomToken, compact = false, publico = false, id, className = '' }: { roomToken?: string; compact?: boolean; publico?: boolean; id?: string; className?: string }) {
+  const L = useChoose();
+  const [amount, setAmount] = useState<number>(DONATION_PRESETS[1]);
+  const [custom, setCustom] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const cents = custom.trim() ? Math.round(Number(custom.replace(',', '.')) * 100) : amount;
+  const valid = Number.isFinite(cents) && cents >= DONATION_MIN_CENTS && cents <= DONATION_MAX_CENTS;
+
+  const donate = async () => {
+    if (!valid || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/donar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amountCents: cents, ...(roomToken ? { roomToken } : {}) }) });
+      const json = (await res.json()) as ApiResult<{ url: string }>;
+      if (!json.ok || !json.data?.url) throw new Error('x');
+      window.location.href = json.data.url;
+    } catch {
+      setError(L('No se ha podido abrir el pago. Inténtalo de nuevo en un momento.', "We couldn't open the payment. Please try again in a moment."));
+      setBusy(false);
+    }
+  };
+
+  const eur = (c: number) => `${c / 100} €`;
+
+  if (compact) {
+    return (
+      <p className={`text-center text-[12.5px] leading-snug text-[#fff6dc]/65 ${className}`}>
+        {L('💛 De momento es gratis. Si os gusta, ayudadnos a cubrir los costes con un donativo.', '💛 It is free for now. If you like it, help us cover the costs with a donation.')}{' '}
+        <button type="button" onClick={() => void donate()} disabled={busy} className="font-bold text-[#f6d77a] underline underline-offset-2">{L('Colaborar', 'Donate')} ({eur(amount)})</button>
+      </p>
+    );
+  }
+
+  return (
+    <section id={id} aria-label={L('Donativo', 'Donation')} className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
+      <p className="text-[15px] font-bold text-[#f6d77a]">{L('💛 Ayúdanos a mantener la magia', '💛 Help us keep the magic going')}</p>
+      <p className="mt-1 opacity-85">
+        {publico
+          ? L('De momento Línea Mágica es gratis, pero mantenerla tiene costes y lleva muchísimo tiempo y trabajo. Si os hace ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free for now, but keeping it running has costs and takes a great deal of time and work. If you like it, a donation helps us carry on.')
+          : L('Ahora mismo Línea Mágica es gratis. Mantenerla tiene costes (servidores, las voces de los personajes y el resto de herramientas) y además lleva muchísimo tiempo y trabajo. Si os está haciendo ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free right now. Keeping it running has costs (servers, the characters\' voices and the other tools) and takes a great deal of time and work too. If you are enjoying it, a donation helps us carry on.')}
+      </p>
+      <div role="radiogroup" aria-label={L('Importe', 'Amount')} className="mt-3 flex flex-wrap gap-1.5">
+        {DONATION_PRESETS.map((c) => (
+          <button key={c} type="button" role="radio" aria-checked={!custom.trim() && amount === c} onClick={() => { setAmount(c); setCustom(''); }} className={`min-h-10 flex-1 rounded-xl px-3 font-bold ${!custom.trim() && amount === c ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'bg-white/10'}`}>{eur(c)}</button>
+        ))}
+        <input
+          inputMode="decimal"
+          aria-label={L('Otra cantidad en euros', 'Other amount in euros')}
+          placeholder={L('Otra cantidad', 'Other amount')}
+          value={custom}
+          onChange={(e) => setCustom(e.target.value.replace(/[^\d.,]/g, '').slice(0, 6))}
+          className="min-h-10 w-28 min-w-0 flex-1 rounded-xl border border-white/20 bg-black/25 px-3 text-center focus:border-[#f6d77a] focus:outline-none"
+        />
+      </div>
+      {error && <p role="alert" className="mt-2 text-[#ff8a8c]">{error}</p>}
+      <button type="button" onClick={() => void donate()} disabled={!valid || busy} className="mt-3 min-h-11 w-full rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-extrabold text-[#2a0f4a] disabled:opacity-50 active:scale-[0.98]">
+        {busy ? L('Abriendo el pago…', 'Opening payment…') : valid ? L(`Colaborar con ${eur(cents)}`, `Donate ${eur(cents)}`) : L('Elige un importe (1 a 200 €)', 'Choose an amount (1 to 200 €)')}
+      </button>
+      <p className="mt-2 text-[11.5px] opacity-60">{L('Es voluntario: con o sin donativo, todo funciona igual. El pago lo gestiona Stripe.', 'It is voluntary: everything works the same with or without a donation. Payment is handled by Stripe.')}</p>
+    </section>
+  );
+}

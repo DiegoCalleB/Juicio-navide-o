@@ -1,5 +1,6 @@
 'use client';
 
+import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { useMemo, useState } from 'react';
 import { fillChild, type CharacterPlan, type CharacterProfile } from '@/lib/characters';
 import { IconClose } from './icons';
@@ -42,6 +43,8 @@ interface Props {
 
 /** Hoja para programar con antelación los mensajes de Nochebuena, la mañana de regalos, etc. */
 export function SchedulePlanner({ token, character, childName, mode, onClose, onDone }: Props) {
+  const L = useChoose();
+  const locale = useLocale();
   const [planId, setPlanId] = useState(character.plans[0]?.id ?? '');
   const plan = character.plans.find((p) => p.id === planId) ?? character.plans[0];
   const [dates, setDates] = useState<Record<string, string>>(() => Object.fromEntries(character.plans.map((p) => [p.id, nextOccurrence(p.date)])));
@@ -66,19 +69,19 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
     try {
       for (const r of chosen) {
         const when = new Date(`${date}T${r.time}`);
-        if (Number.isNaN(when.getTime())) throw new Error('Revisa la fecha y las horas.');
+        if (Number.isNaN(when.getTime())) throw new Error(L('Revisa la fecha y las horas.', 'Please check the date and times.'));
         const res = await fetch(`/api/rooms/${token}/reply`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: r.text.trim(), delayMinutes: 0, mode: r.surprise ? 'text' : mode, surprise: r.surprise || undefined, scheduledAt: when.toISOString() }),
         });
         const json = (await res.json()) as ApiResult<unknown>;
-        if (!json.ok) throw new Error(`${r.time}: ${json.error?.message ?? 'no se pudo programar.'}`);
+        if (!json.ok) throw new Error(`${r.time}: ${locale === 'en' ? 'could not be scheduled.' : (json.error?.message ?? 'no se pudo programar.')}`);
         done++;
       }
       onDone(done);
     } catch (err) {
-      setError(`${err instanceof Error ? err.message : 'No se pudo programar.'}${done > 0 ? ` (${done} ya quedaron programados.)` : ''}`);
+      setError(`${err instanceof Error ? err.message : L('No se pudo programar.', 'Could not schedule.')}${done > 0 ? L(` (${done} ya quedaron programados.)`, ` (${done} already scheduled.)`) : ''}`);
       if (done > 0) onDone(done);
     } finally {
       setBusy(false);
@@ -87,22 +90,22 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
 
   if (!plan) return null;
   return (
-    <div role="dialog" aria-modal="true" aria-label="Programar mensajes" className="absolute inset-0 z-40 flex items-end bg-black/70">
+    <div role="dialog" aria-modal="true" aria-label={L('Programar mensajes', 'Schedule messages')} className="absolute inset-0 z-40 flex items-end bg-black/70">
       <div className="flex max-h-[92%] w-full flex-col rounded-t-3xl border-t border-white/15 bg-[#121d33] shadow-2xl">
         <div className="flex items-start gap-3 px-4 pb-2 pt-4">
           <div className="min-w-0 flex-1">
-            <h2 className="font-serif text-[22px] leading-tight text-[#e8f1ff]">Prepara la magia con tiempo</h2>
+            <h2 className="font-serif text-[22px] leading-tight text-[#e8f1ff]">{L('Prepara la magia con tiempo', 'Prepare the magic ahead of time')}</h2>
             <p className="mt-1 text-[13px] leading-snug text-[#e8f1ff]/65">
-              Los mensajes llegarán solos a su hora, aunque no tengas el panel abierto. Puedes cambiar el texto y las horas.
+              {L('Los mensajes llegarán solos a su hora, aunque no tengas el panel abierto. Puedes cambiar el texto y las horas.', "The messages arrive on their own at the right time, even if the panel isn't open. You can change the text and the times.")}
             </p>
           </div>
-          <button type="button" aria-label="Cerrar" onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">
+          <button type="button" aria-label={L('Cerrar', 'Close')} onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">
             <IconClose className="size-5" />
           </button>
         </div>
 
         {character.plans.length > 1 && (
-          <div role="tablist" aria-label="Qué programar" className="flex gap-1.5 px-4 pb-2">
+          <div role="tablist" aria-label={L('Qué programar', 'What to schedule')} className="flex gap-1.5 px-4 pb-2">
             {character.plans.map((p) => (
               <button
                 key={p.id}
@@ -120,7 +123,7 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
 
         <div className="flex-1 space-y-3 overflow-y-auto px-4 pb-3">
           <label className="flex items-center gap-3 text-[13px] text-[#e8f1ff]/75">
-            <span className="w-12">Día</span>
+            <span className="w-12">{L('Día', 'Day')}</span>
             <input
               type="date"
               value={date}
@@ -136,31 +139,31 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
                   type="checkbox"
                   checked={r.on}
                   onChange={(e) => setRow(i, { on: e.target.checked })}
-                  aria-label={`Programar el mensaje de las ${r.time}`}
+                  aria-label={L(`Programar el mensaje de las ${r.time}`, `Schedule the ${r.time} message`)}
                   className="size-5 accent-[#5eead4]"
                 />
                 <input
                   type="time"
                   value={r.time}
                   onChange={(e) => setRow(i, { time: e.target.value })}
-                  aria-label="Hora de entrega"
+                  aria-label={L('Hora de entrega', 'Delivery time')}
                   className="min-h-10 rounded-xl border border-white/15 bg-[#0a1220] px-3 text-[15px] font-semibold text-[#5eead4] [color-scheme:dark]"
                 />
-                {r.surprise && <span className="rounded-full bg-[#5eead4]/15 px-2.5 py-1 text-[11.5px] font-bold text-[#5eead4]">🎁 Pantalla de sorpresa</span>}
+                {r.surprise && <span className="rounded-full bg-[#5eead4]/15 px-2.5 py-1 text-[11.5px] font-bold text-[#5eead4]">{L('🎁 Pantalla de sorpresa', '🎁 Surprise screen')}</span>}
               </div>
               <textarea
                 value={r.text}
                 maxLength={MAX_CHARS}
                 rows={3}
                 onChange={(e) => setRow(i, { text: e.target.value })}
-                aria-label={`Texto del mensaje de las ${r.time}`}
+                aria-label={L(`Texto del mensaje de las ${r.time}`, `Text of the ${r.time} message`)}
                 className="mt-2.5 w-full resize-none rounded-xl border border-white/15 bg-[#0a1220] px-3 py-2 text-[14px] leading-snug text-[#e8f1ff] focus:border-[#5eead4] focus:outline-none"
               />
             </div>
           ))}
 
           <p className="text-[12px] leading-snug text-[#e8f1ff]/50">
-            {mode === 'voice' ? 'Los normales irán con la voz de ' + character.shortName + '; ' : ''}la sorpresa siempre va por escrito. Si el niño tiene el portal cerrado, lo verá al abrirlo; la sorpresa le saldrá a pantalla completa la primera vez.
+            {L(`${mode === 'voice' ? 'Los normales irán con la voz de ' + character.shortName + '; ' : ''}la sorpresa siempre va por escrito. Si el niño tiene el portal cerrado, lo verá al abrirlo; la sorpresa le saldrá a pantalla completa la primera vez.`, `If your child has the portal closed, they'll see the messages when they open it; the surprise shows full screen the first time.`)}
           </p>
           {error && <p role="alert" className="text-[13px] text-[#ff8a8c]">{error}</p>}
         </div>
@@ -172,7 +175,7 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
             disabled={busy || chosen.length === 0 || !date}
             className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#5eead4] to-[#14b8a6] font-bold text-[#04302b] shadow-lg disabled:opacity-50 active:scale-[0.99]"
           >
-            {busy ? 'Programando…' : chosen.length === 0 ? 'Elige algún mensaje' : `Programar ${chosen.length} mensaje${chosen.length === 1 ? '' : 's'}`}
+            {busy ? L('Programando…', 'Scheduling…') : chosen.length === 0 ? L('Elige algún mensaje', 'Choose a message') : L(`Programar ${chosen.length} mensaje${chosen.length === 1 ? '' : 's'}`, `Schedule ${chosen.length} message${chosen.length === 1 ? '' : 's'}`)}
           </button>
         </div>
       </div>

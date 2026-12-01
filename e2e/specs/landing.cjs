@@ -1,4 +1,4 @@
-const { OUT: S, FIX, BASE, launch, ensureChar } = require('../_lib.cjs');
+const { openIdeas, openSurprise, OUT: S, FIX, BASE, launch, ensureChar } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch(['--no-sandbox']);
@@ -31,7 +31,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await scrollContainer.evaluate(el => el.scrollTo(0, 0));
   const crearCta = page.getByRole('link', { name: 'Crear el portal de mi peque' }).first();
   const crearBox = await crearCta.boundingBox();
-  check('quien ya es mayor ve «Crear el portal de mi peque» sin bajar, con la prueba gratis a la vista', crearBox && crearBox.y + crearBox.height <= vh && await page.getByText('Gratis esta Navidad, sin tarjeta.').isVisible(), crearBox && Math.round(crearBox.y) + 'px');
+  check('quien ya es mayor ve «Crear el portal de mi peque» sin bajar, con la prueba gratis a la vista', crearBox && crearBox.y + crearBox.height <= vh && await page.getByText('Gratis por ahora, sin tarjeta.').isVisible(), crearBox && Math.round(crearBox.y) + 'px');
   const cta = page.getByRole('link', { name: 'Lee el diario de Chispa' });
   const ctaBox = await cta.boundingBox();
   check('el botón del diario de Chispa se ve sin bajar', ctaBox && ctaBox.y + ctaBox.height <= vh, ctaBox && Math.round(ctaBox.y) + 'px');
@@ -53,12 +53,14 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await panel.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
   await panel.waitForTimeout(500);
   check('el panel pide mantener la pantalla encendida', (await panel.evaluate(() => window.__wl)) >= 1);
+  await openIdeas(panel);
   const tabs = await panel.getByRole('tab').allInnerTexts();
   check('momentos de Papá Noel: Primer saludo, Cosas del taller, Preguntas, Charla, Nochebuena, Mañana de Navidad', tabs.join('|') === 'Primer saludo|Cosas del taller|Preguntas|Charla|Nochebuena|Mañana de Navidad', tabs.join('|'));
   await panel.getByRole('tab', { name: 'Mañana de Navidad' }).click();
   check('aparece el consejo del modo sorpresa', await panel.getByText(/modo sorpresa para el mensaje de abrir los regalos/).isVisible());
   await panel.getByRole('button', { name: /Ya puedes abrir los regalos, Lucía/ }).click();
   check('al elegir un mensaje, se rellena con el nombre del niño', (await panel.locator('#reply').inputValue()).includes('¡Ya puedes abrir los regalos, Lucía!'));
+  await openSurprise(panel);
   check('el botón de sorpresa se activa con ese mensaje', await panel.getByRole('button', { name: /Empezar la sorpresa/ }).isEnabled());
   await panel.screenshot({ path: S + '/l3-panel-moments.png' });
   check('sin errores de página ni consola', errs.length === 0, errs.slice(0, 3).map(x=>x.slice(0,1500)).join(' | '));

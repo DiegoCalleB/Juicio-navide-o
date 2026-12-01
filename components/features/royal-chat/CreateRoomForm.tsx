@@ -14,6 +14,10 @@ import { CHARACTERS, CHARACTER_GROUPS, resolveCharacter, type CharacterId } from
 import { loadRooms, saveRoom } from '@/lib/myRooms';
 import { createRoomSchema } from '@/lib/schemas';
 import { RoyalAvatar } from './RoyalAvatar';
+import { DonateCard } from './DonateCard';
+import { InviteFamilies } from './InviteFamilies';
+import { SocialInvite } from './SocialInvite';
+import { InstallApp } from '@/components/features/InstallApp';
 import { R, useLocale, useRegional } from '@/components/LocaleProvider';
 
 const CARD = 'rounded-3xl border border-white/10 bg-[#1d0b3a]/80 p-5 shadow-2xl backdrop-blur';
@@ -230,6 +234,11 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
             );
           })}
         </ul>
+
+        <InstallApp what="tus portales" tone="landing" />
+        <InviteFamilies />
+        {billing.donations && <DonateCard compact />}
+        <SocialInvite />
 
         <div className="flex flex-col items-center gap-2 pt-1 text-[13.5px]">
           <button

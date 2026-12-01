@@ -1,5 +1,6 @@
 'use client';
 
+import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { useEffect, useRef, useState } from 'react';
 import { playChime, playClips, preloadClips, unlockAudio } from '@/lib/chime';
 import { KING_VOICE_ENABLED } from '@/lib/features';
@@ -36,6 +37,8 @@ function markSeen(token: string): void {
  * sola vez por dispositivo. El chat ya está cargando por debajo.
  */
 export function NorthPoleIntro({ token, character, childName, onOpen }: { token: string; character: Character; childName: string; onOpen: () => void }) {
+  const L = useChoose();
+  const locale = useLocale();
   const [phase, setPhase] = useState<'connecting' | 'ready' | 'leaving'>('connecting');
   const { theme, intro } = character;
 
@@ -48,7 +51,7 @@ export function NorthPoleIntro({ token, character, childName, onOpen }: { token:
       onOpen();
       return;
     }
-    if (KING_VOICE_ENABLED) {
+    if (KING_VOICE_ENABLED && locale !== 'en') {
       greeting.current = (async () => {
         try {
           const r = await fetch(`/api/rooms/${token}/greeting`);
@@ -130,7 +133,7 @@ export function NorthPoleIntro({ token, character, childName, onOpen }: { token:
                 <IconStar className="size-12 text-[#f6d77a] drop-shadow" />
               </span>
             </button>
-            <p className="mt-5 text-[17px] font-bold text-[#fff6dc]">Toca para abrir</p>
+            <p className="mt-5 text-[17px] font-bold text-[#fff6dc]">{L('Toca para abrir', 'Tap to open')}</p>
           </div>
         )}
       </div>

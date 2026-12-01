@@ -25,6 +25,7 @@ export default async function PrivacidadPage() {
           <li>Si los padres lo piden, su correo (para enviarles el enlace guardado) y, solo si marcan la casilla aparte, el «sí» a recibir novedades y ofertas con su fecha. El correo nunca se une al nombre del niño.</li>
         </ul>
         <p>No pedimos cuentas, teléfonos, direcciones ni ubicación, y el correo es siempre opcional. Sin consentimiento de novedades, el correo se borra pasada la temporada; con él, hasta que te des de baja (enlace en cada correo) o nos lo pidas, con derecho de acceso, rectificación y supresión. Base legal: tu petición (enlace) y tu consentimiento (novedades), que puedes retirar cuando quieras. Los correos los envía Resend. Además, no usamos publicidad ni cookies de seguimiento. En el propio navegador guardamos solo lo necesario para que funcione: tus portales, tu pase, la preferencia de mayúsculas, el idioma que elijas y el enlace de tu familia.</p>
+        <p>Vídeo de la portada: solo si pulsas «Ver el vídeo» se carga el reproductor de Instagram (Meta), que puede usar sus propias cookies según su política. Si no lo pulsas, no se conecta con Instagram.</p>
         <p>{r('La app no graba vídeo ni usa la cámara del niño. Si los padres graban su reacción con la opción “Con este móvil”, el vídeo se crea en el propio móvil de los padres y nunca pasa por nuestros servidores.')}</p>
       </LegalSection>
 

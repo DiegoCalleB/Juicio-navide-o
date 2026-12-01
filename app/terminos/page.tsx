@@ -34,6 +34,10 @@ export default async function TerminosPage() {
         <p>El pase y sus enlaces son personales: no se pueden revender. Los enlaces de pase son secretos y quien los tenga puede usarlos, así que guárdalos bien.</p>
       </LegalSection>
 
+      <LegalSection title="Donativos voluntarios">
+        <p>Si ofrecemos la opción de donar, es un donativo voluntario para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio ni da ninguna ventaja: con o sin donativo todo funciona igual. El pago lo gestiona Stripe; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
+      </LegalSection>
+
       <LegalSection title="Disponibilidad">
         <p>Hacemos todo lo posible para que funcione, sobre todo en Nochebuena, Navidad y Reyes, pero se ofrece “tal cual”, sin garantía de disponibilidad continua. Las voces de los personajes son voces sintetizadas. Pueden tener límites diarios; si se alcanzan o la voz no está disponible, el mensaje se entrega por escrito y no se pierde.</p>
       </LegalSection>

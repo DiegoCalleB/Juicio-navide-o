@@ -36,6 +36,8 @@ export interface Room {
   familyHash: string | null;
   /** El portal tiene PIN de padres. */
   hasPin: boolean;
+  /** Foto de perfil propia del personaje (ruta en 'media'), si la familia la ha puesto. */
+  avatarPath: string | null;
 }
 
 export type ReadingLevel = 'yes' | 'learning' | 'no';
@@ -132,7 +134,7 @@ export async function findRoomByToken(token: string, opts: { allowLocked?: boole
   const locked = role === 'parent' && !!rec.parentPin && !(await isUnlocked(scopeOf(rec)));
   if (locked && !opts.allowLocked) return null;
   return {
-    room: { id: rec.id, childName: rec.childName, character: rec.characterId, characterAlias: rec.characterAlias, characterGender: rec.characterGender, childLinkVersion: rec.childLinkVersion, readingLevel: asReading(rec.readingLevel), trialEndsAt: rec.trialEndsAt, passId: rec.passId, locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin },
+    room: { id: rec.id, childName: rec.childName, character: rec.characterId, characterAlias: rec.characterAlias, characterGender: rec.characterGender, childLinkVersion: rec.childLinkVersion, readingLevel: asReading(rec.readingLevel), trialEndsAt: rec.trialEndsAt, passId: rec.passId, locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin, avatarPath: rec.avatarPath },
     role,
     locked,
   };
@@ -200,6 +202,9 @@ export const normalizeVideoType = (mime: string) => (baseMime(mime) in VIDEO_TYP
 
 // ── Escritura ────────────────────────────────────────────────────────────
 
+/** Voz generada: apagada en los portales en inglés (decisión del dueño: en inglés, sin voces de IA). */
+const voiceOn = (room: Room): boolean => KING_VOICE_ENABLED && room.locale !== 'en';
+
 /** Notifica a los conectados y deja constancia del retraso si lo hay. */
 function notify(room: Room, rec: MessageRecord): void {
   publishRefresh(room.id, rec.deliverAt);
@@ -238,6 +243,47 @@ export async function addPhoto(
       role === 'parent' ? (scheduledAt ?? (delayMinutes > 0 ? new Date(Date.now() + delayMinutes * 60_000).toISOString() : undefined)) : undefined,
   });
   notify(room, rec);
+}
+
+// ── Foto de perfil propia del personaje ──────────────────────────────────
+
+/** Ruta pública-interna de la foto de perfil (la sirve la propia API con el token). `v` cambia al cambiar la foto. */
+export function avatarSrc(room: Room, token: string): string | undefined {
+  if (!room.avatarPath) return undefined;
+  const v = room.avatarPath.split('/')[1]?.replace(/^avatar-/, '').replace(/\.\w+$/, '') ?? '';
+  return `/api/rooms/${token}/avatar?v=${v}`;
+}
+
+/** URL firmada de la foto de perfil (null si no hay). */
+export async function avatarSignedUrl(room: Room): Promise<string | null> {
+  if (!room.avatarPath) return null;
+  return (await getRoomStore().signedUrls('media', [room.avatarPath])).get(room.avatarPath) ?? null;
+}
+
+/** Los padres ponen (o cambian) la foto de perfil del personaje. La anterior se borra. */
+export async function setAvatar(room: Room, image: Buffer, mime: string): Promise<void> {
+  const type = normalizeImageType(mime);
+  const spec = type ? IMAGE_TYPES[type] : undefined;
+  if (!type || !spec || !spec.magic(image)) throw new RoomError('INVALID_FILE');
+  const store = getRoomStore();
+  const path = `${room.id}/avatar-${randomUUID()}.${spec.ext}`;
+  await store.uploadFile('media', path, image, type);
+  const ok = await store.updateRoom(room.id, { avatarPath: path });
+  if (!ok) {
+    await store.removeFile('media', path).catch(() => undefined);
+    throw new RoomError('NOT_FOUND');
+  }
+  if (room.avatarPath) await store.removeFile('media', room.avatarPath).catch(() => undefined);
+  publishRefresh(room.id);
+}
+
+/** Los padres quitan la foto de perfil: vuelve el retrato de siempre. */
+export async function clearAvatar(room: Room): Promise<void> {
+  if (!room.avatarPath) return;
+  const store = getRoomStore();
+  await store.updateRoom(room.id, { avatarPath: null });
+  await store.removeFile('media', room.avatarPath).catch(() => undefined);
+  publishRefresh(room.id);
 }
 
 /** Vídeo de los padres, como el personaje (la trastada de la noche, un saludo…). El niño no puede mandar vídeos. */
@@ -316,7 +362,7 @@ async function voiceAllowance(room: Room, text: string): Promise<'ok' | 'trial' 
 /** Escucha previa para los padres: genera el audio (sin enviarlo) y lo guarda unos minutos para reutilizarlo al enviar. */
 export async function previewVoice(room: Room, text: string): Promise<{ ok: true; audio: Buffer } | { ok: false; reason: 'trial' | 'limit' | 'unavailable' | 'empty' }> {
   assertOpen(room);
-  if (!KING_VOICE_ENABLED) return { ok: false, reason: 'unavailable' };
+  if (!voiceOn(room)) return { ok: false, reason: 'unavailable' };
   if (!prepareSpeechText(text)) return { ok: false, reason: 'empty' };
   const allowed = await voiceAllowance(room, text);
   if (allowed !== 'ok') return { ok: false, reason: allowed };
@@ -356,7 +402,7 @@ export async function addKingReply(
   };
 
   // La sorpresa siempre va por escrito (la pantalla especial muestra el texto).
-  if (mode === 'text' || !KING_VOICE_ENABLED || effect === 'surprise') return sendText();
+  if (mode === 'text' || !voiceOn(room) || effect === 'surprise') return sendText();
   if (!prepareSpeechText(text)) return sendText();
 
   // Prueba gratis: unos pocos mensajes con voz. Topes de coste: por sala y diario global. Si no, por escrito.
@@ -402,7 +448,7 @@ const greetingInFlight = (): Map<string, Promise<string | null>> => {
 };
 
 export async function greetingAudioUrl(room: Room): Promise<string | null> {
-  if (!KING_VOICE_ENABLED) return null;
+  if (!voiceOn(room)) return null;
   const line = greetingNameLine(room.character, room.childName);
   if (!line) return null;
   const inflight = greetingInFlight();
@@ -492,6 +538,7 @@ export async function eraseRoom(room: Room): Promise<void> {
   for (const f of await store.listFilePaths(room.id)) {
     await store.removeFile(f.bucket, f.path).catch(() => undefined);
   }
+  if (room.avatarPath) await store.removeFile('media', room.avatarPath).catch(() => undefined);
   await store.removeFile('voices', greetingPath(room)).catch(() => undefined);
   await store.deleteRoom(room.id);
   publishRefresh(room.id);
@@ -545,7 +592,7 @@ export async function getFamily(familyToken: string): Promise<FamilyView | null>
     const room: Room = {
       id: rec.id, childName: rec.childName, character: rec.characterId, characterAlias: rec.characterAlias, characterGender: rec.characterGender,
       childLinkVersion: rec.childLinkVersion, readingLevel: asReading(rec.readingLevel), trialEndsAt: rec.trialEndsAt, passId: rec.passId,
-      locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin,
+      locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin, avatarPath: rec.avatarPath,
     };
     rooms.push({
       childName: rec.childName,

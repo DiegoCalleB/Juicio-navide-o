@@ -40,6 +40,16 @@ export function paymentsEnabled(): boolean {
   return isStripeFake() || /^(sk|rk)_/.test(process.env.STRIPE_SECRET_KEY ?? '');
 }
 
+/**
+ * Donativos voluntarios (Stripe Checkout, pago único): apagados salvo DONATIONS_ON=1 y con Stripe configurado.
+ * No son un pago por nada: con o sin donativo todo funciona igual (eso los distingue de vender el pase).
+ * Independientes de PAYMENTS_OFF: se puede ir gratis y aceptar donativos.
+ */
+export function donationsEnabled(): boolean {
+  if (process.env.DONATIONS_ON !== '1') return false;
+  return isStripeFake() || /^(sk|rk)_/.test(process.env.STRIPE_SECRET_KEY ?? '');
+}
+
 /** Hora que usa la facturación (la real, salvo FAKE_NOW en pruebas). */
 export function billingNow(): Date {
   return siteNow();
@@ -100,7 +110,7 @@ export function derivePassTokens(stripeSessionId: string): { pass: string } {
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** Lo que necesitan las pantallas de los padres para mostrar la oferta. */
-export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null } {
+export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean } {
   const p = currentPrice(now);
   let launchNote: string | null = null;
   let campaign: { label: string; until: string } | null = null;
@@ -115,5 +125,5 @@ export function billingInfo(now: Date = billingNow()): { enabled: boolean; price
     const last = new Date(Date.parse(`${p.launchUntil}T12:00:00Z`) - 86_400_000);
     launchNote = `hasta el ${last.getUTCDate()} de ${MONTHS[last.getUTCMonth()]}`;
   }
-  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign };
+  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled() };
 }

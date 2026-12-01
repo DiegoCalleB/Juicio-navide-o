@@ -18,6 +18,7 @@ const csp = [
   `connect-src 'self' ${supabaseHost}${isDev ? ' ws:' : ''}`,
   `media-src 'self' blob: ${supabaseHost}`,
   "font-src 'self'",
+  "frame-src https://www.instagram.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

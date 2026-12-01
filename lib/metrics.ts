@@ -31,6 +31,11 @@ export const EVENTS = [
   'diario_vista', // diario de Chispa
   'polo_norte_vista', // rincón del Polo Norte
   'portal_nino', // un peque abre su portal
+  'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)
+  'video_ig_clic', // pulsa «Comenta en Instagram» bajo el vídeo de la portada
+  'video_seguir_clic', // pulsa «Seguir en Instagram» bajo el vídeo de la portada
+  'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
+  'donar_gracias', // vuelve de Stripe tras un donativo
 ] as const;
 export type MetricEvent = (typeof EVENTS)[number];
 

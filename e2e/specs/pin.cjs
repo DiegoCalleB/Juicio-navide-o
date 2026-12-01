@@ -1,6 +1,6 @@
 // Bloqueo de padres con PIN: nada del panel sin el PIN (ni por pantalla ni por API), intentos limitados,
 // bloqueo automático, rescate, herencia en la familia y portada que no enseña nada.
-const { BASE, launch, ensureChar, childLinkOf, familyLinkOf , nextStep } = require('../_lib.cjs');
+const { pinSetup, BASE, launch, ensureChar, childLinkOf, familyLinkOf , nextStep } = require('../_lib.cjs');
 const results = [];
 const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
@@ -19,7 +19,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
     for (let i = 0; i < 5; i++) { await input.fill(pin); if (await btn.isEnabled()) break; await p.waitForTimeout(400); }
     await btn.click();
   };
-  const openSetup = async (p) => { const t = p.getByRole('button', { name: /Preparativos/ }); await t.waitFor(); if ((await t.getAttribute('aria-expanded')) !== 'true') await t.click(); };
+  const openSetup = async (p) => { await pinSetup(p); };
   // Pulsa un botón hasta que aparece el campo (el primer clic puede llegar antes de hidratar)
   const clickUntil = async (p, name, field) => { for (let i = 0; i < 6; i++) { await p.getByRole('button', Object.assign({ name }, typeof name === 'string' ? { exact: true } : {})).click(); if (await field.waitFor({ timeout: 1500 }).then(() => true, () => false)) return; } };
   const alertText = async (p) => { const a = p.locator('p[role=alert]'); await a.waitFor({ timeout: 10000 }); return a.innerText(); };

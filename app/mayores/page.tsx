@@ -9,6 +9,9 @@ import { EdadChispa } from '@/components/features/gate/EdadChispa';
 import { CloseZone } from '@/components/features/gate/CloseZone';
 import { MyRooms } from '@/components/features/royal-chat/MyRooms';
 import { InstallApp } from '@/components/features/InstallApp';
+import { DonateCard } from '@/components/features/royal-chat/DonateCard';
+import { InviteFamilies } from '@/components/features/royal-chat/InviteFamilies';
+import { SocialInvite } from '@/components/features/royal-chat/SocialInvite';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#120c22' };
@@ -69,6 +72,12 @@ export default async function MayoresPage({ searchParams }: { searchParams: Prom
             </Link>
           ))}
         </nav>
+
+        <section aria-label="Compartir y ayudarnos" className="mt-6 space-y-3">
+          <InviteFamilies />
+          {billing.donations && <DonateCard />}
+          <SocialInvite />
+        </section>
 
         <div className="mt-6">
           <InstallApp />

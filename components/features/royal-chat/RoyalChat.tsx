@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CHILD_AUDIO_ENABLED } from '@/lib/features';
+import { useChoose } from '@/components/LocaleProvider';
 import { playChime } from '@/lib/chime';
 import { vibrate } from '@/lib/haptics';
 import { MAX_VOICE_SECONDS } from '@/lib/royal';
@@ -67,6 +68,7 @@ export function RoyalChat({
   onToggleCaps,
   closedNote = null,
 }: RoyalChatProps) {
+  const L = useChoose();
   const { recording, elapsed, error, start, stop } = useVoiceRecorder({ simulate: simulateRecording });
   const [hint, setHint] = useState(false);
   const [draft, setDraft] = useState('');
@@ -147,7 +149,7 @@ export function RoyalChat({
               <IconSeal className="size-4 text-[#f2c94c]" aria-label="Personaje verificado" />
             </p>
             <p className="text-[12.5px] text-[#f6d77a]/90" aria-live="polite">
-              {kingActivity === 'recording' ? 'grabando un audio…' : kingActivity === 'typing' ? 'escribiendo…' : `desde ${character.placeLabel}`}
+              {kingActivity === 'recording' ? L('grabando un audio…', 'recording a voice note…') : kingActivity === 'typing' ? L('escribiendo…', 'typing…') : L(`desde ${character.placeLabel}`, `from ${character.placeLabel}`)}
             </p>
           </div>
           {onToggleCaps && (
@@ -155,7 +157,7 @@ export function RoyalChat({
               type="button"
               onClick={onToggleCaps}
               aria-pressed={caps}
-              aria-label="Letras en mayúsculas"
+              aria-label={L('Letras en mayúsculas', 'Capital letters')}
               className={`mr-1 grid size-10 shrink-0 place-items-center rounded-full text-[15px] font-extrabold transition-colors ${caps ? 'bg-[#f6d77a] text-[#3a2208]' : 'bg-white/15 text-[#fff6dc]'}`}
             >
               {caps ? 'AA' : 'Aa'}
@@ -164,17 +166,17 @@ export function RoyalChat({
           <Garland sky={theme.sky} />
         </header>
 
-        <div ref={logRef} role="log" aria-label="Conversación" className={`kid-font relative z-10 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 pb-4 pt-7 ${caps ? 'uppercase tracking-wide' : ''}`}>
+        <div ref={logRef} role="log" aria-label={L('Conversación', 'Conversation')} className={`kid-font relative z-10 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 pb-4 pt-7 ${caps ? 'uppercase tracking-wide' : ''}`}>
           <p className="mx-auto mb-3 flex w-fit max-w-[88%] items-center gap-1.5 rounded-xl bg-[#f6d77a]/10 px-3 py-1.5 text-center text-[11.5px] leading-snug text-[#f6d77a]">
-            <IconStar className="size-3 shrink-0" /> Línea mágica con {character.placeLabel}: solo {childName} y {character.audience} pueden leerla
+            <IconStar className="size-3 shrink-0" /> {L(`Línea mágica con ${character.placeLabel}: solo ${childName} y ${character.audience} pueden leerla`, `A magic line with ${character.placeLabel}: only ${childName} and ${character.audience} can read it`)}
           </p>
 
           {messages.length === 0 && !busy && (
             <div className="mx-auto mt-6 max-w-[86%] text-center text-[15px] leading-relaxed text-[#fff6dc]/85">
               <div className="anim-float mx-auto w-fit"><RoyalAvatar character={character} size={96} /></div>
-              <p className="mt-2 font-serif text-xl text-[#f6d77a]">¡Hola, {childName}!</p>
-              <p className="mt-2">{character.selfIntro}. Me alegra mucho que me escribas.</p>
-              <p className="mt-2 text-[#fff6dc]/70">{CHILD_AUDIO_ENABLED ? `Escríbeme, mándame un dibujo o mantén pulsado el botón dorado para hablarme.` : `Escríbeme o mándame una foto o un dibujo.`}</p>
+              <p className="mt-2 font-serif text-xl text-[#f6d77a]">{L(`¡Hola, ${childName}!`, `Hello, ${childName}!`)}</p>
+              <p className="mt-2">{character.selfIntro}. {L('Me alegra mucho que me escribas.', "I'm so happy you're writing to me.")}</p>
+              <p className="mt-2 text-[#fff6dc]/70">{CHILD_AUDIO_ENABLED ? L('Escríbeme, mándame un dibujo o mantén pulsado el botón dorado para hablarme.', 'Write to me, send me a drawing or hold the golden button to talk to me.') : L('Escríbeme o mándame una foto o un dibujo.', 'Write to me or send me a photo or a drawing.')}</p>
             </div>
           )}
 
@@ -209,7 +211,7 @@ export function RoyalChat({
 
         {reconnecting && (
           <p role="status" className="relative z-10 mx-3 mb-1 flex items-center justify-center gap-2 rounded-xl bg-[#f6d77a]/15 px-3 py-1.5 text-center text-[12.5px] text-[#f6d77a]">
-            <span aria-hidden className="size-2 animate-pulse rounded-full bg-[#f6d77a]" /> Se ha cortado la línea mágica… ¡enseguida vuelve!
+            <span aria-hidden className="size-2 animate-pulse rounded-full bg-[#f6d77a]" /> {L('Se ha cortado la línea mágica… ¡enseguida vuelve!', 'The magic line flickered… it will be right back!')}
           </p>
         )}
         {banner && (
@@ -229,11 +231,11 @@ export function RoyalChat({
               <p className="flex items-center gap-2 text-[15px] text-[#5b3a1e]">
                 <span className="size-2.5 animate-pulse rounded-full bg-[#e5383b]" />
                 <span className="tabular-nums">{`0:${String(Math.floor(elapsed)).padStart(2, '0')}`}</span>
-                <span className="text-[#5b3a1e]/60">Suelta para enviar</span>
+                <span className="text-[#5b3a1e]/60">{L('Suelta para enviar', 'Let go to send')}</span>
               </p>
             ) : (
               <>
-                <label htmlFor="royal-draft" className="sr-only">Mensaje para {character.name}</label>
+                <label htmlFor="royal-draft" className="sr-only">{L(`Mensaje para ${character.name}`, `Message for ${character.name}`)}</label>
                 <input
                   id="royal-draft"
                   value={draft}
@@ -244,14 +246,14 @@ export function RoyalChat({
                   maxLength={MAX_TEXT}
                   enterKeyHint="send"
                   autoComplete="off"
-                  placeholder={sending ? 'Enviando tu mensaje…' : `Escribe a ${kingShort}…`}
+                  placeholder={sending ? L('Enviando tu mensaje…', 'Sending your message…') : L(`Escribe a ${kingShort}…`, `Write to ${kingShort}…`)}
                   className={`kid-font min-w-0 flex-1 bg-transparent py-3 text-[16px] text-[#2b1b0e] placeholder:text-[#5b3a1e]/45 focus:outline-none ${caps ? 'uppercase tracking-wide' : ''}`}
                 />
                 {onPhoto && (
                   <PhotoPicker
                     onPick={onPhoto}
                     disabled={sending}
-                    label="Enviar una foto"
+                    label={L('Enviar una foto', 'Send a photo')}
                     className="grid size-10 shrink-0 place-items-center rounded-full text-[#5b3a1e]/70 active:bg-black/5 disabled:opacity-50"
                   />
                 )}
@@ -259,14 +261,14 @@ export function RoyalChat({
             )}
             {hint && (
               <span role="status" className="absolute -top-10 right-0 animate-pop rounded-xl px-3 py-1.5 text-xs text-[#f6d77a] shadow-lg" style={{ background: theme.headerTo }}>
-                Mantén pulsado el botón dorado
+                {L('Mantén pulsado el botón dorado', 'Hold the golden button')}
               </span>
             )}
           </div>
           {CHILD_AUDIO_ENABLED && !draft.trim() && !recording ? (
             <button
               type="button"
-              aria-label="Mantén pulsado para grabar una nota de voz"
+              aria-label={L('Mantén pulsado para grabar una nota de voz', 'Hold to record a voice note')}
               disabled={sending}
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -304,9 +306,9 @@ export function RoyalChat({
         )}
 
         {videoBox && (
-          <div role="dialog" aria-modal="true" aria-label="Vídeo" className="fixed inset-0 z-50 grid place-items-center bg-black">
+          <div role="dialog" aria-modal="true" aria-label={L('Vídeo', 'Video')} className="fixed inset-0 z-50 grid place-items-center bg-black">
             <video src={videoBox} autoPlay controls playsInline className="max-h-full max-w-full" />
-            <button type="button" aria-label="Cerrar" onClick={() => setVideoBox(null)} className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] grid size-11 place-items-center rounded-full bg-white/15 text-white">
+            <button type="button" aria-label={L('Cerrar', 'Close')} onClick={() => setVideoBox(null)} className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] grid size-11 place-items-center rounded-full bg-white/15 text-white">
               <IconClose className="size-6" />
             </button>
           </div>
@@ -316,7 +318,7 @@ export function RoyalChat({
           <div role="dialog" aria-modal="true" aria-label="Foto" className="absolute inset-0 z-30 grid place-items-center bg-black/90 p-3" onClick={() => setLightbox(null)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={lightbox} alt="Foto en grande" className="max-h-full max-w-full rounded-xl object-contain" />
-            <button type="button" aria-label="Cerrar" className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] grid size-11 place-items-center rounded-full bg-white/15 text-white">
+            <button type="button" aria-label={L('Cerrar', 'Close')} className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] grid size-11 place-items-center rounded-full bg-white/15 text-white">
               <IconClose className="size-6" />
             </button>
           </div>
@@ -327,6 +329,7 @@ export function RoyalChat({
 }
 
 function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[] }) {
+  const L = useChoose();
   if (message.from === 'system' && message.kind === 'text') {
     return (
       <div className="flex animate-pop justify-start">
@@ -363,7 +366,7 @@ function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { m
         )}
         {message.kind === 'video' && (
           <figure className="w-64">
-            <button type="button" onClick={() => onOpenVideo?.(message.src)} className="relative block w-full overflow-hidden rounded-xl bg-black" aria-label="Ver el vídeo">
+            <button type="button" onClick={() => onOpenVideo?.(message.src)} className="relative block w-full overflow-hidden rounded-xl bg-black" aria-label={L('Ver el vídeo', 'Watch the video')}>
               <video src={`${message.src}#t=0.1`} muted playsInline preload="metadata" className="max-h-80 w-full object-cover" />
               <span aria-hidden className="absolute inset-0 grid place-items-center">
                 <span className="grid size-16 place-items-center rounded-full bg-black/45 ring-2 ring-white/80 backdrop-blur-sm">
@@ -401,6 +404,7 @@ function Sparkles() {
 
 /** "Papá Noel está escribiendo…" y, pasados unos segundos, una gracia del taller. */
 function TypingText({ character, recording }: { character: Character; recording: boolean }) {
+  const L = useChoose();
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (recording) return;
@@ -411,7 +415,7 @@ function TypingText({ character, recording }: { character: Character; recording:
   const quip = !recording && step > 0 && quips.length > 0 ? quips[(step - 1) % quips.length] : null;
   return (
     <span className="text-[13px] text-[#5b3a1e]">
-      {quip ? `${character.shortName} ${quip}` : `${character.name} está ${recording ? 'grabando un audio' : 'escribiendo'}…`}
+      {quip ? `${character.shortName} ${quip}` : L(`${character.name} está ${recording ? 'grabando un audio' : 'escribiendo'}…`, `${character.name} is ${recording ? 'recording a voice note' : 'typing'}…`)}
     </span>
   );
 }

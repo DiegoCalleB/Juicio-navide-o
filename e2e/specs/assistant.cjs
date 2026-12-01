@@ -1,5 +1,5 @@
 // Ayudante «Ayúdame a escribirlo» (Gemini simulado con GEMINI_FAKE=1)
-const { OUT: S, BASE, launch, pinSetup, ensureChar } = require('../_lib.cjs');
+const { openIdeas, OUT: S, BASE, launch, pinSetup, ensureChar } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch(['--no-sandbox']);
@@ -11,8 +11,8 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await parent.waitForSelector('text=El portal está abierto');
   const pajeHref = await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href');
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
-  await pinSetup(parent);
 
+  await openIdeas(parent);
   const open = parent.getByRole('button', { name: /Ayúdame a escribirlo/ });
   check('el panel ofrece «Ayúdame a escribirlo»', await open.isVisible());
   await open.click();

@@ -33,7 +33,7 @@ export const createRoomSchema = z.object({
   /** Apodo de la familia (opcional, se ve dentro de la página de familia). */
   familyName: text(1, 30).optional(),
   /** Variante de idioma elegida (o detectada) al crear el portal. */
-  locale: z.enum(['es', 'es-419']).optional(),
+  locale: z.enum(['es', 'es-419', 'en']).optional(),
   /** Enlace de pase guardado en este móvil (propio o regalado). */
   passToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
   consent: z.literal(true, { error: 'Necesitamos tu consentimiento' }),

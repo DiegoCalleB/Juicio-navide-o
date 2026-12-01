@@ -1,0 +1,35 @@
+// Vídeo de la portada: arriba (antes del chat), no conecta con Instagram hasta pulsar, y al pulsar carga el reel y cuenta.
+const { OUT: S, BASE, launch } = require('../_lib.cjs');
+const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
+(async () => {
+  const b = await launch();
+  const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  const ext = []; const counted = [];
+  p.on('request', (r) => { if (/instagram\.com/.test(r.url())) ext.push(r.url()); if (r.url().endsWith('/api/video') && r.method() === 'POST') counted.push(1); });
+  await p.route(/instagram\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body>reel</body></html>' }));
+  await p.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
+  const sec = p.getByRole('region', { name: 'Míralo en acción' });
+  check('la portada tiene «Míralo en acción»', await sec.isVisible());
+  const yVideo = (await sec.boundingBox()).y; const yChat = (await p.getByRole('region', { name: /Un mensaje/ }).boundingBox()).y;
+  check('el vídeo va antes del chat de ejemplo', yVideo < yChat, `${Math.round(yVideo)} < ${Math.round(yChat)}`);
+  check('sin pulsar, no hay conexión con Instagram ni iframe', ext.length === 0 && (await p.locator('iframe').count()) === 0);
+  const poster = await p.locator('section[aria-labelledby="video-title"] img').getAttribute('src');
+  check('lleva imagen de portada', (await fetch(BASE + poster)).status === 200);
+  await p.getByRole('button', { name: 'Ver el vídeo' }).click();
+  await p.waitForTimeout(800);
+  const src = await p.locator('iframe').getAttribute('src');
+  check('al pulsar carga el reel de Instagram', src === 'https://www.instagram.com/reel/DgYZrDuoFRF/embed/', src);
+  check('la pulsación se cuenta (un solo aviso)', counted.length === 1, String(counted.length));
+  const com = p.getByRole('link', { name: 'Comentar en Instagram' });
+  check('hay enlace para comentar en el reel de Instagram', (await com.getAttribute('href')) === 'https://www.instagram.com/reel/DgYZrDuoFRF/' && (await com.getAttribute('target')) === '_blank');
+  check('hay enlace para seguir el perfil', (await p.getByRole('link', { name: 'Seguir a Línea Mágica' }).getAttribute('href')) === 'https://www.instagram.com/lineamagica.es/');
+  await p.screenshot({ path: S + '/vp1.png' });
+  await p.getByRole('button', { name: 'Míralo aquí' }).click();
+  check('queda el vídeo propio de respaldo', (await p.locator('video source').getAttribute('src')) === '/video/elfo-travieso.mp4');
+  const head = await fetch(BASE + '/video/elfo-travieso.mp4', { headers: { Range: 'bytes=0-99' } });
+  check('el respaldo admite saltar (206)', head.status === 206, String(head.status));
+  const txt = await p.locator('body').innerText();
+  check('la portada sigue sin frases que delatan', !/no somos papá noel|contestas en secreto|los padres hacen/i.test(txt));
+  console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
+  await b.close(); process.exit(results.every(Boolean) ? 0 : 1);
+})().catch((e) => { console.error('CRASH', e.message); process.exit(2); });
