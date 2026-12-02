@@ -24,9 +24,10 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await p.waitForTimeout(500);
   const srcs = await p.locator('iframe').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
   check('el segundo vídeo también carga su reel', srcs.includes('https://www.instagram.com/reel/DgbRXMbo6N5/embed/'), JSON.stringify(srcs));
-  const com = p.getByRole('link', { name: 'Comentar' });
+  const com = p.getByRole('link', { name: 'Comentar en Instagram' });
   check('hay enlace para comentar en el reel de Instagram', (await com.getAttribute('href')) === 'https://www.instagram.com/reel/DgYZrDuoFRF/' && (await com.getAttribute('target')) === '_blank');
-  check('hay enlace para seguir el perfil', (await p.getByRole('link', { name: 'Seguir' }).getAttribute('href')) === 'https://www.instagram.com/lineamagica.es/');
+  const redes = await p.locator('ul[aria-label="Nuestras redes"] a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  check('la tarjeta de apoyo lleva las 4 redes (Instagram, Facebook, TikTok y YouTube)', redes.length === 4 && redes[0] === 'https://www.instagram.com/lineamagica.es/', JSON.stringify(redes));
   await p.screenshot({ path: S + '/vp1.png' });
   await p.getByRole('button', { name: 'Míralo aquí' }).click();
   check('queda el vídeo propio de respaldo', (await p.locator('video source').getAttribute('src')) === '/video/elfo-travieso.mp4');
