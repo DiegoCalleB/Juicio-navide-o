@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;font-family:'Inter Display',Inter,sans-serif}
+.wrap{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.glass{background:rgba(18,8,34,.62);border:2px solid rgba(246,215,122,.55);border-radius:44px;padding:34px 56px;box-shadow:0 18px 60px rgba(0,0,0,.45),0 0 40px rgba(246,215,122,.12);backdrop-filter:blur(8px);color:#fff;text-align:center;font-weight:800;letter-spacing:-.5px}
+.hook{font-size:78px;line-height:1.12;max-width:960px}
+.hook em{font-style:normal;background:linear-gradient(180deg,#fff1b8,#f6d77a 55%,#d9a93c);-webkit-background-clip:text;color:transparent}
+.cap{font-size:58px;line-height:1.15}
+.sub{font-size:66px;line-height:1.15;color:#fff;font-weight:800;text-shadow:0 4px 18px rgba(0,0,0,.85),0 0 3px #000;text-align:center}
+.sub em{font-style:normal;color:#f6d77a}
+.notif{display:flex;align-items:center;gap:26px;width:900px;background:rgba(251,245,230,.96);color:#241a3d;border-radius:46px;padding:30px 36px;box-shadow:0 24px 70px rgba(0,0,0,.55)}.notif img{width:112px;height:112px;border-radius:50%;border:4px solid #f2c94c}.notif b{display:block;font-size:44px}.notif span{font-size:38px;color:#5b3a1e;font-weight:600}.notif small{margin-left:auto;font-size:28px;color:#8a7fa8;align-self:flex-start;font-weight:600}
+.pill{display:flex;align-items:center;gap:20px;background:linear-gradient(180deg,#ffe9a3,#f6d77a 50%,#e0b347);color:#241a3d;font-weight:900;font-size:50px;padding:30px 60px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.7)}
+.pill svg{width:44px;height:44px}
+</style><body>
+<script>
+const p=new URLSearchParams(location.search),k=p.get('k'),t=p.get('t')||'';
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="#241a3d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 11l7-7 7 7"/></svg>';
+let h='';
+if(k==='hook')h=`<div class="wrap" style="top:230px"><div class="glass hook">${t}</div></div>`;
+if(k==='cap')h=`<div class="wrap" style="top:250px"><div class="glass cap">${t}</div></div>`;
+if(k==='capb')h=`<div class="wrap" style="top:1745px"><div class="glass cap" style="font-size:52px">${t}</div></div>`;
+if(k==='sub')h=`<div class="wrap" style="top:1400px"><div class="sub">${t}</div></div>`;
+if(k==='notif')h='<div class="wrap" style="top:240px"><div class="notif"><img src="avatar.png"><div><b>Papá Noel 🎅</b><span>Te ha enviado una nota de voz</span></div><small>ahora</small></div></div>';
+if(k==='pill')h=`<div class="wrap" style="top:1600px"><div class="pill">Enlace en la bio ${arrow}</div></div>`;
+document.body.innerHTML=h;
+</script>
