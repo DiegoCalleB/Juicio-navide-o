@@ -51,3 +51,10 @@ Misma pieza, 3 ganchos; se publican a la misma hora y con el mismo pie de foto:
 | Semana | Qué funcionó | Qué no | Qué se repite | Datos |
 |---|---|---|---|---|
 |  |  |  |  |  |
+
+## 8. Versión en inglés (web `/en`, sin voces)
+- El elfo se llama **Sparkle** (así lo llama la web en inglés si la familia no le pone nombre). Nunca «Elf on the Shelf» (marca registrada).
+- El chat del peque en inglés es **de texto**, sin notas de voz: el vídeo en inglés enseña burbujas de texto, no una nota de voz. Si algún día hay voces en inglés, rehacer esa escena.
+- Tarjeta final: «What if Sparkle wrote to yours tonight? · Try it free · Free · private · no account needed · www.lineamagica.es/en» (frases tomadas de la portada `/en`).
+- Medición: `/en?src=ig-en-hook1|2|3` y `tt-en-hook1|2|3`; leer `/metricas` aparte del mercado en español.
+- Límite: la voz de Sparkle en inglés es la de Chispa hablando inglés (puede notarse acento español). La web en inglés no tiene voces: no prometer «oye a Sparkle».
