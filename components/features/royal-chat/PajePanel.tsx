@@ -566,7 +566,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   // Prueba gratis: unos pocos mensajes con voz (el servidor también lo comprueba).
   const voiceUsed = messages.filter((m) => m.from === 'king' && m.kind === 'voice').length;
   const trialVoiceLeft = access.plan === 'trial' ? Math.max(0, TRIAL_VOICE_MESSAGES - voiceUsed) : null;
-  const voiceAvailable = KING_VOICE_ENABLED && locale !== 'en' && !access.locked && trialVoiceLeft !== 0;
+  const voiceAvailable = KING_VOICE_ENABLED && (locale === 'es' || locale === 'es-419') && !access.locked && trialVoiceLeft !== 0;
   const voiceNow = voiceAvailable && mode === 'voice' && !photo;
 
   return (

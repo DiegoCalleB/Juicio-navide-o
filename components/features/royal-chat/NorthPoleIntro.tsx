@@ -51,7 +51,7 @@ export function NorthPoleIntro({ token, character, childName, onOpen }: { token:
       onOpen();
       return;
     }
-    if (KING_VOICE_ENABLED && locale !== 'en') {
+    if (KING_VOICE_ENABLED && (locale === 'es' || locale === 'es-419')) {
       greeting.current = (async () => {
         try {
           const r = await fetch(`/api/rooms/${token}/greeting`);

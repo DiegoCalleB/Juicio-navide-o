@@ -34,8 +34,9 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
       </LocaleProvider>
     );
   }
+  // El panel de los padres se queda en español aunque el personaje hable en euskera o catalán.
   return (
-    <LocaleProvider locale={found.room.locale}>
+    <LocaleProvider locale={found.room.locale === 'ca' || found.room.locale === 'eu' ? 'es' : found.room.locale}>
     <PajePanel
       token={token}
       childLink={childLink}

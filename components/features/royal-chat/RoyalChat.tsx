@@ -149,7 +149,7 @@ export function RoyalChat({
               <IconSeal className="size-4 text-[#f2c94c]" aria-label="Personaje verificado" />
             </p>
             <p className="text-[12.5px] text-[#f6d77a]/90" aria-live="polite">
-              {kingActivity === 'recording' ? L('grabando un audio…', 'recording a voice note…') : kingActivity === 'typing' ? L('escribiendo…', 'typing…') : L(`desde ${character.placeLabel}`, `from ${character.placeLabel}`)}
+              {kingActivity === 'recording' ? L('grabando un audio…', 'recording a voice note…') : kingActivity === 'typing' ? L('escribiendo…', 'typing…') : (character.fromLabel ?? L(`desde ${character.placeLabel}`, `from ${character.placeLabel}`))}
             </p>
           </div>
           {onToggleCaps && (
@@ -168,13 +168,13 @@ export function RoyalChat({
 
         <div ref={logRef} role="log" aria-label={L('Conversación', 'Conversation')} className={`kid-font relative z-10 flex-1 space-y-2 overflow-y-auto overscroll-contain px-3 pb-4 pt-7 ${caps ? 'uppercase tracking-wide' : ''}`}>
           <p className="mx-auto mb-3 flex w-fit max-w-[88%] items-center gap-1.5 rounded-xl bg-[#f6d77a]/10 px-3 py-1.5 text-center text-[11.5px] leading-snug text-[#f6d77a]">
-            <IconStar className="size-3 shrink-0" /> {L(`Línea mágica con ${character.placeLabel}: solo ${childName} y ${character.audience} pueden leerla`, `A magic line with ${character.placeLabel}: only ${childName} and ${character.audience} can read it`)}
+            <IconStar className="size-3 shrink-0" /> {(character.lineNote ? character.lineNote.replaceAll('{child}', childName) : L(`Línea mágica con ${character.placeLabel}: solo ${childName} y ${character.audience} pueden leerla`, `A magic line with ${character.placeLabel}: only ${childName} and ${character.audience} can read it`))}
           </p>
 
           {messages.length === 0 && !busy && (
             <div className="mx-auto mt-6 max-w-[86%] text-center text-[15px] leading-relaxed text-[#fff6dc]/85">
               <div className="anim-float mx-auto w-fit"><RoyalAvatar character={character} size={96} /></div>
-              <p className="mt-2 font-serif text-xl text-[#f6d77a]">{L(`¡Hola, ${childName}!`, `Hello, ${childName}!`)}</p>
+              <p className="mt-2 font-serif text-xl text-[#f6d77a]">{character.kidUi ? character.kidUi.hello.replaceAll('{child}', childName) : L(`¡Hola, ${childName}!`, `Hello, ${childName}!`)}</p>
               <p className="mt-2">{character.selfIntro}. {L('Me alegra mucho que me escribas.', "I'm so happy you're writing to me.")}</p>
               <p className="mt-2 text-[#fff6dc]/70">{CHILD_AUDIO_ENABLED ? L('Escríbeme, mándame un dibujo o mantén pulsado el botón dorado para hablarme.', 'Write to me, send me a drawing or hold the golden button to talk to me.') : L('Escríbeme o mándame una foto o un dibujo.', 'Write to me or send me a photo or a drawing.')}</p>
             </div>
@@ -235,7 +235,7 @@ export function RoyalChat({
               </p>
             ) : (
               <>
-                <label htmlFor="royal-draft" className="sr-only">{L(`Mensaje para ${character.name}`, `Message for ${character.name}`)}</label>
+                <label htmlFor="royal-draft" className="sr-only">{character.kidUi?.messageFor ?? L(`Mensaje para ${character.name}`, `Message for ${character.name}`)}</label>
                 <input
                   id="royal-draft"
                   value={draft}
@@ -246,7 +246,7 @@ export function RoyalChat({
                   maxLength={MAX_TEXT}
                   enterKeyHint="send"
                   autoComplete="off"
-                  placeholder={sending ? L('Enviando tu mensaje…', 'Sending your message…') : L(`Escribe a ${kingShort}…`, `Write to ${kingShort}…`)}
+                  placeholder={sending ? L('Enviando tu mensaje…', 'Sending your message…') : (character.kidUi?.writeTo ?? L(`Escribe a ${kingShort}…`, `Write to ${kingShort}…`))}
                   className={`kid-font min-w-0 flex-1 bg-transparent py-3 text-[16px] text-[#2b1b0e] placeholder:text-[#5b3a1e]/45 focus:outline-none ${caps ? 'uppercase tracking-wide' : ''}`}
                 />
                 {onPhoto && (
@@ -415,7 +415,7 @@ function TypingText({ character, recording }: { character: Character; recording:
   const quip = !recording && step > 0 && quips.length > 0 ? quips[(step - 1) % quips.length] : null;
   return (
     <span className="text-[13px] text-[#5b3a1e]">
-      {quip ? `${character.shortName} ${quip}` : L(`${character.name} está ${recording ? 'grabando un audio' : 'escribiendo'}…`, `${character.name} is ${recording ? 'recording a voice note' : 'typing'}…`)}
+      {quip ? `${character.shortName} ${quip}` : (character.kidUi ? (recording ? character.kidUi.recording : character.kidUi.typing) : L(`${character.name} está ${recording ? 'grabando un audio' : 'escribiendo'}…`, `${character.name} is ${recording ? 'recording a voice note' : 'typing'}…`))}
     </span>
   );
 }

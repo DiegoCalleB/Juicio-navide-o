@@ -12,29 +12,22 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   check('titular de la mañana de regalos', await page.getByRole('heading', { name: /antes de abrir los regalos/i }).isVisible());
   const scrollContainer = page.locator('div.fixed.inset-0.overflow-y-auto');
   const scrollTop0 = await scrollContainer.evaluate(el => el.scrollTop);
-  check('la portada no se desplaza sola al cargar el chat de ejemplo', scrollTop0 === 0, 'scrollTop=' + scrollTop0);
-  check('chat de ejemplo con Papá Noel visible', await page.getByText('Feliz Navidad, Lucía').isVisible());
+  check('la portada no se desplaza sola al cargar', scrollTop0 === 0, 'scrollTop=' + scrollTop0);
+  check('portada ordenada: ya no lleva el chat de ejemplo', (await page.locator('#royal-draft').count()) === 0);
+  check('portada ordenada: un solo botón grande arriba', (await page.getByRole('link', { name: /Abre el portal de tu peque/ }).count()) === 1);
   await page.screenshot({ path: S + '/l1-landing-top.png' });
-  // Interactuar con el ejemplo
-  await page.fill('#royal-draft', '¿Has traído la bici?'); await page.keyboard.press('Enter');
-  await page.waitForTimeout(400);
-  const afterSend = await scrollContainer.evaluate(el => el.scrollTop);
-  await page.waitForSelector('text=Qué bonito lo que me cuentas', { timeout: 8000 }).then(() => check('el chat de ejemplo contesta al escribir', true)).catch(() => check('el chat de ejemplo contesta al escribir', false));
-  await page.waitForTimeout(600);
-  const afterReply = await scrollContainer.evaluate(el => el.scrollTop);
-  check('al llegar la respuesta, la portada no salta (el chat se desplaza por dentro)', Math.abs(afterReply - afterSend) < 4, afterSend + ' → ' + afterReply);
   // Portada corta: el botón para los mayores se ve sin bajar y lleva a crear el portal paso a paso
   const vh = await page.evaluate(() => innerHeight);
   const total = await scrollContainer.evaluate(el => el.scrollHeight);
   check('portada corta (como mucho tres pantallas y pico de móvil, con el diario de Chispa deslizable y los pasos para crear el portal)', total <= vh * 3.4, total + ' px vs ' + vh);
   check('portada: el diario de Chispa está dentro de la portada, con sus noches', await page.getByRole('heading', { name: 'Mi diario de travesuras' }).isVisible() && (await page.locator('ol[aria-label="Las noches de diciembre"] li').count()) >= 24);
   await scrollContainer.evaluate(el => el.scrollTo(0, 0));
-  const crearCta = page.getByRole('link', { name: 'Crear el portal de mi peque' }).first();
+  const crearCta = page.getByRole('link', { name: /Abre el portal de tu peque/ }).first();
   const crearBox = await crearCta.boundingBox();
-  check('quien ya es mayor ve «Crear el portal de mi peque» sin bajar, con la prueba gratis a la vista', crearBox && crearBox.y + crearBox.height <= vh && await page.getByText('Gratis por ahora, sin tarjeta.').isVisible(), crearBox && Math.round(crearBox.y) + 'px');
+  check('el botón para abrir el portal se ve sin bajar, con «gratis por ahora» a la vista', crearBox && crearBox.y + crearBox.height <= vh && await page.getByText(/gratis por ahora/i).first().isVisible(), crearBox && Math.round(crearBox.y + crearBox.height) + ' px');
   const cta = page.getByRole('link', { name: 'Lee el diario de Chispa' });
-  const ctaBox = await cta.boundingBox();
-  check('el botón del diario de Chispa se ve sin bajar', ctaBox && ctaBox.y + ctaBox.height <= vh, ctaBox && Math.round(ctaBox.y) + 'px');
+  await cta.scrollIntoViewIfNeeded();
+  check('el enlace al diario de Chispa está al pie de la portada', await cta.isVisible());
   await Promise.all([page.waitForURL(/diario-de-chispa$/), cta.click()]);
   check('el botón lleva al diario de Chispa', await page.getByRole('heading', { name: /diario de travesuras/i }).waitFor({ timeout: 15000 }).then(() => true, () => false));
   await page.goto(BASE + '/crear', { waitUntil: 'networkidle' });

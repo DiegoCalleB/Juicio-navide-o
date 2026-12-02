@@ -28,5 +28,5 @@ export const DEMO_DUENDE: ChatMessage[] = [
   { id: '4', from: 'king', kind: 'text', time: '07:59', text: 'Shhh… que no se entere Papá Noel. ¡Esta noche tengo otra preparada!' },
 ];
 
-export const demoFor = (group: 'noel' | 'reyes' | 'raton' | 'duende'): ChatMessage[] =>
-  group === 'noel' ? DEMO_NOEL : group === 'raton' ? DEMO_RATON : group === 'duende' ? DEMO_DUENDE : DEMO_REYES;
+export const demoFor = (group: 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio'): ChatMessage[] =>
+  group === 'noel' || group === 'olentzero' || group === 'tio' ? DEMO_NOEL : group === 'raton' ? DEMO_RATON : group === 'duende' ? DEMO_DUENDE : DEMO_REYES;

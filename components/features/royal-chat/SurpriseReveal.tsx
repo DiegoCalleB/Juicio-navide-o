@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useLocale } from '@/components/LocaleProvider';
 import { vibrate } from '@/lib/haptics';
 import type { Character } from './types';
 import { RoyalAvatar } from './RoyalAvatar';
@@ -31,13 +32,19 @@ export function SurpriseReveal({ character, childName, text, onClose }: Surprise
   }, [onClose]);
 
   const { theme } = character;
-  const place = `desde ${character.placeLabel}`;
+  const locale = useLocale();
+  const t = {
+    es: { top: `Mensaje desde ${character.placeLabel}`, title: `${character.name} te ha escrito, ${childName}`, tap: 'Toca para contestar', aria: `Mensaje de ${character.name}` },
+    en: { top: `Message from ${character.placeLabel}`, title: `${character.name} wrote to you, ${childName}`, tap: 'Tap to reply', aria: `Message from ${character.name}` },
+    ca: { top: `Missatge ${character.fromLabel ?? ''}`.trim(), title: `${character.name} t’ha escrit, ${childName}`, tap: 'Toca per respondre', aria: `Missatge de ${character.name}` },
+    eu: { top: `${character.name}ren mezua`, title: `${character.name}k idatzi dizu, ${childName}`, tap: 'Ukitu erantzuteko', aria: `${character.name}ren mezua` },
+  }[locale === 'en' || locale === 'ca' || locale === 'eu' ? locale : 'es'];
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Mensaje de ${character.name}`}
+      aria-label={t.aria}
       onClick={onClose}
       className="fixed inset-0 z-[60] flex cursor-pointer flex-col items-center justify-center overflow-hidden px-6 text-center"
       style={{ background: `radial-gradient(ellipse at 50% 30%, ${theme.headerFrom}, ${theme.bg} 70%)` }}
@@ -49,7 +56,7 @@ export function SurpriseReveal({ character, childName, text, onClose }: Surprise
       </div>
 
       <p className="anim-fade-up text-xs font-bold uppercase tracking-[.25em] text-[#f6d77a]" style={{ animationDelay: '0.1s' }}>
-        Mensaje {place}
+        {t.top}
       </p>
 
       <div className="anim-judge-in mt-5" style={{ animationDelay: '0.4s' }}>
@@ -57,7 +64,7 @@ export function SurpriseReveal({ character, childName, text, onClose }: Surprise
       </div>
 
       <h2 className="anim-fade-up mt-4 font-serif text-3xl text-[#fff6dc]" style={{ animationDelay: '1s' }}>
-        {character.name} te ha escrito, {childName}
+        {t.title}
       </h2>
 
       <p
@@ -68,7 +75,7 @@ export function SurpriseReveal({ character, childName, text, onClose }: Surprise
       </p>
 
       <p className="anim-fade-up mt-6 text-sm text-[#fff6dc]/60" style={{ animationDelay: '3.2s' }}>
-        Toca para contestar
+        {t.tap}
       </p>
     </div>
   );

@@ -17,6 +17,8 @@ const PERSONA: Record<CharacterId, string> = {
   gaspar: 'el Rey Mago Gaspar: cálido, cercano y con humor tranquilo; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   baltasar: 'el Rey Mago Baltasar: sereno, protector y muy cariñoso; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   raton_perez: 'el Ratoncito Pérez: pequeño, elegante y educado; vive en un castillo donde guarda con cariño los dientes de los niños.',
+  olentzero: 'Olentzero: carbonero vasco de barba y txapela, baja del monte en Nochebuena con una cesta de regalos; habla pausado, con pipa y cariño, y dice «¡Gabon!».',
+  tio_nadal: 'el Tió de Nadal: un tronco catalán con barretina y manta que come turrón cada noche y «caga» los regalos el día de Navidad; simpático, con mucha hambre.',
   duende_chispa: 'un elfo navideño travieso, divertido y cómplice; llega del Polo Norte, hace travesuras cada noche y se esconde en un sitio nuevo cada mañana.',
 };
 

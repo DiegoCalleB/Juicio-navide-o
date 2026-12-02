@@ -6,8 +6,11 @@
  * El inglés NO se elige por Accept-Language (muchos navegadores españoles van en inglés): solo por cookie o por /en.
  */
 import { EN_UI } from '@/lib/ui.en';
+import { CA_UI } from '@/lib/ui.ca';
+import { EU_UI } from '@/lib/ui.eu';
 
-export type Locale = 'es' | 'es-419' | 'en';
+/** 'ca' y 'eu' son idiomas del personaje (Tió de Nadal en catalán, Olentzero en euskera): el panel de los padres sigue en español. */
+export type Locale = 'es' | 'es-419' | 'en' | 'ca' | 'eu';
 
 export const LOCALES: { id: Locale; label: string; flag: string }[] = [
   { id: 'es', label: 'España', flag: '🇪🇸' },
@@ -20,7 +23,7 @@ export const DEFAULT_LOCALE: Locale = 'es';
 export const LOCALE_COOKIE = 'lm-locale';
 
 export function parseLocale(v: unknown): Locale | null {
-  return v === 'es' || v === 'es-419' || v === 'en' ? v : null;
+  return v === 'es' || v === 'es-419' || v === 'en' || v === 'ca' || v === 'eu' ? v : null;
 }
 
 /**
@@ -89,6 +92,8 @@ function matchCase(from: string, to: string): string {
 /** Adapta un texto escrito en español de España al español de Latinoamérica. Para 'es' no cambia nada. */
 export function regionalize(text: string, locale: Locale): string {
   if (locale === 'es' || !text) return text;
+  if (locale === 'ca') return CA_UI[text.trim()] ? text.replace(text.trim(), CA_UI[text.trim()] as string) : text;
+  if (locale === 'eu') return EU_UI[text.trim()] ? text.replace(text.trim(), EU_UI[text.trim()] as string) : text;
   if (locale === 'en') return EN_UI[text.trim()] ? text.replace(text.trim(), EN_UI[text.trim()] as string) : text;
   let out = text;
   for (const [from, to] of PHRASES) {
@@ -99,7 +104,7 @@ export function regionalize(text: string, locale: Locale): string {
 
 /** Aplica regionalize a todas las cadenas de un objeto (personajes, listas de frases…). */
 export function regionalizeDeep<T>(value: T, locale: Locale): T {
-  if (locale === 'es' || locale === 'en') return value;
+  if (locale === 'es' || locale === 'en' || locale === 'ca' || locale === 'eu') return value;
   const walk = (v: unknown): unknown => {
     if (typeof v === 'string') return regionalize(v, locale);
     if (Array.isArray(v)) return v.map(walk);

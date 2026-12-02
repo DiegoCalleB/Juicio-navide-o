@@ -26,7 +26,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ token: 
   if (!family) notFound();
   const origin = originFromHeaders(await headers());
   return (
-    <LocaleProvider locale={family.rooms[0]?.locale ?? 'es'}>
+    <LocaleProvider locale={(['ca', 'eu'] as string[]).includes(family.rooms[0]?.locale ?? 'es') ? 'es' : (family.rooms[0]?.locale ?? 'es')}>
       <FamilyPanel familyToken={token} family={family} origin={origin} billing={billingInfo()} hasPin={await familyHasPin(token)} />
     </LocaleProvider>
   );

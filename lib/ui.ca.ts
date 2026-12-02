@@ -1,0 +1,37 @@
+/**
+ * Textos fijos del móvil del peque en catalán (portal del Tió de Nadal): clave = texto en español de España tal cual está en el código.
+ * Escritos a mano. Lo que no esté aquí se ve en castellano. Solo lo que ve el niño: nada técnico.
+ */
+export const CA_UI: Record<string, string> = {
+  '¡Uy! Se ha perdido tu mensaje por el camino. Inténtalo otra vez.': 'Ui! S’ha perdut el teu missatge pel camí. Torna-ho a provar.',
+  'Se ha perdido el camino': 'S’ha perdut el camí',
+  'La nieve ha tapado el sendero hasta mí. Pídele a tu familia que te enseñe el camino otra vez.': 'La neu ha tapat el camí fins a mi. Demana a la teva família que te l’ensenyi un altre cop.',
+  'Toca para abrir': 'Toca per obrir',
+  'grabando un audio…': 'gravant un àudio…',
+  'escribiendo…': 'escrivint…',
+  'Letras en mayúsculas': 'Lletres en majúscules',
+  'Conversación': 'Conversa',
+  'Me alegra mucho que me escribas.': 'M’alegra molt que m’escriguis.',
+  'Escríbeme, mándame un dibujo o mantén pulsado el botón dorado para hablarme.': 'Escriu-me, envia’m un dibuix o mantén premut el botó daurat per parlar-me.',
+  'Se ha cortado la línea mágica… ¡enseguida vuelve!': 'S’ha tallat la línia màgica… Ara torna!',
+  'Suelta para enviar': 'Deixa anar per enviar',
+  'Enviando tu mensaje…': 'Enviant el teu missatge…',
+  'Enviar una foto': 'Envia una foto',
+  'Mantén pulsado el botón dorado': 'Mantén premut el botó daurat',
+  'Mantén pulsado para grabar una nota de voz': 'Mantén premut per gravar una nota de veu',
+  'Vídeo': 'Vídeo',
+  'Cerrar': 'Tanca',
+  'Ver el vídeo': 'Mira el vídeo',
+  'Pausar nota de voz': 'Pausa la nota de veu',
+  'Reproducir nota de voz': 'Reprodueix la nota de veu',
+  'Toca otra vez': 'Toca un altre cop',
+  'Hacer una foto': 'Fes una foto',
+  'Elegir una foto': 'Tria una foto',
+  'Elegir un vídeo': 'Tria un vídeo',
+  'Cámara': 'Càmera',
+  'Abriendo la cámara…': 'Obrint la càmera…',
+  'Usar la cámara del móvil': 'Fes servir la càmera del mòbil',
+  'Cancelar': 'Cancel·la',
+  'Hacer la foto': 'Fes la foto',
+  'Cambiar de cámara': 'Canvia de càmera',
+};
