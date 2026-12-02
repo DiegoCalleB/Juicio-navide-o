@@ -10,7 +10,7 @@ export const REELS = [
 ] as const;
 export const REEL_URL = (id: string) => `https://www.instagram.com/reel/${id}/`;
 
-export function contar(ev: 'ver' | 'ig' | 'seguir') {
+export function contar(ev: 'ver' | 'ig' | 'seguir' | 'wa') {
   try { void fetch('/api/video', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev }) }); } catch { /* nunca rompe */ }
 }
 

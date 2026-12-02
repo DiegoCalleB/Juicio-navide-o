@@ -36,6 +36,15 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const head = await fetch(BASE + '/video/elfo-travieso.mp4', { headers: { Range: 'bytes=0-99' } });
   check('el respaldo admite saltar (206)', head.status === 206, String(head.status));
   check('la portada enseña el contador de portales abiertos (redondeado hacia abajo)', await p.getByText(/Ya hay más de \d+ portales mágicos abiertos/).isVisible());
+  const wa = p.getByRole('link', { name: /Compartir por WhatsApp/ });
+  const waHref = decodeURIComponent((await wa.getAttribute('href')) || '');
+  check('el botón de WhatsApp comparte el enlace de la portada con ?src=wa y solo habla de magia', waHref.startsWith('https://wa.me/?text=') && /\/\?src=wa$/.test(waHref) && !/(padres|\bIA\b|\bapp\b|paje)/i.test(waHref.split('text=')[1] || ''), waHref.slice(0, 160));
+  const cuenta = []; p.on('request', (r) => { if (r.url().endsWith('/api/video') && r.method() === 'POST') cuenta.push(r.postData() || ''); });
+  await p.route('https://wa.me/**', (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'ok' }));
+  const [pop] = await Promise.all([p.context().waitForEvent('page', { timeout: 4000 }).catch(() => null), wa.click()]);
+  await p.waitForTimeout(500);
+  check('pulsar WhatsApp se cuenta una vez', cuenta.filter((x) => x.includes('"ev":"wa"')).length === 1, JSON.stringify(cuenta));
+  if (pop) await pop.close().catch(() => {});
   const txt = await p.locator('body').innerText();
   check('la portada sigue sin frases que delatan', !/no somos papá noel|contestas en secreto|los padres hacen/i.test(txt));
   console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);

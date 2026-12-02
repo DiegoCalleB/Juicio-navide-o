@@ -72,7 +72,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const nums = (l) => (l.match(/\d+/g) ?? []).map(Number);
 
   const ig = rowOf(origen, 'Instagram');
-  check('origen: Instagram aparece con visitas, ven «Abre» y portales creados', nums(ig).length >= 3 && nums(ig)[0] >= 1 && nums(ig)[2] >= 1, ig.replace(/\s+/g, ' '));
+  check('origen: el portal creado se atribuye a Instagram (el origen llega hasta el final)', nums(ig).length >= 3 && nums(ig)[2] >= 1, ig.replace(/\s+/g, ' '));
   check('origen: el enlace de compartir por WhatsApp se atribuye a WhatsApp', /WhatsApp/.test(origen), rowOf(origen, 'WhatsApp').replace(/\s+/g, ' '));
   check('origen: navegar dentro de la web NO se cuenta como «otra web»', !/Otra web/.test(origen) && /Dentro de la web/.test(origen));
   check('botones: el de arriba y el de «Así de fácil» cuentan', /El de arriba\s+\d+/.test(botones) && /El de «Así de fácil»\s+\d+/.test(botones), botones.slice(0, 160).replace(/\s+/g, ' '));

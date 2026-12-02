@@ -48,6 +48,7 @@ export const EVENTS = [
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)
   'video_reel', // abre un vídeo de la portada (origen = r1 o r2)
   'contacto_clic', // pulsa «Contacto» en el pie
+  'compartir_wa_clic', // pulsa «Compartir por WhatsApp» en la portada
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
   'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)
   'donar_clic_a', // pulsa «Colaborar» con el titular A
