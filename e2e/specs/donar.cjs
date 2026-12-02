@@ -14,6 +14,14 @@ const ON = process.env.DONATIONS_ON === '1';
   const hc = home.getByRole('region', { name: 'Donativo' });
   check(ON ? 'la portada muestra el donativo y el enlace «Colaborar» arriba' : 'apagado: la portada no ofrece donar', ON ? (await hc.isVisible()) && (await home.getByRole('link', { name: /Colaborar/ }).isVisible()) : (await hc.count()) === 0);
   if (ON) {
+    const ab = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+    const bodies = []; await ab.route('**/api/donar', (r) => { bodies.push(r.request().postData() || ''); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, data: { url: '/precios' } }) }); });
+    await ab.goto(BASE + '/?donar=b', { waitUntil: 'networkidle', timeout: 120000 });
+    check('experimento: con ?donar=b sale el titular B', await ab.getByText('Para tu peque es gratis. Mantenerlo, no.').isVisible());
+    await ab.getByRole('button', { name: /Colaborar con/ }).click(); await ab.waitForTimeout(800);
+    check('experimento: el clic lleva la versión B', bodies.some((x) => x.includes('"variant":"b"')), bodies[0]);
+    await ab.goto(BASE + '/?donar=a', { waitUntil: 'networkidle' });
+    check('experimento: con ?donar=a sale el titular A', await ab.getByText('¿Cuánto vale la ilusión de tu peque?').first().isVisible());
     const t = await hc.innerText();
     check('el texto de la portada no menciona voces ni nada técnico', !/\b(voz|voces|IA|servidores)\b/i.test(t), t.slice(0, 120));
   }

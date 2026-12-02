@@ -6,7 +6,8 @@ import { isCharacterId } from '@/lib/characters';
 import { billingInfo } from '@/lib/billing';
 import { siteNow } from '@/lib/clock';
 import { getRequestLocale } from '@/lib/i18n.server';
-import { trackEntry, portalesAbiertos } from '@/lib/metrics';
+import { donarVariante } from '@/lib/ab';
+import { portalesAbiertos, track, trackEntry } from '@/lib/metrics';
 
 /** Dinámica: el precio de lanzamiento cambia por fecha y los pagos se activan por variable de entorno. */
 export const dynamic = 'force-dynamic';
@@ -25,12 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ personaje?: string; pase?: string; src?: string }> }) {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ personaje?: string; pase?: string; src?: string; donar?: string }> }) {
   // Enlaces antiguos /?personaje=duende_chispa (campañas, trastadas): van directos a crear el portal con ese personaje.
-  const { personaje, pase, src } = await searchParams;
+  const { personaje, pase, src, donar } = await searchParams;
   // Enlaces de pase (/?pase=…): el pase se activa en la zona de mayores, nunca en la portada pública.
   if (pase && /^[A-Za-z0-9_-]{20,80}$/.test(pase)) redirect(`/crear?pase=${pase}`);
   if (personaje && isCharacterId(personaje)) redirect(`/crear?personaje=${personaje}`);
   await trackEntry('landing', src);
-  return <RoyalLanding billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} />;
+  const donarV = await donarVariante(donar);
+  if (billingInfo().donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
+  return <RoyalLanding donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} />;
 }

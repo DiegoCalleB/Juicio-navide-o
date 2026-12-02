@@ -9,7 +9,7 @@ import { REELS, REEL_URL, contar } from './LandingVideo';
  * Un solo bloque para pedir apoyo: comentar el vídeo en Instagram, seguir el perfil y el donativo (si está encendido).
  * Va bajo «Así de fácil»; el enlace «Colaborar» de arriba lleva aquí.
  */
-export function ApoyoPortada({ donations }: { donations: boolean }) {
+export function ApoyoPortada({ donations, variante = 'a' }: { donations: boolean; variante?: 'a' | 'b' }) {
   return (
     <section id="donar" aria-labelledby="apoyo-title" className="mb-8 scroll-mt-4 space-y-3">
       <div className="rounded-2xl border border-[#f6d77a]/40 bg-[#f6d77a]/[.07] p-4 text-center">
@@ -27,7 +27,7 @@ export function ApoyoPortada({ donations }: { donations: boolean }) {
           ))}
         </ul>
       </div>
-      {donations && <DonateCard publico className="text-left" />}
+      {donations && <DonateCard publico variante={variante} className="text-left" />}
     </section>
   );
 }

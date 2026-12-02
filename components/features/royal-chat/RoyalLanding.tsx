@@ -7,7 +7,7 @@ import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import type { BillingInfo } from './PassOffer';
 
-export function RoyalLanding({ billing, locale, now, portales = 0 }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number }) {
+export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a' }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number; donarV?: 'a' | 'b' }) {
   // Decisión del dueño: sin pregunta de edad ni fricciones. «Mi cuenta» (arriba) y «Condiciones de uso» (abajo)
   // se ven siempre.
   const r = (t: string) => regionalize(t, locale);
@@ -79,7 +79,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0 }: { billing?:
           </section>
         )}
 
-        <ApoyoPortada donations={!!billing?.donations} />
+        <ApoyoPortada donations={!!billing?.donations} variante={donarV} />
 
         <DiarioEnPortada now={now} />
 

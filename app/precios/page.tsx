@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
 import { billingInfo } from '@/lib/billing';
+import { donarVariante } from '@/lib/ab';
 import { track } from '@/lib/metrics';
 import { DonateCard } from '@/components/features/royal-chat/DonateCard';
 import { PricingSection } from '@/components/features/royal-chat/PricingSection';
@@ -10,9 +11,11 @@ export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export const metadata: Metadata = { title: 'Precios · Prueba gratis y Pase de Navidad' };
 
-export default async function PreciosPage() {
+export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string }> }) {
   await track('precios_vista', { src: 'web' });
   const billing = billingInfo();
+  const donarV = await donarVariante((await searchParams).donar);
+  if (!billing.enabled && billing.donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -42,7 +45,7 @@ export default async function PreciosPage() {
         <p className="mt-5 text-center">
           <Link href="/crear" className="inline-flex min-h-14 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-7 text-[16px] font-extrabold text-[#2a0f4a]">Abrir el portal de mi peque · gratis</Link>
         </p>
-        {!billing.enabled && billing.donations && <DonateCard className="mx-auto mt-7 max-w-md" />}
+        {!billing.enabled && billing.donations && <DonateCard variante={donarV} className="mx-auto mt-7 max-w-md" />}
         <p className="mt-5 text-center text-[13.5px]"><Link href="/prueba" className="text-[#f6d77a] underline underline-offset-2">¿Cómo funciona y qué recibe mi peque?</Link></p>
       </div>
     </div>

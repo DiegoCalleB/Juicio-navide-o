@@ -15,6 +15,7 @@ export const dynamic = 'force-dynamic';
 const bodySchema = z.object({
   amountCents: z.number().int().min(DONATION_MIN_CENTS).max(DONATION_MAX_CENTS),
   /** Para volver al panel si se cancela (opcional). */
+  variant: z.enum(['a', 'b']).optional(),
   roomToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
 });
 
@@ -42,6 +43,7 @@ export async function POST(req: NextRequest) {
     });
     if (!session.url) return fail('UNKNOWN', 'No se pudo abrir el pago.', 502);
     await track('donar_clic', { src: 'web' });
+    if (parsed.data.variant) await track(parsed.data.variant === 'b' ? 'donar_clic_b' : 'donar_clic_a', { src: 'web' });
     return json({ ok: true, data: { url: session.url } });
   });
 }

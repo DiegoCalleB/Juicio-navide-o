@@ -40,6 +40,10 @@ export const EVENTS = [
   'comentarios_abrir', // abre el formulario de comentarios
   'comentarios_enviado', // envía un comentario
   'portal_creado', // se abre un portal (alimenta el contador público de la portada)
+  'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
+  'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)
+  'donar_clic_a', // pulsa «Colaborar» con el titular A
+  'donar_clic_b', // pulsa «Colaborar» con el titular B
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
 ] as const;

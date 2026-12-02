@@ -9,7 +9,7 @@ import type { ApiResult } from './mapping';
  * «Ayúdanos a mantener la magia»: donativo voluntario con Stripe. Solo en la zona de los padres, solo si DONATIONS_ON=1.
  * Honesto: hoy es gratis; el donativo ayuda a cubrir costes y no da ninguna ventaja.
  */
-export function DonateCard({ roomToken, compact = false, publico = false, id, className = '' }: { roomToken?: string; compact?: boolean; publico?: boolean; id?: string; className?: string }) {
+export function DonateCard({ roomToken, compact = false, publico = false, variante = 'a', id, className = '' }: { roomToken?: string; compact?: boolean; publico?: boolean; variante?: 'a' | 'b'; id?: string; className?: string }) {
   const L = useChoose();
   const [amount, setAmount] = useState<number>(DONATION_PRESETS[1]);
   const [custom, setCustom] = useState('');
@@ -24,7 +24,7 @@ export function DonateCard({ roomToken, compact = false, publico = false, id, cl
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/donar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amountCents: cents, ...(roomToken ? { roomToken } : {}) }) });
+      const res = await fetch('/api/donar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amountCents: cents, variant: variante, ...(roomToken ? { roomToken } : {}) }) });
       const json = (await res.json()) as ApiResult<{ url: string }>;
       if (!json.ok || !json.data?.url) throw new Error('x');
       window.location.href = json.data.url;
@@ -47,8 +47,8 @@ export function DonateCard({ roomToken, compact = false, publico = false, id, cl
 
   return (
     <section id={id} aria-label={L('Donativo', 'Donation')} className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
-      <p className="font-serif text-[19px] leading-snug text-[#f6d77a]">{L('💛 ¿Cuánto vale la ilusión de tu peque?', '💛 How much is your little one\'s wonder worth?')}</p>
-      <p className="mt-1 text-[14px] font-semibold text-[#fff6dc]">{L('Su carita cuando abre el mensaje no tiene precio.', 'The look on their face when the message arrives is priceless.')}</p>
+      <p className="font-serif text-[19px] leading-snug text-[#f6d77a]">{variante === 'b' ? L('💛 Para tu peque es gratis. Mantenerlo, no.', '💛 It is free for your little one. Keeping it going is not.') : L('💛 ¿Cuánto vale la ilusión de tu peque?', '💛 How much is your little one\'s wonder worth?')}</p>
+      <p className="mt-1 text-[14px] font-semibold text-[#fff6dc]">{variante === 'b' ? L('Su ilusión no se paga con dinero, pero mantener Línea Mágica sí cuesta.', 'Their wonder can\'t be bought, but keeping Línea Mágica going does cost.') : L('Su carita cuando abre el mensaje no tiene precio.', 'The look on their face when the message arrives is priceless.')}</p>
       <p className="mt-1 opacity-85">
         {publico
           ? L('De momento Línea Mágica es gratis, pero mantenerla cuesta tiempo y dinero. Si os ha hecho ilusión, un donativo nos ayuda a que siga llegando a más casas.', 'Línea Mágica is free for now, but keeping it going takes time and money. If it made you smile, a donation helps us reach more homes.')

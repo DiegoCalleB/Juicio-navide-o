@@ -116,6 +116,12 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     ['Han comprado el Pase', sumBiz(biz.pases)],
   ];
 
+  // Experimento del titular del donativo: A «¿Cuánto vale la ilusión…?» frente a B «Para tu peque es gratis. Mantenerlo, no.»
+  const ab = (['a', 'b'] as const).map((v) => {
+    const vistas = sum(`donar_vista_${v}`, 'uniq');
+    const clics = sum(`donar_clic_${v}`, 'uniq');
+    return { v, vistas, clics, pct: vistas > 0 ? (clics / vistas) * 100 : null };
+  });
   // Una fila por red (Instagram, TikTok…) con su total; debajo, el desglose por enlace o vídeo (tt_c19, fb_d3…).
   const NETS = ['fb', 'ig', 'tt', 'yt', 'wa', 'li', 'x', 'inf'];
   const netOf = (src: string) => { const n = src.split('_')[0] ?? src; return src.includes('_') && NETS.includes(n) ? n : src; };
@@ -312,6 +318,19 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
               </li>
             ))}
           </ol>
+        </section>
+
+        <section aria-label="Donativo: experimento" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Donativo: qué titular funciona mejor</h2>
+          <p className="mb-2 text-[13px] text-white/55">A: «¿Cuánto vale la ilusión de tu peque?» · B: «Para tu peque es gratis. Mantenerlo, no.» Cuenta visitas distintas que ven la tarjeta y las que pulsan «Colaborar». Con pocas visitas no se decide nada: espera a tener unos cientos por versión.</p>
+          <ul className="space-y-1.5">
+            {ab.map((r) => (
+              <li key={r.v} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-3">
+                <span className="text-[16px]">Versión {r.v.toUpperCase()}</span>
+                <span className="text-right text-[14px] tabular-nums text-white/80">{r.vistas} vistas · {r.clics} clics · <strong className="text-[18px] text-white">{r.pct === null ? '—' : `${r.pct.toFixed(1)} %`}</strong></span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section aria-label="Por día" className="mt-8">
