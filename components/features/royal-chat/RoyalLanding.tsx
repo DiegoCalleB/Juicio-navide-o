@@ -88,6 +88,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0 }: { billing?:
             <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario de Chispa</Link>
             <Link href="/polo-norte" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rincones del Polo Norte</Link>
             <Link href="/terminos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
+            <Link href="/contacto" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Contacto</Link>
           </nav>
           <p>Con cariño, desde el Polo Norte.</p>
         </footer>

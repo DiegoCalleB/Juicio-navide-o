@@ -10,7 +10,9 @@ const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS '
   await parent.fill('#child', 'Lucía'); await parent.getByRole('checkbox').check();
   await ensureChar(parent); await parent.getByRole('button', { name: /Abrir el portal/ }).click();
   await parent.waitForSelector('text=El portal está abierto');
-  check('al crear hay botón "Enviármelo por correo"', (await parent.getByRole('link', { name: /Enviármelo por correo/ }).count()) > 0);
+  const emailForm = parent.getByRole('region', { name: 'Enlace por correo' });
+  await emailForm.waitFor({ timeout: 15000 }).catch(() => undefined);
+  check('al crear se ofrece guardar el enlace por correo (formulario real, no un «mailto»)', await emailForm.getByRole('button', { name: 'Enviármelo' }).isVisible());
   const pajeHref = await parent.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href');
   const oldLink = (await childLinkOf(parent));
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });

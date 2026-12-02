@@ -11,6 +11,7 @@ import type { FamilyView } from '@/services/rooms';
 import { InstallApp } from '@/components/features/InstallApp';
 import { PassOffer, type BillingInfo } from './PassOffer';
 import { EmailLink } from './EmailLink';
+import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
 import { RoyalAvatar } from './RoyalAvatar';
@@ -165,6 +166,10 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
         <EmailLink token={familyToken} />
 
         <InstallApp what="tus portales" tone="panel" />
+
+        <FeedbackButton token={familyToken} className="flex min-h-12 w-full items-center gap-2 rounded-2xl border border-white/10 bg-white/[.03] px-3.5 text-left text-[14px] font-bold active:scale-[0.99]">
+          <span className="flex-1">💬 Cuéntanos qué mejorar<span className="block text-[11.5px] font-normal opacity-55">Problemas, ideas o dudas. Lo leemos todo</span></span>
+        </FeedbackButton>
 
         <section aria-label="Apodo de la familia" className="space-y-1.5 rounded-2xl border border-white/10 bg-white/[.03] p-3.5 text-[13px]">
           <label htmlFor="family-name" className="font-semibold">Apodo de la familia <span className="font-normal opacity-60">(opcional)</span></label>

@@ -6,6 +6,7 @@ import { fail, guarded, json } from '@/lib/http';
 import { mailEnabled, sendMail } from '@/lib/mail';
 import { savedLinkMail } from '@/lib/mailTemplates';
 import { rateLimit } from '@/lib/security';
+import { track } from '@/lib/metrics';
 import { originFromHeaders } from '@/lib/site';
 import { isUnlocked, resolveByToken } from '@/services/pin';
 import { getRoomStore } from '@/services/room-store';
@@ -51,6 +52,8 @@ export async function POST(req: NextRequest) {
     const unsub = marketing === true ? unsubscribeUrl(origin, email) : undefined;
     const ok = await sendMail({ to: email, ...savedLinkMail(link, unsub), unsubscribeUrl: unsub });
     if (!ok) return fail('UNKNOWN', 'No hemos podido enviarlo. Inténtalo de nuevo en un rato.', 502);
+    await track('correo_enviado', { src: 'web' });
+    if (marketing === true) await track('correo_novedades', { src: 'web' });
     return json({ ok: true, data: null });
   });
 }

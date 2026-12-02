@@ -17,6 +17,8 @@ interface State {
 const g = globalThis as unknown as { __roomMemory?: State };
 const gc = globalThis as unknown as { __contactsMem?: import('./types').ContactRecord[] };
 const contactsMem = () => (gc.__contactsMem ??= []);
+const gf = globalThis as unknown as { __feedbackMem?: import('./types').FeedbackRecord[] };
+const feedbackMem = () => (gf.__feedbackMem ??= []);
 const state = (): State => (g.__roomMemory ??= { rooms: new Map(), byHash: new Map(), messages: new Map(), files: new Map(), passes: new Map() });
 
 /** Lee un archivo del almacén en memoria (lo sirve la ruta de desarrollo). */
@@ -233,6 +235,21 @@ export class MemoryRoomStore implements RoomStore {
 
   async listContacts(): Promise<import('./types').ContactRecord[]> {
     return [...contactsMem()];
+  }
+
+  async insertFeedback(f: import('./types').NewFeedback): Promise<void> {
+    feedbackMem().push({ id: randomUUID(), createdAt: new Date().toISOString(), ...f, status: 'nuevo' });
+  }
+
+  async listFeedback(limit: number): Promise<import('./types').FeedbackRecord[]> {
+    return [...feedbackMem()].sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1)).slice(0, limit);
+  }
+
+  async setFeedbackStatus(id: string, status: import('./types').FeedbackStatus): Promise<boolean> {
+    const r = feedbackMem().find((x) => x.id === id);
+    if (!r) return false;
+    r.status = status;
+    return true;
   }
 
   async setPin(scope: { roomId: string; familyHash: string | null }, pin: string | null, recovery: string | null): Promise<void> {

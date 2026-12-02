@@ -20,7 +20,7 @@ const filters = args.filter((a) => !a.startsWith('--'));
 const PORT = Number(process.env.E2E_PORT || 3800);
 const BASE = `http://localhost:${PORT}`;
 
-const SPECS = ['magia', 'gratis', 'videochat', 'avatar', 'compartir', 'english', 'donar', 'videoportada', 'olentzero', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'prueba', ...(withVoice ? ['voice'] : [])];
+const SPECS = ['magia', 'gratis', 'videochat', 'avatar', 'compartir', 'english', 'donar', 'videoportada', 'olentzero', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'prueba', ...(withVoice ? ['voice'] : [])];
 const selected = nowArg ? ['blackfriday'] : withBilling ? ['billing'] : SPECS.filter((s) => filters.length === 0 || filters.some((f) => s.includes(f)));
 
 const env = {
@@ -67,6 +67,9 @@ async function waitReady() {
   try {
     await waitReady();
     await fetch(BASE + '/'); // calienta
+    // El servidor de desarrollo compila cada ruta la primera vez: se calientan las que las pantallas llaman al cargar.
+    await fetch(BASE + '/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => undefined);
+    await fetch(BASE + '/api/contacto').catch(() => undefined);
     for (const name of selected) {
       process.stdout.write(`\n━━ ${name} ━━\n`);
       const r = spawnSync('node', [path.join(__dirname, 'specs', `${name}.cjs`)], { env, stdio: 'inherit', timeout: 600_000 });
