@@ -61,7 +61,7 @@ export function DonateCard({ roomToken, compact = false, publico = false, varian
         <input
           inputMode="decimal"
           aria-label={L('Otra cantidad en euros', 'Other amount in euros')}
-          placeholder={L('Otra cantidad', 'Other amount')}
+          placeholder={L('Otra', 'Other')}
           value={custom}
           onChange={(e) => setCustom(e.target.value.replace(/[^\d.,]/g, '').slice(0, 6))}
           className="min-h-10 w-28 min-w-0 flex-1 rounded-xl border border-white/20 bg-black/25 px-3 text-center focus:border-[#f6d77a] focus:outline-none"

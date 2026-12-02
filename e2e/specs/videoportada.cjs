@@ -35,7 +35,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   check('queda el vídeo propio de respaldo', (await p.locator('video source').getAttribute('src')) === '/video/elfo-travieso.mp4');
   const head = await fetch(BASE + '/video/elfo-travieso.mp4', { headers: { Range: 'bytes=0-99' } });
   check('el respaldo admite saltar (206)', head.status === 206, String(head.status));
-  check('la portada enseña el contador de portales abiertos (redondeado hacia abajo)', await p.getByText(/Ya hay más de 140 portales mágicos abiertos/).isVisible());
+  check('la portada enseña el contador de portales abiertos (redondeado hacia abajo)', await p.getByText(/Ya hay más de \d+ portales mágicos abiertos/).isVisible());
   const txt = await p.locator('body').innerText();
   check('la portada sigue sin frases que delatan', !/no somos papá noel|contestas en secreto|los padres hacen/i.test(txt));
   console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);

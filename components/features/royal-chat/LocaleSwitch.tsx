@@ -30,7 +30,7 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
   };
 
   return (
-    <div role="radiogroup" aria-label="Language / Idioma" className={`flex w-fit gap-0.5 rounded-full border border-white/15 bg-black/25 p-0.5 text-[12px] ${className}`}>
+    <div role="radiogroup" aria-label="Language / Idioma" className={`flex w-fit shrink-0 gap-0.5 whitespace-nowrap rounded-full border border-white/15 bg-black/25 p-0.5 text-[11.5px] ${className}`}>
       {LOCALES.map((l) => (
         <button
           key={l.id}
@@ -40,7 +40,7 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
           aria-label={l.label}
           title={l.label}
           onClick={() => choose(l.id)}
-          className={`min-h-8 rounded-full px-2.5 font-bold transition-colors ${current === l.id ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'text-[#fff6dc]/75'}`}
+          className={`inline-flex min-h-8 items-center gap-1 whitespace-nowrap rounded-full px-1.5 font-bold transition-colors ${current === l.id ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'text-[#fff6dc]/75'}`}
         >
           <span aria-hidden>{l.flag}</span> {SHORT[l.id]}
         </button>

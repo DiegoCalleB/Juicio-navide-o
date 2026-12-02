@@ -5,6 +5,7 @@ import { billingInfo } from '@/lib/billing';
 import { donarVariante } from '@/lib/ab';
 import { track } from '@/lib/metrics';
 import { DonateCard } from '@/components/features/royal-chat/DonateCard';
+import { BTN_PRIMARY } from '@/components/features/ui';
 import { PricingSection } from '@/components/features/royal-chat/PricingSection';
 
 export const dynamic = 'force-dynamic';
@@ -25,28 +26,30 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
           <p className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</p>
           <span className="w-16" />
         </nav>
-        {billing.enabled ? <PricingSection billing={billing} /> : (
-          <section className="mx-auto max-w-md rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-6 text-center">
-            <h1 className="font-serif text-[28px] text-[#f6d77a]">Gratis por ahora</h1>
-            <p className="mt-2 text-[15px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
-          </section>
-        )}
-        <ul className="mx-auto mt-6 max-w-md space-y-1.5 rounded-2xl border border-[#7ee2a8]/30 bg-[#7ee2a8]/[.07] p-4 text-[13.5px] leading-snug text-[#fff6dc]/85">
-          {billing.enabled ? (
-            <>
+        {billing.enabled ? (
+          <>
+            <PricingSection billing={billing} />
+            <ul className="mx-auto mt-6 max-w-md space-y-1.5 rounded-2xl border border-[#7ee2a8]/30 bg-[#7ee2a8]/[.07] p-4 text-[13.5px] leading-snug text-[#fff6dc]/85">
               <li>✓ Primero 3 días gratis, sin tarjeta.</li>
               <li>✓ Pago único: no es una suscripción y no hay nada que cancelar.</li>
-            </>
-          ) : (
-            <li>✓ Gratis por ahora, sin tarjeta.</li>
-          )}
-          <li>✓ Solo el nombre de pila de tu peque, enlace privado y todo se borra solo.</li>
-        </ul>
-        <p className="mt-5 text-center">
-          <Link href="/crear" className="inline-flex min-h-14 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-7 text-[16px] font-extrabold text-[#2a0f4a]">Abrir el portal de mi peque · gratis</Link>
-        </p>
-        {!billing.enabled && billing.donations && <DonateCard variante={donarV} className="mx-auto mt-7 max-w-md" />}
-        <p className="mt-5 text-center text-[13.5px]"><Link href="/prueba" className="text-[#f6d77a] underline underline-offset-2">¿Cómo funciona y qué recibe mi peque?</Link></p>
+              <li>✓ Solo el nombre de pila de tu peque, enlace privado y todo se borra solo.</li>
+            </ul>
+            <div className="mx-auto mt-5 max-w-md"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
+          </>
+        ) : (
+          <section aria-labelledby="precio-titulo" className="mx-auto max-w-md rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] px-4 py-6 text-center">
+            <h1 id="precio-titulo" className="font-serif text-[30px] leading-tight text-[#f6d77a]">Gratis por ahora</h1>
+            <p className="mx-auto mt-2 max-w-xs text-[15px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
+            <ul className="mx-auto mt-4 max-w-xs space-y-1 text-left text-[13.5px] leading-snug text-[#fff6dc]/80">
+              <li>✓ Solo el nombre de pila de tu peque</li>
+              <li>✓ Enlace privado, sin cuentas</li>
+              <li>✓ Todo se borra solo</li>
+            </ul>
+            <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
+          </section>
+        )}
+        {!billing.enabled && billing.donations && <DonateCard variante={donarV} className="mx-auto mt-8 max-w-md" />}
+        <p className="mt-6 text-center text-[13.5px]"><Link href="/prueba" className="text-[#f6d77a] underline underline-offset-2">¿Cómo funciona y qué recibe mi peque?</Link></p>
       </div>
     </div>
   );
