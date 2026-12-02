@@ -72,7 +72,8 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 - No crear PRs sin que se pidan. Sin cambios destructivos en Supabase sin confirmación.
 - Los secretos (Railway, Stripe, claves de API) los pone el usuario; nunca pedirlos ni verlos en el chat.
 - Nada que parezca «hecho con IA» a la vista: sin avisos de IA ni ✨ decorativos en la interfaz.
-- Métricas (`lib/metrics.ts`, `/metricas`): solo contadores propios sin cookies ni terceros; nunca guardar IP, edad ni datos de niños. El panel va con `METRICS_TOKEN` y no se enlaza ni indexa.
+- Gasto de voz por portal (decisión del dueño, 2-dic): `lib/spend.ts` apunta cada audio de ElevenLabs en la tabla `voice_spend` (id del portal, tipo, caracteres; nunca texto ni nombre del peque) y `/metricas` lo muestra (total, hoy frente al tope, reparto y los 10 portales que más gastan). Los créditos son una estimación: calibrar `VOICE_CREDITS_PER_CHAR` con el saldo real de ElevenLabs.
+- Métricas (`lib/metrics.ts`, `/metricas`): solo contadores propios sin cookies ni terceros (única excepción: la cookie firmada `lm_yo` que se pone al dueño al entrar al panel, para que su móvil no cuente; no sigue a nadie); nunca guardar IP, edad ni datos de niños. El panel va con `METRICS_TOKEN` y no se enlaza ni indexa.
 
 ## Marketing: el listón (decisión del dueño)
 

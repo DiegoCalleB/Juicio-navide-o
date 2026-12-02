@@ -1,6 +1,7 @@
 import 'server-only';
 import type { CharacterId } from '@/lib/characters';
 import { getElevenLabsKey } from '@/lib/env.server';
+import { recordVoiceSpend, type SpendKind } from '@/lib/spend';
 
 /**
  * Voces de la biblioteca de ElevenLabs. Se pueden cambiar SIN tocar código con
@@ -83,7 +84,7 @@ export async function synthesizeKingVoice(
   character: CharacterId,
   rawText: string,
   /** Texto propio con etiquetas de emoción ([risas], [susurra]…): no se limpia. Solo para frases internas, nunca texto de usuarios. */
-  opts?: { trusted?: boolean; gender?: string | null },
+  opts?: { trusted?: boolean; gender?: string | null; /** Portal al que se apunta el gasto. */ roomId?: string; kind?: SpendKind },
 ): Promise<{ audio: Buffer; seconds: number; spokenChars: number }> {
   const text = opts?.trusted ? rawText.trim() : prepareSpeechText(rawText);
   if (!text) throw new VoiceError('unavailable', 'texto vacío tras limpiar');
@@ -105,6 +106,7 @@ export async function synthesizeKingVoice(
 
   const audio = Buffer.from(await res.arrayBuffer());
   if (audio.length < 200) throw new VoiceError('unavailable', 'audio vacío');
+  if (opts?.roomId) void recordVoiceSpend(opts.roomId, opts.kind ?? 'reply', text.length, voiceModel());
   return { audio, seconds: Math.max(1, Math.round(((audio.length * 8) / BITRATE) * 10) / 10), spokenChars: text.length };
 }
 

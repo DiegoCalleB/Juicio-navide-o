@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { clientIp } from '@/lib/clientIp';
-import { METRICS_COOKIE, metricsCookieValue, metricsToken, tokenMatches } from '@/lib/metricsAuth';
+import { IGNORE_COOKIE, IGNORE_MAX_AGE, METRICS_COOKIE, ignoreCookieValue, metricsCookieValue, metricsToken, tokenMatches } from '@/lib/metricsAuth';
 import { rateLimit } from '@/lib/security';
 import { secAlert } from '@/lib/securityAlert';
 import { secEvent } from '@/lib/securityLog';
@@ -26,6 +26,8 @@ export async function POST(req: NextRequest) {
   }
   const r = res(200, { ok: true });
   r.cookies.set({ name: METRICS_COOKIE, value: metricsCookieValue(), httpOnly: true, sameSite: 'strict', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 60 * 60 * 24 * 7 });
+  // El dispositivo del dueño deja de contar en las métricas (cookie firmada, solo para él; no sigue a nadie).
+  r.cookies.set({ name: IGNORE_COOKIE, value: ignoreCookieValue(), httpOnly: true, sameSite: 'strict', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: IGNORE_MAX_AGE });
   return r;
 }
 

@@ -1,7 +1,8 @@
 import 'server-only';
 import { clientIp } from '@/lib/clientIp';
 import { createHash } from 'node:crypto';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { IGNORE_COOKIE, METRICS_COOKIE, cookieValid, ignoreValid } from '@/lib/metricsAuth';
 import { after } from 'next/server';
 import { getAdminClient } from '@/lib/supabase/admin';
 import { getServerEnv } from '@/lib/env.server';
@@ -107,6 +108,9 @@ async function bump(day: string, event: MetricEvent, src: string, visitor: strin
 export async function track(event: MetricEvent, opts: { src?: string | null } = {}): Promise<void> {
   try {
     const h = await headers();
+    // El móvil del dueño (con la cookie «lm_yo» o la sesión del panel) no cuenta.
+    const jar = await cookies();
+    if (ignoreValid(jar.get(IGNORE_COOKIE)?.value) || cookieValid(jar.get(METRICS_COOKIE)?.value)) return;
     const ua = h.get('user-agent') ?? '';
     if (!isMemoryStore() && (!ua || BOT.test(ua))) return;
     if (h.get('next-router-prefetch') || h.get('purpose') === 'prefetch' || h.get('sec-purpose')?.includes('prefetch')) return;

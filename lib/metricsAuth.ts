@@ -26,6 +26,23 @@ export function metricsCookieValue(now = Date.now()): string {
   return `${exp}.${sign(metricsToken() ?? '', exp)}`;
 }
 
+/** «Soy el dueño»: cookie larga, firmada, que solo se pone al entrar al panel con la clave. Los dispositivos con ella no cuentan en las métricas. */
+export const IGNORE_COOKIE = 'lm_yo';
+export const IGNORE_MAX_AGE = 60 * 60 * 24 * 365;
+const ignoreMac = (token: string) => createHmac('sha256', token).update('metricas|yo').digest('base64url');
+
+export function ignoreCookieValue(): string {
+  return ignoreMac(metricsToken() ?? '');
+}
+
+export function ignoreValid(v: string | undefined): boolean {
+  const t = metricsToken();
+  if (!t || !v) return false;
+  const a = Buffer.from(v);
+  const b = Buffer.from(ignoreMac(t));
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export function cookieValid(v: string | undefined, now = Date.now()): boolean {
   const t = metricsToken();
   if (!t || !v) return false;
