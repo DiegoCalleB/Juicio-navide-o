@@ -23,12 +23,26 @@ box-shadow:0 0 0 6px #2b2238,0 0 0 9px #5b4a6e,0 60px 140px rgba(0,0,0,.75),0 0 
 .bars span{width:6px;border-radius:4px;background:rgba(138,26,31,.3)}
 .bars u{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#8a1a1f;transform:translateY(-50%);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .t{margin-top:4px;font-size:24px;color:rgba(91,58,30,.7);font-variant-numeric:tabular-nums}
+
+.msgs{display:flex;flex-direction:column;gap:20px;top:330px}
+.sep{align-self:center;background:rgba(255,255,255,.14);color:#fff;font-size:26px;font-weight:600;padding:6px 22px;border-radius:999px;margin:2px 0}
+.m{max-width:600px;border-radius:34px 34px 34px 10px;padding:24px 32px;font-size:38px;line-height:1.22;font-weight:600;background:#fbf5e6;color:#5b3a1e;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.m small{display:block;font-size:22px;color:#8a7f6e;margin-top:8px;font-weight:500}
+.me{align-self:flex-end;background:linear-gradient(180deg,#f9df8b,#eab948);color:#3a2208;border-radius:34px 34px 10px 34px}
+.me small{color:rgba(58,34,8,.6);text-align:right}
 </style>
 <div class="bg"></div>
 <div class="phone"><div class="scr"><div class="island"></div>
 <div class="bar"><span>21:47</span><span>●●● ▮</span></div>
 <div class="head"><img src="avatar.png"><div><b>Papá Noel 🎅</b><span id="st">en línea</span></div></div>
 <div class="msgs">
+<div class="sep">Ayer</div>
+<div class="m">¡Jo, jo, jo! ¿Eres tú de verdad? ¡Casi se me cae el chocolate caliente!<small>20:12</small></div>
+<div class="m me">¡Hola Papá Noel! ¡Soy yo! ¿Cómo está Rodolfo? 🦌<small>20:14</small></div>
+<div class="m">Rodolfo está celoso porque hoy te escribo a ti. Le he dado una zanahoria extra 🥕<small>20:15</small></div>
+<div class="m me">¡Jajaja! Dale un abrazo de mi parte 🤗<small>20:16</small></div>
+<div class="sep">Hoy</div>
+
 <div class="act" id="act"><i></i>grabando un audio…</div>
 <div class="voice" id="v">
 <div class="av"><img src="avatar.png"><s></s></div>
