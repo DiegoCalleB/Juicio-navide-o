@@ -39,7 +39,7 @@ export function DonateCard({ roomToken, compact = false, publico = false, id, cl
   if (compact) {
     return (
       <p className={`text-center text-[12.5px] leading-snug text-[#fff6dc]/65 ${className}`}>
-        {L('💛 De momento es gratis. Si os gusta, ayudadnos a cubrir los costes con un donativo.', '💛 It is free for now. If you like it, help us cover the costs with a donation.')}{' '}
+        {L('💛 De momento es gratis. ¿Cuánto vale la ilusión de tu peque? Si os la ha dado, ayudadnos a mantenerla con un donativo.', '💛 It is free for now. How much is your little one\'s wonder worth? If we gave you some, help us keep it going with a donation.')}{' '}
         <button type="button" onClick={() => void donate()} disabled={busy} className="font-bold text-[#f6d77a] underline underline-offset-2">{L('Colaborar', 'Donate')} ({eur(amount)})</button>
       </p>
     );
@@ -47,11 +47,12 @@ export function DonateCard({ roomToken, compact = false, publico = false, id, cl
 
   return (
     <section id={id} aria-label={L('Donativo', 'Donation')} className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
-      <p className="text-[15px] font-bold text-[#f6d77a]">{L('💛 Ayúdanos a mantener la magia', '💛 Help us keep the magic going')}</p>
+      <p className="font-serif text-[19px] leading-snug text-[#f6d77a]">{L('💛 ¿Cuánto vale la ilusión de tu peque?', '💛 How much is your little one\'s wonder worth?')}</p>
+      <p className="mt-1 text-[14px] font-semibold text-[#fff6dc]">{L('Su carita cuando abre el mensaje no tiene precio.', 'The look on their face when the message arrives is priceless.')}</p>
       <p className="mt-1 opacity-85">
         {publico
-          ? L('De momento Línea Mágica es gratis, pero mantenerla tiene costes y lleva muchísimo tiempo y trabajo. Si os hace ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free for now, but keeping it running has costs and takes a great deal of time and work. If you like it, a donation helps us carry on.')
-          : L('Ahora mismo Línea Mágica es gratis. Mantenerla tiene costes (servidores, las voces de los personajes y el resto de herramientas) y además lleva muchísimo tiempo y trabajo. Si os está haciendo ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free right now. Keeping it running has costs (servers, the characters\' voices and the other tools) and takes a great deal of time and work too. If you are enjoying it, a donation helps us carry on.')}
+          ? L('De momento Línea Mágica es gratis, pero mantenerla cuesta tiempo y dinero. Si os ha hecho ilusión, un donativo nos ayuda a que siga llegando a más casas.', 'Línea Mágica is free for now, but keeping it going takes time and money. If it made you smile, a donation helps us reach more homes.')
+          : L('Ahora mismo Línea Mágica es gratis. Mantenerla cuesta dinero (servidores, las voces de los personajes y el resto de herramientas) y muchísimo tiempo. Si os ha hecho ilusión, un donativo nos ayuda a seguir.', 'Línea Mágica is free right now. Keeping it going costs money (servers, the characters\' voices and the other tools) and a great deal of time. If it made you smile, a donation helps us carry on.')}
       </p>
       <div role="radiogroup" aria-label={L('Importe', 'Amount')} className="mt-3 flex flex-wrap gap-1.5">
         {DONATION_PRESETS.map((c) => (
