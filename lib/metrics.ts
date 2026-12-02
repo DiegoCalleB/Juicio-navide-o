@@ -34,6 +34,7 @@ export const EVENTS = [
   'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)
   'video_ig_clic', // pulsa «Comenta en Instagram» bajo el vídeo de la portada
   'video_seguir_clic', // pulsa «Seguir en Instagram» bajo el vídeo de la portada
+  'portal_creado', // se abre un portal (alimenta el contador público de la portada)
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
 ] as const;
@@ -152,6 +153,27 @@ export async function readMetrics(fromDay: string): Promise<MetricRow[]> {
     if (!data || data.length < 1000) break;
   }
   return rows;
+}
+
+/** Portales abiertos hasta el 2-dic (los que ya había al poner el contador). Cambiable con PORTALES_BASE. */
+const PORTALES_BASE = 147;
+let portalesCache: { n: number; at: number } | null = null;
+
+/**
+ * Total de portales abiertos desde el principio (los que se borran solos también cuentan). Punto de partida + el contador propio
+ * `portal_creado`. Se guarda en memoria 5 minutos. Nunca rompe la portada: si falla, devuelve el punto de partida.
+ */
+export async function portalesAbiertos(): Promise<number> {
+  const base = Number(process.env.PORTALES_BASE) > 0 ? Number(process.env.PORTALES_BASE) : PORTALES_BASE;
+  if (portalesCache && Date.now() - portalesCache.at < 300_000) return portalesCache.n;
+  try {
+    const rows = await readMetrics('2000-01-01');
+    const n = base + rows.filter((r) => r.event === 'portal_creado').reduce((a, r) => a + r.total, 0);
+    portalesCache = { n, at: Date.now() };
+    return n;
+  } catch {
+    return base;
+  }
 }
 
 /** Borra los hashes de visitantes de días anteriores (se llama desde la limpieza diaria). */
