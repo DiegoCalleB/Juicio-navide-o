@@ -14,7 +14,7 @@ Sin cifras inventadas: todo objetivo se mide en `/metricas` (contadores propios)
 | 0–3,5 s | Chispa pide silencio + texto grande | **Gancho** (curiosidad en el primer fotograma, 3 variantes) |
 | 3,5–7,5 s | Saca el móvil: «Esta noche le escribe a su peque» | Atracción: promesa y personaje |
 | 7,5–15,4 s | Escribe y lo dice en voz alta: «He escondido una llave dorada… Busca dónde duerme el oso» + subtítulos; aparece la llave mágica | Retención: voz del personaje + misterio |
-| 11–17,2 s | Chat: «Así llega la pista de Chispa» | Demostración del producto (la magia, no el truco) |
+| 11–17,2 s | Chat: «Así le llega: una nota de voz de Chispa» | Demostración del producto (la magia, no el truco) |
 | 17,2–21,2 s | Chispa con la llave + botón «Enlace en la bio ↑» | Primera llamada a la acción |
 | 21,2–24,7 s | «¿Y si Chispa le escribe esta noche al tuyo?» + «Pruébalo gratis · sin tarjeta» | **CTA principal** |
 
