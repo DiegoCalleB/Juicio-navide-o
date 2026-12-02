@@ -2,82 +2,78 @@
 
 import { useState } from 'react';
 
-/** Reel de Instagram con el vídeo definitivo. Sus reproducciones suman en el reel. */
-const REEL_ID = 'DgYZrDuoFRF';
-const PERFIL = 'https://www.instagram.com/lineamagica.es/';
+/** Reels de Instagram con los vídeos de la portada. Sus reproducciones suman en cada reel. */
+export const REELS = [
+  { id: 'DgYZrDuoFRF', label: 'El elfo travieso y Papá Noel hablan con tu peque', poster: '/video/elfo-travieso.jpg' },
+  { id: 'DgbRXMbo6N5', label: 'Más magia de Línea Mágica', poster: null },
+] as const;
+export const REEL_URL = (id: string) => `https://www.instagram.com/reel/${id}/`;
 
-/**
- * «Míralo en acción». No se carga nada de Instagram hasta pulsar: la portada sigue ligera y sin terceros.
- * Si Instagram no carga, queda el MP4 propio como respaldo.
- */
-function contar(ev: 'ver' | 'ig' | 'seguir') {
+export function contar(ev: 'ver' | 'ig' | 'seguir') {
   try { void fetch('/api/video', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev }) }); } catch { /* nunca rompe */ }
 }
 
+/**
+ * «Míralo en acción». Se deslizan de lado. No se carga nada de Instagram hasta pulsar un vídeo: la portada sigue
+ * ligera y sin terceros. Si el primero no carga, queda el MP4 propio como respaldo.
+ */
 export function LandingVideo() {
-  const [modo, setModo] = useState<'cartel' | 'reel' | 'propio'>('cartel');
-  const ver = () => {
-    setModo('reel');
+  const [abiertos, setAbiertos] = useState<Record<string, 'reel' | 'propio'>>({});
+  const abrir = (id: string) => {
+    setAbiertos((a) => ({ ...a, [id]: 'reel' }));
     contar('ver');
   };
   return (
     <section aria-labelledby="video-title" className="text-center">
-      <h2 id="video-title" className="mb-1 font-serif text-[24px] text-[#f6d77a]">Míralo en acción</h2>
-      <p className="mx-auto mb-3 max-w-xs text-[14px] leading-snug text-[#fff6dc]/70">Esto es lo que vive tu peque cuando el elfo travieso y Papá Noel le escriben.</p>
-      <div className="mx-auto w-full max-w-[17rem] overflow-hidden rounded-3xl border-2 border-[#f6d77a]/60 bg-black shadow-[0_10px_40px_rgba(0,0,0,.5)]">
-        {modo === 'cartel' && (
-          <button type="button" onClick={ver} aria-label="Ver el vídeo" className="relative block aspect-[9/16] w-full bg-black">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/video/elfo-travieso.jpg" alt="" className="size-full object-cover" />
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex size-16 items-center justify-center rounded-full bg-[#f6d77a] text-[26px] text-[#2a0f4a] shadow-lg">▶</span>
-            </span>
-          </button>
-        )}
-        {modo === 'reel' && (
-          <iframe
-            src={`https://www.instagram.com/reel/${REEL_ID}/embed/`}
-            title="Vídeo: el elfo travieso y Papá Noel hablan con tu peque"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="block aspect-[9/16] w-full border-0 bg-black"
-          />
-        )}
-        {modo === 'propio' && (
-          <video controls playsInline autoPlay poster="/video/elfo-travieso.jpg" aria-label="Vídeo: el elfo travieso y Papá Noel hablan con tu peque" className="aspect-[9/16] w-full bg-black object-cover">
-            <source src="/video/elfo-travieso.mp4" type="video/mp4" />
-          </video>
-        )}
-      </div>
-      <div className="mx-auto mt-4 w-full max-w-[17rem] rounded-2xl border border-[#f6d77a]/40 bg-[#f6d77a]/[.07] p-3.5">
-        <p className="font-serif text-[17px] leading-snug text-[#fff6dc]">¿Te ha gustado? Ayúdanos a que la magia llegue a más casas</p>
-        <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Un comentario y un «me gusta» en Instagram nos ayudan muchísimo.</p>
-        <a
-          href={`https://www.instagram.com/reel/${REEL_ID}/`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => contar('ig')}
-          className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-4 text-[15px] font-extrabold text-[#2a0f4a] active:scale-[0.99]"
-        >
-          Comentar en Instagram
-        </a>
-        <a
-          href={PERFIL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => contar('seguir')}
-          className="mt-2 flex min-h-11 items-center justify-center rounded-xl border border-[#f6d77a]/50 px-4 text-[14px] font-semibold text-[#f6d77a]"
-        >
-          Seguir a Línea Mágica
-        </a>
-      </div>
-      {modo === 'reel' && (
-        <p className="mt-2 text-[12.5px] text-[#fff6dc]/60">
-          ¿No carga? <button type="button" onClick={() => setModo('propio')} className="underline underline-offset-2">Míralo aquí</button>
-        </p>
-      )}
+      <h2 id="video-title" className="mb-3 font-serif text-[24px] text-[#f6d77a]">Míralo en acción</h2>
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:justify-center lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {REELS.map((r, i) => {
+          const modo = abiertos[r.id];
+          return (
+            <li key={r.id} className="w-[15.5rem] shrink-0 snap-center">
+              <div className="overflow-hidden rounded-3xl border-2 border-[#f6d77a]/60 bg-black shadow-[0_10px_40px_rgba(0,0,0,.5)]">
+                {!modo && (
+                  <button type="button" onClick={() => abrir(r.id)} aria-label={`Ver el vídeo ${i + 1}`} className="relative block aspect-[9/16] w-full bg-gradient-to-b from-[#3b1466] to-[#120822]">
+                    {r.poster && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={r.poster} alt="" className="size-full object-cover" />
+                    )}
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="flex size-16 items-center justify-center rounded-full bg-[#f6d77a] text-[26px] text-[#2a0f4a] shadow-lg">▶</span>
+                    </span>
+                  </button>
+                )}
+                {modo === 'reel' && (
+                  <iframe
+                    src={`${REEL_URL(r.id)}embed/`}
+                    title={`Vídeo: ${r.label}`}
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="block aspect-[9/16] w-full border-0 bg-black"
+                  />
+                )}
+                {modo === 'propio' && (
+                  <video controls playsInline autoPlay poster="/video/elfo-travieso.jpg" aria-label={`Vídeo: ${r.label}`} className="aspect-[9/16] w-full bg-black object-cover">
+                    <source src="/video/elfo-travieso.mp4" type="video/mp4" />
+                  </video>
+                )}
+              </div>
+              {modo === 'reel' && (
+                <p className="mt-2 text-[12.5px] text-[#fff6dc]/60">
+                  ¿No carga?{' '}
+                  {i === 0 ? (
+                    <button type="button" onClick={() => setAbiertos((a) => ({ ...a, [r.id]: 'propio' }))} className="underline underline-offset-2">Míralo aquí</button>
+                  ) : (
+                    <a href={REEL_URL(r.id)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Ábrelo en Instagram</a>
+                  )}
+                </p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

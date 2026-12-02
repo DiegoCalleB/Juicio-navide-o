@@ -38,14 +38,14 @@ const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS '
   // Portada en escritorio: texto a la izquierda y demo a la derecha
   const d = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   await d.goto(BASE + '/', { waitUntil: 'networkidle' });
-  const h1 = await d.locator('h1').boundingBox(), demo = await d.locator('#demo-title').boundingBox();
-  check('portada de escritorio: el título a la izquierda y la demo a la derecha', h1 && demo && demo.x > h1.x + h1.width - 40, `h1 x=${Math.round(h1?.x)} demo x=${Math.round(demo?.x)}`);
-  const cta = await d.getByRole('link', { name: 'Lee el diario de Chispa' }).boundingBox();
+  const h1 = await d.locator('h1').boundingBox(), demo = await d.locator('#video-title').boundingBox();
+  check('portada de escritorio: el título a la izquierda y los vídeos a la derecha', h1 && demo && demo.x > h1.x + h1.width - 40, `h1 x=${Math.round(h1?.x)} demo x=${Math.round(demo?.x)}`);
+  const cta = await d.getByRole('link', { name: /Abre el portal de tu peque/ }).boundingBox();
   check('la portada de escritorio enseña el botón principal sin hacer scroll', cta && cta.y + cta.height < 900);
   // En móvil sigue en una columna
   const m = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await m.goto(BASE + '/', { waitUntil: 'networkidle' });
-  const h1m = await m.locator('h1').boundingBox(), demom = await m.locator('#demo-title').boundingBox();
+  const h1m = await m.locator('h1').boundingBox(), demom = await m.locator('#video-title').boundingBox();
   check('portada de móvil: una sola columna (la demo debajo del título)', demom.y > h1m.y + h1m.height);
   console.log(`\nRESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
   await b.close();
