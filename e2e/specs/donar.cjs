@@ -6,6 +6,9 @@ const ON = process.env.DONATIONS_ON === '1';
 (async () => {
   const b = await launch();
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  const prec = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await prec.goto(BASE + '/precios', { waitUntil: 'networkidle', timeout: 120000 });
+  check(ON ? '/precios ofrece el donativo' : 'apagado: /precios no ofrece donar', ON ? await prec.getByRole('region', { name: 'Donativo' }).isVisible() : (await prec.getByRole('region', { name: 'Donativo' }).count()) === 0);
   const home = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await home.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
   const hc = home.getByRole('region', { name: 'Donativo' });
