@@ -11,6 +11,8 @@ import { PinSettings } from './PinSettings';
 import { createRoomAction } from '@/app/reyes/actions';
 import { Honeypot } from '@/components/ui/Honeypot';
 import { EmailLink } from './EmailLink';
+import { trackClick } from '@/lib/clientEvents';
+import { readSrc } from '@/lib/srcKeep';
 import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { CHARACTERS, CHARACTER_GROUPS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import { loadRooms, saveRoom } from '@/lib/myRooms';
@@ -29,7 +31,7 @@ type Reading = 'yes' | 'learning' | 'no';
 interface Extra { name: string; characterId: CharacterId | ''; reading: Reading }
 interface CreatedRoom { name: string; characterId: CharacterId; alias: string; gender: 'm' | 'f'; child: string; parent: string }
 
-export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: { billing: BillingInfo; defaultCharacter?: CharacterId; initialCharacter?: CharacterId }) {
+export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, src }: { billing: BillingInfo; defaultCharacter?: CharacterId; initialCharacter?: CharacterId; src?: string }) {
   // `defaultCharacter` ya no se marca solo: se destaca como "De temporada" y se obliga a elegir, para que se vean todas las opciones.
   const locale = useLocale();
   const r = useRegional();
@@ -108,7 +110,9 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
     e.preventDefault();
     setError(null);
     const passToken = loadPass() ?? undefined;
-    const base = { consent, website: trap, locale, ...(passToken ? { passToken } : {}) };
+    // El origen de la familia (de ?src= o de la sesión): para saber qué red o publicación trae portales.
+    const origen = src ?? readSrc();
+    const base = { consent, website: trap, locale, ...(origen ? { src: origen } : {}), ...(passToken ? { passToken } : {}) };
     const kids: { name: string; characterId: CharacterId; reading: Reading; alias: string; gender: 'm' | 'f'; payload: Record<string, unknown> }[] = [];
     if (!characterId) {
       setPickerOpen(true);
@@ -190,11 +194,11 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
             <R>Es la única llave de vuestros portales: no hay cuenta ni contraseña. Mándatelo y podrás volver desde cualquier móvil.</R>
           </p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-[13px]">
-            <a href={`https://wa.me/?text=${encodeURIComponent(`${mailSubject}: ${familyLink}`)}`} target="_blank" rel="noopener noreferrer"
+            <a href={`https://wa.me/?text=${encodeURIComponent(`${mailSubject}: ${familyLink}`)}`} target="_blank" rel="noopener noreferrer" onClick={() => trackClick('enlace_guardar', 'whatsapp')}
               className="col-span-3 grid min-h-11 place-items-center rounded-xl bg-[#25d366] font-bold text-[#062b14] active:scale-[0.98]">
               Mandármelo por WhatsApp
             </a>
-            <div className="col-span-3 flex"><CopyButton text={familyLink} label="Copiar el enlace" /></div>
+            <div className="col-span-3 flex"><CopyButton text={familyLink} label="Copiar el enlace" onCopy={() => trackClick('enlace_guardar', 'copiar')} /></div>
           </div>
         </section>
 
@@ -549,7 +553,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
   );
 }
 
-function CopyButton({ text, label = 'Copiar enlace' }: { text: string; label?: string }) {
+function CopyButton({ text, label = 'Copiar enlace', onCopy }: { text: string; label?: string; onCopy?: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -557,6 +561,7 @@ function CopyButton({ text, label = 'Copiar enlace' }: { text: string; label?: s
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
+          onCopy?.();
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         } catch { /* sin permisos */ }

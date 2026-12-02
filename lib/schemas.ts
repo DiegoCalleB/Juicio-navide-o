@@ -32,6 +32,8 @@ export const createRoomSchema = z.object({
   familyToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
   /** Apodo de la familia (opcional, se ve dentro de la página de familia). */
   familyName: text(1, 30).optional(),
+  /** De dónde llegó la familia (instagram, tiktok…): solo una palabra corta para el contador; nunca un dato personal. */
+  src: z.string().regex(/^[a-z0-9_]{1,20}$/).optional(),
   /** Variante de idioma elegida (o detectada) al crear el portal. */
   locale: z.enum(['es', 'es-419', 'en', 'ca', 'eu']).optional(),
   /** Enlace de pase guardado en este móvil (propio o regalado). */

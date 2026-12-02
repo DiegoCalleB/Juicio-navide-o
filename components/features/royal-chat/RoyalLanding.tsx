@@ -5,17 +5,22 @@ import { ApoyoPortada } from './ApoyoPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
+import { SrcKeeper } from '../SrcKeeper';
+import { TrackedLink } from '../TrackedLink';
 import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../ui';
 import type { BillingInfo } from './PassOffer';
 
-export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a' }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number; donarV?: 'a' | 'b' }) {
+export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a', origen }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number; donarV?: 'a' | 'b'; origen?: string }) {
   // Decisión del dueño: sin pregunta de edad ni fricciones. «Mi cuenta» (arriba) y «Condiciones de uso» (abajo)
   // se ven siempre.
   const r = (t: string) => regionalize(t, locale);
   const hero = heroFor(now);
+  // Los botones de «abrir portal» llevan el origen de la visita para saber qué red trae portales.
+  const crearHref = origen && origen !== 'web' && origen !== 'directo' ? `/crear?src=${origen}` : '/crear';
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
+      <SrcKeeper src={origen} />
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 lg:max-w-6xl lg:px-10 lg:pt-6">
         <div className="mb-5 flex items-center justify-between gap-2 lg:mb-0">
           <LocaleSwitch />
@@ -41,7 +46,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a' 
             {r('Papá Noel, los Reyes Magos, Chispa o el Ratoncito Pérez le escriben a tu peque por su nombre, en directo.')}
           </p>
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
-            <Link href="/crear" className={BTN_PRIMARY}>Abre el portal de tu peque</Link>
+            <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
             <ul aria-label="Ventajas" className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#fff6dc]/70 lg:justify-start">
               <li>✓ {billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'}</li>
               <li>✓ Sin tarjeta</li>
@@ -76,7 +81,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a' 
                 </li>
               ))}
             </ol>
-            <div className="mx-auto mt-5 max-w-md"><Link href="/crear" className={BTN_PRIMARY}>Crear el portal de mi peque</Link></div>
+            <div className="mx-auto mt-5 max-w-md"><TrackedLink href={crearHref} ev="cta_crear" detail="abajo" className={BTN_PRIMARY}>Crear el portal de mi peque</TrackedLink></div>
             <p className="mt-2 text-center text-[13px] text-[#fff6dc]/60">Privado y sin cuentas. <Link href="/prueba" className="underline underline-offset-2">Cómo funciona y por qué es privado</Link></p>
           </section>
         )}
@@ -90,7 +95,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a' 
             <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario de Chispa</Link>
             <Link href="/polo-norte" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rincones del Polo Norte</Link>
             <Link href="/terminos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
-            <Link href="/contacto" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Contacto</Link>
+            <TrackedLink href="/contacto" ev="contacto_clic" detail="pie" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Contacto</TrackedLink>
           </nav>
           <p>Con cariño, desde el Polo Norte.</p>
         </footer>

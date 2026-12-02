@@ -40,6 +40,14 @@ export const EVENTS = [
   'comentarios_abrir', // abre el formulario de comentarios
   'comentarios_enviado', // envía un comentario
   'portal_creado', // se abre un portal (alimenta el contador público de la portada)
+  'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
+  'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
+  'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
+  'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
+  'instalar', // instalar la app (origen = clic o hecho)
+  'idioma_cambio', // cambia el idioma (origen = el idioma elegido)
+  'video_reel', // abre un vídeo de la portada (origen = r1 o r2)
+  'contacto_clic', // pulsa «Contacto» en el pie
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
   'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)
   'donar_clic_a', // pulsa «Colaborar» con el titular A
@@ -76,13 +84,15 @@ const APPS: [RegExp, string][] = [
 ];
 
 /** Origen de la visita: ?src= (enlaces propios), la app de la red (navegador interno) o el sitio del que viene. */
-export function sourceOf(srcParam: string | null | undefined, referer: string | null | undefined, ua?: string | null): string {
+export function sourceOf(srcParam: string | null | undefined, referer: string | null | undefined, ua?: string | null, ownHost?: string | null): string {
   const p = (srcParam ?? '').toLowerCase();
   if (/^[a-z0-9_]{1,20}$/.test(p)) return p;
   if (ua) for (const [re, name] of APPS) if (re.test(ua)) return name;
   if (referer) {
     try {
       const host = new URL(referer).hostname;
+      // Navegar dentro de la propia web no es un origen: antes se contaba como «otra web» y lo inflaba.
+      if (ownHost && (host === ownHost || host.replace(/^www\./, '') === ownHost.replace(/^www\./, ''))) return 'web';
       for (const [re, name] of SOURCES) if (re.test(host)) return name;
       return 'otra_web';
     } catch { /* referer raro */ }
@@ -127,18 +137,33 @@ export async function track(event: MetricEvent, opts: { src?: string | null } = 
     const day = madridDay();
     const ip = clientIp(h);
     const visitor = createHash('sha256').update(`${getServerEnv().FINGERPRINT_SALT}|m|${day}|${ip}|${ua}`).digest('hex').slice(0, 32);
-    const src = opts.src === undefined || opts.src === null ? sourceOf(null, h.get('referer'), ua) : opts.src;
+    const host = (h.get('x-forwarded-host') ?? h.get('host') ?? '').split(',')[0]!.trim().replace(/:\d+$/, '');
+    const src = opts.src === undefined || opts.src === null ? sourceOf(null, h.get('referer'), ua, host || null) : opts.src;
     after(() => bump(day, event, src, visitor).catch((e) => console.error('[metrics]', e)));
   } catch (e) {
     console.error('[metrics]', e);
   }
 }
 
-/** Atajo para páginas de entrada: origen por ?src= o por la web de la que viene. */
-export async function trackEntry(event: MetricEvent, srcParam?: string | null): Promise<void> {
+/** Los enlaces de «compartir» llevan ?utm_source=…: se traducen al mismo vocabulario de orígenes. */
+const UTM_SRC: Record<string, string> = { whatsapp: 'wa', facebook: 'fb', x: 'x', telegram: 'tg', pinterest: 'pin', native: 'compartido', copy: 'compartido' };
+
+/** Origen de la visita de entrada (el mismo que se apunta en «landing»): ?src=, o ?utm_source= de compartir, o la app/web de la que viene. */
+export async function entrySource(srcParam?: string | null, utmParam?: string | null): Promise<string> {
   try {
     const h = await headers();
-    await track(event, { src: sourceOf(srcParam, h.get('referer'), h.get('user-agent')) });
+    const utm = UTM_SRC[(utmParam ?? '').toLowerCase()];
+    const host = (h.get('x-forwarded-host') ?? h.get('host') ?? '').split(',')[0]!.trim().replace(/:\d+$/, '');
+    return sourceOf(srcParam || utm, h.get('referer'), h.get('user-agent'), host || null);
+  } catch {
+    return 'directo';
+  }
+}
+
+/** Atajo para páginas de entrada: origen por ?src= o por la web de la que viene. */
+export async function trackEntry(event: MetricEvent, srcParam?: string | null, utmParam?: string | null): Promise<void> {
+  try {
+    await track(event, { src: await entrySource(srcParam, utmParam) });
   } catch { /* nunca rompe */ }
 }
 

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { createRoomAction } from '@/app/reyes/actions';
+import { readSrc } from '@/lib/srcKeep';
 import { CHARACTERS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import { saveRoom } from '@/lib/myRooms';
 import { DonateCard } from './DonateCard';
@@ -38,6 +39,7 @@ export function CreateRoomEn({ donations = false }: { donations?: boolean }) {
         readingLevel: 'yes',
         locale: 'en',
         consent: true,
+        src: readSrc() ?? 'en',
         website: trap,
       });
       if (!res.ok) {
