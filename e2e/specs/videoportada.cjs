@@ -13,7 +13,9 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const yVideo = (await sec.boundingBox()).y; const yChat = (await p.getByRole('region', { name: 'Así de fácil' }).boundingBox()).y;
   check('el vídeo va antes de «Así de fácil»', yVideo < yChat, `${Math.round(yVideo)} < ${Math.round(yChat)}`);
   check('sin pulsar, no hay conexión con Instagram ni iframe', ext.length === 0 && (await p.locator('iframe').count()) === 0);
-  const poster = await p.locator('section[aria-labelledby="video-title"] img').getAttribute('src');
+  const poster = await p.locator('section[aria-labelledby="video-title"] img').first().getAttribute('src');
+  const imgs = await p.locator('section[aria-labelledby="video-title"] img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+  check('los dos vídeos tienen su imagen de portada', imgs.length === 2 && (await Promise.all(imgs.map((u) => fetch(BASE + u).then((r) => r.status)))).every((c) => c === 200), JSON.stringify(imgs));
   check('lleva imagen de portada', (await fetch(BASE + poster)).status === 200);
   await p.getByRole('button', { name: 'Ver el vídeo 1' }).click();
   await p.waitForTimeout(800);
