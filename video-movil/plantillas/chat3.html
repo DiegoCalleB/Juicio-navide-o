@@ -47,10 +47,10 @@ window.upd=T=>{
  const showAct=T>=.3&&T<1.5;act.style.opacity=showAct?1:0;act.style.display=T<1.5?'inline-flex':'none';
  st.textContent=showAct?'grabando un audio…':'en línea';
  const a=Math.max(0,Math.min(1,(T-1.5)/.45));v.style.opacity=a;v.style.transform=`translateY(${24*(1-ease(a))}px) scale(${.96+.04*ease(a)})`;
- const p=Math.max(0,Math.min(1,(T-2.1)/2.4)),playing=T>=2.1&&T<4.5;
+ const p=Math.max(0,Math.min(1,(T-2.1)/7.6)),playing=T>=2.1&&T<9.7;
  sp.forEach((e,i)=>e.style.background=i<Math.round(p*N)?'#146b3a':'rgba(20,107,58,.3)');
  kn.style.left=`calc(${p*100}% - 12px)`;
  pl.innerHTML=playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4.5v15l13-7.5z"/>';
- tm.textContent=playing||p>0?`0:0${Math.min(2,Math.floor(p*2.4))}`:'0:02';
+ tm.textContent=playing||p>0?`0:0${Math.min(7,Math.floor(p*7.6))}`:'0:08';
 };
 </script>
