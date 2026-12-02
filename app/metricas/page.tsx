@@ -320,6 +320,19 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
           </ol>
         </section>
 
+        <section aria-label="Compartir y redes" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Compartir y redes</h2>
+          <p className="mb-2 text-[13px] text-white/55">Pulsaciones de los botones de la portada: personas distintas y total en {days} días.</p>
+          <ul className="space-y-1.5">
+            {([['Compartir por WhatsApp', 'compartir_wa_clic'], ['Ver un vídeo', 'video_ver'], ['Comentar en Instagram', 'video_ig_clic'], ['Seguir en Instagram', 'video_seguir_clic']] as const).map(([label, ev]) => (
+              <li key={ev} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-3">
+                <span className="text-[16px]">{label}</span>
+                <span className="text-right text-[14px] tabular-nums text-white/80"><strong className="text-[20px] text-white">{sum(ev, 'uniq')}</strong> personas · {sum(ev, 'total')} pulsaciones</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section aria-label="Apoyo voluntario: experimento" className="mt-8">
           <h2 className="mb-1 text-[18px] font-semibold">Apoyo voluntario: qué titular funciona mejor</h2>
           <p className="mb-2 text-[13px] text-white/55">A: «¿Cuánto vale la ilusión de tu peque?» · B: «Para tu peque es gratis. Mantenerlo, no.» Cuenta visitas distintas que ven la tarjeta y las que pulsan «Colaborar». Con pocas visitas no se decide nada: espera a tener unos cientos por versión.</p>

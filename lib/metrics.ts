@@ -40,6 +40,7 @@ export const EVENTS = [
   'comentarios_abrir', // abre el formulario de comentarios
   'comentarios_enviado', // envía un comentario
   'portal_creado', // se abre un portal (alimenta el contador público de la portada)
+  'compartir_wa_clic', // pulsa «Compartir por WhatsApp» en la portada
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
   'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)
   'donar_clic_a', // pulsa «Colaborar» con el titular A
