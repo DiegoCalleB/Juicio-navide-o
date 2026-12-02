@@ -120,6 +120,26 @@ export interface ContactRecord {
   createdAt: string;
 }
 
+export type FeedbackKind = 'problema' | 'idea' | 'duda' | 'otro';
+export type FeedbackStatus = 'nuevo' | 'leido' | 'resuelto';
+export interface FeedbackRecord {
+  id: string;
+  createdAt: string;
+  kind: FeedbackKind;
+  message: string;
+  email: string | null;
+  path: string | null;
+  scope: string | null;
+  status: FeedbackStatus;
+}
+export interface NewFeedback {
+  kind: FeedbackKind;
+  message: string;
+  email: string | null;
+  path: string | null;
+  scope: string | null;
+}
+
 export interface RoomStore {
   insertRoom(room: NewRoom): Promise<void>;
   /** Devuelve null si no existe o ha caducado. */
@@ -190,6 +210,10 @@ export interface RoomStore {
   /** Borra los correos SIN consentimiento de novedades guardados antes de `beforeIso`. */
   purgeContacts(beforeIso: string): Promise<number>;
   listContacts(): Promise<ContactRecord[]>;
+  // ── Comentarios de los padres ──
+  insertFeedback(f: NewFeedback): Promise<void>;
+  listFeedback(limit: number): Promise<FeedbackRecord[]>;
+  setFeedbackStatus(id: string, status: FeedbackStatus): Promise<boolean>;
   /** Cambia el nivel de lectura del portal. */
   updateReadingLevel(roomId: string, level: string): Promise<boolean>;
 }

@@ -2,7 +2,7 @@ import 'server-only';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 /** Versión del texto de consentimiento de novedades (se guarda con el «sí»; subirla si cambia el texto). */
-export const CONSENT_VERSION = '2026-11';
+export const CONSENT_VERSION = '2026-12';
 
 const secret = () => {
   const s = process.env.PASS_SECRET || process.env.FINGERPRINT_SALT;

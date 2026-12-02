@@ -10,6 +10,8 @@ import { PassOffer, type BillingInfo } from './PassOffer';
 import { PinSettings } from './PinSettings';
 import { createRoomAction } from '@/app/reyes/actions';
 import { Honeypot } from '@/components/ui/Honeypot';
+import { EmailLink } from './EmailLink';
+import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { CHARACTERS, CHARACTER_GROUPS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import { loadRooms, saveRoom } from '@/lib/myRooms';
 import { createRoomSchema } from '@/lib/schemas';
@@ -192,13 +194,11 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
               className="col-span-3 grid min-h-11 place-items-center rounded-xl bg-[#25d366] font-bold text-[#062b14] active:scale-[0.98]">
               Mandármelo por WhatsApp
             </a>
-            <a href={`mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(familyLink)}`}
-              className="col-span-2 grid min-h-10 place-items-center rounded-xl bg-white/10 font-semibold text-[#fff6dc] active:scale-[0.98]">
-              Enviármelo por correo
-            </a>
-            <CopyButton text={familyLink} label="Copiar" />
+            <div className="col-span-3 flex"><CopyButton text={familyLink} label="Copiar el enlace" /></div>
           </div>
         </section>
+
+        <EmailLink token={familyLink.split('/familia/')[1] ?? ''} tone="landing" />
 
         {pinDone ? (
           <p role="status" className="rounded-2xl border border-[#7ee2a8]/40 bg-[#7ee2a8]/10 p-3 text-center text-[13.5px] font-semibold text-[#7ee2a8]">🔒 Panel protegido con tu PIN</p>
@@ -268,6 +268,9 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter }: 
           <Link href={familyPath} className="py-1 text-[#f6d77a] underline underline-offset-2">
             Ver todos los portales de la familia
           </Link>
+          <FeedbackButton token={familyLink.split('/familia/')[1]} tone="landing" className="py-1 text-[12.5px] text-[#fff6dc]/60 underline underline-offset-2">
+            ¿Algo no va bien o tienes una idea? Cuéntanoslo
+          </FeedbackButton>
         </div>
       </div>
     );

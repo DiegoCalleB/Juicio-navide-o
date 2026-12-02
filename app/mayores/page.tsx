@@ -42,6 +42,7 @@ export default async function MayoresPage({ searchParams }: { searchParams: Prom
     { href: '/guia', title: 'Cómo funciona', text: 'La guía paso a paso, con capturas, y por qué es privado.' },
     { href: '/crear', title: 'Abrir un portal', text: 'Abre el portal para que tu peque hable con sus seres mágicos esta Navidad.' },
     { href: '/ideas-elfo', title: 'Ideas de trastadas del elfo', text: 'Las 24 noches, paso a paso.' },
+    { href: '/contacto', title: 'Cuéntanos qué mejorar', text: 'Problemas, ideas o dudas. Lo leemos todo.' },
     { href: '/ideas-elfo/sin-tiempo', title: 'Trastadas exprés', text: 'Para los días sin tiempo.' },
     ...(billing.enabled
       ? [{

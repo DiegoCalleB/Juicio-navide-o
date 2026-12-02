@@ -85,6 +85,8 @@ const DELATAN = /pap[aá] noel|trastada|no es real|no son reales|los padres (con
 
   // 7. Interfaz: el formulario aparece en el panel y la casilla de novedades viene SIN marcar
   await p.goto(BASE + panel, { waitUntil: 'networkidle' });
+  // El panel avisa arriba («No pierdas el acceso») y, al pulsar «Guardar», abre el formulario.
+  await p.locator('button', { hasText: /^Guardar$/ }).first().click();
   const form = p.getByRole('region', { name: 'Enlace por correo' });
   await form.waitFor({ timeout: 15000 });
   check('panel: el formulario de correo se ve y la casilla de novedades no viene marcada', (await form.getByRole('checkbox').isChecked()) === false);

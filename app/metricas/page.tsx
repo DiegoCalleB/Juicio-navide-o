@@ -6,6 +6,7 @@ import { madridDay, readBusiness, readMetrics, type MetricRow } from '@/lib/metr
 import { getSiteUrl } from '@/lib/site';
 import { creditsPerChar, readAudioByRoom, readVoiceSpend, type AudioRoomRow, type SpendRow } from '@/lib/spend';
 import { voiceLimits } from '@/lib/voice';
+import { getRoomStore } from '@/services/room-store';
 import { MetricasLogin } from './Login';
 import { MetricasLogout } from './Logout';
 
@@ -67,6 +68,15 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     ['De 6 a 10', (n) => n >= 6 && n <= 10],
     ['Más de 10', (n) => n > 10],
   ];
+  // Correo y comentarios: cuántas familias han dejado su correo y qué llega por el formulario.
+  let contactos = { total: 0, novedades: 0, familias: 0 };
+  let comentarios = { total: 0, nuevos: 0 };
+  try {
+    const store = getRoomStore();
+    const [cs, fb] = await Promise.all([store.listContacts(), store.listFeedback(500)]);
+    contactos = { total: cs.length, novedades: cs.filter((c) => c.marketingOptIn).length, familias: new Set(cs.map((c) => c.scope)).size };
+    comentarios = { total: fb.length, nuevos: fb.filter((f) => f.status === 'nuevo').length };
+  } catch { /* el panel sigue sin esta sección */ }
   const cpc = creditsPerChar();
   const spendChars = spend.reduce((n, r) => n + r.chars, 0);
   const spendTodayChars = spendToday.reduce((n, r) => n + r.chars, 0);
@@ -142,6 +152,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
             {[7, 14, 30, 60].map((d) => (
               <a key={d} href={`/metricas?dias=${d}`} className={`rounded-full border px-3 py-1.5 ${d === days ? 'border-[#f6d77a] text-[#f6d77a]' : 'border-white/20 text-white/70'}`}>{d} días</a>
             ))}
+            <a href="/metricas/comentarios" className={`rounded-full border px-3 py-1.5 ${comentarios.nuevos > 0 ? 'border-[#f6d77a] text-[#f6d77a]' : 'border-white/20 text-white/70'}`}>Comentarios{comentarios.nuevos > 0 ? ` (${comentarios.nuevos} nuevos)` : ''}</a>
             <MetricasLogout />
           </nav>
         </header>
@@ -180,6 +191,21 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
               ))}
             </ul>
           )}
+        </section>
+
+        <section aria-label="Correo y comentarios" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Correo y comentarios</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">Familias que han dejado su correo para guardar su enlace y mensajes del formulario de contacto. Aquí solo hay recuentos; los correos no se muestran.</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Card t="Ven el aviso del correo" v={sum('correo_ver', 'uniq')} s={`${days} días`} />
+            <Card t="Dejan su correo" v={sum('correo_enviado', 'uniq')} s={sum('correo_ver', 'uniq') ? `${Math.round((sum('correo_enviado', 'uniq') / sum('correo_ver', 'uniq')) * 100)} % de quienes lo ven` : undefined} />
+            <Card t="Aceptan novedades" v={sum('correo_novedades', 'uniq')} s={sum('correo_enviado', 'uniq') ? `${Math.round((sum('correo_novedades', 'uniq') / sum('correo_enviado', 'uniq')) * 100)} % de los correos` : undefined} />
+            <Card t="Comentarios enviados" v={sum('comentarios_enviado', 'total')} s={`${sum('comentarios_abrir', 'uniq')} abren el formulario`} />
+          </div>
+          <p className="mt-3 text-[13px] text-white/60">
+            En total: <strong className="text-white/85">{contactos.familias}</strong> familias con correo guardado{contactos.novedades ? ` (${contactos.novedades} aceptan novedades)` : ''}.
+            {' '}<a href="/metricas/comentarios" className="underline underline-offset-2">{comentarios.total} comentarios{comentarios.nuevos ? `, ${comentarios.nuevos} sin leer` : ''}</a>
+          </p>
         </section>
 
         <section aria-label="Gasto de voz" className="mt-8">

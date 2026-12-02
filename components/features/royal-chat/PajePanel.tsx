@@ -20,6 +20,8 @@ import { SocialInvite } from './SocialInvite';
 import { PassOffer, type BillingInfo } from './PassOffer';
 import { InstallApp } from '@/components/features/InstallApp';
 import { EmailLink } from './EmailLink';
+import { EmailNudge } from './EmailNudge';
+import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
 import { loadFamily } from '@/lib/myFamily';
@@ -628,6 +630,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           />
         </header>
 
+        <EmailNudge token={token} />
+
         {access.plan === 'trial' && !access.locked && access.trialEndsAt && billing?.enabled && (
           <div className="flex items-center gap-2 border-b border-white/10 bg-[#f6d77a]/[.07] px-4 py-1.5 text-[12.5px]">
             <p className="min-w-0 flex-1 text-[#e8f1ff]/80">
@@ -728,6 +732,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <PinSettings token={token} hasPin={hasPin} />
               </div>
             </details>
+            <FeedbackButton token={token} className="flex min-h-12 w-full items-center gap-2 rounded-2xl border border-white/10 bg-white/[.03] px-3.5 text-left text-[14px] font-bold text-[#e8f1ff] active:scale-[0.99]">
+              <span className="flex-1">💬 Cuéntanos qué mejorar<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Problemas, ideas o dudas. Lo leemos todo</span></span>
+            </FeedbackButton>
             <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
               <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
                 <span className="flex-1">💾 Guardar mi acceso<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Correo, instalar la app y guardar el panel</span></span>

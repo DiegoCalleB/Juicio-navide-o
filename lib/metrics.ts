@@ -34,6 +34,11 @@ export const EVENTS = [
   'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)
   'video_ig_clic', // pulsa «Comenta en Instagram» bajo el vídeo de la portada
   'video_seguir_clic', // pulsa «Seguir en Instagram» bajo el vídeo de la portada
+  'correo_ver', // ve el bloque «Guarda tu enlace por correo»
+  'correo_enviado', // deja su correo (se le manda el enlace)
+  'correo_novedades', // …y además acepta novedades
+  'comentarios_abrir', // abre el formulario de comentarios
+  'comentarios_enviado', // envía un comentario
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
 ] as const;

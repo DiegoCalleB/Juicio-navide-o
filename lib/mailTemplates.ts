@@ -49,3 +49,18 @@ export function passMail(passLink: string) {
     text: `Gracias. Tu Pase de Navidad está activo.\n\nTu pase: ${passLink}\n\nEs un pago único, no una suscripción: no hay nada que cancelar. Si algo no funciona, responde a este correo.`,
   };
 }
+
+/** Aviso al dueño: ha llegado un comentario nuevo. El texto lo escribe una persona: siempre escapado. */
+export function feedbackMail(f: { kind: string; kindLabel: string; message: string; email?: string | null; path?: string | null; adminUrl: string }) {
+  const meta = [`Tipo: ${f.kindLabel}`, `Respuesta: ${f.email ? f.email : 'no ha dejado correo'}`, f.path ? `Desde: ${f.path}` : null].filter(Boolean) as string[];
+  return {
+    subject: `Comentario nuevo · ${f.kindLabel}`,
+    html: shell(
+      'Comentario nuevo',
+      `<p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#9fb0cf">${meta.map(esc).join('<br>')}</p>
+<p style="margin:0;padding:14px;border-radius:12px;background:#0a1220;font-size:15px;line-height:1.55;white-space:pre-wrap">${esc(f.message)}</p>${button(f.adminUrl, 'Ver todos los comentarios')}`,
+      f.email ? 'Pulsa «Responder» para contestarle directamente.' : 'No ha dejado correo: no se le puede contestar.',
+    ),
+    text: `Comentario nuevo\n\n${meta.join('\n')}\n\n${f.message}\n\nVer todos: ${f.adminUrl}`,
+  };
+}

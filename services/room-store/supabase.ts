@@ -189,6 +189,32 @@ export class SupabaseRoomStore implements RoomStore {
     return (data ?? []).map((r) => ({ scope: r.scope as string, email: r.email as string, marketingOptIn: !!r.marketing_opt_in, createdAt: r.created_at as string }));
   }
 
+  async insertFeedback(f: import('./types').NewFeedback): Promise<void> {
+    const { error } = await getAdminClient().from('feedback').insert({ kind: f.kind, message: f.message, email: f.email, path: f.path, scope: f.scope });
+    if (error) throw new Error(`insertFeedback: ${error.message}`);
+  }
+
+  async listFeedback(limit: number): Promise<import('./types').FeedbackRecord[]> {
+    const { data, error } = await getAdminClient().from('feedback').select('id,created_at,kind,message,email,path,scope,status').order('created_at', { ascending: false }).limit(limit);
+    if (error) throw new Error(`listFeedback: ${error.message}`);
+    return (data ?? []).map((r) => ({
+      id: r.id as string,
+      createdAt: r.created_at as string,
+      kind: r.kind as import('./types').FeedbackKind,
+      message: r.message as string,
+      email: (r.email as string | null) ?? null,
+      path: (r.path as string | null) ?? null,
+      scope: (r.scope as string | null) ?? null,
+      status: r.status as import('./types').FeedbackStatus,
+    }));
+  }
+
+  async setFeedbackStatus(id: string, status: import('./types').FeedbackStatus): Promise<boolean> {
+    const { data, error } = await getAdminClient().from('feedback').update({ status }).eq('id', id).select('id');
+    if (error) throw new Error(`setFeedbackStatus: ${error.message}`);
+    return (data?.length ?? 0) > 0;
+  }
+
   async setPin(scope: { roomId: string; familyHash: string | null }, pin: string | null, recovery: string | null): Promise<void> {
     const q = getAdminClient().from('rooms').update({ parent_pin: pin, pin_recovery: recovery });
     const { error } = await (scope.familyHash ? q.eq('family_hash', scope.familyHash) : q.eq('id', scope.roomId));

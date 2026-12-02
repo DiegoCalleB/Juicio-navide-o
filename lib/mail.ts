@@ -15,6 +15,8 @@ export interface Mail {
   idempotencyKey?: string;
   /** Si es de novedades: baja con un clic (cabeceras List-Unsubscribe). */
   unsubscribeUrl?: string;
+  /** A quién se contesta al pulsar «Responder» (p. ej. la familia que ha escrito). */
+  replyTo?: string;
 }
 
 const g = globalThis as unknown as { __outbox?: Mail[] };
@@ -47,6 +49,7 @@ export async function sendMail(m: Mail): Promise<boolean> {
         subject: m.subject,
         html: m.html,
         text: m.text,
+        ...(m.replyTo ? { reply_to: m.replyTo } : {}),
         ...(m.unsubscribeUrl ? { headers: { 'List-Unsubscribe': `<${m.unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
       }),
       signal: AbortSignal.timeout(8000),
