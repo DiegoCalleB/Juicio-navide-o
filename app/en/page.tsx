@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { track } from '@/lib/metrics';
+import { portalesAbiertos, track } from '@/lib/metrics';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +21,7 @@ const STEPS: [string, string, string][] = [
 /** Portada en inglés: magia primero y, debajo, los tres pasos para los adultos (igual que la portada en español). */
 export default async function EnglishHome() {
   await track('landing', { src: 'en' });
+  const portales = await portalesAbiertos();
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -35,6 +36,9 @@ export default async function EnglishHome() {
           <Link href="/en/start" className="mx-auto mt-5 flex min-h-14 max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
             Create my child's magic portal
           </Link>
+          {portales >= 100 && (
+            <p className="mt-3 text-[13.5px] font-semibold text-[#f6d77a]">Already more than {Math.floor(portales / 10) * 10} magic portals opened</p>
+          )}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">Free · private · no account needed</p>
         </header>
 
