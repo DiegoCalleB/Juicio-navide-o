@@ -3,6 +3,7 @@
 import { appError } from '@/lib/errors';
 import { createRoomSchema } from '@/lib/schemas';
 import { getClientFingerprint, rateLimit } from '@/lib/security';
+import { track } from '@/lib/metrics';
 import { createRoom, RoomError } from '@/services/rooms';
 import type { ActionResult } from '@/types';
 
@@ -19,6 +20,7 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
       { childName: parsed.data.childName, characterId: parsed.data.characterId, characterAlias: parsed.data.characterAlias, characterGender: parsed.data.characterGender, readingLevel: parsed.data.readingLevel, passToken: parsed.data.passToken, locale: parsed.data.locale, familyToken: parsed.data.familyToken, familyName: parsed.data.familyName },
       fp,
     );
+    await track('portal_creado', { src: 'web' });
     return { ok: true, data: tokens };
   } catch (err) {
     if (err instanceof RoomError && err.code === 'RATE_LIMITED') return { ok: false, error: appError('RATE_LIMITED') };

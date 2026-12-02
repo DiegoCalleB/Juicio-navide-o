@@ -1,13 +1,13 @@
 import { SOCIAL, type SocialId } from '@/lib/social';
 
-const BRAND: Record<SocialId, string> = {
+export const BRAND: Record<SocialId, string> = {
   instagram: 'bg-gradient-to-tr from-[#f9a03f] via-[#e1306c] to-[#6a3de8] text-white',
   facebook: 'bg-[#1877f2] text-white',
   tiktok: 'bg-black text-white ring-1 ring-white/30',
   youtube: 'bg-[#ff0033] text-white',
 };
 
-function Icon({ id }: { id: SocialId }) {
+export function Icon({ id }: { id: SocialId }) {
   const common = { width: 22, height: 22, viewBox: '0 0 24 24', 'aria-hidden': true as const, fill: 'none' };
   if (id === 'instagram')
     return (

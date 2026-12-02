@@ -7,7 +7,7 @@ import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import type { BillingInfo } from './PassOffer';
 
-export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; locale: Locale; now: Date }) {
+export function RoyalLanding({ billing, locale, now, portales = 0 }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number }) {
   // Decisión del dueño: sin pregunta de edad ni fricciones. «Mi cuenta» (arriba) y «Condiciones de uso» (abajo)
   // se ven siempre.
   const r = (t: string) => regionalize(t, locale);
@@ -43,6 +43,9 @@ export function RoyalLanding({ billing, locale, now }: { billing?: BillingInfo; 
           <Link href="/crear" className="mt-5 flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg transition hover:brightness-105 active:scale-[0.99] lg:mt-8 lg:inline-flex lg:min-h-14 lg:px-10">
             Abre el portal de tu peque · {billing?.enabled === false ? 'gratis por ahora' : '3 días gratis'}
           </Link>
+          {portales >= 100 && (
+            <p className="mt-3 text-[13.5px] font-semibold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
+          )}
           <p className="mt-2 text-[12.5px] text-[#fff6dc]/65">Sin tarjeta · solo el nombre de pila · se borra solo · <Link href="/prueba" className="underline underline-offset-2">cómo funciona</Link></p>
         </header>
 

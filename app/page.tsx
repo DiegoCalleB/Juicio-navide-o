@@ -6,7 +6,7 @@ import { isCharacterId } from '@/lib/characters';
 import { billingInfo } from '@/lib/billing';
 import { siteNow } from '@/lib/clock';
 import { getRequestLocale } from '@/lib/i18n.server';
-import { trackEntry } from '@/lib/metrics';
+import { trackEntry, portalesAbiertos } from '@/lib/metrics';
 
 /** Dinámica: el precio de lanzamiento cambia por fecha y los pagos se activan por variable de entorno. */
 export const dynamic = 'force-dynamic';
@@ -32,5 +32,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   if (pase && /^[A-Za-z0-9_-]{20,80}$/.test(pase)) redirect(`/crear?pase=${pase}`);
   if (personaje && isCharacterId(personaje)) redirect(`/crear?personaje=${personaje}`);
   await trackEntry('landing', src);
-  return <RoyalLanding billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} />;
+  return <RoyalLanding billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} />;
 }
