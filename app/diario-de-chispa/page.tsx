@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
 import { siteNow } from '@/lib/clock';
-import { diaryFor } from '@/lib/elfDiary';
-import { elfArt } from '@/lib/elfArt';
+import { diaryAll } from '@/lib/elfDiary';
+import { DiarioNoche } from '@/components/features/royal-chat/DiarioNoche';
 import { trackEntry } from '@/lib/metrics';
 import { ShareBar } from '@/components/features/ShareBar';
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 /** Página pública: la magia, nunca el truco (AGENTS.md). */
 export default async function DiarioPage({ searchParams }: { searchParams: Promise<{ src?: string }> }) {
   await trackEntry('diario_vista', (await searchParams).src);
-  const { mode, entries } = diaryFor(siteNow());
+  const { mode, today, past, upcoming, total } = diaryAll(siteNow());
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#0d2b3a] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -31,33 +31,40 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
           <h1 className="mt-2 font-serif text-[32px] leading-tight lg:text-[46px]">Mi diario de travesuras</h1>
           <p className="mx-auto mt-3 max-w-md text-[15.5px] leading-relaxed text-[#fff6dc]/80">
             {mode === 'sample'
-              ? '¡Hola! Soy Chispa, el elfo más travieso del Polo Norte. El 1 de diciembre vuelvo a viajar. Mientras tanto, aquí tienes unas páginas de mi diario del año pasado.'
-              : '¡Hola! Soy Chispa. Cada noche hago una trastada y la apunto aquí. ¿Adivinas qué haré mañana? ¡Ni se te ocurra intentarlo!'}
+              ? '¡Hola! Soy Chispa, el elfo más travieso del Polo Norte. El 1 de diciembre vuelvo a viajar y cada noche abro una página nueva. Mira todo lo que me espera.'
+              : '¡Hola! Soy Chispa. Cada noche hago una trastada y la apunto aquí. Mira las que ya he hecho y las que me quedan.'}
           </p>
           <div className="mx-auto mt-5 flex justify-center">
             <ShareBar path="/diario-de-chispa" title="Diario de travesuras del elfo Chispa" text="El diario de travesuras del elfo Chispa, contado por él mismo:" compact />
           </div>
         </header>
 
-        <ol className="mt-8 space-y-5" aria-label="Páginas del diario">
-          {entries.map((e) => {
-            const art = elfArt(e.day);
-            return (
-              <li key={e.day} id={`noche-${e.day}`} className="overflow-hidden rounded-3xl border border-[#f6d77a]/25 bg-[#081d27]/80">
-                {art && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={art.src} width={art.width} height={art.height} alt={e.title} loading={e === entries[0] ? 'eager' : 'lazy'} className="aspect-[4/3] w-full object-cover" />
-                )}
-                <div className="p-4 lg:p-6">
-                  <p className="text-[11.5px] font-bold uppercase tracking-widest text-[#f6d77a]">{mode === 'sample' ? 'Del año pasado' : `Noche del ${e.day} de diciembre`}</p>
-                  <h2 className="mt-1 font-serif text-[22px] leading-tight">{e.title}</h2>
-                  <p className="mt-2 font-serif text-[17px] italic leading-relaxed text-[#fff6dc]/90">«{e.text}»</p>
-                  <p className="mt-2 text-right text-[13px] text-[#7ee2a8]">— Chispa</p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        {mode !== 'sample' && (
+          <p className="mt-6 text-center text-[13.5px] font-semibold text-[#f6d77a]">{past.length} de {total} noches contadas</p>
+        )}
+
+        {past.length > 0 && (
+          <section aria-labelledby="ya" className="mt-6">
+            <h2 id="ya" className="font-serif text-[24px] text-[#fff6dc]">Lo que ya he hecho</h2>
+            <ol className="mt-4 grid gap-5 lg:grid-cols-2" aria-label="Noches contadas">
+              {past.map((e, i) => (
+                <li key={e.day} className="flex"><DiarioNoche e={e} eager={i < 1} className="w-full" etiqueta={e.day === today ? `Anoche · ${e.day} de diciembre` : `Noche del ${e.day} de diciembre`} /></li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {upcoming.length > 0 && (
+          <section aria-labelledby="prox" className="mt-10">
+            <h2 id="prox" className="font-serif text-[24px] text-[#fff6dc]">{mode === 'sample' ? 'Mis noches de diciembre' : 'Lo que viene'}</h2>
+            <p className="mt-1 text-[14px] text-[#fff6dc]/60">Una página nueva cada noche.</p>
+            <ol className="mt-4 grid gap-5 lg:grid-cols-2" aria-label="Próximas noches">
+              {upcoming.map((e) => (
+                <li key={e.day} className="flex"><DiarioNoche e={e} proxima className="w-full" etiqueta={`Noche del ${e.day} de diciembre`} /></li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <footer className="mt-10 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav className="flex justify-center gap-5">
