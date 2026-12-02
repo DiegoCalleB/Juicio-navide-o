@@ -34,8 +34,8 @@ export default async function TerminosPage() {
         <p>El pase y sus enlaces son personales: no se pueden revender. Los enlaces de pase son secretos y quien los tenga puede usarlos, así que guárdalos bien.</p>
       </LegalSection>
 
-      <LegalSection title="Donativos voluntarios">
-        <p>Si ofrecemos la opción de donar, es un donativo voluntario para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio ni da ninguna ventaja: con o sin donativo todo funciona igual. El pago lo gestiona Stripe; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
+      <LegalSection title="Apoyo voluntario">
+        <p>Si ofrecemos la opción de apoyar el proyecto con una aportación económica, es voluntaria y sirve para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio ni da ninguna ventaja: con o sin apoyo todo funciona igual. El pago lo gestiona Stripe; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
       </LegalSection>
 
       <LegalSection title="Disponibilidad">

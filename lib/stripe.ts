@@ -117,13 +117,13 @@ export async function createDonationSession(opts: { amountCents: number; success
   f.set('locale', opts.locale === 'en' ? 'en' : 'es');
   f.set('success_url', opts.successUrl);
   f.set('cancel_url', opts.cancelUrl);
-  f.set('submit_type', 'donate');
+  f.set('submit_type', 'pay');
   f.set('line_items[0][quantity]', '1');
   f.set('line_items[0][price_data][currency]', 'eur');
   f.set('line_items[0][price_data][unit_amount]', String(opts.amountCents));
-  f.set('line_items[0][price_data][product_data][name]', en ? 'Voluntary donation · Línea Mágica' : 'Donativo voluntario · Línea Mágica');
+  f.set('line_items[0][price_data][product_data][name]', en ? 'Voluntary support · Línea Mágica' : 'Apoyo voluntario · Línea Mágica');
   f.set('line_items[0][price_data][product_data][description]', en ? 'Helps cover servers and the tools that keep Línea Mágica running.' : 'Ayuda a cubrir los servidores y las herramientas que mantienen Línea Mágica.');
-  f.set('custom_text[submit][message]', en ? 'Thank you! This is a voluntary donation: everything works the same with or without it.' : '¡Gracias! Es un donativo voluntario: todo funciona igual con o sin él.');
+  f.set('custom_text[submit][message]', en ? 'Thank you! This is voluntary support: everything works the same with or without it.' : '¡Gracias! Es un apoyo voluntario: todo funciona igual con o sin él.');
   for (const [k, v] of Object.entries(metadata)) f.set(`metadata[${k}]`, v);
   return toSession(await stripeFetch('checkout/sessions', { method: 'POST', form: f }));
 }

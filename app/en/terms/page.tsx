@@ -27,8 +27,8 @@ export default function TermsPage() {
         <p>For now the service is free. If that changes, we will say so clearly on the site before anything is charged, and nobody will be charged without agreeing first.</p>
       </LegalSection>
 
-      <LegalSection title="Voluntary donations">
-        <p>If we offer the option to donate, it is a voluntary donation to help cover costs (servers, voices and other tools). It is not a payment for the service and gives no advantage: everything works the same with or without a donation. Payment is handled by Stripe; we do not see or store your card details.</p>
+      <LegalSection title="Voluntary support">
+        <p>If we offer the option to support the project with a contribution, it is voluntary and helps cover costs (servers, voices and other tools). It is not a payment for the service and gives no advantage: everything works the same with or without support. Payment is handled by Stripe; we do not see or store your card details.</p>
       </LegalSection>
 
       <LegalSection title="Availability">

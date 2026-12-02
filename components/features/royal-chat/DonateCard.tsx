@@ -39,20 +39,20 @@ export function DonateCard({ roomToken, compact = false, publico = false, varian
   if (compact) {
     return (
       <p className={`text-center text-[12.5px] leading-snug text-[#fff6dc]/65 ${className}`}>
-        {L('💛 De momento es gratis. ¿Cuánto vale la ilusión de tu peque? Si os la ha dado, ayudadnos a mantenerla con un donativo.', '💛 It is free for now. How much is your little one\'s wonder worth? If we gave you some, help us keep it going with a donation.')}{' '}
-        <button type="button" onClick={() => void donate()} disabled={busy} className="font-bold text-[#f6d77a] underline underline-offset-2">{L('Colaborar', 'Donate')} ({eur(amount)})</button>
+        {L('💛 De momento es gratis. ¿Cuánto vale la ilusión de tu peque? Si os la ha dado, ayudadnos a mantenerla con un apoyo voluntario.', '💛 It is free for now. How much is your little one\'s wonder worth? If we gave you some, help us keep it going with a little support.')}{' '}
+        <button type="button" onClick={() => void donate()} disabled={busy} className="font-bold text-[#f6d77a] underline underline-offset-2">{L('Apoyar', 'Support')} ({eur(amount)})</button>
       </p>
     );
   }
 
   return (
-    <section id={id} aria-label={L('Donativo', 'Donation')} className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
+    <section id={id} aria-label={L('Apoyo voluntario', 'Voluntary support')} className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
       <p className="font-serif text-[19px] leading-snug text-[#f6d77a]">{variante === 'b' ? L('💛 Para tu peque es gratis. Mantenerlo, no.', '💛 It is free for your little one. Keeping it going is not.') : L('💛 ¿Cuánto vale la ilusión de tu peque?', '💛 How much is your little one\'s wonder worth?')}</p>
       <p className="mt-1 text-[14px] font-semibold text-[#fff6dc]">{variante === 'b' ? L('Su ilusión no se paga con dinero, pero mantener Línea Mágica sí cuesta.', 'Their wonder can\'t be bought, but keeping Línea Mágica going does cost.') : L('Su carita cuando abre el mensaje no tiene precio.', 'The look on their face when the message arrives is priceless.')}</p>
       <p className="mt-1 opacity-85">
         {publico
-          ? L('De momento Línea Mágica es gratis, pero mantenerla cuesta tiempo y dinero. Si os ha hecho ilusión, un donativo nos ayuda a que siga llegando a más casas y a seguir mejorando 😄', 'Línea Mágica is free for now, but keeping it going takes time and money. If it made you smile, a donation helps us reach more homes and keep improving 😄')
-          : L('Ahora mismo Línea Mágica es gratis. Mantenerla cuesta dinero (servidores, las voces de los personajes y el resto de herramientas) y muchísimo tiempo. Si os ha hecho ilusión, un donativo nos ayuda a seguir mejorando 😄', 'Línea Mágica is free right now. Keeping it going costs money (servers, the characters\' voices and the other tools) and a great deal of time. If it made you smile, a donation helps us keep improving 😄')}
+          ? L('De momento Línea Mágica es gratis, pero mantenerla cuesta tiempo y dinero. Si os ha hecho ilusión, un apoyo nos ayuda a que siga llegando a más casas y a seguir mejorando 😄', 'Línea Mágica is free for now, but keeping it going takes time and money. If it made you smile, your support helps us reach more homes and keep improving 😄')
+          : L('Ahora mismo Línea Mágica es gratis. Mantenerla cuesta dinero (servidores, las voces de los personajes y el resto de herramientas) y muchísimo tiempo. Si os ha hecho ilusión, un apoyo nos ayuda a seguir mejorando 😄', 'Línea Mágica is free right now. Keeping it going costs money (servers, the characters\' voices and the other tools) and a great deal of time. If it made you smile, your support helps us keep improving 😄')}
       </p>
       <div role="radiogroup" aria-label={L('Importe', 'Amount')} className="mt-3 flex flex-wrap gap-1.5">
         {DONATION_PRESETS.map((c) => (
@@ -69,9 +69,9 @@ export function DonateCard({ roomToken, compact = false, publico = false, varian
       </div>
       {error && <p role="alert" className="mt-2 text-[#ff8a8c]">{error}</p>}
       <button type="button" onClick={() => void donate()} disabled={!valid || busy} className="mt-3 min-h-11 w-full rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-extrabold text-[#2a0f4a] disabled:opacity-50 active:scale-[0.98]">
-        {busy ? L('Abriendo el pago…', 'Opening payment…') : valid ? L(`Colaborar con ${eur(cents)}`, `Donate ${eur(cents)}`) : L('Elige un importe (1 a 200 €)', 'Choose an amount (1 to 200 €)')}
+        {busy ? L('Abriendo el pago…', 'Opening payment…') : valid ? L(`Apoyar con ${eur(cents)}`, `Support with ${eur(cents)}`) : L('Elige un importe (1 a 200 €)', 'Choose an amount (1 to 200 €)')}
       </button>
-      <p className="mt-2 text-[11.5px] opacity-60">{L('Es voluntario: con o sin donativo, todo funciona igual. El pago lo gestiona Stripe.', 'It is voluntary: everything works the same with or without a donation. Payment is handled by Stripe.')}</p>
+      <p className="mt-2 text-[11.5px] opacity-60">{L('Es voluntario: con o sin apoyo, todo funciona igual. El pago lo gestiona Stripe.', 'It is voluntary: everything works the same with or without support. Payment is handled by Stripe.')}</p>
     </section>
   );
 }

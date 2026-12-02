@@ -19,7 +19,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a' 
         <div className="mb-3 flex items-center justify-between lg:mb-0">
           <LocaleSwitch />
           <div className="flex items-center gap-4">
-            {billing?.donations && <a href="#donar" className="inline-flex min-h-10 items-center px-1 text-[13.5px] font-semibold text-[#f6d77a] underline-offset-2 hover:underline">{locale === 'en' ? '💛 Donate' : '💛 Colaborar'}</a>}
+            {billing?.donations && <a href="#donar" className="inline-flex min-h-10 items-center px-1 text-[13.5px] font-semibold text-[#f6d77a] underline-offset-2 hover:underline">{locale === 'en' ? '💛 Support' : '💛 Apoyar'}</a>}
             <Link href="/mayores" className="inline-flex min-h-10 items-center px-1 text-[13.5px] text-[#fff6dc]/65 underline-offset-2 hover:underline">Mi cuenta</Link>
           </div>
         </div>

@@ -320,8 +320,8 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
           </ol>
         </section>
 
-        <section aria-label="Donativo: experimento" className="mt-8">
-          <h2 className="mb-1 text-[18px] font-semibold">Donativo: qué titular funciona mejor</h2>
+        <section aria-label="Apoyo voluntario: experimento" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Apoyo voluntario: qué titular funciona mejor</h2>
           <p className="mb-2 text-[13px] text-white/55">A: «¿Cuánto vale la ilusión de tu peque?» · B: «Para tu peque es gratis. Mantenerlo, no.» Cuenta visitas distintas que ven la tarjeta y las que pulsan «Colaborar». Con pocas visitas no se decide nada: espera a tener unos cientos por versión.</p>
           <ul className="space-y-1.5">
             {ab.map((r) => (

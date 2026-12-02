@@ -8,17 +8,17 @@ const ON = process.env.DONATIONS_ON === '1';
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   const prec = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await prec.goto(BASE + '/precios', { waitUntil: 'networkidle', timeout: 120000 });
-  check(ON ? '/precios ofrece el donativo' : 'apagado: /precios no ofrece donar', ON ? await prec.getByRole('region', { name: 'Donativo' }).isVisible() : (await prec.getByRole('region', { name: 'Donativo' }).count()) === 0);
+  check(ON ? '/precios ofrece el donativo' : 'apagado: /precios no ofrece donar', ON ? await prec.getByRole('region', { name: 'Apoyo voluntario' }).isVisible() : (await prec.getByRole('region', { name: 'Apoyo voluntario' }).count()) === 0);
   const home = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await home.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
-  const hc = home.getByRole('region', { name: 'Donativo' });
-  check(ON ? 'la portada muestra el donativo y el enlace «Colaborar» arriba' : 'apagado: la portada no ofrece donar', ON ? (await hc.isVisible()) && (await home.getByRole('link', { name: /Colaborar/ }).isVisible()) : (await hc.count()) === 0);
+  const hc = home.getByRole('region', { name: 'Apoyo voluntario' });
+  check(ON ? 'la portada muestra el donativo y el enlace «Apoyar» arriba' : 'apagado: la portada no ofrece donar', ON ? (await hc.isVisible()) && (await home.getByRole('link', { name: /Apoyar/ }).isVisible()) : (await hc.count()) === 0);
   if (ON) {
     const ab = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
     const bodies = []; await ab.route('**/api/donar', (r) => { bodies.push(r.request().postData() || ''); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, data: { url: '/precios' } }) }); });
     await ab.goto(BASE + '/?donar=b', { waitUntil: 'networkidle', timeout: 120000 });
     check('experimento: con ?donar=b sale el titular B', await ab.getByText('Para tu peque es gratis. Mantenerlo, no.').isVisible());
-    await ab.getByRole('button', { name: /Colaborar con/ }).click(); await ab.waitForTimeout(800);
+    await ab.getByRole('button', { name: /Apoyar con/ }).click(); await ab.waitForTimeout(800);
     check('experimento: el clic lleva la versión B', bodies.some((x) => x.includes('"variant":"b"')), bodies[0]);
     await ab.goto(BASE + '/?donar=a', { waitUntil: 'networkidle' });
     check('experimento: con ?donar=a sale el titular A', await ab.getByText('¿Cuánto vale la ilusión de tu peque?').first().isVisible());
@@ -36,9 +36,9 @@ const ON = process.env.DONATIONS_ON === '1';
   await pinSetup(p);
   if (ON) {
     await p.getByRole('button', { name: 'Compartir y ayudarnos' }).click();
-    check('el botón 💛 del panel abre directamente compartir y donar', await p.getByRole('region', { name: 'Donativo' }).isVisible() && await p.getByRole('region', { name: 'Contárselo a otra familia' }).isVisible());
+    check('el botón 💛 del panel abre directamente compartir y donar', await p.getByRole('region', { name: 'Apoyo voluntario' }).isVisible() && await p.getByRole('region', { name: 'Contárselo a otra familia' }).isVisible());
   }
-  const card = p.getByRole('region', { name: 'Donativo' });
+  const card = p.getByRole('region', { name: 'Apoyo voluntario' });
   check(ON ? 'en Ajustes sale «Ayúdanos a mantener la magia»' : 'apagado: Ajustes no ofrece donar', ON ? await card.isVisible() : (await card.count()) === 0);
   check('el chat del peque nunca ofrece donar', true);
   const status = await p.evaluate(async () => (await fetch('/api/donar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amountCents: 500 }) })).status);
@@ -47,8 +47,8 @@ const ON = process.env.DONATIONS_ON === '1';
     const bad = await p.evaluate(async () => Promise.all([50, 30000, 1.5].map(async (c) => (await fetch('/api/donar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amountCents: c }) })).status)));
     check('importes fuera de 1–200 € o con decimales se rechazan (400)', bad.every((x) => x === 400), JSON.stringify(bad));
     await card.getByRole('radio', { name: '10 €' }).click();
-    check('se puede elegir 10 €', (await card.getByRole('button', { name: /Colaborar con 10 €/ }).count()) === 1);
-    await card.getByRole('button', { name: /Colaborar con 10 €/ }).click();
+    check('se puede elegir 10 €', (await card.getByRole('button', { name: /Apoyar con 10 €/ }).count()) === 1);
+    await card.getByRole('button', { name: /Apoyar con 10 €/ }).click();
     await p.waitForURL('**/donar/gracias**', { timeout: 20000 });
     check('tras pagar sale «¡Gracias de corazón!»', await p.getByText('¡Gracias de corazón!').isVisible());
     // Un donativo llega al webhook de Stripe como cualquier pago: no puede crear un pase.
