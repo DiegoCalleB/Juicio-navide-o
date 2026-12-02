@@ -19,7 +19,7 @@ const CONFIANZA = [
   ['Entra solo quien tú elijas', 'Es un enlace privado, largo y aleatorio. No hay buscador, ni perfiles, ni cuentas: nadie puede encontrar a tu peque.'],
   ['Sin cuentas, teléfonos ni ubicación', 'Solo el nombre de pila de tu peque (nunca apellidos). Ni direcciones, ni teléfono, ni dónde está.'],
   ['Sin cámara', 'No usa la cámara de tu peque ni graba vídeo suyo.'],
-  ['Se borra solo', 'Las conversaciones, con sus fotos y audios, se eliminan a los 45 días o pasadas las fiestas.'],
+  ['Se borra solo, o cuando tú quieras', 'Las conversaciones, con sus fotos y audios, se eliminan a los 45 días o pasadas las fiestas. Y puedes borrar el portal tú mismo, cuando quieras, desde el panel de los padres.'],
   ['Tú mandas', 'Puedes cambiar su enlace cuando quieras y pedir que se borre una conversación en cualquier momento.'],
 ];
 

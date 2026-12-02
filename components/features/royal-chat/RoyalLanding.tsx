@@ -45,7 +45,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, donarV = 'a' 
             <ul aria-label="Ventajas" className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#fff6dc]/70 lg:justify-start">
               <li>✓ {billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'}</li>
               <li>✓ Sin tarjeta</li>
-              <li>✓ Se borra solo</li>
+              <li>✓ Bórralo cuando quieras</li>
             </ul>
             {portales >= 100 && (
               <p className="mt-3 text-[13px] font-semibold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>

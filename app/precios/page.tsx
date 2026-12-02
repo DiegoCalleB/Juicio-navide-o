@@ -32,7 +32,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
             <ul className="mx-auto mt-6 max-w-md space-y-1.5 rounded-2xl border border-[#7ee2a8]/30 bg-[#7ee2a8]/[.07] p-4 text-[13.5px] leading-snug text-[#fff6dc]/85">
               <li>✓ Primero 3 días gratis, sin tarjeta.</li>
               <li>✓ Pago único: no es una suscripción y no hay nada que cancelar.</li>
-              <li>✓ Solo el nombre de pila de tu peque, enlace privado y todo se borra solo.</li>
+              <li>✓ Solo el nombre de pila de tu peque, enlace privado y lo borras cuando quieras.</li>
             </ul>
             <div className="mx-auto mt-5 max-w-md"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
           </>
@@ -43,7 +43,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
             <ul className="mx-auto mt-4 max-w-xs space-y-1 text-left text-[13.5px] leading-snug text-[#fff6dc]/80">
               <li>✓ Solo el nombre de pila de tu peque</li>
               <li>✓ Enlace privado, sin cuentas</li>
-              <li>✓ Todo se borra solo</li>
+              <li>✓ Lo borras cuando quieras</li>
             </ul>
             <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
           </section>

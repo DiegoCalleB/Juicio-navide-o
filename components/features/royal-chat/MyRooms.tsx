@@ -99,11 +99,11 @@ export function MyRooms() {
                 </div>
                 <button
                   type="button"
-                  aria-label={`Quitar el portal de ${r.childName} de la lista`}
+                  aria-label={`Quitar el portal de ${r.childName} de la lista (no lo borra)`}
                   onClick={() => setRooms((list) => (removeRoom(r.parentPath), list.filter((x) => x.parentPath !== r.parentPath)))}
                   className="shrink-0 px-2 text-[12px] text-[#fff6dc]/40 underline-offset-2 hover:underline"
                 >
-                  Quitar
+                  Quitar de la lista
                 </button>
               </div>
               <div className="mt-2.5 flex gap-2">

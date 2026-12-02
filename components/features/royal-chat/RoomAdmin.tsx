@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react';
 import { cropSquareWebp } from '@/lib/image';
-import { removeRoom } from '@/lib/myRooms';
 import { CHARACTER_GROUPS, CHARACTERS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import type { ApiResult } from './mapping';
 import { R, useLocale } from '@/components/LocaleProvider';
@@ -31,7 +30,6 @@ export function RoomAdmin({ token, childName, characterId, characterAlias = null
   const [gender, setGender] = useState<'m' | 'f'>(characterGender === 'f' ? 'f' : 'm');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
-  const [askDelete, setAskDelete] = useState(false);
 
   const isElf = character === 'duende_chispa';
   const elfChanged = isElf && (alias.trim() !== (characterAlias ?? '') || gender !== (characterGender === 'f' ? 'f' : 'm'));
@@ -90,22 +88,6 @@ export function RoomAdmin({ token, childName, characterId, characterAlias = null
       window.location.reload();
     } catch (err) {
       setMsg({ tone: 'error', text: err instanceof Error ? err.message : 'No se pudo quitar la foto.' });
-      setBusy(false);
-    }
-  };
-
-  const erase = async () => {
-    if (busy) return;
-    setBusy(true);
-    setMsg(null);
-    try {
-      const res = await fetch(`/api/rooms/${token}`, { method: 'DELETE' });
-      const json = (await res.json()) as ApiResult<null>;
-      if (!json.ok) throw new Error(json.error?.message ?? 'No se pudo borrar.');
-      removeRoom(`/paje/${token}`);
-      window.location.href = '/';
-    } catch (err) {
-      setMsg({ tone: 'error', text: err instanceof Error ? err.message : 'No se pudo borrar.' });
       setBusy(false);
     }
   };
@@ -229,26 +211,6 @@ export function RoomAdmin({ token, childName, characterId, characterAlias = null
         >
           {busy ? 'Guardando…' : 'Guardar cambios'}
         </button>
-      </div>
-
-      <div className="space-y-2 border-t border-white/10 pt-3">
-        <p className="font-semibold text-[#ff8a8c]">Borrar el portal</p>
-        <p className="text-[#e8f1ff]/70"><R>Se borran los mensajes, los audios y las fotos, para los dos móviles. No se puede deshacer.</R></p>
-        {askDelete ? (
-          <div role="alertdialog" aria-label="Confirmar borrado del portal" className="flex flex-wrap items-center gap-2 rounded-xl bg-[#ff8a8c]/10 p-2.5">
-            <span className="flex-1 font-semibold text-[#ff8a8c]">¿Borrar el portal de {childName} para siempre?</span>
-            <button type="button" onClick={erase} disabled={busy} className="rounded-lg bg-[#ff8a8c] px-3 py-1.5 font-bold text-[#2a0a0c] disabled:opacity-50">
-              {busy ? 'Borrando…' : 'Sí, borrar'}
-            </button>
-            <button type="button" onClick={() => setAskDelete(false)} disabled={busy} className="rounded-lg border border-white/20 px-3 py-1.5 font-semibold">
-              No
-            </button>
-          </div>
-        ) : (
-          <button type="button" onClick={() => setAskDelete(true)} className="min-h-11 w-full rounded-xl border border-[#ff8a8c]/50 font-bold text-[#ff8a8c]">
-            Borrar este portal
-          </button>
-        )}
       </div>
 
       {msg && <p role={msg.tone === 'error' ? 'alert' : 'status'} className={`text-[13px] ${msg.tone === 'error' ? 'text-[#ff8a8c]' : 'text-[#5eead4]'}`}>{msg.text}</p>}
