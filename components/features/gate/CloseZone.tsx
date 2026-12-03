@@ -11,7 +11,7 @@ export function CloseZone({ className = '' }: { className?: string }) {
       }}
       className={className}
     >
-      Cerrar la zona de mayores
+      Cerrar sesión
     </button>
   );
 }

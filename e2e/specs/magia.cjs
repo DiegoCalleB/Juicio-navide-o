@@ -175,7 +175,7 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
   await p2.goto(BASE + '/mayores', { waitUntil: 'networkidle' });
   check('dentro, la zona de mayores muestra su menú', await p2.getByRole('link', { name: /Abrir un portal/ }).isVisible() && await p2.getByRole('link', { name: 'Privacidad' }).isVisible());
   await p2.screenshot({ path: S + '/mg3-zona.png' });
-  await Promise.all([p2.waitForURL(BASE + '/', { timeout: 15000 }), p2.getByRole('button', { name: 'Cerrar la zona de mayores' }).click()]);
+  await Promise.all([p2.waitForURL(BASE + '/', { timeout: 15000 }), p2.getByRole('button', { name: 'Cerrar sesión' }).click()]);
   await p2.goto(BASE + '/precios', { waitUntil: 'domcontentloaded' });
   await p2.waitForURL(/\/precios$/, { timeout: 15000 }).catch(() => {});
   check('tras cerrar la zona, con la edad ya contestada, se vuelve a entrar sin más', /\/precios$/.test(p2.url()));
