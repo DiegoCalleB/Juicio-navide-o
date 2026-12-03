@@ -8,6 +8,8 @@
 import { EN_UI } from '@/lib/ui.en';
 import { CA_UI } from '@/lib/ui.ca';
 import { EU_UI } from '@/lib/ui.eu';
+import { IT_UI } from '@/lib/ui.it';
+import { FR_UI } from '@/lib/ui.fr';
 
 /** 'ca' y 'eu' son idiomas del personaje (Tió de Nadal en catalán, Olentzero en euskera): el panel de los padres sigue en español. */
 export type Locale = 'es' | 'es-419' | 'en' | 'ca' | 'eu' | 'it' | 'fr';
@@ -96,8 +98,9 @@ export function regionalize(text: string, locale: Locale): string {
   if (locale === 'ca') return CA_UI[text.trim()] ? text.replace(text.trim(), CA_UI[text.trim()] as string) : text;
   if (locale === 'eu') return EU_UI[text.trim()] ? text.replace(text.trim(), EU_UI[text.trim()] as string) : text;
   if (locale === 'en') return EN_UI[text.trim()] ? text.replace(text.trim(), EN_UI[text.trim()] as string) : text;
-  // Italiano y francés: textos escritos a mano (sin diccionario latinoamericano).
-  if (locale === 'it' || locale === 'fr') return text;
+  // Italiano y francés: diccionario del móvil del peque, escrito a mano (nunca el latinoamericano). Lo que falte se ve en castellano.
+  if (locale === 'it') return IT_UI[text.trim()] ? text.replace(text.trim(), IT_UI[text.trim()] as string) : text;
+  if (locale === 'fr') return FR_UI[text.trim()] ? text.replace(text.trim(), FR_UI[text.trim()] as string) : text;
   let out = text;
   for (const [from, to] of PHRASES) {
     out = out.replace(new RegExp(from, 'gi'), (m) => matchCase(m, to));

@@ -1,0 +1,37 @@
+/**
+ * Textos fijos del móvil del peque en francés (portal de Saint Nicolas, del Père Noël y de Chispa): clave = texto en español de España
+ * tal cual está en el código. Escritos a mano, tuteando al niño. Lo que no esté aquí se ve en castellano. Solo lo que ve el niño: nada técnico.
+ */
+export const FR_UI: Record<string, string> = {
+  '¡Uy! Se ha perdido tu mensaje por el camino. Inténtalo otra vez.': 'Oups ! Ton message s’est perdu en chemin. Réessaie.',
+  'Se ha perdido el camino': 'J’ai perdu mon chemin',
+  'La nieve ha tapado el sendero hasta mí. Pídele a tu familia que te enseñe el camino otra vez.': 'La neige a recouvert le sentier jusqu’à moi. Demande à ta famille de te montrer à nouveau le chemin.',
+  'Toca para abrir': 'Touche pour ouvrir',
+  'grabando un audio…': 'enregistre un audio…',
+  'escribiendo…': 'écrit…',
+  'Letras en mayúsculas': 'Lettres majuscules',
+  'Conversación': 'Conversation',
+  'Me alegra mucho que me escribas.': 'Je suis très content que tu m’écrives.',
+  'Escríbeme, mándame un dibujo o mantén pulsado el botón dorado para hablarme.': 'Écris-moi, envoie-moi un dessin ou maintiens le bouton doré pour me parler.',
+  'Se ha cortado la línea mágica… ¡enseguida vuelve!': 'La ligne magique s’est coupée… elle revient tout de suite !',
+  'Suelta para enviar': 'Relâche pour envoyer',
+  'Enviando tu mensaje…': 'Envoi de ton message…',
+  'Enviar una foto': 'Envoyer une photo',
+  'Mantén pulsado el botón dorado': 'Maintiens le bouton doré',
+  'Mantén pulsado para grabar una nota de voz': 'Maintiens pour enregistrer une note vocale',
+  'Vídeo': 'Vidéo',
+  'Cerrar': 'Fermer',
+  'Ver el vídeo': 'Voir la vidéo',
+  'Pausar nota de voz': 'Mettre la note vocale en pause',
+  'Reproducir nota de voz': 'Lire la note vocale',
+  'Toca otra vez': 'Touche encore',
+  'Hacer una foto': 'Prendre une photo',
+  'Elegir una foto': 'Choisir une photo',
+  'Elegir un vídeo': 'Choisir une vidéo',
+  'Cámara': 'Appareil photo',
+  'Abriendo la cámara…': 'Ouverture de l’appareil photo…',
+  'Usar la cámara del móvil': 'Utiliser l’appareil photo du téléphone',
+  'Cancelar': 'Annuler',
+  'Hacer la foto': 'Prendre la photo',
+  'Cambiar de cámara': 'Changer d’appareil photo',
+};
