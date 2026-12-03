@@ -12,7 +12,7 @@ const PASOS: { n: string; t: string; d: string; extra?: string; imgs?: { src: st
   {
     n: '1',
     t: 'Abres el portal de tu peque',
-    d: 'Tarda un minuto. Solo pides el nombre de pila de tu peque y eliges quién le escribe: Papá Noel, los Reyes Magos, el elfo Chispa o el Ratoncito Pérez.',
+    d: 'Tarda un minuto. Solo pides el nombre de pila de tu peque y eliges quién le escribe: Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez.',
     extra: 'Al terminar tienes dos cosas: el enlace de tu peque y tu panel, que es donde tú mandas.',
     imgs: [{ src: '/guia/1-nombre.webp', alt: 'Primer paso del formulario: el nombre de pila del peque', cap: 'Su nombre' }, { src: '/guia/2-personaje.webp', alt: 'Segundo paso: elegir al personaje', cap: 'Su personaje' }],
   },
