@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { secEvent } from '@/lib/securityLog';
+import { shouldNoindexHost } from '@/lib/seoHost';
+import { getSiteUrl } from '@/lib/site';
 import { GATE_COOKIE, gateEnabled, isAdultPath, newSession, sessionCookie, sessionValid } from '@/lib/adultGate';
 
 /**
@@ -28,7 +30,7 @@ function crossSite(req: NextRequest): boolean {
   }
 }
 
-export async function middleware(req: NextRequest) {
+async function gate(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   if (pathname.startsWith('/api/')) {
     if (MUTATING.has(req.method) && !CSRF_EXEMPT.has(pathname) && crossSite(req)) {
@@ -55,7 +57,21 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
+/**
+ * Protección de entornos (SEO): en localhost, en *.railway.app que no sea el dominio público y en el entorno de pruebas
+ * se añade X-Robots-Tag: noindex, nofollow a la respuesta. Va aquí y no en los metadatos del layout para no alterar
+ * el estado HTTP de las páginas (un portal borrado debe seguir dando 404). Un dominio propio nunca se bloquea.
+ */
+export async function middleware(req: NextRequest) {
+  const res = await gate(req);
+  const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? '';
+  if (shouldNoindexHost(host, new URL(getSiteUrl()).host, { SEO_NOINDEX: process.env.SEO_NOINDEX, ROOMS_STORE: process.env.ROOMS_STORE })) {
+    res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  return res;
+}
+
 export const config = {
-  // Páginas de mayores (puerta) y API (comprobación de origen contra CSRF).
-  matcher: ['/api/:path*', '/crear', '/en/start', '/precios', '/prueba', '/prueba/:path*', '/guia', '/ideas-elfo/:path*', '/familia/:path*', '/paje/:path*', '/pase/:path*', '/privacidad', '/terminos', '/demo/:path*'],
+  // Todas las páginas y la API (puerta de mayores, CSRF y noindex por host). Sin recursos estáticos ni archivos con extensión.
+  matcher: ['/((?!_next/|.*\\..*).*)'],
 };

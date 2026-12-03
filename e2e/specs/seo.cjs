@@ -47,9 +47,9 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
 
   // Protección de entornos
   const stg = await get('/', { 'x-forwarded-host': 'staging-prueba.up.railway.app' });
-  check('host de Railway que no es el dominio público → noindex, nofollow', /<meta name="robots" content="noindex, nofollow"/.test(stg.html));
+  check('host de Railway que no es el dominio público → X-Robots-Tag noindex, nofollow', /noindex/.test(stg.r.headers.get('x-robots-tag') ?? ''));
   const own = await get('/', { 'x-forwarded-host': 'www.lineamagica.es' });
-  check('un dominio propio nunca se bloquea', !ROBOTS_NOINDEX.test(own.html));
+  check('un dominio propio nunca se bloquea', !/noindex/.test(own.r.headers.get('x-robots-tag') ?? ''));
   const cr = await get('/crear');
   check('/crear sigue con X-Robots-Tag noindex', /noindex/.test(cr.r.headers.get('x-robots-tag') ?? ''));
   const room = await get('/r/' + 'A'.repeat(43));
