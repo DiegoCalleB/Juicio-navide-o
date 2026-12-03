@@ -6,7 +6,7 @@
 import { regionalizeDeep, type Locale } from '@/lib/i18n';
 import { EN_PROFILES } from '@/lib/characters.en';
 import { OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
-import { ITFR_TONGUES } from '@/lib/characters.itfr';
+import { ITFR_TONGUES, ITFR_META } from '@/lib/characters.itfr';
 
 export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'witch' | 'bishop';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
@@ -711,6 +711,7 @@ export function resolveCharacter(c: CharacterProfile, opts?: { alias?: string | 
     // Italiano y francés: textos escritos a mano (lib/characters.itfr.ts). El elfo se llama «Chispa» si la familia no le pone nombre.
     const t = ITFR_TONGUES[c.id]?.[locale];
     if (!t) return c;
+    const meta = ITFR_META[c.id]?.[locale];
     const { name, shortName, tagline, audience, deName, ...rest } = t;
     const merged = {
       ...c,
@@ -722,8 +723,8 @@ export function resolveCharacter(c: CharacterProfile, opts?: { alias?: string | 
       busyAck: rest.busyAck, placeLabel: rest.placeLabel, selfIntro: rest.selfIntro, avatarTap: rest.avatarTap,
       fromLabel: rest.fromLabel, lineNote: rest.lineNote, kidUi: rest.kidUi,
       intro: rest.intro, typingQuips: rest.typingQuips, photoReplies: rest.photoReplies,
-      moments: c.moments.map((m) => ({ ...m, replies: rest.moments[m.id] ?? m.replies })),
-      plans: c.plans.map((pl) => ({ ...pl, items: pl.items.map((item, i) => ({ ...item, text: rest.plans[pl.id]?.[i] ?? item.text })) })),
+      moments: c.moments.map((m) => ({ ...m, label: meta?.moments[m.id]?.label ?? m.label, tip: meta?.moments[m.id] ? meta.moments[m.id]!.tip : m.tip, replies: rest.moments[m.id] ?? m.replies })),
+      plans: c.plans.map((pl) => ({ ...pl, label: meta?.plans?.[pl.id] ?? pl.label, items: pl.items.map((item, i) => ({ ...item, text: rest.plans[pl.id]?.[i] ?? item.text })) })),
     } as CharacterProfile;
     if (c.group !== 'duende') return merged;
     const alias = opts?.alias?.trim() || 'Chispa';

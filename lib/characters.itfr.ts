@@ -384,3 +384,76 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
     },
   },
 };
+
+/** Etiquetas y consejos de los momentos (y nombres de los planes) que ven los padres en su panel, en italiano y francés. Clave: id del personaje → idioma. */
+export interface ItFrMeta {
+  moments: Record<string, { label: string; tip?: string }>;
+  plans?: Record<string, string>;
+}
+
+export const ITFR_META: Partial<Record<string, Partial<Record<'it' | 'fr', ItFrMeta>>>> = {
+  papa_noel: {
+    it: {
+      moments: {
+        primero: { label: 'Primo saluto', tip: 'Il primo è quello che conta di più: lo mandi appena il bambino apre il link.' },
+        taller: { label: 'Dall’officina' },
+        preguntas: { label: 'Domande', tip: 'Chieda con curiosità, senza interrogare. Ciò che racconta serve ad aiutarlo, mai a rimproverarlo: se si sente giudicato, smetterà di raccontare.' },
+        charla: { label: 'Chiacchierata' },
+        nochebuena: { label: 'Vigilia di Natale' },
+        manana: { label: 'Mattina di Natale', tip: 'Usi la schermata a sorpresa per il messaggio dell’apertura dei regali.' },
+      },
+      plans: { nochebuena: 'Vigilia di Natale', navidad: 'Giorno di Natale' },
+    },
+    fr: {
+      moments: {
+        primero: { label: 'Premier salut', tip: 'Le premier est celui qui compte le plus : envoyez-le dès que l’enfant ouvre le lien.' },
+        taller: { label: 'Nouvelles de l’atelier' },
+        preguntas: { label: 'Questions', tip: 'Posez vos questions avec curiosité, sans interroger. Ce qu’il raconte sert à l’aider, jamais à le gronder : s’il se sent jugé, il cessera de se confier.' },
+        charla: { label: 'Discussion' },
+        nochebuena: { label: 'Réveillon de Noël' },
+        manana: { label: 'Matin de Noël', tip: 'Utilisez l’écran surprise pour le message de l’ouverture des cadeaux.' },
+      },
+      plans: { nochebuena: 'Réveillon de Noël', navidad: 'Jour de Noël' },
+    },
+  },
+  duende_chispa: {
+    it: {
+      moments: {
+        primero: { label: 'Primo saluto', tip: 'Lo mandi la mattina in cui il bambino lo «trova» per la prima volta, o appena apre il link.' },
+        travesuras: { label: 'Marachelle', tip: 'Lo racconti con parole Sue e, se può, mandi una foto della scena. Qui trova solo qualche spunto.' },
+        pillado: { label: 'Colto sul fatto' },
+        charla: { label: 'Chiacchierata' },
+      },
+    },
+    fr: {
+      moments: {
+        primero: { label: 'Premier salut', tip: 'Envoyez-le le matin où l’enfant le « trouve » pour la première fois, ou dès qu’il ouvre le lien.' },
+        travesuras: { label: 'Bêtises', tip: 'Racontez-le avec vos mots et, si possible, envoyez une photo de la scène. Ici, vous ne trouvez que des idées.' },
+        pillado: { label: 'Pris sur le fait' },
+        charla: { label: 'Discussion' },
+      },
+    },
+  },
+  befana: {
+    it: {
+      moments: {
+        primero: { label: 'Primo saluto', tip: 'Il primo è quello che conta di più: lo mandi appena il bambino apre il link.' },
+        preguntas: { label: 'Domande', tip: 'Chieda con curiosità, senza interrogare: se il bambino si sente giudicato, smetterà di raccontare.' },
+        charla: { label: 'Chiacchierata' },
+        noche: { label: 'Vigilia dell’Epifania' },
+        manana: { label: 'Mattina della Befana', tip: 'Usi la schermata a sorpresa per il messaggio dell’apertura delle calze.' },
+      },
+    },
+  },
+  san_nicolas: {
+    fr: {
+      moments: {
+        primero: { label: 'Premier salut', tip: 'Le premier est celui qui compte le plus : envoyez-le dès que l’enfant ouvre le lien.' },
+        preguntas: { label: 'Questions', tip: 'Posez vos questions avec curiosité, sans interroger : s’il se sent jugé, il cessera de se confier.' },
+        charla: { label: 'Discussion' },
+        noche: { label: 'Nuit de Saint Nicolas' },
+        manana: { label: 'Matin des cadeaux', tip: 'Utilisez l’écran surprise pour le message de l’ouverture des cadeaux.' },
+      },
+    },
+  },
+};
