@@ -138,7 +138,7 @@ export interface CharacterProfile {
   mischief?: MischiefCalendar;
 }
 
-export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal'] as const;
+export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'befana', 'san_nicolas'] as const;
 export type CharacterId = (typeof CHARACTER_IDS)[number];
 
 const ORIENT = { bg: '#160a2b', sky: 'orient' as const, headerFrom: '#3b1466', headerTo: '#2a0f4a' };
@@ -370,6 +370,85 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     tagline: 'Alegre y bonachón', avatar: 'crown',
     theme: { ...ORIENT, headerFrom: '#8a2330', headerTo: '#5d1620', ink: '#8a2330', robe: '#a8323a' },
     expiresDays: 45, holidayEnd: '01-20', ...ORIENT_EXTRAS, moments: kingMoments,
+  },
+  // Italia y Francia: solo texto (sin voz). Los textos en castellano son la base de datos del perfil; el selector no los ofrece.
+  befana: {
+    id: 'befana', name: 'La Befana', shortName: 'la Befana', group: 'reyes', audience: 'la Befana', deName: 'de la Befana',
+    tagline: 'Con su escoba y un saco de dulces', avatar: 'santa',
+    theme: { headerFrom: '#1d3b5c', headerTo: '#122840', bg: '#0c1c2e', sky: 'night', ink: '#1d3b5c', robe: '#2e6aa0' },
+    expiresDays: 45, holidayEnd: '01-07',
+    busyAck: '¡Hola, {child}! He recibido tu mensaje. Ahora estoy volando en la escoba para llevar los dulces, pero te contesto en cuanto aterrice en el tejado.',
+    placeLabel: 'la chimenea', selfIntro: 'Soy la Befana', introEmoji: '🧹', avatarTap: '¡Buenas, buenas!',
+    intro: { connecting: 'Buscando la chimenea…', ready: 'La línea con la chimenea está abierta', button: 'Abrir mensaje de la Befana' },
+    typingQuips: ['se ajusta el sombrero de punta…', 'escribe con la escoba apoyada en la silla…', 'mezcla un poco de hollín en la tinta…'],
+    plans: [],
+    photoReplies: [
+      '¡Qué dibujo tan bonito, {child}! Lo pego junto a la chimenea, donde lo vea todo el mundo.',
+      '¡Hola, hola! Me has hecho sonreír, {child}. Si me lo vuelves a enseñar, te dejo un dulce más.',
+      'Gracias por enseñármelo, {child}. ¿Qué es lo que más te gusta de lo que has hecho?',
+    ],
+    moments: [
+      { id: 'primero', label: 'Primer saludo', replies: [
+        '¡Hola, {child}! Soy la Befana. He bajado por la chimenea con hollín en la nariz y la escoba en la mano. ¡Me has escrito!',
+        'Cada noche llevo dulces a los niños buenos, y tú estás en mi lista. ¿Qué te gusta comer, {child}?',
+      ] },
+      { id: 'preguntas', label: 'Preguntas', replies: [
+        '¿Qué es lo más bonito que has hecho este año, {child}? Cuéntamelo.',
+        '¿Has ayudado a alguien en casa, {child}? Quien ayuda se merece un dulce más.',
+        'Si pudieras pedir un deseo que no fuera un juguete, ¿cuál sería, {child}?',
+      ] },
+      { id: 'charla', label: 'Charla', replies: [
+        '¡Hola, {child}! Anoche había una luna preciosa en el tejado y mi gata ronroneó todo el viaje.',
+        'Te he visto desde la ventana, {child}. Sigue así, que me has caído muy bien.',
+      ] },
+      { id: 'noche', label: 'Víspera de Reyes', replies: [
+        'Esta noche traeré los dulces, {child}. Acuéstate pronto, que si estás despierto no puedo pasar por la chimenea.',
+        'Ya estoy preparando la escoba y el saco, {child}. ¡Qué frío hace en el tejado!',
+      ] },
+      { id: 'manana', label: 'Mañana de Reyes', replies: [
+        '¡Buena Befana, {child}! Anoche dejé los dulces junto a la chimenea. Antes de abrirlos, dime: ¿has dormido bien?',
+        'Ya puedes abrir tu saquito, {child}. Ábrelo con alegría y da las gracias a tu familia. ¡Adiós, adiós!',
+      ] },
+    ],
+  },
+  san_nicolas: {
+    id: 'san_nicolas', name: 'San Nicolás', shortName: 'San Nicolás', group: 'noel', audience: 'San Nicolás', deName: 'de San Nicolás',
+    tagline: 'El buen santo de los regalos', avatar: 'santa',
+    theme: { headerFrom: '#7a1f2b', headerTo: '#4f141c', bg: '#1d0f12', sky: 'snow', ink: '#7a1f2b', robe: '#a83232' },
+    expiresDays: 45, holidayEnd: '12-31',
+    busyAck: '¡Hola, {child}! He recibido tu mensaje. Ahora estoy preparando mis golosinas para la noche, pero te contesto en cuanto pueda.',
+    placeLabel: 'el cielo de invierno', selfIntro: 'Soy San Nicolás', introEmoji: '🕯️', avatarTap: '¡Hola, pequeño!',
+    intro: { connecting: 'Conectando con el cielo…', ready: 'La línea con San Nicolás está abierta', button: 'Abrir mensaje de San Nicolás' },
+    typingQuips: ['se ajusta la mitra…', 'escribe apoyado en su bastón de pastor…', 'guarda golosinas mientras escribe…'],
+    plans: [],
+    photoReplies: [
+      '¡Qué dibujo tan bonito, {child}! Lo guardo en mi cesto, con todos los demás.',
+      '¡Hola, pequeño! Tu dibujo me ha hecho muy feliz, {child}.',
+      'Gracias por enseñármelo, {child}. ¿Qué es lo que más te gusta de lo que has hecho?',
+    ],
+    moments: [
+      { id: 'primero', label: 'Primer saludo', replies: [
+        '¡Hola, {child}! Soy San Nicolás. Acabo de bajar del cielo con mi cesto lleno de golosinas. ¡Me has escrito!',
+        'Dime, {child}, ¿te has portado bien este mes? Tu nombre está en mi lista.',
+      ] },
+      { id: 'preguntas', label: 'Preguntas', replies: [
+        '¿Cuál ha sido el momento más bonito de tu año, {child}? Cuéntamelo.',
+        '¿Has ayudado a alguien este año, {child}? Quien ayuda siempre recibe una golosina más.',
+        'Si pudieras pedir un deseo que no fuera un juguete, ¿cuál sería, {child}?',
+      ] },
+      { id: 'charla', label: 'Charla', replies: [
+        '¡Hola, {child}! Allá arriba hace frío, pero mi burrito está muy contento de viajar conmigo.',
+        'He recibido tu carta, {child}. La leo con muchísima atención.',
+      ] },
+      { id: 'noche', label: 'Noche de San Nicolás', replies: [
+        'Esta noche paso por tu casa, {child}. Acuéstate pronto, que si estás despierto no puedo entrar.',
+        'Ya estoy preparando tus golosinas, {child}. ¡Qué frío hace en la nieve!',
+      ] },
+      { id: 'manana', label: 'Mañana de regalos', replies: [
+        '¡Buenos días, {child}! Anoche pasé por tu casa y dejé tus golosinas junto a tu zapato. Antes de abrirlas, dime: ¿has dormido bien?',
+        'Ya puedes abrir tus golosinas, {child}. Ábrelas con alegría y da las gracias a tu familia. ¡Hasta el año que viene!',
+      ] },
+    ],
   },
   olentzero: OLENTZERO,
   tio_nadal: TIO_NADAL,

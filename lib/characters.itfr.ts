@@ -10,7 +10,13 @@ import type { Tongue } from './characters.regional';
  */
 export type ItFrTongue = Tongue & Partial<Pick<CharacterProfile, 'name' | 'shortName' | 'tagline' | 'audience' | 'deName'>>;
 
-export const ITFR_TONGUES: Partial<Record<CharacterId, Partial<Record<'it' | 'fr', ItFrTongue>>>> = {
+/** Personajes que se ofrecen en cada idioma. Ratoncito Pérez no se ofrece en italiano ni en francés. */
+export const ITFR_CHARACTER_IDS: Record<'it' | 'fr', CharacterId[]> = {
+  it: ['papa_noel', 'duende_chispa', 'befana'],
+  fr: ['papa_noel', 'duende_chispa', 'san_nicolas'],
+};
+
+export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr', ItFrTongue>>>> = {
   papa_noel: {
     it: {
       name: 'Babbo Natale',
@@ -165,6 +171,114 @@ export const ITFR_TONGUES: Partial<Record<CharacterId, Partial<Record<'it' | 'fr
           "Tu as vu comment Rodolfo a grignoté la carotte ? Regarde bien près du sapin, {child}…",
           "Tu peux ouvrir tes cadeaux maintenant, {child} ! Ouvre-les avec plein d'enthousiasme et remercie ta famille. Ho ho ho !",
           "Ça a été un plaisir, {child}. On se voit l'année prochaine. Joyeux Noël !",
+        ],
+      },
+    },
+  },
+  befana: {
+    it: {
+      name: 'La Befana',
+      shortName: 'la Befana',
+      audience: 'la Befana',
+      deName: 'della Befana',
+      tagline: 'Con la scopa e un sacco di dolci',
+      busyAck: 'Ciao, {child}! Ho ricevuto il tuo messaggio. Adesso sto volando con la scopa per portare i dolci, ma ti rispondo appena atterro sul tetto.',
+      placeLabel: 'il camino',
+      selfIntro: 'Sono la Befana',
+      avatarTap: 'Buona, buona!',
+      fromLabel: 'dal camino',
+      lineNote: 'Con la Befana hai una linea magica: solo tu e lei potete leggerla',
+      kidUi: {
+        hello: 'Ciao, {child}!',
+        messageFor: 'Messaggio per la Befana',
+        writeTo: 'Scrivi alla Befana…',
+        typing: 'La Befana sta scrivendo…',
+        recording: 'La Befana sta registrando un messaggio…',
+        closed: 'La Befana è volata a preparare i dolci. Ti scriverà di nuovo presto!',
+      },
+      intro: { connecting: 'Collegamento con il camino…', ready: 'La linea con il camino è aperta', button: 'Apri il messaggio della Befana' },
+      typingQuips: ['si sistema il cappello a punta…', 'scrive con la scopa appoggiata alla sedia…', "mescola un po' di fuliggine nell'inchiostro…"],
+      photoReplies: [
+        'Che disegno bellissimo, {child}! Lo attacco vicino al camino, dove lo vedono tutti.',
+        'Ehi, ehi! Mi hai fatta sorridere, {child}. Se me lo mostri ancora, ti lascio un dolcetto in più.',
+        "Grazie per avermelo mostrato, {child}. Cosa ti piace di più di quello che hai fatto?",
+      ],
+      plans: {},
+      moments: {
+        primero: [
+          'Ciao, {child}! Sono la Befana. Sono scesa dal camino con la fuliggine sul naso e la scopa in mano. Mi hai scritto!',
+          'Ogni notte porto dolci ai bambini buoni, e tu sei sulla mia lista. Che cosa ti piace mangiare, {child}?',
+        ],
+        preguntas: [
+          "Qual è stata la cosa più bella che hai fatto quest'anno, {child}? Me la racconti?",
+          "Hai aiutato qualcuno in casa, {child}? Chi aiuta merita un dolcetto in più.",
+          'Se potessi chiedere un desiderio che non sia un giocattolo, quale sarebbe, {child}?',
+        ],
+        charla: [
+          'Ciao, {child}! Stanotte sul tetto c\'era una luna bellissima, e la mia gatta ha fatto le fusa per tutto il viaggio.',
+          'Ti ho visto dalla finestra, {child}. Continua così, mi hai fatto un ottimo effetto.',
+        ],
+        noche: [
+          'Stanotte porterò i dolci, {child}. Vai a dormire presto, che se sei sveglio non posso passare dal camino.',
+          'Sto già preparando la scopa e il sacco, {child}. Che freddo sul tetto!',
+        ],
+        manana: [
+          "Buona Befana, {child}! Ieri notte ho lasciato i dolci vicino al camino. Prima di aprirli, dimmi: hai dormito bene?",
+          'Ora puoi aprire il tuo sacchetto, {child}! Aprilo con gioia e ringrazia la tua famiglia. Ciao, ciao!',
+        ],
+      },
+    },
+  },
+  san_nicolas: {
+    fr: {
+      name: 'Saint Nicolas',
+      shortName: 'Saint Nicolas',
+      audience: 'Saint Nicolas',
+      deName: 'de Saint Nicolas',
+      tagline: 'Le bon saint des cadeaux',
+      busyAck: "Bonjour, {child} ! J'ai reçu ton message. Je suis en train de préparer mes friandises pour la nuit, mais je te réponds dès que je peux.",
+      placeLabel: "le ciel d'hiver",
+      selfIntro: 'Je suis Saint Nicolas',
+      avatarTap: 'Bonjour, mon petit !',
+      fromLabel: 'du ciel',
+      lineNote: 'Avec Saint Nicolas, tu as une ligne magique : toi et lui seuls pouvez la lire',
+      kidUi: {
+        hello: 'Bonjour, {child} !',
+        messageFor: 'Message pour Saint Nicolas',
+        writeTo: 'Écris à Saint Nicolas…',
+        typing: "Saint Nicolas est en train d'écrire…",
+        recording: 'Saint Nicolas enregistre un message…',
+        closed: "Saint Nicolas est parti préparer ses friandises. Il t'écrira bientôt !",
+      },
+      intro: { connecting: 'Connexion avec le ciel…', ready: 'La ligne avec Saint Nicolas est ouverte', button: 'Ouvrir le message de Saint Nicolas' },
+      typingQuips: ['réajuste sa mitre…', 'écrit en tenant son bâton de berger…', 'range ses friandises en même temps…'],
+      photoReplies: [
+        "Quel beau dessin, {child} ! Je le garde dans ma hotte, avec tous les autres.",
+        'Bonjour, mon petit ! Ton dessin me fait très plaisir, {child}.',
+        "Merci de me l'avoir montré, {child}. Qu'est-ce que tu préfères dans ce que tu as fait ?",
+      ],
+      plans: {},
+      moments: {
+        primero: [
+          "Bonjour, {child} ! C'est moi, Saint Nicolas. Je viens de descendre du ciel avec ma hotte pleine de friandises. Tu m'as écrit !",
+          "Dis-moi, est-ce que tu as été sage ce mois-ci, {child} ? Ton nom est sur ma liste.",
+        ],
+        preguntas: [
+          "Quel a été le plus beau moment de ton année, {child} ? Dis-le-moi.",
+          "Tu as aidé quelqu'un cette année, {child} ? Les enfants qui aident leurs camarades reçoivent toujours une friandise en plus.",
+          "Si tu pouvais faire un vœu qui ne soit pas un jouet, lequel serait-ce, {child} ?",
+        ],
+        charla: [
+          "Bonjour, {child} ! Là-haut il fait froid, mais mon âne est très content de voyager avec moi.",
+          "J'ai reçu ta lettre, {child}. Je la lis avec beaucoup d'attention.",
+        ],
+        noche: [
+          "Cette nuit je passe chez toi, {child}. Va vite te coucher, car si tu es réveillé, je ne peux pas entrer.",
+          "Je prépare déjà tes friandises, {child}. Qu'il fait froid dans la neige !",
+        ],
+        manana: [
+          "Bonjour, {child} ! Cette nuit je suis passé chez toi et j'ai laissé tes friandises près de ta chaussure. Avant de les ouvrir, dis-moi : tu as bien dormi ?",
+          "Tu peux ouvrir tes friandises maintenant, {child} ! Ouvre-les avec joie et remercie ta famille. À l'année prochaine !",
         ],
       },
     },
