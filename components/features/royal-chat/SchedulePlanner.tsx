@@ -96,7 +96,7 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
           <div className="min-w-0 flex-1">
             <h2 className="font-serif text-[22px] leading-tight text-[#e8f1ff]">{L('Prepara la magia con tiempo', 'Prepare the magic ahead of time')}</h2>
             <p className="mt-1 text-[13px] leading-snug text-[#e8f1ff]/65">
-              {L('Los mensajes llegarán solos a su hora, aunque no tengas el panel abierto. Puedes cambiar el texto y las horas.', "The messages arrive on their own at the right time, even if the panel isn't open. You can change the text and the times.")}
+              {L('Los mensajes quedan listos a su hora, aunque no tengas el panel abierto. Tu peque los verá cuando abra su portal (no le suena ningún aviso). Puedes cambiar el texto y las horas.', "The messages are ready at the right time, even if the panel isn't open. Your child will see them when they open their portal (no alert is sent). You can change the text and the times.")}
             </p>
           </div>
           <button type="button" aria-label={L('Cerrar', 'Close')} onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">
