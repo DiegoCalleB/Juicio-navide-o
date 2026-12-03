@@ -27,11 +27,11 @@ export function webApplicationLd() {
   };
 }
 
-export function faqLd(path: string, faqs: Faq[]) {
+export function faqLd(path: string, faqs: Faq[], lang = 'es') {
   return {
     '@type': 'FAQPage',
     '@id': `${absUrl(path)}#faq`,
-    inLanguage: 'es',
+    inLanguage: lang,
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 }

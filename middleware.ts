@@ -30,6 +30,15 @@ function crossSite(req: NextRequest): boolean {
   }
 }
 
+/** Idioma por ruta (/en, /it, /fr): lo lee getRequestLocale para que <html lang> sea correcto también para los rastreadores. */
+function nextWithLocale(req: NextRequest) {
+  const m = /^\/(en|it|fr)(\/|$)/.exec(req.nextUrl.pathname);
+  if (!m) return NextResponse.next();
+  const headers = new Headers(req.headers);
+  headers.set('x-path-locale', m[1] ?? '');
+  return NextResponse.next({ request: { headers } });
+}
+
 async function gate(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   if (pathname.startsWith('/api/')) {
@@ -39,7 +48,7 @@ async function gate(req: NextRequest) {
     }
     return NextResponse.next();
   }
-  if (!isAdultPath(pathname) || !gateEnabled()) return NextResponse.next();
+  if (!isAdultPath(pathname) || !gateEnabled()) return nextWithLocale(req);
 
   if (await sessionValid(req.cookies.get(GATE_COOKIE)?.value)) {
     const res = NextResponse.next();
