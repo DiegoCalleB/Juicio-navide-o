@@ -13,6 +13,7 @@ import { ReactionReview } from './ReactionReview';
 import { IdeasList } from './IdeasList';
 import { AssistantBox } from './AssistantBox';
 import { PhotoPicker } from './PhotoPicker';
+import { DeletePortal } from './DeletePortal';
 import { RoomAdmin } from './RoomAdmin';
 import { DonateCard } from './DonateCard';
 import { InviteFamilies } from './InviteFamilies';
@@ -770,11 +771,21 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </details>
             <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
               <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
-                <span className="flex-1">🧝 {character.shortName} y el portal<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Nombre, foto de perfil, lectura y borrar el portal</span></span>
+                <span className="flex-1">🧝 {character.shortName} y el portal<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Nombre, foto de perfil y lectura</span></span>
                 <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
               </summary>
               <div className="space-y-3 px-3 pb-3">
           <RoomAdmin token={token} childName={childName} characterId={character.id} characterAlias={characterAlias} characterGender={characterGender} readingLevel={readingLevel} photoUrl={character.photoUrl} />
+              </div>
+            </details>
+            <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3.5 text-[14px] font-bold text-[#e8f1ff] [&::-webkit-details-marker]:hidden">
+                <span className="flex-1">🗑️ Borrar el portal<span className="block text-[11.5px] font-normal text-[#e8f1ff]/55">Cuando quieras, y se borra todo</span></span>
+                <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+              </summary>
+              <div className="space-y-3 px-3 pb-3">
+                <p className="text-[13px] leading-relaxed text-[#e8f1ff]/75"><R>Se borran los mensajes, los audios y las fotos, para los dos móviles. No se puede deshacer.</R></p>
+                <DeletePortal token={token} childName={childName} />
               </div>
             </details>
             <details id="panel-ayuda" open={helpOpen} onToggle={(e) => setHelpOpen(e.currentTarget.open)} className="group scroll-mt-3 rounded-2xl border border-white/10 bg-white/[.03]">

@@ -43,7 +43,7 @@ export default async function PrivacidadPage() {
       </LegalSection>
 
       <LegalSection title="Tus derechos">
-        <p>Puedes pedir en cualquier momento que borremos una conversación, acceder a lo guardado o resolver dudas sobre tus datos. Indica el enlace del panel de los padres para localizarla.</p>
+        <p>Puedes borrar tú mismo un portal cuando quieras, desde el panel de los padres (Ajustes → Borrar el portal): se borran al momento sus mensajes, audios y fotos. También puedes pedir en cualquier momento que borremos una conversación, acceder a lo guardado o resolver dudas sobre tus datos. Indica el enlace del panel de los padres para localizarla.</p>
         <ContactLine />
       </LegalSection>
     </LegalPage>

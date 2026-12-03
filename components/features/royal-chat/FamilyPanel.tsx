@@ -14,6 +14,7 @@ import { EmailLink } from './EmailLink';
 import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
+import { DeletePortal } from './DeletePortal';
 import { RoyalAvatar } from './RoyalAvatar';
 
 function timeLeft(iso: string): string {
@@ -128,6 +129,7 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
                     {copied === `c-${room.parentToken}` ? '¡Copiado!' : 'Copiar enlace del peque'}
                   </button>
                 </div>
+                <div className="mt-2 border-t border-white/10 pt-2"><DeletePortal token={room.parentToken} childName={room.childName} compact onDeleted={() => window.location.reload()} /></div>
               </li>
             );
           })}

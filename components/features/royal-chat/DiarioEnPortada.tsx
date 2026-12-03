@@ -1,58 +1,58 @@
 import Link from 'next/link';
-import { diaryCalendar } from '@/lib/elfDiary';
-import { elfArt } from '@/lib/elfArt';
+import { diaryAll } from '@/lib/elfDiary';
+import { DiarioNoche } from './DiarioNoche';
 
 /**
- * El diario de Chispa dentro de la portada (REGLA DE ORO: solo lo que Chispa cuenta que hizo, en primera persona).
- * Las noches se abren día a día: las que aún no ha vivido Chispa salen cerradas, sin título ni pista,
- * para no adelantar nada y que los peques vuelvan cada día.
+ * El diario de Chispa en la portada (REGLA DE ORO: solo lo que Chispa cuenta que hizo, en primera persona).
+ * Decisión del dueño (2-dic): se ve completo. Primero las noches ya contadas (deslizables, la última primero)
+ * y debajo todas las próximas, para que los peques sepan que cada noche hay una página nueva.
  */
 export function DiarioEnPortada({ now }: { now: Date }) {
-  const { mode, entries, days } = diaryCalendar(now);
+  const { mode, today, past, upcoming, total } = diaryAll(now);
+  const abiertas = past.length;
   return (
-    <section aria-labelledby="diario-title" className="mt-2 border-t border-white/10 pt-8 lg:mt-6">
+    <section aria-labelledby="diario-title" className="mt-2 border-t border-white/10 pt-9 lg:mt-6">
       <div className="text-center">
         <p className="text-[11.5px] font-bold uppercase tracking-[.22em] text-[#7ee2a8]">Escrito por Chispa</p>
         <h2 id="diario-title" className="mt-1.5 font-serif text-[27px] leading-tight text-[#fff6dc] lg:text-[38px]">Mi diario de travesuras</h2>
         <p className="mx-auto mt-2 max-w-md text-[14.5px] leading-relaxed text-[#fff6dc]/75">
-          {mode === 'sample'
-            ? 'El 1 de diciembre empiezo a viajar y cada noche abriré una puerta nueva. Mientras tanto, mira unas páginas del año pasado.'
-            : 'Cada noche hago una trastada y abro una puerta nueva. ¡Mira cuántas llevo!'}
+          {mode === 'sample' ? 'El 1 de diciembre empiezo a viajar y cada noche abro una puerta nueva. Mira todo lo que me espera.' : 'Cada noche hago una trastada y abro una puerta nueva.'}
         </p>
+        {mode !== 'sample' && (
+          <p className="mx-auto mt-3 inline-flex items-center gap-2 rounded-full border border-[#f6d77a]/30 bg-[#f6d77a]/10 px-3.5 py-1 text-[13px] font-semibold text-[#f6d77a]">
+            {abiertas} de {total} noches contadas
+          </p>
+        )}
       </div>
 
-      <ol aria-label="Las noches de diciembre" className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-auto lg:max-w-3xl lg:flex-wrap lg:justify-center lg:overflow-visible">
-        {days.map(({ day, open }) => (
-          <li key={day} className="shrink-0">
-            {open ? (
-              <Link href={`#noche-${day}`} aria-label={`Noche ${day}`} className="grid size-11 place-items-center rounded-xl border border-[#f6d77a]/60 bg-[#f6d77a]/15 text-[15px] font-bold text-[#f6d77a] active:scale-95">{day}</Link>
-            ) : (
-              <span aria-label={`Noche ${day}, todavía cerrada`} className="grid size-11 place-items-center rounded-xl border border-dashed border-white/15 text-[14px] text-[#fff6dc]/30">{day}</span>
-            )}
-          </li>
-        ))}
-      </ol>
-
-      <ul aria-label="Páginas del diario (desliza para ver más)" className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 lg:mx-0 lg:px-0">
-        {entries.map((e, i) => {
-          const art = elfArt(e.day);
+      <ol aria-label="Las noches de diciembre" className="mx-auto mt-5 grid max-w-md grid-cols-8 gap-1.5 lg:max-w-3xl lg:grid-cols-12">
+        {Array.from({ length: total }, (_, i) => i + 1).map((day) => {
+          const hecha = day <= (today ?? (mode === 'all' ? total : 0));
+          const hoy = day === today;
           return (
-            <li key={e.day} id={`noche-${e.day}`} className="w-[80%] shrink-0 snap-center overflow-hidden rounded-3xl border border-[#f6d77a]/25 bg-[#081d27]/80 sm:w-[22rem]">
-              {art && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={art.src} width={art.width} height={art.height} alt={e.title} loading={i < 1 ? 'eager' : 'lazy'} className="aspect-[16/9] w-full object-cover" />
-              )}
-              <div className="p-4">
-                <p className="text-[11.5px] font-bold uppercase tracking-widest text-[#f6d77a]">{mode === 'sample' ? 'Del año pasado' : `Noche del ${e.day} de diciembre`}</p>
-                <h3 className="mt-1 font-serif text-[21px] leading-tight text-[#fff6dc]">{e.title}</h3>
-                <p className="mt-2 font-serif text-[16px] italic leading-relaxed text-[#fff6dc]/90">«{e.text}»</p>
-                <p className="mt-2 text-right text-[13px] text-[#7ee2a8]">— Chispa</p>
-              </div>
+            <li key={day}>
+              <Link href={hecha ? `#noche-${day}` : `/diario-de-chispa#noche-${day}`} aria-label={`Noche ${day}${hoy ? ', la de hoy' : hecha ? '' : ', próxima'}`} className={`grid aspect-square place-items-center rounded-lg border text-[14px] font-bold active:scale-95 ${hoy ? 'border-[#f6d77a] bg-[#f6d77a] text-[#3a2a00]' : hecha ? 'border-[#f6d77a]/50 bg-[#f6d77a]/15 text-[#f6d77a]' : 'border-white/15 text-[#fff6dc]/45'}`}>{day}</Link>
             </li>
           );
         })}
-      </ul>
-      {entries.length > 1 && <p aria-hidden className="text-center text-[12px] text-[#fff6dc]/45">Desliza para pasar las páginas →</p>}
+      </ol>
+
+      {past.length > 0 && (
+        <>
+          <ul aria-label="Noches ya contadas (desliza para ver más)" className="-mx-4 mt-6 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-4 pb-3 lg:mx-0 lg:px-0">
+            {past.map((e, i) => (
+              <li key={e.day} className="flex w-[82%] shrink-0 snap-center sm:w-[22rem]">
+                <DiarioNoche e={e} ratio="16/9" eager={i < 1} etiqueta={e.day === today ? `Anoche · ${e.day} de diciembre` : `Noche del ${e.day} de diciembre`} className="w-full" />
+              </li>
+            ))}
+          </ul>
+          {past.length > 1 && <p aria-hidden className="text-center text-[12px] text-[#fff6dc]/45">Desliza para ver las noches anteriores →</p>}
+        </>
+      )}
+
+      <p className="mt-6 text-center">
+        <Link href="/diario-de-chispa" className="text-[14px] font-semibold text-[#f6d77a] underline-offset-4 hover:underline">Ver todas las noches, también las que vienen →</Link>
+      </p>
     </section>
   );
 }

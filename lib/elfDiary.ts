@@ -27,7 +27,20 @@ export function diaryFor(now: Date): { mode: 'sample' | 'live' | 'all'; entries:
   return { mode: 'sample', entries: SAMPLE_DAYS.map((day) => all.find((e) => e.day === day)!).filter(Boolean) };
 }
 
-/** Calendario del diario para la portada: las 24 noches, abiertas las que ya cuenta Chispa y cerradas las demás (sin adelantar nada). */
+/**
+ * Diario completo (decisión del dueño, 2-dic): se ven las 24 noches. Las que Chispa ya ha vivido salen como
+ * «contadas» (la más reciente primero) y las demás como «próximas noches», en orden. Todo en primera persona.
+ */
+export function diaryAll(now: Date): { mode: 'sample' | 'live' | 'all'; today: number | null; past: DiaryEntry[]; upcoming: DiaryEntry[]; total: number } {
+  const all = elfNights().map((n) => ({ day: n.day, title: n.title, text: n.message.replaceAll('[nombre]', 'peque') }));
+  const { m, d } = madridDate(now);
+  const total = all.length;
+  if (m === 12 && d <= 24) return { mode: 'live', today: d, past: all.filter((e) => e.day <= d).reverse(), upcoming: all.filter((e) => e.day > d), total };
+  if (m === 12 || m === 1) return { mode: 'all', today: null, past: all.slice().reverse(), upcoming: [], total };
+  return { mode: 'sample', today: null, past: [], upcoming: all, total };
+}
+
+/** Calendario del diario para la portada: las noches, con `open` las que ya cuenta Chispa. */
 export function diaryCalendar(now: Date): { mode: 'sample' | 'live' | 'all'; entries: DiaryEntry[]; days: { day: number; open: boolean }[] } {
   const { mode, entries } = diaryFor(now);
   const total = elfNights().length;

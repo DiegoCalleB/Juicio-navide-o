@@ -42,7 +42,7 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
             <li>✓ Solo el nombre de pila</li>
             <li>✓ Sin cuenta ni contraseña</li>
             <li>✓ Enlace privado, solo tuyo</li>
-            <li>✓ Se borra solo</li>
+            <li>✓ Lo borras cuando quieras</li>
             <li className="col-span-2">✓ {billing.enabled ? '3 días gratis, sin tarjeta' : 'Gratis por ahora, sin tarjeta'}</li>
           </ul>
         </section>
