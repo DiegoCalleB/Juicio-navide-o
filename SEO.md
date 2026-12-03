@@ -96,13 +96,13 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 | GA4 / GTM | **No activar** sin decisión del dueño (banner de cookies y RGPD) | Sí |
 
 ## 11. Lista de comprobación rápida (auditoría)
-- [ ] Rutas de mayores con `noindex` en metadata (no solo en robots).
-- [ ] `canonical` por página y sin parámetros.
-- [ ] `lastModified` real en sitemap.
-- [ ] JSON-LD válido (`Organization`, `WebSite`, `BlogPosting`).
-- [ ] Un `h1` por página, jerarquía correcta.
-- [ ] `title`/`description` únicos y mágicos.
+- [x] Rutas de mayores con `noindex` en metadata (no solo en robots).
+- [x] `canonical` por página y sin parámetros.
+- [x] `lastModified` real en sitemap.
+- [x] JSON-LD válido (`Organization`, `WebSite`, `BlogPosting`).
+- [x] Un `h1` por página, jerarquía correcta.
+- [x] `title`/`description` únicos y mágicos.
 - [ ] Core Web Vitals en verde en móvil.
 - [ ] Search Console y Bing con sitemap enviado.
-- [ ] Bots de IA permitidos en lo público; `llms.txt`.
+- [x] Bots de IA permitidos en lo público; `llms.txt`.
 - [ ] Prueba `magia` en verde y revisión «niño de 6 años».

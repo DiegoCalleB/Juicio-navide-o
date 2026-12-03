@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Línea Mágica · Messages magiques de Noël',
   description: 'Saint Nicolas, le Père Noël et un lutin espiègle écrivent à votre petit dans sa discussion privée.',
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'fr_FR', title: 'Línea Mágica · Messages magiques de Noël', description: 'Saint Nicolas, le Père Noël et un lutin espiègle écrivent à votre petit.' },
-  alternates: { canonical: '/fr', languages: { fr: '/fr', it: '/it', en: '/en', es: '/' } },
+  alternates: { canonical: '/fr', languages: { fr: '/fr', it: '/it', en: '/en', es: '/', 'x-default': '/' } },
 };
 
 export default function FrenchHome() {

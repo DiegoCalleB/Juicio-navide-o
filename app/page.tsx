@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: title },
     description: hero.subtitle,
-    alternates: { canonical: '/', languages: { es: '/', en: '/en', it: '/it', fr: '/fr' } },
+    alternates: { canonical: '/', languages: { es: '/', en: '/en', it: '/it', fr: '/fr', 'x-default': '/' } },
     openGraph: { type: 'website', siteName: BRAND, locale: 'es_ES', title, description: hero.subtitle },
     twitter: { card: 'summary_large_image', title, description: hero.subtitle },
   };
