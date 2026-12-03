@@ -4,14 +4,31 @@ import { track, type MetricEvent } from '@/lib/metrics';
 
 export const dynamic = 'force-dynamic';
 
-/** Solo estos eventos pueden venir del navegador (contadores propios, sin datos). */
-const ALLOWED: Record<string, MetricEvent> = { correo_ver: 'correo_ver', comentarios_abrir: 'comentarios_abrir' };
+/**
+ * Solo estos eventos pueden venir del navegador (contadores propios, sin datos personales).
+ * `d` es el detalle (qué botón, qué red…): solo valen los valores de la lista; si no, se cuenta sin detalle.
+ */
+const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> = {
+  correo_ver: { ev: 'correo_ver' },
+  comentarios_abrir: { ev: 'comentarios_abrir' },
+  cta_crear: { ev: 'cta_crear', detail: ['arriba', 'abajo'] },
+  red_clic: { ev: 'red_clic', detail: ['ig', 'fb', 'tt', 'yt', 'otra'] },
+  compartir_red: { ev: 'compartir_red', detail: ['nativo', 'whatsapp', 'facebook', 'x', 'telegram', 'pinterest', 'copiar', 'imagen'] },
+  enlace_guardar: { ev: 'enlace_guardar', detail: ['whatsapp', 'copiar'] },
+  instalar: { ev: 'instalar', detail: ['clic', 'hecho'] },
+  idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu'] },
+  video_reel: { ev: 'video_reel', detail: ['r1', 'r2'] },
+  contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
+};
 
 export async function POST(req: NextRequest) {
-  return guarded('evento', { key: 'evento', max: 30, windowMs: 60_000 }, async () => {
-    const b = (await req.json().catch(() => null)) as { ev?: unknown } | null;
-    const ev = typeof b?.ev === 'string' ? ALLOWED[b.ev] : undefined;
-    if (ev) await track(ev, { src: 'web' });
+  return guarded('evento', { key: 'evento', max: 60, windowMs: 60_000 }, async () => {
+    const b = (await req.json().catch(() => null)) as { ev?: unknown; d?: unknown } | null;
+    const rule = typeof b?.ev === 'string' ? ALLOWED[b.ev] : undefined;
+    if (rule) {
+      const d = typeof b?.d === 'string' ? b.d : '';
+      await track(rule.ev, { src: rule.detail?.includes(d) ? d : 'web' });
+    }
     return json({ ok: true });
   });
 }

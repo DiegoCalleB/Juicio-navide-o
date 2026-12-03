@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { trackClick } from '@/lib/clientEvents';
 
 interface Props {
   path: string;
@@ -35,6 +36,7 @@ export function ShareBar({ path, text, title, compact = false, image, hashtags }
   const enc = encodeURIComponent;
 
   const share = async () => {
+    trackClick('compartir_red', 'nativo');
     try {
       // Con imagen: en el móvil se puede publicar directamente en Instagram, TikTok o estados.
       if (image && typeof navigator.canShare === 'function') {
@@ -51,6 +53,7 @@ export function ShareBar({ path, text, title, compact = false, image, hashtags }
     }
   };
   const copy = async () => {
+    trackClick('compartir_red', 'copiar');
     try {
       await navigator.clipboard.writeText(tagged('copy'));
       setCopied(true);
@@ -80,7 +83,7 @@ export function ShareBar({ path, text, title, compact = false, image, hashtags }
       {links
         .filter((l) => !compact || !l.full)
         .map((l) => (
-          <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" className={`grid place-items-center rounded-xl font-bold active:scale-95 ${l.cls} ${base}`}>
+          <a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => trackClick('compartir_red', l.name.toLowerCase())} className={`grid place-items-center rounded-xl font-bold active:scale-95 ${l.cls} ${base}`}>
             {l.name}
           </a>
         ))}
@@ -88,7 +91,7 @@ export function ShareBar({ path, text, title, compact = false, image, hashtags }
         {copied ? '¡Enlace copiado!' : 'Copiar enlace'}
       </button>
       {image && !compact && (
-        <a href={`${image}?descargar=1`} download className={ghost}>
+        <a href={`${image}?descargar=1`} download onClick={() => trackClick('compartir_red', 'imagen')} className={ghost}>
           Guardar imagen
         </a>
       )}

@@ -16,8 +16,9 @@ export const metadata: Metadata = {
 };
 
 /** Página pública: la magia, nunca el truco (AGENTS.md). */
-export default async function DiarioPage({ searchParams }: { searchParams: Promise<{ src?: string }> }) {
-  await trackEntry('diario_vista', (await searchParams).src);
+export default async function DiarioPage({ searchParams }: { searchParams: Promise<{ src?: string; utm_source?: string }> }) {
+  const sp = await searchParams;
+  await trackEntry('diario_vista', sp.src, sp.utm_source);
   const { mode, today, past, upcoming, total } = diaryAll(siteNow());
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#0d2b3a] text-[#fff6dc]">

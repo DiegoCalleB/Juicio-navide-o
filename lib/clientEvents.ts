@@ -1,13 +1,31 @@
-/** Contadores propios desde el navegador (sin datos personales). Nunca rompe nada y cuenta una vez por pestaña. */
+/** Contadores propios desde el navegador (sin datos personales). Nunca rompen nada. */
+
+/** Eventos de «vista» que se cuentan una vez por pestaña. */
 export function trackClient(ev: 'correo_ver' | 'comentarios_abrir'): void {
   try {
     const key = `lm_ev_${ev}`;
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, '1');
-    void fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev }) })
-      .then((r) => r.text()) // se lee la respuesta entera para que la conexión se cierre
-      .catch(() => undefined);
+    send(ev);
   } catch {
     /* sin almacenamiento: no se cuenta */
+  }
+}
+
+export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'video_reel' | 'contacto_clic';
+
+/** Pulsaciones de botones: cada pulsación cuenta. `detail` dice cuál (posición, red, canal…); el servidor solo acepta valores de su lista. */
+export function trackClick(ev: ClickEvent, detail?: string): void {
+  send(ev, detail);
+}
+
+function send(ev: string, detail?: string): void {
+  try {
+    const body = JSON.stringify({ ev, ...(detail ? { d: detail } : {}) });
+    // sendBeacon sobrevive a un cambio de página (enlaces que salen de la web) y no deja la conexión abierta.
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && navigator.sendBeacon('/api/evento', new Blob([body], { type: 'application/json' }))) return;
+    void fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).then((r) => r.text()).catch(() => undefined);
+  } catch {
+    /* nunca rompe */
   }
 }

@@ -4,7 +4,8 @@ import { BRAND, heroFor } from '@/lib/brand';
 import { billingInfo } from '@/lib/billing';
 import { isCharacterId } from '@/lib/characters';
 import { siteNow } from '@/lib/clock';
-import { track } from '@/lib/metrics';
+import { entrySource, trackEntry } from '@/lib/metrics';
+import { SrcKeeper } from '@/components/features/SrcKeeper';
 import { CreateRoomForm } from '@/components/features/royal-chat/CreateRoomForm';
 import { PassWelcome } from '@/components/features/royal-chat/PassWelcome';
 
@@ -13,9 +14,12 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export const metadata: Metadata = { title: 'Abre el portal mágico de tu peque', robots: { index: false, follow: true } };
 
 /** Abrir el portal, paso a paso (1: el peque · 2: el personaje). /crear?personaje=duende_chispa deja elegido al personaje. */
-export default async function CrearPage({ searchParams }: { searchParams: Promise<{ personaje?: string }> }) {
-  const { personaje } = await searchParams;
-  await track('crear_vista', { src: 'web' });
+export default async function CrearPage({ searchParams }: { searchParams: Promise<{ personaje?: string; src?: string }> }) {
+  const { personaje, src } = await searchParams;
+  // El mismo origen se apunta en «ven Abre el portal» y, más tarde, en el portal creado (si viene de dentro de la web, se arrastra el de la sesión).
+  const visita = await entrySource(src);
+  const origen = visita === 'web' ? undefined : visita;
+  await trackEntry('crear_vista', src);
   const initialCharacter = personaje && isCharacterId(personaje) ? personaje : undefined;
   const billing = billingInfo();
   return (
@@ -30,6 +34,7 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
             <Link href="/precios" className="min-h-10 rounded-full px-2 py-2 text-[13px] font-semibold text-[#f6d77a]/85 underline underline-offset-2">Precios</Link>
           </span>
         </nav>
+        <SrcKeeper src={origen} />
         <PassWelcome />
         <section aria-label="Tu peque, protegido" className="mb-6 rounded-2xl border border-[#7ee2a8]/30 bg-[#7ee2a8]/[.07] px-4 py-3.5">
           <p className="text-[13px] font-bold uppercase tracking-wide text-[#bff3d6]">Tu peque, protegido</p>
@@ -42,7 +47,7 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
           </ul>
         </section>
         <section id="crear" aria-label="Abrir el portal">
-          <CreateRoomForm billing={billing} defaultCharacter={heroFor(siteNow()).defaultCharacter} initialCharacter={initialCharacter} />
+          <CreateRoomForm src={origen} billing={billing} defaultCharacter={heroFor(siteNow()).defaultCharacter} initialCharacter={initialCharacter} />
         </section>
       </div>
     </div>

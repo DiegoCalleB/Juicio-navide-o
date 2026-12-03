@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { trackClick } from '@/lib/clientEvents';
 
 interface InstallEvent extends Event {
   prompt: () => Promise<void>;
@@ -44,6 +45,7 @@ export function InstallApp({ what = 'Línea Mágica', tone = 'landing' }: { what
       setMode('prompt');
     };
     const onInstalled = () => {
+      trackClick('instalar', 'hecho');
       done.current = true;
       setMode('none');
     };
@@ -68,6 +70,7 @@ export function InstallApp({ what = 'Línea Mágica', tone = 'landing' }: { what
   const install = async () => {
     const ev = prompt.current;
     if (!ev) return;
+    trackClick('instalar', 'clic');
     try {
       await ev.prompt();
       const { outcome } = await ev.userChoice;

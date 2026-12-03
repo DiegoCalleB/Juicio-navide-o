@@ -6,6 +6,9 @@ import { DonateCard } from './DonateCard';
 import { BRAND, Icon } from './SocialInvite';
 import { BTN_PRIMARY } from '../ui';
 import { REELS, REEL_URL, contar } from './LandingVideo';
+import { trackClick } from '@/lib/clientEvents';
+
+const RED: Record<string, string> = { instagram: 'ig', facebook: 'fb', tiktok: 'tt', youtube: 'yt' };
 
 /**
  * Un solo bloque para pedir apoyo: comentar el vídeo en Instagram, seguir el perfil y el donativo (si está encendido).
@@ -47,7 +50,7 @@ export function ApoyoPortada({ donations, variante = 'a' }: { donations: boolean
         <ul aria-label="Nuestras redes" className="mt-2 flex justify-center gap-3">
           {SOCIAL.filter((x) => x.url).map((x) => (
             <li key={x.id}>
-              <a href={x.url} target="_blank" rel="noopener noreferrer" onClick={() => { if (x.id === 'instagram') contar('seguir'); }} aria-label={`Línea Mágica en ${x.name}`} title={x.name} className={`grid size-12 place-items-center rounded-full shadow-md active:scale-95 ${BRAND[x.id]}`}>
+              <a href={x.url} target="_blank" rel="noopener noreferrer" onClick={() => { trackClick('red_clic', RED[x.id] ?? 'otra'); if (x.id === 'instagram') contar('seguir'); }} aria-label={`Línea Mágica en ${x.name}`} title={x.name} className={`grid size-12 place-items-center rounded-full shadow-md active:scale-95 ${BRAND[x.id]}`}>
                 <Icon id={x.id} />
               </a>
             </li>

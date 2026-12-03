@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useLocale } from '@/components/LocaleProvider';
 import { LOCALE_COOKIE, LOCALES, type Locale } from '@/lib/i18n';
+import { trackClick } from '@/lib/clientEvents';
 
 const SHORT: Record<Locale, string> = { es: 'ES', 'es-419': 'LATAM', en: 'EN', ca: 'ES', eu: 'ES' };
 
@@ -39,7 +40,7 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
           aria-checked={current === l.id}
           aria-label={l.label}
           title={l.label}
-          onClick={() => choose(l.id)}
+          onClick={() => { trackClick('idioma_cambio', l.id.replace('-', '_')); choose(l.id); }}
           className={`inline-flex min-h-8 items-center gap-1 whitespace-nowrap rounded-full px-1.5 font-bold transition-colors ${current === l.id ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'text-[#fff6dc]/75'}`}
         >
           <span aria-hidden>{l.flag}</span> {SHORT[l.id]}

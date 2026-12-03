@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackClick } from '@/lib/clientEvents';
 
 /** Reels de Instagram con los vídeos de la portada. Sus reproducciones suman en cada reel. */
 export const REELS = [
@@ -22,6 +23,7 @@ export function LandingVideo() {
   const abrir = (id: string) => {
     setAbiertos((a) => ({ ...a, [id]: 'reel' }));
     contar('ver');
+    trackClick('video_reel', REELS[0].id === id ? 'r1' : 'r2');
   };
   return (
     <section aria-labelledby="video-title" className="text-center">

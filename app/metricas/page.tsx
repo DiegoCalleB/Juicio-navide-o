@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#0f1420' };
 export const metadata: Metadata = { title: 'Métricas', robots: { index: false, follow: false } };
 
-const SRC_NAMES: Record<string, string> = { fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web' };
+const SRC_NAMES: Record<string, string> = { fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web (sin origen)', en: 'Portada en inglés', compartido: 'Compartido (enlace del diario)', tg: 'Telegram', pin: 'Pinterest' };
 
 
 export default async function MetricasPage({ searchParams }: { searchParams: Promise<{ dias?: string }> }) {
@@ -113,6 +113,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     ['Han pulsado «Mi cuenta»', sum('mayores_cuenta', 'uniq')],
     ['Han entrado en su cuenta', sum('puerta_ok', 'uniq')],
     ['Han creado un portal', sumBiz(biz.portales)],
+    ['Familias nuevas (desde que se cuentan)', sum('familia_nueva', 'total')],
     ['Han comprado el Pase', sumBiz(biz.pases)],
   ];
 
@@ -136,6 +137,43 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     byNet.set(n, s);
   }
   const srcRows = [...byNet.entries()].sort((a, b) => b[1].total - a[1].total);
+
+  // Del origen al portal: por red, cuántos entran, cuántos ven «Abre el portal» y cuántos crean un portal.
+  const funnelBySrc = new Map<string, { entran: number; ven: number; portales: number }>();
+  for (const r of rows) {
+    if (r.event !== 'landing' && r.event !== 'crear_vista' && r.event !== 'portal_creado') continue;
+    const n = netOf(r.src);
+    const f = funnelBySrc.get(n) ?? { entran: 0, ven: 0, portales: 0 };
+    if (r.event === 'landing') f.entran += r.uniq;
+    else if (r.event === 'crear_vista') f.ven += r.uniq;
+    else f.portales += r.total;
+    funnelBySrc.set(n, f);
+  }
+  const funnelRows = [...funnelBySrc.entries()].sort((a, b) => b[1].portales - a[1].portales || b[1].entran - a[1].entran);
+  const pct = (a: number, b: number) => (b > 0 ? `${Math.round((a / b) * 100)} %` : '—');
+
+  // Botones: cada pulsación, con su detalle (posición, red, canal…).
+  const detail = (event: string) => {
+    const m = new Map<string, { total: number; uniq: number }>();
+    for (const r of rows) {
+      if (r.event !== event) continue;
+      const x = m.get(r.src) ?? { total: 0, uniq: 0 };
+      x.total += r.total;
+      x.uniq += r.uniq;
+      m.set(r.src, x);
+    }
+    return [...m.entries()].sort((a, b) => b[1].total - a[1].total);
+  };
+  const BUTTON_GROUPS: { title: string; event: string; names: Record<string, string> }[] = [
+    { title: 'Botones «Abrir el portal» de la portada', event: 'cta_crear', names: { arriba: 'El de arriba', abajo: 'El de «Así de fácil»' } },
+    { title: 'Iconos de redes', event: 'red_clic', names: { ig: 'Instagram', fb: 'Facebook', tt: 'TikTok', yt: 'YouTube', otra: 'Otra' } },
+    { title: 'Compartir el diario', event: 'compartir_red', names: { nativo: 'Menú del móvil', whatsapp: 'WhatsApp', facebook: 'Facebook', x: 'X', telegram: 'Telegram', pinterest: 'Pinterest', copiar: 'Copiar enlace', imagen: 'Guardar imagen' } },
+    { title: 'Guardar el enlace de la familia', event: 'enlace_guardar', names: { whatsapp: 'Por WhatsApp', copiar: 'Copiar' } },
+    { title: 'Vídeos de la portada', event: 'video_reel', names: { r1: 'Vídeo 1', r2: 'Vídeo 2' } },
+    { title: 'Instalar la app', event: 'instalar', names: { clic: 'Pulsan «Instalar»', hecho: 'App instalada' } },
+    { title: 'Cambiar de idioma', event: 'idioma_cambio', names: { es: 'Español', es_419: 'Español (Latinoamérica)', en: 'English', ca: 'Català', eu: 'Euskara' } },
+    { title: 'Contacto', event: 'contacto_clic', names: { pie: 'Enlace del pie de la portada' } },
+  ];
 
   const maxDay = Math.max(1, ...list.map((d) => sum('landing', 'uniq', d)));
   const site = getSiteUrl();
@@ -197,6 +235,63 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
               ))}
             </ul>
           )}
+        </section>
+
+        <section aria-label="Del origen al portal" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Del origen al portal</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">
+            Por red: cuántas personas entran, cuántas ven «Abre el portal» y cuántos portales se crean. El origen se arrastra desde la portada hasta el portal;
+            «Dentro de la web» es navegación interna o visitas anteriores al cambio, sin origen conocido.
+          </p>
+          {funnelRows.length === 0 ? (
+            <p className="text-[13px] text-white/50">Aún no hay datos en este periodo.</p>
+          ) : (
+            <div className="overflow-x-auto rounded-xl border border-white/10">
+              <table className="w-full min-w-[34rem] text-left text-[14px]">
+                <thead className="bg-white/[.04] text-[12px] uppercase tracking-wider text-white/50">
+                  <tr><th className="px-3 py-2">Origen</th><th className="px-3 py-2 text-right">Entran</th><th className="px-3 py-2 text-right">Ven «Abre»</th><th className="px-3 py-2 text-right">Portales</th><th className="px-3 py-2 text-right">Portales / entran</th></tr>
+                </thead>
+                <tbody>
+                  {funnelRows.map(([n, f]) => (
+                    <tr key={n} className="border-t border-white/10">
+                      <td className="px-3 py-2">{SRC_NAMES[n] ?? (n === 'inf' ? 'Colaboraciones' : n)}</td>
+                      <td className="px-3 py-2 text-right tabular-nums">{f.entran}</td>
+                      <td className="px-3 py-2 text-right tabular-nums">{f.ven}</td>
+                      <td className="px-3 py-2 text-right font-bold tabular-nums">{f.portales}</td>
+                      <td className="px-3 py-2 text-right tabular-nums text-white/70">{n === 'web' ? '—' : pct(f.portales, f.entran)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section aria-label="Botones" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Botones</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">Cada pulsación (y cuántas personas distintas) en los {days} días. Solo cuentan desde que se activó cada contador. El botón de WhatsApp de la portada y los de vídeo e Instagram están en «Compartir y redes».</p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {BUTTON_GROUPS.map((g) => {
+              const d = detail(g.event);
+              return (
+                <div key={g.event} className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+                  <h3 className="mb-2 text-[14px] font-semibold text-white/80">{g.title}</h3>
+                  {d.length === 0 ? (
+                    <p className="text-[13px] text-white/40">Sin pulsaciones todavía.</p>
+                  ) : (
+                    <ul className="space-y-1">
+                      {d.map(([k, v]) => (
+                        <li key={k} className="flex items-center justify-between text-[14px]">
+                          <span>{g.names[k] ?? (k === 'web' ? 'Sin detalle' : k)}</span>
+                          <span className="tabular-nums">{v.total} <span className="text-[12px] text-white/50">({v.uniq})</span></span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <section aria-label="Correo y comentarios" className="mt-8">
