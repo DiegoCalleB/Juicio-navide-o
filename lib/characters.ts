@@ -6,6 +6,7 @@
 import { regionalizeDeep, type Locale } from '@/lib/i18n';
 import { EN_PROFILES } from '@/lib/characters.en';
 import { OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
+import { ITFR_TONGUES } from '@/lib/characters.itfr';
 
 export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
@@ -626,6 +627,34 @@ export function resolveCharacter(c: CharacterProfile, opts?: { alias?: string | 
       moments: c.moments.map((m) => ({ ...m, replies: t.moments[m.id] ?? m.replies })),
       plans: c.plans.map((pl) => ({ ...pl, items: pl.items.map((it, i) => ({ ...it, text: t.plans[pl.id]?.[i] ?? it.text })) })),
     };
+  }
+  if (locale === 'it' || locale === 'fr') {
+    // Italiano y francés: textos escritos a mano (lib/characters.itfr.ts). El elfo se llama «Chispa» si la familia no le pone nombre.
+    const t = ITFR_TONGUES[c.id]?.[locale];
+    if (!t) return c;
+    const { name, shortName, tagline, audience, deName, ...rest } = t;
+    const merged = {
+      ...c,
+      name: name ?? c.name,
+      shortName: shortName ?? c.shortName,
+      tagline: tagline ?? c.tagline,
+      audience: audience ?? c.audience,
+      deName: deName ?? c.deName,
+      busyAck: rest.busyAck, placeLabel: rest.placeLabel, selfIntro: rest.selfIntro, avatarTap: rest.avatarTap,
+      fromLabel: rest.fromLabel, lineNote: rest.lineNote, kidUi: rest.kidUi,
+      intro: rest.intro, typingQuips: rest.typingQuips, photoReplies: rest.photoReplies,
+      moments: c.moments.map((m) => ({ ...m, replies: rest.moments[m.id] ?? m.replies })),
+      plans: c.plans.map((pl) => ({ ...pl, items: pl.items.map((item, i) => ({ ...item, text: rest.plans[pl.id]?.[i] ?? item.text })) })),
+    } as CharacterProfile;
+    if (c.group !== 'duende') return merged;
+    const alias = opts?.alias?.trim() || 'Chispa';
+    const fill = (v: unknown): unknown => {
+      if (typeof v === 'string') return v.replaceAll('{elf}', alias);
+      if (Array.isArray(v)) return v.map(fill);
+      if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, fill(x)]));
+      return v;
+    };
+    return fill(merged) as CharacterProfile;
   }
   if (locale === 'en') {
     // Inglés: textos escritos a mano (lib/characters.en.ts). Sin género; el elfo se llama «Sparkle» si la familia no le pone nombre.
