@@ -5,7 +5,7 @@ import { useLocale } from '@/components/LocaleProvider';
 import { LOCALE_COOKIE, LOCALES, type Locale } from '@/lib/i18n';
 import { trackClick } from '@/lib/clientEvents';
 
-const SHORT: Record<Locale, string> = { es: 'ES', 'es-419': 'LATAM', en: 'EN', ca: 'ES', eu: 'ES' };
+const SHORT: Record<Locale, string> = { es: 'ES', 'es-419': 'LATAM', en: 'EN', ca: 'ES', eu: 'ES', it: 'IT', fr: 'FR' };
 
 /**
  * Selector de idioma, a mano en la parte de arriba. El español (España o Latinoamérica) guarda su preferencia en una
