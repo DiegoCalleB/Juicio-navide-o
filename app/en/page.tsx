@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Línea Mágica · Magical Christmas messages',
   description: 'Santa Claus and a mischievous elf write to your little one this Christmas, right in their own private chat.',
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'en_GB', title: 'Línea Mágica · Magical Christmas messages', description: 'Santa Claus and a mischievous elf write to your little one this Christmas.' },
-  alternates: { languages: { en: '/en', es: '/' } },
+  alternates: { canonical: '/en', languages: { en: '/en', it: '/it', fr: '/fr', es: '/' } },
 };
 
 const STEPS: [string, string, string][] = [

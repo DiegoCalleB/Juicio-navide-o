@@ -6,7 +6,8 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export const metadata: Metadata = {
   title: 'Línea Mágica · Messaggi magici di Natale',
   description: 'La Befana, Babbo Natale e un elfo birichino scrivono al tuo piccolo nella sua chat privata.',
-  robots: { index: false, follow: true },
+  openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'it_IT', title: 'Línea Mágica · Messaggi magici di Natale', description: 'La Befana, Babbo Natale e un elfo birichino scrivono al tuo piccolo.' },
+  alternates: { canonical: '/it', languages: { it: '/it', fr: '/fr', en: '/en', es: '/' } },
 };
 
 export default function ItalianHome() {

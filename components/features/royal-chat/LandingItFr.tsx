@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 
 type Lang = 'it' | 'fr';
@@ -68,6 +69,9 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 lg:max-w-3xl lg:pt-14">
+        <div className="mb-4 flex justify-start">
+          <LocaleSwitch />
+        </div>
         <header className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[.25em] text-[#f6d77a]">{T.brand}</p>
           <h1 className="mt-3 font-serif text-[32px] leading-tight lg:text-[42px]">{T.h1}</h1>

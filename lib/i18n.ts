@@ -14,11 +14,13 @@ import { FR_UI } from '@/lib/ui.fr';
 /** 'ca' y 'eu' son idiomas del personaje (Tió de Nadal en catalán, Olentzero en euskera): el panel de los padres sigue en español. */
 export type Locale = 'es' | 'es-419' | 'en' | 'ca' | 'eu' | 'it' | 'fr';
 
-/** Idiomas que se ofrecen en el selector. `it` y `fr` se añaden aquí cuando su portada y su portal estén listos. */
+/** Idiomas que se ofrecen en el selector. */
 export const LOCALES: { id: Locale; label: string; flag: string }[] = [
   { id: 'es', label: 'España', flag: '🇪🇸' },
   { id: 'es-419', label: 'Latinoamérica', flag: '🌎' },
   { id: 'en', label: 'English', flag: '🇬🇧' },
+  { id: 'it', label: 'Italiano', flag: '🇮🇹' },
+  { id: 'fr', label: 'Français', flag: '🇫🇷' },
 ];
 
 export const DEFAULT_LOCALE: Locale = 'es';
