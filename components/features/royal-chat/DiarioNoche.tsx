@@ -17,7 +17,7 @@ export function DiarioNoche({ e, etiqueta, ratio = '4/3', eager = false, proxima
         <p className="text-[11.5px] font-bold uppercase tracking-[.18em] text-[#f6d77a]">{etiqueta}</p>
         <h3 className="mt-1 font-serif text-[21px] leading-tight text-[#fff6dc] lg:text-[23px]">{e.title}</h3>
         <p className="mt-2 font-serif text-[16px] italic leading-relaxed text-[#fff6dc]/90">«{e.text}»</p>
-        <p className="mt-auto pt-3 text-right text-[13px] text-[#7ee2a8]">— Chispa</p>
+        <p className="mt-auto pt-3 text-right text-[13px] text-[#7ee2a8]">Vuestro elfo travieso</p>
       </div>
     </article>
   );
