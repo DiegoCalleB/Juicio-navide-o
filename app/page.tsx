@@ -7,7 +7,7 @@ import { billingInfo } from '@/lib/billing';
 import { siteNow } from '@/lib/clock';
 import { getRequestLocale } from '@/lib/i18n.server';
 import { donarVariante } from '@/lib/ab';
-import { entrySource, portalesAbiertos, track, trackEntry } from '@/lib/metrics';
+import { entrySource, familiasAbiertas, portalesAbiertos, track, trackEntry } from '@/lib/metrics';
 
 /** Dinámica: el precio de lanzamiento cambia por fecha y los pagos se activan por variable de entorno. */
 export const dynamic = 'force-dynamic';
@@ -37,5 +37,5 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   await trackEntry('landing', src, utm);
   const donarV = await donarVariante(donar);
   if (billingInfo().donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
-  return <RoyalLanding origen={origen} donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} />;
+  return <RoyalLanding origen={origen} donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} familias={await familiasAbiertas()} />;
 }

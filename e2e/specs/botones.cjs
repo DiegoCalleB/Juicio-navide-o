@@ -58,6 +58,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wp.goto(BASE + '/', { waitUntil: 'networkidle', referer: 'https://l.instagram.com/' });
   await wait(1500);
 
+  // 4b. Contador público de familias: arranca desde un punto de partida y sube con cada familia nueva
+  const hp = await b.newPage();
+  await hp.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
+  check('portada: enseña «Más de N familias ya han abierto su portal mágico»', await hp.getByText(/Más de \d+ familias ya han abierto su portal mágico/).isVisible());
+  check('portada: sigue enseñando el contador de portales (para no romper lo anterior)', await hp.getByText(/Ya hay más de \d+ portales mágicos abiertos/).isVisible());
+
   // 5. El dueño lee el panel
   const o = await b.newContext({ viewport: { width: 900, height: 1200 } });
   const login = await o.request.post(BASE + '/api/metricas/entrar', { data: { token: TOKEN } });
@@ -78,6 +84,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('botones: el de arriba y el de «Así de fácil» cuentan', /El de arriba\s+\d+/.test(botones) && /El de «Así de fácil»\s+\d+/.test(botones), botones.slice(0, 160).replace(/\s+/g, ' '));
   check('botones: las redes cuentan (al menos una)', /(TikTok|Facebook|YouTube|Instagram)\s+[1-9]/.test(section('Iconos de redes')), section('Iconos de redes').slice(0, 140).replace(/\s+/g, ' '));
   check('botones: copiar el enlace del diario cuenta', /Copiar enlace\s+[1-9]/.test(section('Compartir el diario')));
+  check('familia nueva: el portal creado sin enlace de familia suma una familia', /Familias nuevas[^\n]*\s+[1-9]/.test(body), (body.match(/Familias nuevas[^\n]*\n?\s*\d+/) ?? [''])[0].replace(/\s+/g, ' '));
   check('el panel no enseña ningún dato del niño', !body.includes('Valentina'));
   console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
   await b.close(); process.exit(results.every(Boolean) ? 0 : 1);

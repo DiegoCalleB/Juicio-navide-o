@@ -113,6 +113,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     ['Han pulsado «Mi cuenta»', sum('mayores_cuenta', 'uniq')],
     ['Han entrado en su cuenta', sum('puerta_ok', 'uniq')],
     ['Han creado un portal', sumBiz(biz.portales)],
+    ['Familias nuevas (desde que se cuentan)', sum('familia_nueva', 'total')],
     ['Han comprado el Pase', sumBiz(biz.pases)],
   ];
 

@@ -21,6 +21,8 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
       fp,
     );
     await track('portal_creado', { src: parsed.data.src ?? 'web' });
+    // Sin enlace de familia guardado = familia nueva (el primer portal de un grupo de hermanos).
+    if (!parsed.data.familyToken) await track('familia_nueva', { src: parsed.data.src ?? 'web' });
     return { ok: true, data: tokens };
   } catch (err) {
     if (err instanceof RoomError && err.code === 'RATE_LIMITED') return { ok: false, error: appError('RATE_LIMITED') };

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { portalesAbiertos, track } from '@/lib/metrics';
+import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +22,7 @@ const STEPS: [string, string, string][] = [
 export default async function EnglishHome() {
   await track('landing', { src: 'en' });
   const portales = await portalesAbiertos();
+  const familias = await familiasAbiertas();
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -36,6 +37,9 @@ export default async function EnglishHome() {
           <Link href="/en/start" className="mx-auto mt-5 flex min-h-14 max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
             Create my child's magic portal
           </Link>
+          {familias >= 100 && (
+            <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">More than {Math.floor(familias / 10) * 10} families have already opened their magic portal</p>
+          )}
           {portales >= 100 && (
             <p className="mt-3 text-[13.5px] font-semibold text-[#f6d77a]">Already more than {Math.floor(portales / 10) * 10} magic portals opened</p>
           )}

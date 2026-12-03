@@ -40,6 +40,7 @@ export const EVENTS = [
   'comentarios_abrir', // abre el formulario de comentarios
   'comentarios_enviado', // envía un comentario
   'portal_creado', // se abre un portal (alimenta el contador público de la portada)
+  'familia_nueva', // llega una familia nueva (el primer portal de su enlace de familia; alimenta el contador público de familias)
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
   'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
   'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
@@ -205,6 +206,30 @@ export async function portalesAbiertos(): Promise<number> {
     const rows = await readMetrics('2000-01-01');
     const n = base + rows.filter((r) => r.event === 'portal_creado').reduce((a, r) => a + r.total, 0);
     portalesCache = { n, at: Date.now() };
+    return n;
+  } catch {
+    return base;
+  }
+}
+
+/**
+ * Familias que ya habían abierto un portal el 3-dic (124 en la base de datos menos unas pocas de pruebas del dueño: se redondea a la baja).
+ * Cambiable con FAMILIAS_BASE. Las familias nuevas se suman con el contador propio `familia_nueva`.
+ */
+const FAMILIAS_BASE = 118;
+let familiasCache: { n: number; at: number } | null = null;
+
+/**
+ * Total de familias que han abierto un portal desde el principio. Como los portales se borran solos, no se cuentan en la base de datos
+ * (el número bajaría): punto de partida + contador propio `familia_nueva`. Se guarda 5 minutos. Nunca rompe la portada.
+ */
+export async function familiasAbiertas(): Promise<number> {
+  const base = Number(process.env.FAMILIAS_BASE) > 0 ? Number(process.env.FAMILIAS_BASE) : FAMILIAS_BASE;
+  if (familiasCache && Date.now() - familiasCache.at < 300_000) return familiasCache.n;
+  try {
+    const rows = await readMetrics('2000-01-01');
+    const n = base + rows.filter((r) => r.event === 'familia_nueva').reduce((a, r) => a + r.total, 0);
+    familiasCache = { n, at: Date.now() };
     return n;
   } catch {
     return base;
