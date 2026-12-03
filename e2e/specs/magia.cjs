@@ -9,6 +9,9 @@ const DELATAN = [
   /los padres (escriben|contestan|hacen|mueven)/i, /escrito por ti/i, /zona secreta/i, /panel de los padres/i,
   /\bpaje\b/i, /inteligencia artificial/i, /\bIA\b/, /voz sintetizada/i, /se te ha olvidado/i, /mover(lo|le) /i,
   /prueba gratis/i, /para mam[aá]s y pap[aá]s/i, /zona de mayores/i, /crear (otra|otro|un|una)\b/i, /un adulto de tu familia/i, /solo (para )?adultos/i, /pase de navidad/i, /\bprecio/i, /\bsin registrarte\b/i, /\bapp\b/i, /cómo se prepara/i,
+  // Italiano y francés (portal del peque y personajes): lo que delataría que no es real.
+  /non siamo (la )?befana/i, /non siamo babbo/i, /i genitori (scrivono|rispondono|fanno)/i, /scritto da (mamma|papà|un genitore)/i, /intelligenza artificiale/i, /voce sintetica/i, /messaggio programmato/i,
+  /nous ne sommes pas (saint|le p[èe]re)/i, /les parents ([ée]crivent|r[ée]pondent|font)/i, /[ée]crit par (maman|papa|un parent)/i, /intelligence artificielle/i, /voix synth[ée]tique/i, /message programm[ée]/i,
 ];
 // Una IP inventada por ejecución: el bloqueo por red no se acumula entre ejecuciones ni afecta a otras pruebas.
 const r255 = () => 1 + Math.floor(Math.random() * 250);
