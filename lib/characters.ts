@@ -8,7 +8,7 @@ import { EN_PROFILES } from '@/lib/characters.en';
 import { OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
 import { ITFR_TONGUES } from '@/lib/characters.itfr';
 
-export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log';
+export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'witch' | 'bishop';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
 
 export interface CharacterTheme {
@@ -374,7 +374,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
   // Italia y Francia: solo texto (sin voz). Los textos en castellano son la base de datos del perfil; el selector no los ofrece.
   befana: {
     id: 'befana', name: 'La Befana', shortName: 'la Befana', group: 'reyes', audience: 'la Befana', deName: 'de la Befana',
-    tagline: 'Con su escoba y un saco de dulces', avatar: 'santa',
+    tagline: 'Con su escoba y un saco de dulces', avatar: 'witch',
     theme: { headerFrom: '#1d3b5c', headerTo: '#122840', bg: '#0c1c2e', sky: 'night', ink: '#1d3b5c', robe: '#2e6aa0' },
     expiresDays: 45, holidayEnd: '01-07',
     busyAck: '¡Hola, {child}! He recibido tu mensaje. Ahora estoy volando en la escoba para llevar los dulces, pero te contesto en cuanto aterrice en el tejado.',
@@ -413,7 +413,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
   },
   san_nicolas: {
     id: 'san_nicolas', name: 'San Nicolás', shortName: 'San Nicolás', group: 'noel', audience: 'San Nicolás', deName: 'de San Nicolás',
-    tagline: 'El buen santo de los regalos', avatar: 'santa',
+    tagline: 'El buen santo de los regalos', avatar: 'bishop',
     theme: { headerFrom: '#7a1f2b', headerTo: '#4f141c', bg: '#1d0f12', sky: 'snow', ink: '#7a1f2b', robe: '#a83232' },
     expiresDays: 45, holidayEnd: '12-31',
     busyAck: '¡Hola, {child}! He recibido tu mensaje. Ahora estoy preparando mis golosinas para la noche, pero te contesto en cuanto pueda.',
