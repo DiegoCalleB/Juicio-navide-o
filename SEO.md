@@ -106,3 +106,10 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - [ ] Search Console y Bing con sitemap enviado.
 - [x] Bots de IA permitidos en lo público; `llms.txt`.
 - [ ] Prueba `magia` en verde y revisión «niño de 6 años».
+
+## 12. Landings por personaje y protección de entornos (2026-12-03)
+- Rutas: `/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad` (copy en `lib/seoLandings.ts`, plantilla `components/seo/CharacterLanding.tsx`). Una intención por URL, `h1` único, 3 pasos, ejemplo de chat, ideas copiables, FAQ con JSON-LD `FAQPage`, `BreadcrumbList`, enlaces cruzados y desde la portada.
+- La portada lleva título estable con keywords y `WebApplication` (con `offers` a 0 € solo mientras `PAYMENTS_OFF` esté activo).
+- `noindex` automático por host (`lib/seoHost.ts`): `localhost`, `*.railway.app` distinto del dominio público y el entorno de pruebas (`ROOMS_STORE=memory`). Un dominio propio nunca se bloquea. `SEO_NOINDEX=1` lo fuerza; `SEO_NOINDEX=0` solo desactiva la regla del entorno de pruebas (e2e).
+- Prueba: `node e2e/run.cjs seo` (HTML inicial sin JS: `h1`, canonical, OG, JSON-LD, sitemap, robots, host).
+- Pendiente del dueño: alta en Search Console y Bing; enviar las 4 URLs nuevas («Inspección de URLs → Solicitar indexación»); decidir el dominio canónico (`www` vs sin `www`); medir Core Web Vitals.

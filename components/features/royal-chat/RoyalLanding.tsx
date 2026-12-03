@@ -94,6 +94,12 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         <DiarioEnPortada now={now} />
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
+          <nav aria-label="Chat con personajes mágicos" className="flex flex-wrap justify-center gap-x-1">
+            <Link href="/chat-papa-noel" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con Papá Noel</Link>
+            <Link href="/chat-reyes-magos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Escribir a los Reyes Magos</Link>
+            <Link href="/chat-ratoncito-perez" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el Ratoncito Pérez</Link>
+            <Link href="/chat-elfo-navidad" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el elfo de Navidad</Link>
+          </nav>
           <nav aria-label="Más" className="flex flex-wrap justify-center gap-x-1">
             <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario de Chispa</Link>
             <Link href="/polo-norte" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rincones del Polo Norte</Link>

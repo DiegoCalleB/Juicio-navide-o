@@ -2,6 +2,12 @@
 
 > Mensajes mágicos de Navidad: Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez escriben a los peques desde el Polo Norte, Oriente y su castillo.
 
+## Chat con cada personaje
+- [Chat con Papá Noel](/chat-papa-noel): cómo hablar con Papá Noel por chat, ideas de mensajes y preguntas frecuentes.
+- [Escribir a los Reyes Magos](/chat-reyes-magos): chat con Melchor, Gaspar y Baltasar.
+- [Chat con el Ratoncito Pérez](/chat-ratoncito-perez): para cuando se cae un diente, todo el año.
+- [Chat con el elfo de Navidad](/chat-elfo-navidad): mensajes y travesuras del elfo Chispa cada mañana.
+
 ## Para curiosos
 - [Diario de Chispa](/diario-de-chispa): lo que ha hecho el elfo Chispa cada noche de diciembre, contado por él mismo.
 - [El Polo Norte](/polo-norte): chistes del elfo, adivinanzas, los renos y el mapa del Polo Norte.
