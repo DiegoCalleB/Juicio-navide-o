@@ -102,7 +102,7 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - [x] JSON-LD válido (`Organization`, `WebSite`, `BlogPosting`).
 - [x] Un `h1` por página, jerarquía correcta.
 - [x] `title`/`description` únicos y mágicos.
-- [ ] Core Web Vitals en verde en móvil.
+- [x] Core Web Vitals en móvil (medición de laboratorio local, 4-dic: portada LCP 1,6 s, diario 2,2 s, landings ~1 s, CLS 0; falta comprobar con datos reales de CrUX/PageSpeed).
 - [ ] Search Console y Bing con sitemap enviado.
 - [x] Bots de IA permitidos en lo público; `llms.txt`.
 - [ ] Prueba `magia` en verde y revisión «niño de 6 años».

@@ -5,7 +5,7 @@ import { trackClick } from '@/lib/clientEvents';
 
 /** Reels de Instagram con los vídeos de la portada. Sus reproducciones suman en cada reel. */
 export const REELS = [
-  { id: 'DgYZrDuoFRF', label: 'El elfo travieso y Papá Noel hablan con tu peque', poster: '/video/elfo-travieso.jpg' },
+  { id: 'DgYZrDuoFRF', label: 'El elfo travieso y Papá Noel hablan con tu peque', poster: '/video/elfo-travieso-480.webp' },
   { id: 'DgbRXMbo6N5', label: 'Mira lo que Chispa le escribe a tu peque', poster: '/video/reel-llave.jpg' },
 ] as const;
 export const REEL_URL = (id: string) => `https://www.instagram.com/reel/${id}/`;
@@ -38,7 +38,7 @@ export function LandingVideo() {
                   <button type="button" onClick={() => abrir(r.id)} aria-label={`Ver el vídeo ${i + 1}`} className="relative block aspect-[9/16] w-full bg-gradient-to-b from-[#3b1466] to-[#120822]">
                     {r.poster && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={r.poster} alt="" className="size-full object-cover" />
+                      <img src={r.poster} alt="" width={480} height={853} decoding="async" className="size-full object-cover" />
                     )}
                     <span className="absolute inset-0 flex items-center justify-center">
                       <span className="flex size-16 items-center justify-center rounded-full bg-[#f6d77a] text-[26px] text-[#2a0f4a] shadow-lg">▶</span>
@@ -57,7 +57,7 @@ export function LandingVideo() {
                   />
                 )}
                 {modo === 'propio' && (
-                  <video controls playsInline autoPlay poster="/video/elfo-travieso.jpg" aria-label={`Vídeo: ${r.label}`} className="aspect-[9/16] w-full bg-black object-cover">
+                  <video controls playsInline autoPlay poster="/video/elfo-travieso.webp" aria-label={`Vídeo: ${r.label}`} className="aspect-[9/16] w-full bg-black object-cover">
                     <source src="/video/elfo-travieso.mp4" type="video/mp4" />
                   </video>
                 )}
