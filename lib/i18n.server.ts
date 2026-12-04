@@ -6,7 +6,8 @@ import { DEFAULT_LOCALE, LOCALE_COOKIE, localeFromAcceptLanguage, parseLocale, t
 export async function getRequestLocale(): Promise<Locale> {
   try {
     const chosen = parseLocale((await cookies()).get(LOCALE_COOKIE)?.value);
-    if (chosen) return chosen;
+    // Latinoamérica ya no se ofrece (las voces son de España): quien la tenía guardada ve el castellano de España.
+    if (chosen) return chosen === 'es-419' ? 'es' : chosen;
     return localeFromAcceptLanguage((await headers()).get('accept-language'));
   } catch {
     return DEFAULT_LOCALE;
