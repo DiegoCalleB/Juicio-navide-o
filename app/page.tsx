@@ -7,6 +7,7 @@ import { billingInfo } from '@/lib/billing';
 import { siteNow } from '@/lib/clock';
 import { getRequestLocale } from '@/lib/i18n.server';
 import { donarVariante } from '@/lib/ab';
+import { getSiteUrl } from '@/lib/site';
 import { entrySource, familiasAbiertas, portalesAbiertos, track, trackEntry } from '@/lib/metrics';
 
 /** Dinámica: el precio de lanzamiento cambia por fecha y los pagos se activan por variable de entorno. */
@@ -21,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: title },
     description: hero.subtitle,
+    alternates: { canonical: '/', languages: { es: '/', en: '/en', it: '/it', fr: '/fr', 'x-default': '/' } },
     openGraph: { type: 'website', siteName: BRAND, locale: 'es_ES', title, description: hero.subtitle },
     twitter: { card: 'summary_large_image', title, description: hero.subtitle },
   };
@@ -37,5 +39,18 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   await trackEntry('landing', src, utm);
   const donarV = await donarVariante(donar);
   if (billingInfo().donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
-  return <RoyalLanding origen={origen} donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} familias={await familiasAbiertas()} />;
+  const url = getSiteUrl();
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, url, logo: `${url}/icon.png` },
+      { '@type': 'WebSite', '@id': `${url}/#web`, url, name: BRAND, inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: 'Mensajes mágicos de Navidad de Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez.' },
+    ],
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <RoyalLanding origen={origen} donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} familias={await familiasAbiertas()} />
+    </>
+  );
 }

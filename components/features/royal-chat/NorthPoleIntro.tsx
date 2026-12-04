@@ -115,7 +115,7 @@ export function NorthPoleIntro({ token, character, childName, onOpen }: { token:
               <RoyalAvatar character={character} size={118} />
             </div>
             <h1 className="mt-4 font-serif text-[30px] leading-tight text-[#fff6dc]">
-              {childName}, tienes un mensaje {character.deName}
+              {locale === 'en' ? `${childName}, you have a message ${character.deName}` : locale === 'it' ? `${childName}, hai un messaggio ${character.deName}` : locale === 'fr' ? `${childName}, tu as un message ${character.deName}` : `${childName}, tienes un mensaje ${character.deName}`}
             </h1>
 
             <button

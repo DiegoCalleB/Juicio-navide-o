@@ -1,4 +1,4 @@
-// Idioma (decisión del dueño, 4-dic): todo el español se sirve como castellano de España y el selector solo ofrece ES · EN.
+// Idioma (decisión del dueño, 4-dic): todo el español se sirve como castellano de España y el selector ofrece ES · EN · IT · FR (sin Latinoamérica).
 const { BASE, launch } = require('../_lib.cjs');
 const results = [];
 const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
@@ -24,7 +24,7 @@ const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS '
 
   const p = await open('es-MX');
   check('el selector no ofrece Latinoamérica', (await p.getByRole('radio', { name: /Latinoam/ }).count()) === 0);
-  check('el selector ofrece solo España e English', (await p.getByRole('radio').count()) === 2 && (await p.getByRole('radio', { name: /English/ }).count()) === 1);
+  check('el selector ofrece España, English, Italiano y Français', (await p.getByRole('radio').count()) === 4 && (await p.getByRole('radio', { name: /English/ }).count()) === 1);
 
   const legacy = await open('es-ES', ['es-419']);
   check('quien tenía Latinoamérica guardada ve castellano de España', (await legacy.getAttribute('html', 'lang')) === 'es');

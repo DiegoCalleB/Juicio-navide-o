@@ -56,7 +56,7 @@ export default async function MayoresPage({ searchParams }: { searchParams: Prom
     <main data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120c22] text-[#f3ecff]">
       <div className="mx-auto w-full max-w-md px-4 pb-10 pt-8 lg:max-w-2xl">
         <div className="flex items-center justify-between">
-          <h1 className="text-[24px] font-bold">Zona de mayores</h1>
+          <h1 className="text-[24px] font-bold">Mi cuenta</h1>
           <Link href="/" className="text-[13px] text-[#f3ecff]/60 underline underline-offset-2">Inicio</Link>
         </div>
         <p className="mt-1 text-[13.5px] text-[#f3ecff]/55">Se cierra sola tras 30 minutos sin usarla.</p>
@@ -65,7 +65,7 @@ export default async function MayoresPage({ searchParams }: { searchParams: Prom
           <MyRooms />
         </div>
 
-        <nav aria-label="Zona de mayores" className="mt-2 grid gap-2.5 lg:grid-cols-2">
+        <nav aria-label="Cuenta" className="mt-2 grid gap-2.5 lg:grid-cols-2">
           {items.map((i) => (
             <Link key={i.href} href={i.href} className="block rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3.5 hover:bg-white/[.07] active:scale-[0.99]">
               <span className="block text-[16px] font-semibold">{i.title}</span>

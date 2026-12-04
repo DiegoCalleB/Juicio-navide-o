@@ -5,11 +5,11 @@ import { useLocale } from '@/components/LocaleProvider';
 import { LOCALE_COOKIE, LOCALES, type Locale } from '@/lib/i18n';
 import { trackClick } from '@/lib/clientEvents';
 
-const SHORT: Record<Locale, string> = { es: 'ES', 'es-419': 'LATAM', en: 'EN', ca: 'ES', eu: 'ES' };
+const SHORT: Record<Locale, string> = { es: 'ES', 'es-419': 'LATAM', en: 'EN', ca: 'ES', eu: 'ES', it: 'IT', fr: 'FR' };
 
 /**
  * Selector de idioma, a mano en la parte de arriba. El español (España o Latinoamérica) guarda su preferencia en una
- * cookie funcional de 1 año; el inglés tiene su propia portada (/en), así que elegirlo lleva allí.
+ * cookie funcional de 1 año; el inglés, el italiano y el francés tienen su propia portada (/en, /it, /fr), así que elegirlos lleva allí.
  */
 export function LocaleSwitch({ className = '' }: { className?: string }) {
   const current = useLocale();
@@ -17,8 +17,8 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
 
   const choose = (id: Locale) => {
     if (id === current) return;
-    if (id === 'en') {
-      router.push('/en');
+    if (id === 'en' || id === 'it' || id === 'fr') {
+      router.push(`/${id}`);
       return;
     }
     try {
@@ -26,7 +26,7 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
     } catch {
       /* sin cookies: se queda el idioma detectado */
     }
-    if (current === 'en') router.push('/');
+    if (current === 'en' || current === 'it' || current === 'fr') router.push('/');
     else router.refresh();
   };
 

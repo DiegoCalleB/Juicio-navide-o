@@ -1,0 +1,37 @@
+/**
+ * Textos fijos del móvil del peque en italiano (portal de la Befana, de Babbo Natale y de Chispa): clave = texto en español de España
+ * tal cual está en el código. Escritos a mano, tuteando al niño. Lo que no esté aquí se ve en castellano. Solo lo que ve el niño: nada técnico.
+ */
+export const IT_UI: Record<string, string> = {
+  '¡Uy! Se ha perdido tu mensaje por el camino. Inténtalo otra vez.': 'Ops! Il tuo messaggio si è perso per strada. Riprova.',
+  'Se ha perdido el camino': 'Ho perso la strada',
+  'La nieve ha tapado el sendero hasta mí. Pídele a tu familia que te enseñe el camino otra vez.': 'La neve ha coperto il sentiero fino a me. Chiedi alla tua famiglia di mostrarti di nuovo la strada.',
+  'Toca para abrir': 'Tocca per aprire',
+  'grabando un audio…': 'sta registrando un audio…',
+  'escribiendo…': 'sta scrivendo…',
+  'Letras en mayúsculas': 'Lettere maiuscole',
+  'Conversación': 'Conversazione',
+  'Me alegra mucho que me escribas.': 'Mi fa molto piacere che tu mi scriva.',
+  'Escríbeme, mándame un dibujo o mantén pulsado el botón dorado para hablarme.': 'Scrivimi, mandami un disegno o tieni premuto il pulsante dorato per parlarmi.',
+  'Se ha cortado la línea mágica… ¡enseguida vuelve!': 'La linea magica si è interrotta… torna subito!',
+  'Suelta para enviar': 'Rilascia per inviare',
+  'Enviando tu mensaje…': 'Invio del tuo messaggio…',
+  'Enviar una foto': 'Invia una foto',
+  'Mantén pulsado el botón dorado': 'Tieni premuto il pulsante dorato',
+  'Mantén pulsado para grabar una nota de voz': 'Tieni premuto per registrare una nota vocale',
+  'Vídeo': 'Video',
+  'Cerrar': 'Chiudi',
+  'Ver el vídeo': 'Guarda il video',
+  'Pausar nota de voz': 'Metti in pausa la nota vocale',
+  'Reproducir nota de voz': 'Riproduci la nota vocale',
+  'Toca otra vez': 'Tocca di nuovo',
+  'Hacer una foto': 'Scatta una foto',
+  'Elegir una foto': 'Scegli una foto',
+  'Elegir un vídeo': 'Scegli un video',
+  'Cámara': 'Fotocamera',
+  'Abriendo la cámara…': 'Apertura della fotocamera…',
+  'Usar la cámara del móvil': 'Usa la fotocamera del cellulare',
+  'Cancelar': 'Annulla',
+  'Hacer la foto': 'Scatta la foto',
+  'Cambiar de cámara': 'Cambia fotocamera',
+};
