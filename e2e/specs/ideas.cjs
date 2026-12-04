@@ -86,7 +86,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
 
   // Portada y mapa del sitio: las ideas viven en la zona de mayores
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  check('la portada no enlaza a las instrucciones, sí al diario de Chispa', (await page.locator('a[href^="/ideas-elfo"]').count()) === 0 && await page.getByRole('link', { name: 'Diario de Chispa' }).isVisible());
+  check('la portada no enlaza a las instrucciones, sí al diario de Chispa', (await page.locator('a[href^="/ideas-elfo"]').count()) === 0 && await page.getByRole('link', { name: 'diario del elfo' }).isVisible());
   const sm = await (await fetch(BASE + '/sitemap.xml')).text();
   check('mapa del sitio: sin las ideas (zona de mayores)', !/ideas-elfo/.test(sm));
   await page.goto(BASE + '/mayores', { waitUntil: 'networkidle' });

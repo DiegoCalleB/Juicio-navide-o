@@ -33,7 +33,7 @@ const PASOS: { n: string; t: string; d: string; extra?: string; imgs?: { src: st
   {
     n: '4',
     t: 'Él lo recibe como magia',
-    d: 'Le llega por chat y, si quieres, con la voz del personaje. Para tu peque, Papá Noel o Chispa le escriben de verdad.',
+    d: 'Le llega por chat y, si quieres, con la voz del personaje. Para tu peque, Papá Noel o el elfo travieso le escriben de verdad.',
     extra: 'Los mensajes con voz son opcionales: los activas tú cuando quieras que suene el personaje.',
     imgs: [{ src: '/guia/5-chat.webp', alt: 'El chat del peque con la respuesta de Papá Noel', cap: 'Lo que ve el peque' }],
   },

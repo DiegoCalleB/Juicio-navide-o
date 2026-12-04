@@ -37,7 +37,7 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
       articleBody: e.text,
       url: `${siteUrl}/diario-de-chispa#noche-${e.day}`,
       datePublished: `${now.getFullYear()}-12-${String(e.day).padStart(2, '0')}`,
-      author: { '@type': 'Person', name: 'Chispa, el elfo travieso' },
+      author: { '@type': 'Person', name: 'El elfo travieso' },
       inLanguage: 'es-ES',
     })),
   };
@@ -51,15 +51,15 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
           <Link href="/" className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</Link>
         </nav>
         <header className="text-center">
-          <p className="text-[12px] font-bold uppercase tracking-[.22em] text-[#7ee2a8]">Escrito por Chispa</p>
+          <p className="text-[12px] font-bold uppercase tracking-[.22em] text-[#7ee2a8]">Escrito por el elfo travieso</p>
           <h1 className="mt-2 font-serif text-[32px] leading-tight lg:text-[46px]">Mi diario de travesuras</h1>
           <p className="mx-auto mt-3 max-w-md text-[15.5px] leading-relaxed text-[#fff6dc]/80">
             {mode === 'sample'
-              ? '¡Hola! Soy Chispa, el elfo más travieso del Polo Norte. El 1 de diciembre vuelvo a viajar y cada noche abro una página nueva. Mira todo lo que me espera.'
-              : '¡Hola! Soy Chispa. Cada noche hago una trastada y la apunto aquí. Mira las que ya he hecho y las que me quedan.'}
+              ? '¡Hola! Soy el elfo más travieso del Polo Norte. El 1 de diciembre vuelvo a viajar y cada noche abro una página nueva. Mira todo lo que me espera.'
+              : '¡Hola! Soy el elfo travieso. Cada noche hago una trastada y la apunto aquí. Mira las que ya he hecho y las que me quedan.'}
           </p>
           <div className="mx-auto mt-5 flex justify-center">
-            <ShareBar path="/diario-de-chispa" title="Diario de travesuras del elfo Chispa" text="El diario de travesuras del elfo Chispa, contado por él mismo:" compact />
+            <ShareBar path="/diario-de-chispa" title="Diario de travesuras del elfo travieso" text="El diario de travesuras del elfo travieso, contado por él mismo:" compact />
           </div>
         </header>
 

@@ -5,7 +5,7 @@ import { Retrato } from './RetratoTarjeta';
 const QUIENES = [
   ['papa_noel', 'Papá Noel', '/chat-papa-noel'],
   ['reyes_magos', 'Los Reyes Magos', '/chat-reyes-magos'],
-  ['duende_chispa', 'Chispa', '/chat-elfo-navidad'],
+  ['duende_chispa', 'El elfo', '/chat-elfo-navidad'],
   ['raton_perez', 'Ratoncito Pérez', '/chat-ratoncito-perez'],
   ['olentzero', 'Olentzero', '/chat-olentzero'],
   ['tio_nadal', 'Tió de Nadal', '/chat-tio-de-nadal'],

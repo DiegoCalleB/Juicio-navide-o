@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Pruébalo gratis · Papá Noel para 
 
 const PASOS = [
   { n: '1', t: 'Abres su portal', d: 'En un minuto: solo el nombre de pila de tu peque y quién quieres que le escriba.' },
-  { n: '2', t: 'Le das su enlace', d: 'Un enlace privado, solo suyo. Chispa le saluda por su nombre.' },
+  { n: '2', t: 'Le das su enlace', d: 'Un enlace privado, solo suyo. El elfo travieso le saluda por su nombre.' },
   { n: '3', t: 'Escribes lo que le cuenta Papá Noel', d: 'Con su nombre, sus gustos y sus anécdotas. Tú eliges cuándo llega y, si quieres, con la voz del personaje.' },
 ];
 

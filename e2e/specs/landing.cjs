@@ -25,7 +25,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const crearCta = page.getByRole('link', { name: /Abre el portal de tu peque/ }).first();
   const crearBox = await crearCta.boundingBox();
   check('el botón para abrir el portal se ve sin bajar, con «gratis por ahora» a la vista', crearBox && crearBox.y + crearBox.height <= vh && await page.getByText(/gratis por ahora/i).first().isVisible(), crearBox && Math.round(crearBox.y + crearBox.height) + ' px');
-  const cta = page.getByRole('link', { name: 'Lee el diario de Chispa' });
+  const cta = page.getByRole('link', { name: 'Lee el diario del elfo' });
   await cta.scrollIntoViewIfNeeded();
   check('el enlace al diario de Chispa está al pie de la portada', await cta.isVisible());
   await Promise.all([page.waitForURL(/diario-de-chispa$/), cta.click()]);

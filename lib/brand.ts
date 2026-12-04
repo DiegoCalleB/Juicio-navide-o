@@ -53,7 +53,7 @@ export function heroFor(now: Date = new Date()): Hero {
       const days = dayNumber(elfArrival(t.y)) - dayNumber(t);
       return {
         phase,
-        tagline: 'El elfo Chispa está de camino',
+        tagline: 'El elfo travieso ya llega',
         title: 'Un elfo travieso va a colarse en tu casa',
         subtitle: 'Llega el 1 de diciembre desde el Polo Norte. Cada noche, una trastada; cada mañana, un mensaje suyo al móvil de casa.',
         countdown: days <= 1 ? '¡Llega mañana!' : `Llega el 1 de diciembre · faltan ${days} días`,
@@ -63,7 +63,7 @@ export function heroFor(now: Date = new Date()): Hero {
     case 'elf':
       return {
         phase,
-        tagline: 'El elfo Chispa ya está aquí',
+        tagline: 'El elfo travieso ya está aquí',
         title: '¡El elfo travieso ya está en casa!',
         subtitle: 'Cada noche hace una trastada y cada mañana escribe un mensaje al móvil de casa. ¿Dónde se habrá escondido hoy?',
         countdown: null,

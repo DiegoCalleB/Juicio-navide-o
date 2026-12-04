@@ -48,10 +48,10 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
   }
   await kid.goto(BASE + '/', { waitUntil: 'networkidle' });
   await kid.screenshot({ path: S + '/mg1-portada.png' });
-  check('portada: lo más vistoso es el diario de Chispa', await kid.getByRole('link', { name: 'Lee el diario de Chispa' }).isVisible());
+  check('portada: lo más vistoso es el diario de Chispa', await kid.getByRole('link', { name: 'Lee el diario del elfo' }).isVisible());
   check('portada (sin haber contestado a Chispa): no hay ningún enlace a la cuenta ni a las condiciones', (await kid.locator('a[href="/mayores"], a[href="/terminos"], a[href="/precios"], a[href="/crear"]').count()) === 0 && (await kid.getByRole('link', { name: /mam[aá]s|pap[aá]s|mayores|adultos|cuenta/i }).count()) === 0);
   check('portada: Chispa pregunta «¿Cuántos años tienes?»', await kid.getByLabel(/Cuántos años tienes/).isVisible());
-  check('portada: lo más grande y dorado es el diario de Chispa', (await kid.getByRole('link', { name: 'Lee el diario de Chispa' }).evaluate((el) => el.getBoundingClientRect().height)) > 44);
+  check('portada: lo más grande y dorado es el diario de Chispa', (await kid.getByRole('link', { name: 'Lee el diario del elfo' }).evaluate((el) => el.getBoundingClientRect().height)) > 44);
 
   // Chispa pregunta en la portada: un peque honesto no ve nunca los enlaces; un mayor los ve (y no se le lleva a ninguna parte)
   const bk = await launch([], { adult: false });

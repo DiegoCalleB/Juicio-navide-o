@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { elfArtDataUri } from '@/lib/elfArt';
 
-export const alt = 'Mi diario de travesuras · el elfo Chispa';
+export const alt = 'Mi diario de travesuras · el elfo travieso';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -12,7 +12,7 @@ export default function OgImage() {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: '#0d2b3a', color: '#fff6dc' }}>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 50px', width: 520 }}>
-          <div style={{ display: 'flex', fontSize: 26, letterSpacing: 6, color: '#7ee2a8', textTransform: 'uppercase' }}>Escrito por Chispa</div>
+          <div style={{ display: 'flex', fontSize: 26, letterSpacing: 6, color: '#7ee2a8', textTransform: 'uppercase' }}>Escrito por el elfo travieso</div>
           <div style={{ display: 'flex', fontSize: 72, fontWeight: 800, lineHeight: 1.05, marginTop: 18 }}>Mi diario de travesuras</div>
           <div style={{ display: 'flex', fontSize: 30, marginTop: 22, color: '#f6d77a' }}>Una trastada cada noche de diciembre</div>
         </div>

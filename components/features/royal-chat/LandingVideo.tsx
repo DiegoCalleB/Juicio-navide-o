@@ -6,7 +6,7 @@ import { trackClick } from '@/lib/clientEvents';
 /** Reels de Instagram con los vídeos de la portada. Sus reproducciones suman en cada reel. */
 export const REELS = [
   { id: 'DgYZrDuoFRF', label: 'El elfo travieso y Papá Noel hablan con tu peque', poster: '/video/elfo-travieso-480.webp' },
-  { id: 'DgbRXMbo6N5', label: 'Mira lo que Chispa le escribe a tu peque', poster: '/video/reel-llave.jpg' },
+  { id: 'DgbRXMbo6N5', label: 'Mira lo que el elfo le escribe a tu peque', poster: '/video/reel-llave.jpg' },
 ] as const;
 export const REEL_URL = (id: string) => `https://www.instagram.com/reel/${id}/`;
 

@@ -48,7 +48,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, alternateName: 'Línea Mágica España', url, logo: `${url}/icon.png`, areaServed: 'ES', sameAs: SOCIAL.map((x) => x.url) },
-      { '@type': 'WebSite', '@id': `${url}/#web`, url, name: BRAND, inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: 'Mensajes mágicos de Navidad de Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez.' },
+      { '@type': 'WebSite', '@id': `${url}/#web`, url, name: BRAND, inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: 'Mensajes mágicos de Navidad de Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez.' },
       webApplicationLd(),
     ],
   };

@@ -7,7 +7,7 @@ import { ChisteDelElfo } from '@/components/features/ChisteDelElfo';
 
 export const viewport: Viewport = { themeColor: '#0d2b3a' };
 export const metadata: Metadata = {
-  title: 'El Polo Norte de Chispa',
+  title: 'El Polo Norte del elfo travieso',
   description: 'Chistes del elfo, adivinanzas, los renos y un paseo por el mapa del Polo Norte.',
   alternates: { canonical: '/polo-norte' },
 };
@@ -28,13 +28,13 @@ export default async function PoloNortePage({ searchParams }: { searchParams: Pr
       <main className="relative mx-auto w-full max-w-md px-4 pb-12 pt-6 lg:max-w-3xl lg:pt-10">
         <nav className="mb-6 flex items-center justify-between text-[13px]">
           <Link href="/" className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</Link>
-          <Link href="/diario-de-chispa" className="font-semibold text-[#7ee2a8] underline underline-offset-2">Diario de Chispa</Link>
+          <Link href="/diario-de-chispa" className="font-semibold text-[#7ee2a8] underline underline-offset-2">Diario del elfo travieso</Link>
         </nav>
         <header className="text-center">
           <p className="text-[12px] font-bold uppercase tracking-[.22em] text-[#7ee2a8]">Bienvenido al</p>
-          <h1 className="mt-2 font-serif text-[34px] leading-tight lg:text-[46px]">Polo Norte de Chispa</h1>
+          <h1 className="mt-2 font-serif text-[34px] leading-tight lg:text-[46px]">Polo Norte del elfo travieso</h1>
           <p className="mx-auto mt-3 max-w-md text-[15.5px] leading-relaxed text-[#fff6dc]/80">
-            ¡Hola! Soy Chispa. Pasa, pasa, que aquí hay de todo: chistes malísimos, adivinanzas, renos con mucho carácter y un mapa de mi casa.
+            ¡Hola! Soy el elfo travieso. Pasa, pasa, que aquí hay de todo: chistes malísimos, adivinanzas, renos con mucho carácter y un mapa de mi casa.
           </p>
           <ul className="mt-5 flex flex-wrap justify-center gap-2" aria-label="Rincones">
             {NAV.map(([id, label]) => (
@@ -95,7 +95,7 @@ export default async function PoloNortePage({ searchParams }: { searchParams: Pr
         <footer className="mt-12 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav className="flex justify-center gap-5">
             <Link href="/" className="underline-offset-2 hover:underline">Inicio</Link>
-            <Link href="/diario-de-chispa" className="underline-offset-2 hover:underline">Diario de Chispa</Link>
+            <Link href="/diario-de-chispa" className="underline-offset-2 hover:underline">Diario del elfo travieso</Link>
           </nav>
           <p className="mt-3">Con cariño, desde el Polo Norte.</p>
         </footer>
