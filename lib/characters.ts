@@ -138,7 +138,7 @@ export interface CharacterProfile {
   mischief?: MischiefCalendar;
 }
 
-export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'apalpador', 'befana', 'san_nicolas'] as const;
+export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'reyes_magos', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'apalpador', 'befana', 'san_nicolas'] as const;
 export type CharacterId = (typeof CHARACTER_IDS)[number];
 
 const ORIENT = { bg: '#160a2b', sky: 'orient' as const, headerFrom: '#3b1466', headerTo: '#2a0f4a' };
@@ -232,6 +232,55 @@ const kingMoments: CharacterMoment[] = [
       '¡Feliz día de Reyes, {child}! Anoche dejamos los regalos en tu casa. Antes de abrirlos, cuéntame: ¿qué tal has dormido?',
       '¡Ya puedes abrir los regalos, {child}! Disfrútalos mucho y cuídalos.',
       'Los camellos han dejado huellas por todas partes. ¡Hasta el año que viene, {child}!',
+    ],
+  },
+];
+
+/** Los tres Reyes a la vez: siempre en plural («hemos», «os»). */
+const trioMoments: CharacterMoment[] = [
+  {
+    id: 'primero',
+    label: 'Primer saludo',
+    tip: 'El primero es el que más cuenta: envíalo en cuanto el niño abra el enlace.',
+    replies: [
+      `¡{child}! Los tres Reyes juntos te saludamos desde Oriente. Los camellos han levantado las orejas de la emoción al oír tu nombre.`,
+      `Tu nombre está en nuestro libro de oro, {child}. Melchor, Gaspar y Baltasar queremos saber cómo estás.`,
+    ],
+  },
+  {
+    id: 'preguntas',
+    label: 'Preguntas',
+    tip: 'Pregunta con curiosidad, sin interrogar. Lo que cuente es para ayudarle, nunca para regañarle.',
+    replies: [
+      `¿Cuál ha sido el mejor momento de tu año, {child}? Los tres lo apuntamos en el libro de oro.`,
+      `Cuéntanos, {child}: ¿qué es lo que más te gusta hacer cuando juegas? Así sabremos qué regalos te harían más feliz.`,
+      `¿Has ayudado a alguien este año, {child}? Los tres admiramos mucho a los niños generosos.`,
+    ],
+  },
+  {
+    id: 'charla',
+    label: 'Charla',
+    replies: [
+      `Hola, {child}. Aquí en Oriente hace un frío que pela, pero los tres camellos están contentísimos.`,
+      `Hemos recibido tu carta, {child}. Entre los tres la estamos leyendo con muchísima atención.`,
+      `Los camellos te mandan saludos. ¿Les dejarás un poquito de agua la noche de Reyes?`,
+    ],
+  },
+  {
+    id: 'noche',
+    label: 'Noche de Reyes',
+    replies: [
+      'Esta noche pasamos por tu casa, {child}. Deja los zapatos preparados y un poquito de agua para los camellos.',
+      'Estamos ya cerquita de tu ciudad, {child}. ¡Qué ilusión! Acuéstate pronto, que si estás despierto no podemos entrar.',
+    ],
+  },
+  {
+    id: 'manana',
+    label: 'Mañana de Reyes',
+    tip: 'Usa el modo sorpresa para el mensaje de abrir los regalos.',
+    replies: [
+      '¡Feliz día de Reyes, {child}! Anoche los tres dejamos los regalos en tu casa. Antes de abrirlos, cuéntanos: ¿qué tal has dormido?',
+      '¡Ya puedes abrir los regalos, {child}! Disfrutadlos mucho y cuidadlos. ¡Hasta el año que viene!',
     ],
   },
 ];
@@ -364,6 +413,15 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     tagline: 'Sereno y sabio', avatar: 'crown',
     theme: { ...ORIENT, headerFrom: '#1f5a3d', headerTo: '#153d2a', ink: '#1f5a3d', robe: '#2f6f4f' },
     expiresDays: 45, holidayEnd: '01-20', ...ORIENT_EXTRAS, moments: kingMoments,
+  },
+  reyes_magos: {
+    id: 'reyes_magos', name: 'Los Reyes Magos', shortName: 'Los tres Reyes', group: 'reyes', audience: 'los Reyes', deName: 'de los Reyes Magos',
+    tagline: 'Melchor, Gaspar y Baltasar a la vez', avatar: 'crown',
+    theme: { ...ORIENT, headerFrom: '#6a3d12', headerTo: '#43260a', ink: '#6a3d12', robe: '#b9852e' },
+    expiresDays: 45, holidayEnd: '01-20', ...ORIENT_EXTRAS,
+    selfIntro: 'Somos los tres Reyes Magos',
+    typingQuips: ['están firmando los tres con su pluma de oro…', 'escriben mientras los camellos miran…', 'se están colocando bien las coronas…'],
+    moments: trioMoments,
   },
   baltasar: {
     id: 'baltasar', name: 'Rey Baltasar', shortName: 'Baltasar', group: 'reyes', audience: 'los Reyes', deName: 'del Rey Baltasar',
@@ -776,10 +834,11 @@ export function isCharacterId(value: string): value is CharacterId {
 }
 
 /** Personajes agrupados para el selector. */
-export const CHARACTER_GROUPS: { id: 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio' | 'apalpador'; label: string; ids: CharacterId[] }[] = [
+export const CHARACTER_GROUPS: { id: 'reyes_juntos' | 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio' | 'apalpador'; label: string; ids: CharacterId[] }[] = [
   { id: 'duende', label: 'El elfo travieso', ids: ['duende_chispa'] },
   { id: 'noel', label: 'Papá Noel', ids: ['papa_noel'] },
-  { id: 'reyes', label: 'Los Reyes Magos', ids: ['melchor', 'gaspar', 'baltasar'] },
+  { id: 'reyes_juntos', label: 'Los tres Reyes a la vez', ids: ['reyes_magos'] },
+  { id: 'reyes', label: 'Un Rey Mago', ids: ['melchor', 'gaspar', 'baltasar'] },
   { id: 'olentzero', label: 'Olentzero', ids: ['olentzero'] },
   { id: 'tio', label: 'El Tió de Nadal', ids: ['tio_nadal'] },
   { id: 'apalpador', label: 'El Apalpador', ids: ['apalpador'] },

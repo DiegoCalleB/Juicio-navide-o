@@ -9,7 +9,7 @@ const GOLD = (
   </linearGradient>
 );
 
-const PORTRAITS = new Set(['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'apalpador', 'befana', 'san_nicolas']);
+const PORTRAITS = new Set(['papa_noel', 'melchor', 'gaspar', 'baltasar', 'reyes_magos', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'apalpador', 'befana', 'san_nicolas']);
 
 /**
  * Retrato de cada ser mágico (fieltro, public/icons/characters). Aro dorado y un brillo suave, más grande y cuidado

@@ -2,7 +2,7 @@ import { TRIAL_DAYS } from '@/lib/billing';
 import { ITFR_LANDINGS } from '@/lib/seoLandingsItFr';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas';
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas';
 
 export interface Idea { situation: string; text: string }
 export type LandingLang = 'es' | 'it' | 'fr';
@@ -133,12 +133,12 @@ export const LANDINGS: Record<LandingId, Landing> = {
   'reyes-magos': {
     id: 'reyes-magos',
     path: '/chat-reyes-magos',
-    characterId: 'melchor',
+    characterId: 'reyes_magos',
     short: 'Reyes Magos',
     title: 'Escribe a los Reyes Magos online · Chat',
-    description: 'Un chat privado con Melchor, Gaspar o Baltasar: escriben a tu peque por su nombre, le preguntan por su carta y le hablan la víspera de Reyes. Gratis por ahora.',
+    description: 'Un chat privado con los tres Reyes Magos a la vez, o con Melchor, Gaspar o Baltasar por separado: escriben a tu peque por su nombre, le preguntan por su carta y le hablan la víspera de Reyes. Gratis por ahora.',
     h1: 'Escribe a los Reyes Magos online: chat con Melchor, Gaspar y Baltasar',
-    lead: 'Elige al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Él le saluda por su nombre desde Oriente, le pregunta por su carta y le habla la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
+    lead: 'Elige a los tres Reyes juntos o al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Le saludan por su nombre desde Oriente, le pregunta por su carta y le habla la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
     who: 'el Rey Mago',
     steps: STEPS('el Rey Mago que elijas'),
     chat: [
@@ -162,12 +162,129 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
-      text: 'Cada Rey tiene su propio portal, así que puedes elegir al favorito de tu peque o abrir uno por Rey. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+      text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
     },
     faq: [
       { q: '¿Cómo se escribe a los Reyes Magos online?', a: 'Crea el portal de tu peque, elige a Melchor, Gaspar o Baltasar y dale el enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
-      { q: '¿Puedo elegir a un Rey en concreto?', a: 'Sí. Puedes elegir a Melchor, a Gaspar o a Baltasar para tu peque.' },
+      { q: '¿Puedo elegir a un Rey en concreto?', a: 'Sí. Puedes elegir a Melchor, a Gaspar o a Baltasar, o bien a los tres Reyes juntos en la misma conversación.' },
       { q: '¿Es gratis el chat con los Reyes Magos?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
+  'rey-melchor': {
+    id: 'rey-melchor',
+    path: '/chat-rey-melchor',
+    characterId: 'melchor',
+    short: 'Rey Melchor',
+    title: 'Chat con el Rey Melchor online para niños',
+    description: 'El Rey Mago Melchor escribe a tu peque por su nombre: le habla de el oro, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Rey Melchor por chat: un mensaje mágico desde Oriente',
+    lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Melchor esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
+    who: 'el Rey Melchor',
+    steps: STEPS('el Rey Melchor'),
+    chat: [
+      { from: 'personaje', text: 'Querido Mateo, soy Melchor. He cogido un poquito de oro del cofre para ti. Cuéntame, ¿qué tal te has portado?' },
+      { from: 'ninio', text: '¡Muy bien! ¿Llegaréis a mi casa?' },
+      { from: 'personaje', text: 'Los camellos son muy rápidos y la estrella nos guía. Deja los zapatos preparados y un poco de agua para ellos.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: 'Querido [Nombre], soy Melchor y vengo de muy lejos siguiendo la estrella. Quería saludarte antes de la noche de Reyes.' },
+      { situation: 'Para su carta', text: '[Nombre], tu carta ha llegado a Oriente. Cuéntame cuál es el regalo que más ilusión te haría y por qué.' },
+      { situation: 'Víspera de Reyes', text: 'Esta noche los camellos y yo pasamos por tu casa, [Nombre]. Deja los zapatos preparados y acuéstate pronto.' },
+      { situation: 'La mañana de Reyes', text: '¡Buenos días, [Nombre]! Pasé por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
+    ],
+    story: {
+      title: 'La historia del Rey Melchor',
+      paragraphs: ['Según la tradición, Melchor es el más anciano de los tres Reyes: un sabio de barba blanca y larga que viene de Europa. Su nombre se suele explicar como «mi rey es luz».', 'Su regalo es el oro, el tesoro de los reyes: con él quiso decir al niño Jesús que lo reconocía como rey.', 'Por eso en las cabalgatas Melchor suele ir en el primer lugar, con su capa blanca y su corona dorada, y es el que reparte más cariño y más caramelos.'],
+    },
+    extra: {
+      title: 'Melchor, el Rey del oro',
+      text: 'El Rey Melchor tiene su propio portal: puedes abrirlo solo con él o añadir también a los otros dos Reyes. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Rey Melchor por chat?', a: 'Crea el portal de tu peque, elige al Rey Melchor y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Rey Melchor?', a: 'Según la tradición, el más anciano de los Reyes Magos, de barba blanca, que lleva oro como regalo.' },
+      { q: '¿Es gratis el chat con el Rey Melchor?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
+  'rey-gaspar': {
+    id: 'rey-gaspar',
+    path: '/chat-rey-gaspar',
+    characterId: 'gaspar',
+    short: 'Rey Gaspar',
+    title: 'Chat con el Rey Gaspar online para niños',
+    description: 'El Rey Mago Gaspar escribe a tu peque por su nombre: le habla de el incienso, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Rey Gaspar por chat: un mensaje mágico desde Oriente',
+    lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Gaspar esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
+    who: 'el Rey Gaspar',
+    steps: STEPS('el Rey Gaspar'),
+    chat: [
+      { from: 'personaje', text: 'Querido Mateo, soy Gaspar. He guardado para ti un poquito de incienso con olor a estrellas. Cuéntame, ¿qué tal te has portado?' },
+      { from: 'ninio', text: '¡Muy bien! ¿Cuándo llegáis?' },
+      { from: 'personaje', text: 'El cinco de enero por la noche, cuando todos duermen. Deja los zapatos preparados y un poco de agua para los camellos.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: 'Querido [Nombre], soy Gaspar. Vengo de muy lejos con mis camellos y quería saludarte antes de la noche de Reyes.' },
+      { situation: 'Para su carta', text: '[Nombre], tu carta ha llegado a Oriente. ¿Qué es lo que más te gustaría encontrar junto a tus zapatos?' },
+      { situation: 'Víspera de Reyes', text: 'Esta noche pasamos por tu casa, [Nombre]. Deja los zapatos listos y un poco de agua para los camellos.' },
+      { situation: 'La mañana de Reyes', text: '¡Feliz día de Reyes, [Nombre]! Anoche pasé por tu casa. ¿Has encontrado ya tus regalos?' },
+    ],
+    story: {
+      title: 'La historia del Rey Gaspar',
+      paragraphs: ['Según la tradición, Gaspar es el Rey más joven de los tres, de rostro sonrosado y barba pelirroja, que viene de Asia.', 'Su regalo es el incienso, una resina de aroma muy especial que se quemaba en las celebraciones importantes: con él quiso mostrar su respeto y su admiración por el recién nacido.', 'En las cabalgatas suele ir en medio, con su capa verde y su sonrisa, y es el que más tiempo dedica a cada niño.'],
+    },
+    extra: {
+      title: 'Gaspar, el Rey del incienso',
+      text: 'El Rey Gaspar tiene su propio portal: puedes abrirlo solo con él o añadir también a los otros dos Reyes. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Rey Gaspar por chat?', a: 'Crea el portal de tu peque, elige al Rey Gaspar y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Rey Gaspar?', a: 'Según la tradición, el más joven de los tres Reyes Magos, de barba rojiza, que lleva incienso como regalo.' },
+      { q: '¿Es gratis el chat con el Rey Gaspar?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
+  'rey-baltasar': {
+    id: 'rey-baltasar',
+    path: '/chat-rey-baltasar',
+    characterId: 'baltasar',
+    short: 'Rey Baltasar',
+    title: 'Chat con el Rey Baltasar online para niños',
+    description: 'El Rey Mago Baltasar escribe a tu peque por su nombre: le habla de la mirra, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Rey Baltasar por chat: un mensaje mágico desde Oriente',
+    lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Baltasar esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
+    who: 'el Rey Baltasar',
+    steps: STEPS('el Rey Baltasar'),
+    chat: [
+      { from: 'personaje', text: '¡Hola, Mateo! Soy Baltasar. Llevo mirra con olor a estrella para ti. Cuéntame, ¿qué tal te has portado?' },
+      { from: 'ninio', text: '¡Muy bien! ¿Me traerás caramelos?' },
+      { from: 'personaje', text: 'Claro que sí. Pero antes, déjame los zapatos listos y un poquito de agua para los camellos.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: '¡Hola, [Nombre]! Soy Baltasar. Vengo de muy lejos con mis camellos y quería saludarte antes de la noche de Reyes.' },
+      { situation: 'Para su carta', text: '[Nombre], tu carta ha llegado a Oriente. Cuéntame cuál es el regalo que más ilusión te haría.' },
+      { situation: 'Víspera de Reyes', text: 'Esta noche pasamos por tu casa, [Nombre]. Deja los zapatos listos y acuéstate pronto.' },
+      { situation: 'La mañana de Reyes', text: '¡Feliz día de Reyes, [Nombre]! Anoche pasé por tu casa. ¿Has mirado ya junto a tus zapatos?' },
+    ],
+    story: {
+      title: 'La historia del Rey Baltasar',
+      paragraphs: ['Según la tradición, Baltasar es el Rey de piel oscura, con barba negra, que viene de África. Es el más alegre y bonachón de los tres.', 'Su regalo es la mirra, una resina aromática que se usaba como perfume y medicina: con ella quiso mostrar su cariño por el recién nacido.', 'En las cabalgatas se le recibe con mucha alegría, porque es el que más caramelos lanza a los niños.'],
+    },
+    extra: {
+      title: 'Baltasar, el Rey de la mirra',
+      text: 'El Rey Baltasar tiene su propio portal: puedes abrirlo solo con él o añadir también a los otros dos Reyes. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Rey Baltasar por chat?', a: 'Crea el portal de tu peque, elige al Rey Baltasar y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Rey Baltasar?', a: 'Según la tradición, el Rey de piel oscura que viene de África y lleva mirra como regalo.' },
+      { q: '¿Es gratis el chat con el Rey Baltasar?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
       { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
       { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
@@ -392,7 +509,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
 };
 
 /** Landings en español, en el orden en que se enlazan entre sí. */
-export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal', 'apalpador'];
+export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'rey-melchor', 'rey-gaspar', 'rey-baltasar', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal', 'apalpador'];
 
 export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
   lang === 'it'

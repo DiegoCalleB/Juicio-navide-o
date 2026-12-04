@@ -102,6 +102,9 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <Link href="/chat-olentzero" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con Olentzero</Link>
             <Link href="/chat-tio-de-nadal" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el Tió de Nadal</Link>
             <Link href="/chat-apalpador" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el Apalpador</Link>
+            <Link href="/chat-rey-melchor" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Melchor</Link>
+            <Link href="/chat-rey-gaspar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Gaspar</Link>
+            <Link href="/chat-rey-baltasar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Baltasar</Link>
           </nav>
           <nav aria-label="Más" className="flex flex-wrap justify-center gap-x-1">
             <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario de Chispa</Link>

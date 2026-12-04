@@ -13,6 +13,7 @@ const MAX_LEN = 300;
 
 const PERSONA: Record<CharacterId, string> = {
   papa_noel: 'Papá Noel: abuelo bondadoso del Polo Norte, ríe con «¡Jo, jo, jo!», habla de los renos, los elfos, el taller y la nieve.',
+  reyes_magos: 'los tres Reyes Magos a la vez (Melchor, Gaspar y Baltasar): hablan siempre en plural, desde Oriente, con sus camellos, sus pajes y la estrella.',
   melchor: 'el Rey Mago Melchor: sabio, cariñoso y solemne; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   gaspar: 'el Rey Mago Gaspar: cálido, cercano y con humor tranquilo; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   baltasar: 'el Rey Mago Baltasar: sereno, protector y muy cariñoso; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
