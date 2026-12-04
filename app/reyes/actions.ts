@@ -3,7 +3,9 @@
 import { appError } from '@/lib/errors';
 import { createRoomSchema } from '@/lib/schemas';
 import { getClientFingerprint, rateLimit } from '@/lib/security';
-import { track } from '@/lib/metrics';
+import { headers } from 'next/headers';
+import { entrySource, track } from '@/lib/metrics';
+import { visitInfo } from '@/lib/visitorInfo';
 import { createRoom, RoomError } from '@/services/rooms';
 import type { ActionResult } from '@/types';
 
@@ -16,8 +18,15 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
     const fp = await getClientFingerprint();
     if (!rateLimit(`room:${fp}`, 8, 60_000)) return { ok: false, error: appError('RATE_LIMITED') };
 
+    // Con qué se abre el portal (dispositivo, idioma, país…): etiquetas cortas, nunca la IP. Si algo falla, el portal se crea igual.
+    let visit: { device?: string; os?: string; browser?: string; lang?: string; country?: string; city?: string; src?: string } | null = null;
+    try {
+      const h = await headers();
+      const v = visitInfo(h, h.get('user-agent') ?? '');
+      visit = { device: v.vis_disp, os: v.vis_so, browser: v.vis_nav, lang: v.vis_idioma, country: v.vis_pais, city: v.vis_ciudad, src: parsed.data.src ?? (await entrySource()) };
+    } catch { /* sin datos */ }
     const tokens = await createRoom(
-      { childName: parsed.data.childName, characterId: parsed.data.characterId, characterAlias: parsed.data.characterAlias, characterGender: parsed.data.characterGender, readingLevel: parsed.data.readingLevel, passToken: parsed.data.passToken, locale: parsed.data.locale, familyToken: parsed.data.familyToken, familyName: parsed.data.familyName },
+      { childName: parsed.data.childName, characterId: parsed.data.characterId, characterAlias: parsed.data.characterAlias, characterGender: parsed.data.characterGender, readingLevel: parsed.data.readingLevel, passToken: parsed.data.passToken, locale: parsed.data.locale, familyToken: parsed.data.familyToken, familyName: parsed.data.familyName, visit },
       fp,
     );
     await track('portal_creado', { src: parsed.data.src ?? 'web' });

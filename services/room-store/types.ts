@@ -34,6 +34,8 @@ export interface RoomRecord {
   pinRecovery: string | null;
   /** Foto de perfil propia del personaje (ruta en el bucket 'media'); null = la de siempre. */
   avatarPath: string | null;
+  /** ¿Ya se sabe con qué se abrió el portal? (visit_device rellenado) */
+  visitSet?: boolean;
   expiresAt: string;
 }
 
@@ -105,6 +107,8 @@ export interface NewRoom {
   familyName?: string | null;
   parentPin?: string | null;
   pinRecovery?: string | null;
+  /** Con qué se abrió el portal (etiquetas cortas, sin IP): ver lib/visitorInfo.ts. */
+  visit?: { device?: string; os?: string; browser?: string; lang?: string; country?: string; city?: string; src?: string } | null;
 }
 
 /**
@@ -158,6 +162,8 @@ export interface RoomStore {
   /** Cambia el texto de un mensaje del personaje (texto o pie de foto). Devuelve la fila o null. */
   updateMessageBody(roomId: string, messageId: string, body: string | null, nowIso: string): Promise<MessageRecord | null>;
   /** Cambia el nombre y/o el personaje del portal. */
+  /** Rellena con qué se abre un portal ya creado, solo si aún no se sabía (nunca pisa lo guardado). */
+  fillRoomVisit(roomId: string, visit: NonNullable<NewRoom['visit']>): Promise<void>;
   updateRoom(roomId: string, patch: { childName?: string; characterId?: string; characterAlias?: string | null; characterGender?: string | null; avatarPath?: string | null }): Promise<boolean>;
   /** Rutas de todos los archivos del portal (también de mensajes no entregados). */
   listFilePaths(roomId: string): Promise<{ bucket: Bucket; path: string }[]>;

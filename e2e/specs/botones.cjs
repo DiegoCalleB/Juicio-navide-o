@@ -64,6 +64,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('portada: enseña «Más de N familias ya han abierto su portal mágico»', await hp.getByText(/Más de \d+ familias ya han abierto su portal mágico/).isVisible());
   check('portada: sigue enseñando el contador de portales (para no romper lo anterior)', await hp.getByText(/Ya hay más de \d+ portales mágicos abiertos/).isVisible());
 
+  // 4b. Visita desde un iPhone italiano con país y ciudad por cabecera (como la daría una CDN)
+  const mc = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1', locale: 'it-IT', extraHTTPHeaders: { 'cf-ipcountry': 'IT', 'cf-ipcity': 'Rom%C3%A8', 'accept-language': 'it-IT,it;q=0.9' } });
+  const mp = await mc.newPage();
+  await mp.goto(BASE + '/?src=google', { waitUntil: 'networkidle', timeout: 120000 });
+  await wait(1500);
+
   // 5. El dueño lee el panel
   const o = await b.newContext({ viewport: { width: 900, height: 1200 } });
   const login = await o.request.post(BASE + '/api/metricas/entrar', { data: { token: TOKEN } });
@@ -85,6 +91,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('botones: las redes cuentan (al menos una)', /(TikTok|Facebook|YouTube|Instagram)\s+[1-9]/.test(section('Iconos de redes')), section('Iconos de redes').slice(0, 140).replace(/\s+/g, ' '));
   check('botones: copiar el enlace del diario cuenta', /Copiar enlace\s+[1-9]/.test(section('Compartir el diario')));
   check('familia nueva: el portal creado sin enlace de familia suma una familia', /Familias nuevas[^\n]*\s+[1-9]/.test(body), (body.match(/Familias nuevas[^\n]*\n?\s*\d+/) ?? [''])[0].replace(/\s+/g, ' '));
+  const quien = section('Quién entra');
+  check('quién entra: cuenta el móvil, iPhone, Safari e italiano', /Móvil\s+[1-9]/.test(quien) && /iPhone \/ iPad\s+[1-9]/.test(quien) && /Safari\s+[1-9]/.test(quien) && /Italiano\s+[1-9]/.test(quien), quien.slice(0, 200).replace(/\s+/g, ' '));
+  check('quién entra: país (IT) y ciudad (rome) cuando el hosting los manda', /IT\s+[1-9]/.test(quien) && /rome\s+[1-9]/.test(quien), quien.slice(0, 600).replace(/\s+/g, ' '));
   check('el panel no enseña ningún dato del niño', !body.includes('Valentina'));
   console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
   await b.close(); process.exit(results.every(Boolean) ? 0 : 1);
