@@ -7,6 +7,7 @@ import { after } from 'next/server';
 import { getAdminClient } from '@/lib/supabase/admin';
 import { getServerEnv } from '@/lib/env.server';
 import { isMemoryStore } from '@/services/room-store';
+import { VISIT_EVENTS, visitInfo } from '@/lib/visitorInfo';
 
 /**
  * Métricas propias: sin cookies, sin scripts en el navegador y sin terceros. Cada evento suma a un contador
@@ -56,6 +57,7 @@ export const EVENTS = [
   'donar_clic_b', // pulsa «Colaborar» con el titular B
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
+  ...VISIT_EVENTS, // quién entra (una vez por visita a la portada): dispositivo, sistema, navegador, idioma, país y ciudad
 ] as const;
 export type MetricEvent = (typeof EVENTS)[number];
 
@@ -141,7 +143,11 @@ export async function track(event: MetricEvent, opts: { src?: string | null } = 
     const visitor = createHash('sha256').update(`${getServerEnv().FINGERPRINT_SALT}|m|${day}|${ip}|${ua}`).digest('hex').slice(0, 32);
     const host = (h.get('x-forwarded-host') ?? h.get('host') ?? '').split(',')[0]!.trim().replace(/:\d+$/, '');
     const src = opts.src === undefined || opts.src === null ? sourceOf(null, h.get('referer'), ua, host || null) : opts.src;
-    after(() => bump(day, event, src, visitor).catch((e) => console.error('[metrics]', e)));
+    const info = event === 'landing' ? visitInfo(h, ua) : null;
+    after(async () => {
+      await bump(day, event, src, visitor).catch((e) => console.error('[metrics]', e));
+      if (info) for (const [ev, val] of Object.entries(info)) await bump(day, ev as MetricEvent, val, visitor).catch((e) => console.error('[metrics]', e));
+    });
   } catch (e) {
     console.error('[metrics]', e);
   }
