@@ -47,7 +47,7 @@ export default async function EnglishHome() {
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">Free · private · no account needed</p>
         </header>
 
-        <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-2">
+        <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">
           <h2 id="who" className="sr-only">Who writes</h2>
           <div className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
             <Retrato id="papa_noel" />
@@ -58,6 +58,11 @@ export default async function EnglishHome() {
             <Retrato id="duende_chispa" />
             <p className="mt-1 font-serif text-xl text-[#f6d77a]">The mischievous elf</p>
             <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">A new hiding place and a new bit of mischief every morning.</p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
+            <Retrato id="tooth_fairy" />
+            <p className="mt-1 font-serif text-xl text-[#f6d77a]">The Tooth Fairy</p>
+            <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">For the night a tooth comes out: a message from Fairyland and a surprise under the pillow.</p>
           </div>
         </section>
 

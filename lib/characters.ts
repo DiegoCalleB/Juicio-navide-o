@@ -8,7 +8,7 @@ import { EN_PROFILES } from '@/lib/characters.en';
 import { OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
 import { ITFR_TONGUES, ITFR_META } from '@/lib/characters.itfr';
 
-export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'witch' | 'bishop';
+export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'witch' | 'bishop' | 'fairy';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
 
 export interface CharacterTheme {
@@ -138,7 +138,7 @@ export interface CharacterProfile {
   mischief?: MischiefCalendar;
 }
 
-export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'befana', 'san_nicolas'] as const;
+export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'befana', 'san_nicolas', 'tooth_fairy'] as const;
 export type CharacterId = (typeof CHARACTER_IDS)[number];
 
 const ORIENT = { bg: '#160a2b', sky: 'orient' as const, headerFrom: '#3b1466', headerTo: '#2a0f4a' };
@@ -555,6 +555,49 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
           `Hoy he recogido muchísimos dientes. Mi palacio ya tiene hasta tres torres, {child}.`,
         ],
       },
+    ],
+  },
+  // Solo inglés (EE. UU. y resto): el Hada de los dientes es el equivalente anglosajón del Ratoncito Pérez. Los textos en castellano son la base del perfil; el selector en español no la ofrece.
+  tooth_fairy: {
+    id: 'tooth_fairy', name: 'Hada de los dientes', shortName: 'el Hada de los dientes', group: 'raton', audience: 'el Hada de los dientes', deName: 'del Hada de los dientes',
+    tagline: 'Recoge dientes y deja monedas', avatar: 'fairy',
+    theme: { headerFrom: '#7d5fc4', headerTo: '#4b3a94', bg: '#171a45', sky: 'night', ink: '#4b3a94', robe: '#b9a2f0' },
+    expiresDays: 30,
+    busyAck: '¡Hola, {child}! He recibido tu mensaje. Ahora estoy volando de casa en casa recogiendo dientes, pero te contesto en cuanto pueda.',
+    placeLabel: 'el País de las Hadas', selfIntro: 'Soy el Hada de los dientes', introEmoji: '🧚', avatarTap: '¡Cling, cling!',
+    intro: { connecting: 'Buscando el País de las Hadas…', ready: 'La línea con el País de las Hadas está abierta', button: 'Abrir mensaje del Hada de los dientes' },
+    typingQuips: ['sacude el polvo de hada de sus alas…', 'escribe con una pluma de estrella…', 'se pone las gafitas brillantes…'],
+    plans: [],
+    photoReplies: [
+      '¡Menudo dientazo, {child}! Es el más bonito que he visto esta semana.',
+      '¡Qué foto tan buena, {child}! Mis hadas y yo hemos sonreído mucho.',
+      'Gracias por enseñármelo, {child}. Con un diente así, mi castillo va a quedar precioso.',
+    ],
+    moments: [
+      { id: 'primero', label: 'Primer saludo', replies: [
+        '¡Hola, {child}! Me ha dicho una estrellita que se te ha caído un diente. ¡Enhorabuena!',
+        'Un diente que se cae es un niño que crece. ¿Me cuentas cómo ha sido, {child}?',
+      ] },
+      { id: 'diente', label: 'Se cayó el diente', replies: [
+        'Pon el diente bajo tu almohada, {child}. Esta noche paso a buscarlo.',
+        '¿Te lo has enjuagado bien, {child}? Me gustan los dientes limpios y brillantes.',
+      ] },
+      { id: 'dientes', label: 'Cuidar los dientes', replies: [
+        '¿Te lavas los dientes todas las noches, {child}? A las hadas nos encantan las sonrisas sanas.',
+        'Un truco de hada: cepíllate dos minutos, lo que dura una canción pequeñita, y brillarás.',
+      ] },
+      { id: 'noche', label: 'Esa noche', replies: [
+        'Esta noche paso por tu casa, {child}. Duérmete prontito, que si estás despierto no puedo entrar.',
+        'Ya salgo volando, {child}, con mi bolsita de monedas. ¡Qué ilusión!',
+      ] },
+      { id: 'manana', label: 'A la mañana siguiente', replies: [
+        '¡Buenos días, {child}! Anoche pasé por tu casa. Mira debajo de tu almohada, que te he dejado algo.',
+        'Gracias por tu diente, {child}. Con él estoy haciendo una estrella nueva para el cielo.',
+      ] },
+      { id: 'charla', label: 'Charla', replies: [
+        '¡Hola, {child}! En el País de las Hadas huele a flores y a galletas. ¿Y por tu casa?',
+        'Un pajarito me ha contado que eres muy valiente, {child}. Seguro que el próximo diente sale fenomenal.',
+      ] },
     ],
   },
   duende_chispa: {

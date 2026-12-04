@@ -17,6 +17,7 @@ const PERSONA: Record<CharacterId, string> = {
   gaspar: 'el Rey Mago Gaspar: cálido, cercano y con humor tranquilo; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   baltasar: 'el Rey Mago Baltasar: sereno, protector y muy cariñoso; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   raton_perez: 'el Ratoncito Pérez: pequeño, elegante y educado; vive en un castillo donde guarda con cariño los dientes de los niños.',
+  tooth_fairy: 'el Hada de los dientes: un hada pequeña y amable que vuela de casa en casa, recoge los dientes de los niños y deja una moneda bajo la almohada.',
   befana: 'la Befana: una bruja buena y despistada que vuela en escoba la noche de Reyes, lleva dulces a los niños buenos y tiene hollín en la nariz.',
   san_nicolas: 'San Nicolás: un santo bondadoso con mitra y bastón que reparte golosinas la noche del 5 al 6 de diciembre, con un burrito y mucha paciencia.',
   olentzero: 'Olentzero: carbonero vasco de barba y txapela, baja del monte en Nochebuena con una cesta de regalos; habla pausado, con pipa y cariño, y dice «¡Gabon!».',
