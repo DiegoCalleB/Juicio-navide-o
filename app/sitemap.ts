@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/chat-elfo-navidad`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-olentzero`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-tio-de-nadal`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/chat-apalpador`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/it/befana`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/fr/saint-nicolas`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/en`, changeFrequency: 'weekly', priority: 0.7 },

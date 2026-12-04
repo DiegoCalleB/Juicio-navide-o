@@ -9,6 +9,7 @@
 - [Chat con el elfo de Navidad](/chat-elfo-navidad): mensajes y travesuras del elfo Chispa cada mañana.
 - [Chat con Olentzero](/chat-olentzero): el carbonero vasco que baja del monte en Nochebuena, en castellano o euskera.
 - [Chat con el Tió de Nadal](/chat-tio-de-nadal): la tradición catalana del tronco que deja regalos, en castellano o catalán.
+- [Chat con el Apalpador](/chat-apalpador): el gigante gallego que baja de la montaña con castañas en Nochebuena.
 
 ## Para curiosos
 - [Diario de Chispa](/diario-de-chispa): lo que ha hecho el elfo Chispa cada noche de diciembre, contado por él mismo.

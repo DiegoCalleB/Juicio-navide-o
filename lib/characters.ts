@@ -5,10 +5,10 @@
  */
 import { regionalizeDeep, type Locale } from '@/lib/i18n';
 import { EN_PROFILES } from '@/lib/characters.en';
-import { OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
+import { APALPADOR, OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
 import { ITFR_TONGUES, ITFR_META } from '@/lib/characters.itfr';
 
-export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'witch' | 'bishop';
+export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'giant' | 'witch' | 'bishop';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
 
 export interface CharacterTheme {
@@ -94,7 +94,7 @@ export interface CharacterProfile {
   name: string;
   /** "Melchor", "Papá Noel" (para frases: "¡{short} te contestará pronto!") */
   shortName: string;
-  group: 'reyes' | 'noel' | 'raton' | 'duende' | 'olentzero' | 'tio';
+  group: 'reyes' | 'noel' | 'raton' | 'duende' | 'olentzero' | 'tio' | 'apalpador';
   /** Con quién habla el niño en frases como "solo X y {audience} pueden leerla". */
   audience: string;
   /** "de Papá Noel", "del Rey Melchor": para "tienes un mensaje …". */
@@ -138,7 +138,7 @@ export interface CharacterProfile {
   mischief?: MischiefCalendar;
 }
 
-export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'befana', 'san_nicolas'] as const;
+export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'apalpador', 'befana', 'san_nicolas'] as const;
 export type CharacterId = (typeof CHARACTER_IDS)[number];
 
 const ORIENT = { bg: '#160a2b', sky: 'orient' as const, headerFrom: '#3b1466', headerTo: '#2a0f4a' };
@@ -452,6 +452,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
   },
   olentzero: OLENTZERO,
   tio_nadal: TIO_NADAL,
+  apalpador: APALPADOR,
   raton_perez: {
     id: 'raton_perez',
     name: 'Ratoncito Pérez',
@@ -775,12 +776,13 @@ export function isCharacterId(value: string): value is CharacterId {
 }
 
 /** Personajes agrupados para el selector. */
-export const CHARACTER_GROUPS: { id: 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio'; label: string; ids: CharacterId[] }[] = [
+export const CHARACTER_GROUPS: { id: 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio' | 'apalpador'; label: string; ids: CharacterId[] }[] = [
   { id: 'duende', label: 'El elfo travieso', ids: ['duende_chispa'] },
   { id: 'noel', label: 'Papá Noel', ids: ['papa_noel'] },
   { id: 'reyes', label: 'Los Reyes Magos', ids: ['melchor', 'gaspar', 'baltasar'] },
   { id: 'olentzero', label: 'Olentzero', ids: ['olentzero'] },
   { id: 'tio', label: 'El Tió de Nadal', ids: ['tio_nadal'] },
+  { id: 'apalpador', label: 'El Apalpador', ids: ['apalpador'] },
   { id: 'raton', label: 'Cuando se cae un diente', ids: ['raton_perez'] },
 ];
 

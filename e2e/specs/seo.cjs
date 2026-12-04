@@ -4,7 +4,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
 const get = async (p, headers = {}) => { const r = await fetch(BASE + p, { headers, redirect: 'manual' }); return { r, html: await r.text() }; };
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1].replace(/\\u003c/g, '<')));
 const types = (html) => ld(html).flatMap((j) => (j['@graph'] ?? [j]).map((n) => n['@type']));
-const LANDINGS = ['/chat-papa-noel', '/chat-reyes-magos', '/chat-ratoncito-perez', '/chat-elfo-navidad', '/chat-olentzero', '/chat-tio-de-nadal'];
+const LANDINGS = ['/chat-papa-noel', '/chat-reyes-magos', '/chat-ratoncito-perez', '/chat-elfo-navidad', '/chat-olentzero', '/chat-tio-de-nadal', '/chat-apalpador'];
 const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
 
 (async () => {

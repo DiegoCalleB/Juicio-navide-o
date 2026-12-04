@@ -2,7 +2,7 @@ import { TRIAL_DAYS } from '@/lib/billing';
 import { ITFR_LANDINGS } from '@/lib/seoLandingsItFr';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'befana' | 'saint-nicolas';
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas';
 
 export interface Idea { situation: string; text: string }
 export type LandingLang = 'es' | 'it' | 'fr';
@@ -295,11 +295,46 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
     ],
   },
+  apalpador: {
+    id: 'apalpador',
+    path: '/chat-apalpador',
+    characterId: 'apalpador',
+    short: 'Apalpador',
+    title: 'Chat con el Apalpador online para niños',
+    description: 'El Apalpador, el gigante gallego de las castañas, escribe a tu peque por su nombre: le habla de la montaña, de comer bien y de su visita de Nochebuena. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Apalpador por chat: el gigante que reparte castañas',
+    lead: 'En Galicia, cuando llega Nochebuena, el Apalpador baja de la montaña con un saco de castañas y toca la barriguita de los niños para saber si han comido bien. Con este chat privado, tu peque abre su enlace y el Apalpador le saluda por su nombre y le cuenta cómo va su camino. Tú decides qué le dice y cuándo.',
+    who: 'el Apalpador',
+    steps: STEPS('el Apalpador'),
+    chat: [
+      { from: 'personaje', text: '¡Bo Nadal, Noa! Soy el Apalpador. Estoy en la montaña asando castañas para bajar a tu aldea en Nochebuena. ¿Has cenado bien hoy?' },
+      { from: 'ninio', text: '¡Sí! Me he comido todo el puré.' },
+      { from: 'personaje', text: '¡Eso me gusta mucho! Los niños que comen bien crecen fuertes. Esa noche te dejaré unas castañas en la puerta.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: '¡Bo Nadal, [Nombre]! Soy el Apalpador, el gigante de la montaña. Bajo a las aldeas en Nochebuena y quería saludarte antes de ponerme en camino.' },
+      { situation: 'Para que coma bien', text: 'Dicen en la montaña que [Nombre] se está comiendo toda la cena. ¡A un gigante eso le llena de alegría!' },
+      { situation: 'Para Nochebuena', text: 'Esta noche bajo de la montaña con mi saco de castañas, [Nombre]. ¡Duerme bien, que paso a verte mientras sueñas!' },
+      { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y te dejé castañas para que nunca pases hambre. ¿Las has encontrado ya?' },
+    ],
+    extra: {
+      title: 'Una tradición gallega, hecha de castañas',
+      text: 'El Apalpador es un personaje muy querido en Galicia, sobre todo en las montañas de O Courel y sus alrededores. En Nochebuena baja a las aldeas, toca la barriguita de los niños para ver si han comido bien y les deja castañas para que nunca pasen hambre. El portal sigue abierto durante toda la época navideña.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Apalpador por chat?', a: 'Crea el portal de tu peque, elige al Apalpador y dale su enlace privado. El Apalpador le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Apalpador?', a: 'Un gigante bonachón de las montañas de Galicia que en Nochebuena baja a las aldeas con un saco de castañas y toca la barriga de los niños para comprobar que han comido bien.' },
+      { q: '¿Es gratis el chat con el Apalpador?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
   ...ITFR_LANDINGS,
 };
 
 /** Landings en español, en el orden en que se enlazan entre sí. */
-export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal'];
+export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal', 'apalpador'];
 
 export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
   lang === 'it'

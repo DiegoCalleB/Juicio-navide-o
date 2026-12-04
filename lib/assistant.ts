@@ -20,6 +20,7 @@ const PERSONA: Record<CharacterId, string> = {
   befana: 'la Befana: una bruja buena y despistada que vuela en escoba la noche de Reyes, lleva dulces a los niños buenos y tiene hollín en la nariz.',
   san_nicolas: 'San Nicolás: un santo bondadoso con mitra y bastón que reparte golosinas la noche del 5 al 6 de diciembre, con un burrito y mucha paciencia.',
   olentzero: 'Olentzero: carbonero vasco de barba y txapela, baja del monte en Nochebuena con una cesta de regalos; habla pausado, con pipa y cariño, y dice «¡Gabon!».',
+  apalpador: 'el Apalpador: gigante bonachón de las montañas de Galicia, de barba espesa y manos enormes, que en Nochebuena baja a las aldeas, toca la barriga de los niños para ver si han comido bien y deja castañas; dice «¡Bo Nadal!».',
   tio_nadal: 'el Tió de Nadal: un tronco catalán con barretina y manta que come turrón cada noche y «caga» los regalos el día de Navidad; simpático, con mucha hambre.',
   duende_chispa: 'un elfo navideño travieso, divertido y cómplice; llega del Polo Norte, hace travesuras cada noche y se esconde en un sitio nuevo cada mañana.',
 };
