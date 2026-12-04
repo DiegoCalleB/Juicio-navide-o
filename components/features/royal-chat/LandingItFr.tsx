@@ -11,6 +11,7 @@ const COPY = {
     sub: 'Una chat privata, solo per lui o per lei, con la vera magia del Natale. Gratis per ora.',
     cta: 'Apri il portale magico di mio figlio',
     fam: (n: number) => `Più di ${n} famiglie hanno già aperto il loro portale magico`,
+    por: (n: number) => `In tutto, più di ${n} portali aperti, uno per ogni piccolo`,
     free: 'Gratis · privato · senza registrazione',
     who: 'Chi scrive',
     cards: [
@@ -37,6 +38,7 @@ const COPY = {
     sub: 'Une discussion privée, rien que pour lui ou pour elle, avec la vraie magie de Noël. Gratuit pour le moment.',
     cta: 'Ouvrir le portail magique de mon enfant',
     fam: (n: number) => `Plus de ${n} familles ont déjà ouvert leur portail magique`,
+    por: (n: number) => `Au total, plus de ${n} portails ouverts, un par enfant`,
     free: 'Gratuit · privé · sans inscription',
     who: 'Qui écrit',
     cards: [
@@ -66,7 +68,6 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
   const T = COPY[lang];
   await track('landing', { src: lang });
   const [portales, familias] = await Promise.all([portalesAbiertos(), familiasAbiertas()]);
-  const n = Math.max(familias, portales);
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -79,7 +80,8 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
           <h1 className="mt-3 font-serif text-[32px] leading-tight lg:text-[42px]">{T.h1}</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{T.sub}</p>
           <Link href={T.start} className={BTN}>{T.cta}</Link>
-          {n >= 100 && <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">{T.fam(Math.floor(n / 10) * 10)}</p>}
+          {familias >= 100 && <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">{T.fam(Math.floor(familias / 10) * 10)}</p>}
+          {portales >= 100 && <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>{T.por(Math.floor(portales / 10) * 10)}</p>}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{T.free}</p>
         </header>
 

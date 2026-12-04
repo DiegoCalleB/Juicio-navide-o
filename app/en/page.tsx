@@ -41,7 +41,7 @@ export default async function EnglishHome() {
             <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">More than {Math.floor(familias / 10) * 10} families have already opened their magic portal</p>
           )}
           {portales >= 100 && (
-            <p className="mt-3 text-[13.5px] font-semibold text-[#f6d77a]">Already more than {Math.floor(portales / 10) * 10} magic portals opened</p>
+            <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>In all, more than {Math.floor(portales / 10) * 10} portals opened, one for each little one</p>
           )}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">Free · private · no account needed</p>
         </header>
