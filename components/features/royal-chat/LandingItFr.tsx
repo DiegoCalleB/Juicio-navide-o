@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
+import { Retrato } from './RetratoTarjeta';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 
 type Lang = 'it' | 'fr';
@@ -15,9 +16,9 @@ const COPY = {
     free: 'Gratis · privato · senza registrazione',
     who: 'Chi scrive',
     cards: [
-      ['🧙‍♀️', 'La Befana', 'Messaggi dalla notte dell’Epifania, con calze, carbone dolce e tanta strada fatta sulla scopa.'],
-      ['🎅', 'Babbo Natale', 'Notizie dal Polo Nord: l’officina, le renne e la lista dei desideri.'],
-      ['🧝', 'L’elfo birichino', 'Un nuovo nascondiglio e una nuova marachella ogni mattina.'],
+      ['befana', 'La Befana', 'Messaggi dalla notte dell’Epifania, con calze, carbone dolce e tanta strada fatta sulla scopa.'],
+      ['papa_noel', 'Babbo Natale', 'Notizie dal Polo Nord: l’officina, le renne e la lista dei desideri.'],
+      ['duende_chispa', 'L’elfo birichino', 'Un nuovo nascondiglio e una nuova marachella ogni mattina.'],
     ] as [string, string, string][],
     stepsTitle: 'Facile così',
     steps: [
@@ -42,9 +43,9 @@ const COPY = {
     free: 'Gratuit · privé · sans inscription',
     who: 'Qui écrit',
     cards: [
-      ['🎄', 'Saint Nicolas', 'Des messages de la nuit du 5 au 6 décembre, avec chocolats, mandarines et pain d’épices.'],
-      ['🎅', 'Le Père Noël', 'Des nouvelles du pôle Nord : l’atelier, les rennes et la liste de cadeaux.'],
-      ['🧝', 'Le lutin espiègle', 'Une nouvelle cachette et une nouvelle bêtise chaque matin.'],
+      ['san_nicolas', 'Saint Nicolas', 'Des messages de la nuit du 5 au 6 décembre, avec chocolats, mandarines et pain d’épices.'],
+      ['papa_noel', 'Le Père Noël', 'Des nouvelles du pôle Nord : l’atelier, les rennes et la liste de cadeaux.'],
+      ['duende_chispa', 'Le lutin espiègle', 'Une nouvelle cachette et une nouvelle bêtise chaque matin.'],
     ] as [string, string, string][],
     stepsTitle: 'Simple comme bonjour',
     steps: [
@@ -87,9 +88,9 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
 
         <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">
           <h2 id="who" className="sr-only">{T.who}</h2>
-          {T.cards.map(([emoji, name, text]) => (
+          {T.cards.map(([id, name, text]) => (
             <div key={name} className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
-              <p aria-hidden className="text-4xl">{emoji}</p>
+              <Retrato id={id as 'papa_noel' | 'duende_chispa' | 'befana' | 'san_nicolas'} />
               <p className="mt-1 font-serif text-xl text-[#f6d77a]">{name}</p>
               <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">{text}</p>
             </div>
