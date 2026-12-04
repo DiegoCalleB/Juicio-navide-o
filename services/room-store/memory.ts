@@ -44,6 +44,7 @@ export class MemoryRoomStore implements RoomStore {
       parentPin: room.parentPin ?? null,
       pinRecovery: room.pinRecovery ?? null,
       avatarPath: null,
+      visitSet: !!room.visit?.device,
       trialEndsAt: room.trialEndsAt ?? null,
       passId: room.passId ?? null,
       creatorHash: room.creatorHash,
@@ -293,6 +294,14 @@ export class MemoryRoomStore implements RoomStore {
     rec.body = body;
     rec.editedAt = nowIso;
     return rec;
+  }
+
+  async fillRoomVisit(roomId: string, visit: NonNullable<NewRoom['visit']>): Promise<void> {
+    const row = state().rooms.get(roomId);
+    if (!row || row.visitSet) return;
+    row.visitSet = true;
+    (globalThis as unknown as { __roomVisits?: Map<string, unknown> }).__roomVisits ??= new Map();
+    (globalThis as unknown as { __roomVisits: Map<string, unknown> }).__roomVisits.set(roomId, visit);
   }
 
   async updateRoom(roomId: string, patch: { childName?: string; characterId?: string; characterAlias?: string | null; characterGender?: string | null; avatarPath?: string | null }): Promise<boolean> {

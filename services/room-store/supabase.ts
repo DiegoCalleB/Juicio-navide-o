@@ -84,12 +84,13 @@ interface RoomRow {
   parent_pin: string | null;
   pin_recovery: string | null;
   avatar_path: string | null;
+  visit_device: string | null;
   expires_at: string;
   child_token_hash: string;
   parent_token_hash: string;
 }
 const ROOM_COLUMNS =
-  'id, child_name, character_id, character_alias, character_gender, child_link_version, reading_level, trial_ends_at, pass_id, locale, family_hash, family_seed, family_name, parent_pin, pin_recovery, avatar_path, expires_at, child_token_hash, parent_token_hash';
+  'id, child_name, character_id, character_alias, character_gender, child_link_version, reading_level, trial_ends_at, pass_id, locale, family_hash, family_seed, family_name, parent_pin, pin_recovery, avatar_path, visit_device, expires_at, child_token_hash, parent_token_hash';
 const toRoom = (d: RoomRow): RoomRecord => ({
   id: d.id,
   childName: d.child_name,
@@ -107,6 +108,7 @@ const toRoom = (d: RoomRow): RoomRecord => ({
   parentPin: d.parent_pin ?? null,
   pinRecovery: d.pin_recovery ?? null,
   avatarPath: d.avatar_path ?? null,
+  visitSet: !!d.visit_device,
   expiresAt: d.expires_at,
   childTokenHash: d.child_token_hash,
   parentTokenHash: d.parent_token_hash,
@@ -349,6 +351,15 @@ export class SupabaseRoomStore implements RoomStore {
       .maybeSingle<MessageRow>();
     if (error) throw new Error('No se pudo editar el mensaje.');
     return data ? toRecord(data) : null;
+  }
+
+  async fillRoomVisit(roomId: string, visit: NonNullable<NewRoom['visit']>): Promise<void> {
+    const { error } = await getAdminClient()
+      .from('rooms')
+      .update({ visit_device: visit.device ?? null, visit_os: visit.os ?? null, visit_browser: visit.browser ?? null, visit_lang: visit.lang ?? null, visit_country: visit.country ?? null, visit_city: visit.city ?? null })
+      .eq('id', roomId)
+      .is('visit_device', null);
+    if (error) throw new Error(`fillRoomVisit: ${error.message}`);
   }
 
   async updateRoom(roomId: string, patch: { childName?: string; characterId?: string; characterAlias?: string | null; characterGender?: string | null; avatarPath?: string | null }): Promise<boolean> {

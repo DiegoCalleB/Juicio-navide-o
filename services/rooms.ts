@@ -9,6 +9,7 @@ import { publish, publishRefresh, type Audience } from '@/services/realtime';
 import { parseLocale, type Locale } from '@/lib/i18n';
 import { RoomError } from '@/services/room-errors';
 import { getRoomStore } from '@/services/room-store';
+import { noteRoomVisit } from '@/lib/roomVisit';
 import type { MessageRecord, NewRoom } from '@/services/room-store/types';
 import { paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
@@ -131,6 +132,7 @@ export async function findRoomByToken(token: string, opts: { allowLocked?: boole
   const rec = await getRoomStore().findRoomByTokenHash(h);
   if (!rec || !isCharacterId(rec.characterId)) return null;
   const role: Role = rec.childTokenHash === h ? 'child' : 'parent';
+  if (!rec.visitSet) void noteRoomVisit(rec.id); // portal anterior a las etiquetas: se rellena con su primer uso
   // Bloqueo parental: con PIN, el enlace de padres solo sirve si el panel está desbloqueado en este navegador.
   const locked = role === 'parent' && !!rec.parentPin && !(await isUnlocked(scopeOf(rec)));
   if (locked && !opts.allowLocked) return null;

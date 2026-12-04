@@ -61,7 +61,7 @@ export const EVENTS = [
 ] as const;
 export type MetricEvent = (typeof EVENTS)[number];
 
-const BOT = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|node-fetch|axios|go-http|java\/|okhttp|whatsapp|telegram|slack|discord|twitter|linkedin/i;
+export const BOT = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|node-fetch|axios|go-http|java\/|okhttp|whatsapp|telegram|slack|discord|twitter|linkedin/i;
 
 /** Madrid, formato YYYY-MM-DD. */
 export function madridDay(d = new Date()): string {
