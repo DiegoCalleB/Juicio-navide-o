@@ -1,3 +1,4 @@
+import { SOCIAL } from '@/lib/social';
 import type { Metadata, Viewport } from 'next';
 import { redirect } from 'next/navigation';
 import { BRAND, heroFor } from '@/lib/brand';
@@ -20,7 +21,7 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export async function generateMetadata(): Promise<Metadata> {
   const hero = heroFor(siteNow());
   // Título estable y con las búsquedas reales (la frase de temporada vive en el titular y en la vista previa social).
-  const title = `Mensajes mágicos para niños de Papá Noel y los Reyes · ${BRAND}`;
+  const title = `${BRAND} · Chat con Papá Noel y los Reyes Magos`;
   const social = `${BRAND} · ${hero.tagline}`;
   return {
     title: { absolute: title },
@@ -46,7 +47,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, url, logo: `${url}/icon.png` },
+      { '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, alternateName: 'Línea Mágica España', url, logo: `${url}/icon.png`, areaServed: 'ES', sameAs: SOCIAL.map((x) => x.url) },
       { '@type': 'WebSite', '@id': `${url}/#web`, url, name: BRAND, inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: 'Mensajes mágicos de Navidad de Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez.' },
       webApplicationLd(),
     ],
