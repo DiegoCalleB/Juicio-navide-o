@@ -27,6 +27,7 @@ const COPY = {
     privacy: 'Privacy',
     terms: 'Condizioni d’uso',
     start: '/it/start',
+    landing: ['/it/befana', 'Chat con la Befana'] as [string, string],
     privacyHref: '/it/privacy',
     termsHref: '/it/termini',
   },
@@ -52,6 +53,7 @@ const COPY = {
     privacy: 'Confidentialité',
     terms: 'Conditions d’utilisation',
     start: '/fr/start',
+    landing: ['/fr/saint-nicolas', 'Discuter avec Saint Nicolas'] as [string, string],
     privacyHref: '/fr/confidentialite',
     termsHref: '/fr/conditions',
   },
@@ -109,6 +111,7 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
         </section>
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
+          <Link href={T.landing[0]} className="underline underline-offset-2">{T.landing[1]}</Link>
           <Link href={T.privacyHref} className="underline underline-offset-2">{T.privacy}</Link>
           <Link href={T.termsHref} className="underline underline-offset-2">{T.terms}</Link>
         </footer>

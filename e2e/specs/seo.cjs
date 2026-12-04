@@ -1,0 +1,68 @@
+// SEO técnico: lo que ve Google SIN ejecutar JS (HTML inicial por fetch) en la portada, las landings por personaje y los idiomas.
+const { BASE } = require('../_lib.cjs');
+const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
+const get = async (p, headers = {}) => { const r = await fetch(BASE + p, { headers, redirect: 'manual' }); return { r, html: await r.text() }; };
+const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1].replace(/\\u003c/g, '<')));
+const types = (html) => ld(html).flatMap((j) => (j['@graph'] ?? [j]).map((n) => n['@type']));
+const LANDINGS = ['/chat-papa-noel', '/chat-reyes-magos', '/chat-ratoncito-perez', '/chat-elfo-navidad', '/chat-olentzero', '/chat-tio-de-nadal'];
+const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
+
+(async () => {
+  for (const p of ['/', ...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas']) {
+    const { r, html } = await get(p);
+    check(`${p}: 200`, r.status === 200, String(r.status));
+    check(`${p}: un único <h1> en el HTML inicial`, (html.match(/<h1[ >]/g) ?? []).length === 1);
+    check(`${p}: <title> presente`, /<title>[^<]{10,}<\/title>/.test(html));
+    check(`${p}: meta description`, /<meta name="description" content="[^"]{50,}/.test(html));
+    check(`${p}: canonical absoluto`, new RegExp(`<link rel="canonical" href="https?://[^"]+${p === '/' ? '' : p}"`).test(html));
+    check(`${p}: Open Graph (title, url, image)`, ['og:title', 'og:url', 'og:image'].every((k) => html.includes(`property="${k}"`)));
+    check(`${p}: indexable (sin noindex)`, !ROBOTS_NOINDEX.test(html) && !/x-robots/i.test([...r.headers.keys()].join()));
+  }
+  // Landings: contenido SEO y JSON-LD en el HTML, sin JS
+  for (const p of LANDINGS) {
+    const { html } = await get(p);
+    const t = types(html);
+    check(`${p}: JSON-LD FAQPage + BreadcrumbList válido`, t.includes('FAQPage') && t.includes('BreadcrumbList'), t.join());
+    const faqs = ld(html).flatMap((j) => (j['@graph'] ?? [j]).filter((n) => n['@type'] === 'FAQPage')).flatMap((n) => n.mainEntity.map((q) => q.name));
+    check(`${p}: cada pregunta del JSON-LD está visible en la página`, faqs.length >= 5 && faqs.every((q) => html.includes(q.replace(/'/g, '&#x27;').replace(/"/g, '&quot;')) || html.includes(q)), `${faqs.length} preguntas`);
+    check(`${p}: bloque «Cómo funciona en 3 pasos» y «Ideas de mensajes mágicos»`, html.includes('Cómo funciona en 3 pasos') && html.includes('Ideas de mensajes mágicos'));
+    check(`${p}: botón de crear portal con el origen (?src=)`, /href="\/crear\?personaje=[a-z_]+&amp;src=[a-z-]+"/.test(html));
+    check(`${p}: enlaza a las otras landings`, LANDINGS.filter((x) => x !== p).every((x) => html.includes(`href="${x}"`)));
+  }
+  for (const [p, lang, ctaStart] of [['/it/befana', 'it', '/it/start'], ['/fr/saint-nicolas', 'fr', '/fr/start']]) {
+    const { html } = await get(p);
+    const t = types(html);
+    check(`${p}: html lang="${lang}" y FAQPage inLanguage`, html.includes(`<html lang="${lang}"`) && t.includes('FAQPage') && html.includes(`"inLanguage":"${lang}"`));
+    check(`${p}: botón al flujo de su idioma`, html.includes(`href="${ctaStart}"`));
+  }
+  for (const [p, lang] of [['/en', 'en'], ['/it', 'it'], ['/fr', 'fr']]) check(`${p}: <html lang="${lang}"> para el rastreador`, (await get(p, { 'accept-language': 'es-ES' })).html.includes(`<html lang="${lang}"`));
+  const home = await get('/');
+  check('/: JSON-LD WebApplication (EntertainmentApplication) + Organization + WebSite', ['WebApplication', 'Organization', 'WebSite'].every((x) => types(home.html).includes(x)) && home.html.includes('EntertainmentApplication'));
+  check('/: enlaza a todas las landings (en el HTML)', LANDINGS.every((x) => home.html.includes(`href="${x}"`)));
+  const en = await get('/en');
+  check('/en: título sin la marca duplicada', !/<title>[^<]*Línea Mágica[^<]*Línea Mágica/.test(en.html));
+  for (const p of ['/it', '/fr']) check(`${p}: hreflang x-default`, (await get(p)).html.includes('hrefLang="x-default"'));
+
+  // robots, sitemap y llms.txt
+  const robots = (await get('/robots.txt')).html;
+  check('robots.txt: permite lo público, bloquea /r/ y /api/, apunta al sitemap', /Allow: \//.test(robots) && /Disallow: \/r\//.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https?:\/\/.+\/sitemap\.xml/.test(robots));
+  const sm = (await get('/sitemap.xml')).html;
+  check('sitemap: incluye todas las landings, /en, /it y /fr', [...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas'].every((x) => sm.includes(`${x}</loc>`)));
+  check('sitemap: sin zonas privadas', !/\/(crear|precios|paje|r|familia|api|mayores|privacidad|terminos)\b/.test(sm.replace(/https?:\/\/[^/]+/g, '')));
+  const llms = (await get('/llms.txt')).html;
+  check('llms.txt enlaza las landings', LANDINGS.every((x) => (llms).includes(x)));
+
+  // Protección de entornos
+  const stg = await get('/', { 'x-forwarded-host': 'staging-prueba.up.railway.app' });
+  check('host de Railway que no es el dominio público → X-Robots-Tag noindex, nofollow', /noindex/.test(stg.r.headers.get('x-robots-tag') ?? ''));
+  const own = await get('/', { 'x-forwarded-host': 'www.lineamagica.es' });
+  check('un dominio propio nunca se bloquea', !/noindex/.test(own.r.headers.get('x-robots-tag') ?? ''));
+  const cr = await get('/crear');
+  check('/crear sigue con X-Robots-Tag noindex', /noindex/.test(cr.r.headers.get('x-robots-tag') ?? ''));
+  const room = await get('/r/' + 'A'.repeat(43));
+  check('/r/<token> no se indexa (robots.txt + noindex)', /Disallow: \/r\//.test(robots) && (ROBOTS_NOINDEX.test(room.html) || room.r.status === 404));
+
+  const ok = results.filter(Boolean).length;
+  console.log(`\nRESUMEN: ${ok}/${results.length} pruebas OK`);
+  process.exit(ok === results.length ? 0 : 1);
+})().catch((e) => { console.error(e); process.exit(1); });

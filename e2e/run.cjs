@@ -20,7 +20,7 @@ const filters = args.filter((a) => !a.startsWith('--'));
 const PORT = Number(process.env.E2E_PORT || 3800);
 const BASE = `http://localhost:${PORT}`;
 
-const SPECS = ['magia', 'gratis', 'videochat', 'avatar', 'compartir', 'english', 'donar', 'videoportada', 'borrar', 'olentzero', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', ...(withVoice ? ['voice'] : [])];
+const SPECS = ['seo', 'magia', 'gratis', 'videochat', 'avatar', 'compartir', 'english', 'donar', 'videoportada', 'borrar', 'olentzero', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', ...(withVoice ? ['voice'] : [])];
 const selected = nowArg ? ['blackfriday'] : withBilling ? ['billing'] : SPECS.filter((s) => filters.length === 0 || filters.some((f) => s.includes(f)));
 
 const env = {
@@ -28,6 +28,7 @@ const env = {
   // Fecha fija para que la portada de temporada y los precios sean predecibles (18-dic: Papá Noel, precio normal).
   FAKE_NOW: nowArg || '2026-12-18T12:00:00+01:00',
   ROOMS_STORE: 'memory',
+  SEO_NOINDEX: process.env.SEO_NOINDEX || '0', // las pruebas comprueban lo indexable; el noindex por host se prueba aparte
   SECURITY_ALERT_EMAIL: 'alertas@ejemplo.com',
   MAIL_FAKE: '1', // el correo va a un buzón de pruebas, nunca a Resend
   CRON_SECRET: 'testsecret-testsecret-1234',

@@ -1,0 +1,18 @@
+import type { Metadata } from 'next';
+import { CharacterLanding } from '@/components/seo/CharacterLanding';
+import { LANDINGS } from '@/lib/seoLandings';
+
+const L = LANDINGS['befana'];
+
+/** Landing pública por intención de búsqueda, en su idioma. Componente de servidor: el contenido SEO sale en el HTML inicial. */
+export const metadata: Metadata = {
+  title: { absolute: L.title + ' · Línea Mágica' },
+  description: L.description,
+  alternates: { canonical: L.path },
+  openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'it_IT', title: L.title, description: L.description, url: L.path },
+  twitter: { card: 'summary_large_image', title: L.title, description: L.description },
+};
+
+export default function Page() {
+  return <CharacterLanding landing={L} />;
+}

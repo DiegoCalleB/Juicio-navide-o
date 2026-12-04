@@ -1,0 +1,117 @@
+import Link from 'next/link';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { CopyButton } from '@/components/seo/CopyButton';
+import { paymentsEnabled } from '@/lib/billing';
+import { LANDINGS, LANDING_ORDER, UI, freeAnswerLang, type Landing } from '@/lib/seoLandings';
+import { breadcrumbLd, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
+
+const BTN = 'mx-auto mt-5 flex min-h-14 w-full max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-4 text-center text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]';
+const CARD = 'rounded-2xl border border-white/10 bg-white/[.05] p-4';
+
+/**
+ * Landing de un personaje (componente de servidor: todo el contenido SEO sale en el HTML inicial).
+ * Orden: botón arriba (above the fold) → pasos → ejemplo de chat → ideas → texto útil → FAQ → enlaces a los demás personajes.
+ */
+export function CharacterLanding({ landing }: { landing: Landing }) {
+  const lang = landing.lang ?? 'es';
+  const ui = UI[lang];
+  const pay = paymentsEnabled();
+  const faqs = landing.faq.map((f) => ({ ...f, a: f.a === '__FREE__' ? freeAnswerLang(lang, pay) : f.a }));
+  const cta = landing.ctaHref ?? `/crear?personaje=${landing.characterId}&src=${landing.id}`;
+  const homePath = lang === 'es' ? '/' : `/${lang}`;
+  const others = (landing.related ?? LANDING_ORDER.filter((id) => id !== landing.id)).map((id) => LANDINGS[id]);
+  return (
+    <div data-scroll-root lang={lang} className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
+      <JsonLd data={graphLd(faqLd(landing.path, faqs, lang), breadcrumbLd(landing.path, [{ name: SITE_NAME, path: homePath }, { name: landing.short, path: landing.path }]))} />
+      <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
+      <div className="relative mx-auto w-full max-w-md px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-6 lg:max-w-3xl lg:pt-12">
+        <nav aria-label={ui.crumbsAria} className="mb-4 text-[13px] text-[#fff6dc]/60">
+          <Link href={homePath} className="underline underline-offset-2">{SITE_NAME}</Link> <span aria-hidden>›</span> <span>{landing.short}</span>
+        </nav>
+
+        <header className="text-center">
+          <h1 className="font-serif text-[31px] leading-tight lg:text-[42px]">{landing.h1}</h1>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{landing.lead}</p>
+          <Link href={cta} className={BTN}>{ui.ctaTop}</Link>
+          <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
+        </header>
+
+        <section aria-labelledby="pasos" className="mt-9">
+          <h2 id="pasos" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.stepsTitle}</h2>
+          <ol className="grid gap-2.5 lg:grid-cols-3">
+            {landing.steps.map(([t, d], i) => (
+              <li key={t} className={`flex gap-3 ${CARD}`}>
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f6d77a] text-[17px] font-extrabold text-[#2a0f4a]">{i + 1}</span>
+                <span>
+                  <span className="block text-[16px] font-bold">{t}</span>
+                  <span className="mt-0.5 block text-[13.5px] leading-snug text-[#fff6dc]/75">{d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section aria-labelledby="ejemplo" className="mt-9">
+          <h2 id="ejemplo" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.chatTitle}</h2>
+          <div className={`space-y-2 ${CARD}`}>
+            {landing.chat.map((m, i) => (
+              <p key={i} className={`max-w-[88%] rounded-2xl px-3 py-2 text-[14.5px] leading-snug ${m.from === 'personaje' ? 'bg-white/10' : 'ml-auto bg-[#1d3a5c]'}`}>{m.text}</p>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="ideas" className="mt-9">
+          <h2 id="ideas" className="mb-1 text-center font-serif text-[24px] text-[#f6d77a]">{ui.ideasTitle}</h2>
+          <p className="mb-3 text-center text-[13.5px] text-[#fff6dc]/65">{ui.ideasHint}</p>
+          <ul className="grid gap-2.5 lg:grid-cols-2">
+            {landing.ideas.map((idea) => (
+              <li key={idea.situation} className={CARD}>
+                <p className="text-[13px] font-bold uppercase tracking-wide text-[#f6d77a]">{idea.situation}</p>
+                <p className="mt-1 text-[14.5px] leading-snug text-[#fff6dc]/90">{idea.text}</p>
+                <CopyButton text={idea.text} label={ui.copy} doneLabel={ui.copied} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="extra" className="mt-9">
+          <h2 id="extra" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.extra.title}</h2>
+          <p className="text-[15px] leading-relaxed text-[#fff6dc]/80">{landing.extra.text}</p>
+          <Link href={cta} className={BTN}>{ui.ctaBottom}</Link>
+        </section>
+
+        <section aria-labelledby="faq" className="mt-9">
+          <h2 id="faq" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.faqTitle}</h2>
+          <div className="space-y-2">
+            {faqs.map((f) => (
+              <details key={f.q} className={CARD}>
+                <summary className="cursor-pointer text-[15.5px] font-bold">{f.q}</summary>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#fff6dc]/80">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          {ui.moreLinks && <p className="mt-3 text-center text-[13px] text-[#fff6dc]/60">Más detalles en <Link href={ui.moreLinks[0]} className="underline underline-offset-2">privacidad</Link> y <Link href={ui.moreLinks[1]} className="underline underline-offset-2">cómo funciona</Link>.</p>}
+        </section>
+
+        {others.length > 0 && (
+        <nav aria-label={ui.moreTitle} className="mt-9">
+          <h2 className="mb-3 text-center font-serif text-[22px] text-[#f6d77a]">{ui.moreTitle}</h2>
+          <ul className="grid gap-2 sm:grid-cols-3">
+            {others.map((o) => (
+              <li key={o.id}>
+                <Link href={o.path} className="flex min-h-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[.05] px-3 text-center text-[14px] font-semibold active:scale-[0.98]">{o.title.replace(' · Chat', '')}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        )}
+
+        <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
+          {ui.footer.map(([href, label]) => (
+            <Link key={href} href={href} className="underline underline-offset-2">{label}</Link>
+          ))}
+        </footer>
+      </div>
+    </div>
+  );
+}
