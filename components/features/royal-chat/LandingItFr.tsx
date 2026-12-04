@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { Retrato } from './RetratoTarjeta';
+import { Countdown } from '@/components/seo/Countdown';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 
 type Lang = 'it' | 'fr';
@@ -84,6 +85,7 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
           {familias >= 100 && <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">{T.fam(Math.floor(familias / 10) * 10)}</p>}
           {portales >= 100 && <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>{T.por(Math.floor(portales / 10) * 10)}</p>}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{T.free}</p>
+          {lang === 'it' ? <Countdown title="La Vigilia di Natale è tra…" dateText="Vigilia di Natale · 24 dicembre" month={12} day={24} units={['giorni', 'ore', 'min', 'sec']} todayText="È oggi!" /> : <Countdown title="Le réveillon approche dans…" dateText="Réveillon de Noël · 24 décembre" month={12} day={24} units={['jours', 'heures', 'min', 'sec']} todayText="C’est aujourd’hui !" />}
         </header>
 
         <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">

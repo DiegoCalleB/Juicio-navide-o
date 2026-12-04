@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 import { Retrato } from '@/components/features/royal-chat/RetratoTarjeta';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
+import { Countdown } from '@/components/seo/Countdown';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
@@ -45,6 +46,7 @@ export default async function EnglishHome() {
             <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>In all, more than {Math.floor(portales / 10) * 10} portals opened, one for each little one</p>
           )}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">Free · private · no account needed</p>
+          <Countdown title="Christmas Eve is in…" dateText="Christmas Eve · 24 December" month={12} day={24} units={['days', 'hours', 'min', 'sec']} todayText="It’s today!" />
         </header>
 
         <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">
