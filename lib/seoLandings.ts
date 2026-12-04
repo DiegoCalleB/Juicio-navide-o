@@ -2,7 +2,7 @@ import { TRIAL_DAYS } from '@/lib/billing';
 import { ITFR_LANDINGS } from '@/lib/seoLandingsItFr';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'befana' | 'saint-nicolas';
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas';
 
 export interface Idea { situation: string; text: string }
 export type LandingLang = 'es' | 'it' | 'fr';
@@ -12,6 +12,7 @@ export interface LandingUi {
   homeLabel: string; crumbsAria: string; ctaTop: string; ctaBottom: string;
   freeLine: (payments: boolean) => string;
   stepsTitle: string; chatTitle: string; ideasTitle: string; ideasHint: string; copy: string; copied: string;
+  cdUnits: [string, string, string, string]; cdToday: string;
   faqTitle: string; moreTitle: string; footer: [string, string][]; moreLinks?: [string, string];
 }
 
@@ -21,6 +22,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     freeLine: (p) => `${p ? 'Prueba gratis · sin tarjeta' : 'Gratis por ahora'} · privado · sin descargar nada`,
     stepsTitle: 'Cómo funciona en 3 pasos', chatTitle: 'Así puede ser la conversación', ideasTitle: 'Ideas de mensajes mágicos',
     ideasHint: 'Cambia [Nombre] por el de tu peque y cópialos tal cual.', copy: 'Copiar mensaje', copied: '¡Copiado!',
+    cdUnits: ['días', 'horas', 'min', 'seg'], cdToday: '¡Es hoy!',
     faqTitle: 'Preguntas frecuentes', moreTitle: 'Más personajes mágicos',
     footer: [['/', 'Inicio'], ['/diario-de-chispa', 'Diario de Chispa'], ['/terminos', 'Condiciones de uso']],
     moreLinks: ['/privacidad', '/prueba'],
@@ -30,6 +32,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     freeLine: (p) => `${p ? 'Prova gratis · senza carta' : 'Gratis per ora'} · privato · niente da scaricare`,
     stepsTitle: 'Come funziona in 3 passi', chatTitle: 'Così può essere la conversazione', ideasTitle: 'Idee di messaggi magici',
     ideasHint: 'Sostituisca [Nome] con quello di suo figlio e li copi così come sono.', copy: 'Copia il messaggio', copied: 'Copiato!',
+    cdUnits: ['giorni', 'ore', 'min', 'sec'], cdToday: 'È oggi!',
     faqTitle: 'Domande frequenti', moreTitle: 'Altre pagine',
     footer: [['/it', 'Home'], ['/it/privacy', 'Privacy'], ['/it/termini', 'Condizioni d’uso']],
   },
@@ -38,6 +41,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     freeLine: (p) => `${p ? 'Essai gratuit · sans carte' : 'Gratuit pour le moment'} · privé · rien à télécharger`,
     stepsTitle: 'Comment ça marche en 3 étapes', chatTitle: 'Voici à quoi peut ressembler la discussion', ideasTitle: 'Idées de messages magiques',
     ideasHint: 'Remplacez [Prénom] par celui de votre enfant et copiez-les tels quels.', copy: 'Copier le message', copied: 'Copié !',
+    cdUnits: ['jours', 'heures', 'min', 'sec'], cdToday: 'C’est aujourd’hui !',
     faqTitle: 'Questions fréquentes', moreTitle: 'Autres pages',
     footer: [['/fr', 'Accueil'], ['/fr/confidentialite', 'Confidentialité'], ['/fr/conditions', 'Conditions d’utilisation']],
   },
@@ -67,6 +71,12 @@ export interface Landing {
   faq: Faq[];
   /** Cuándo y cómo escribe (párrafo de contenido útil debajo del ejemplo). */
   extra: { title: string; text: string };
+  /** Enlaces extra a contenido relacionado, tras el texto útil. */
+  links?: { href: string; label: string }[];
+  /** Cuenta atrás hasta la fecha en que llega el personaje (se repite cada año). Sin ella, no se pinta (p. ej. el Ratoncito, que no tiene fecha). */
+  countdown?: { title: string; dateText: string; month: number; day: number };
+  /** La historia que hay detrás del personaje (origen de la tradición). Opcional. */
+  story?: { title: string; paragraphs: string[] };
 }
 
 /** Respuestas comunes. Los cobros están apagados de momento: el texto lo dice con honestidad y cambia solo si se encienden. */
@@ -108,6 +118,15 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para su carta de deseos', text: 'Cuéntame, [Nombre]: ¿qué tres cosas pondrías en tu carta? Las apunto en mi libreta dorada.' },
       { situation: 'Para Nochebuena', text: 'Esta noche paso por tu ciudad. Deja un poquito de leche y una galleta y... ¡no te quedes despierto mucho rato!' },
     ],
+    countdown: { title: 'Papá Noel llega en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
+    story: {
+      title: 'La historia de Papá Noel',
+      paragraphs: [
+        'Todo empezó con un obispo del siglo IV: san Nicolás de Mira, en lo que hoy es Turquía. Se cuenta que ayudaba en secreto a las familias con menos suerte, dejando monedas por las noches para que nadie supiera quién había sido.',
+        'Siglos después, los holandeses lo llamaban Sinterklaas y lo llevaron a Nueva York, donde acabó convertido en Santa Claus. Un famoso poema de 1823 le puso un trineo y ocho renos voladores, y los dibujos del siglo XIX le dieron su barba blanca, su traje rojo y su casa en el Polo Norte.',
+        'Hoy es Papá Noel: un abuelo risueño al que cada familia imagina a su manera, y que siempre tiene tiempo para leer las cartas de los niños.',
+      ],
+    },
     extra: {
       title: 'Cuándo escribe Papá Noel',
       text: 'Puedes abrir el portal en cuanto empiece diciembre y dejar que Papá Noel acompañe a tu peque hasta Nochebuena: un primer saludo, noticias del taller, preguntas sobre cómo se ha portado y, si quieres, una pantalla sorpresa para la mañana de Navidad.',
@@ -123,12 +142,12 @@ export const LANDINGS: Record<LandingId, Landing> = {
   'reyes-magos': {
     id: 'reyes-magos',
     path: '/chat-reyes-magos',
-    characterId: 'melchor',
+    characterId: 'reyes_magos',
     short: 'Reyes Magos',
     title: 'Escribe a los Reyes Magos online · Chat',
-    description: 'Un chat privado con Melchor, Gaspar o Baltasar: escriben a tu peque por su nombre, le preguntan por su carta y le hablan la víspera de Reyes. Gratis por ahora.',
+    description: 'Un chat privado con los tres Reyes Magos a la vez, o con Melchor, Gaspar o Baltasar por separado: escriben a tu peque por su nombre, le preguntan por su carta y le hablan la víspera de Reyes. Gratis por ahora.',
     h1: 'Escribe a los Reyes Magos online: chat con Melchor, Gaspar y Baltasar',
-    lead: 'Elige al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Él le saluda por su nombre desde Oriente, le pregunta por su carta y le habla la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
+    lead: 'Elige a los tres Reyes juntos o al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Le saludan por su nombre desde Oriente, le pregunta por su carta y le habla la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
     who: 'el Rey Mago',
     steps: STEPS('el Rey Mago que elijas'),
     chat: [
@@ -142,14 +161,143 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para la víspera de Reyes', text: 'Estamos preparando los camellos, [Nombre]. Esta noche dejad los zapatos listos y un poco de agua para ellos.' },
       { situation: 'Para la mañana de Reyes', text: '¡Buenos días, [Nombre]! Hemos pasado por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
     ],
+    countdown: { title: 'Los Reyes Magos llegan en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
+    story: {
+      title: 'La historia de los Reyes Magos',
+      paragraphs: [
+        'El Evangelio de Mateo cuenta que unos magos de Oriente siguieron una estrella hasta Belén para llevar regalos al niño Jesús: oro, incienso y mirra. No dice cuántos eran ni cómo se llamaban.',
+        'Con los siglos, la tradición fue dándoles forma: tres, por los tres regalos; reyes; y con los nombres que conocemos hoy, Melchor, Gaspar y Baltasar. En España la fiesta se hizo tan querida que la noche del 5 de enero es la más esperada por los niños.',
+        'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
+      ],
+    },
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
-      text: 'Cada Rey tiene su propio portal, así que puedes elegir al favorito de tu peque o abrir uno por Rey. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+      text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
     },
     faq: [
       { q: '¿Cómo se escribe a los Reyes Magos online?', a: 'Crea el portal de tu peque, elige a Melchor, Gaspar o Baltasar y dale el enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
-      { q: '¿Puedo elegir a un Rey en concreto?', a: 'Sí. Puedes elegir a Melchor, a Gaspar o a Baltasar para tu peque.' },
+      { q: '¿Puedo elegir a un Rey en concreto?', a: 'Sí. Puedes elegir a Melchor, a Gaspar o a Baltasar, o bien a los tres Reyes juntos en la misma conversación.' },
       { q: '¿Es gratis el chat con los Reyes Magos?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
+  'rey-melchor': {
+    id: 'rey-melchor',
+    path: '/chat-rey-melchor',
+    characterId: 'melchor',
+    short: 'Rey Melchor',
+    title: 'Chat con el Rey Melchor online para niños',
+    description: 'El Rey Mago Melchor escribe a tu peque por su nombre: le habla de el oro, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Rey Melchor por chat: un mensaje mágico desde Oriente',
+    lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Melchor esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
+    who: 'el Rey Melchor',
+    steps: STEPS('el Rey Melchor'),
+    chat: [
+      { from: 'personaje', text: 'Querido Mateo, soy Melchor. He cogido un poquito de oro del cofre para ti. Cuéntame, ¿qué tal te has portado?' },
+      { from: 'ninio', text: '¡Muy bien! ¿Llegaréis a mi casa?' },
+      { from: 'personaje', text: 'Los camellos son muy rápidos y la estrella nos guía. Deja los zapatos preparados y un poco de agua para ellos.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: 'Querido [Nombre], soy Melchor y vengo de muy lejos siguiendo la estrella. Quería saludarte antes de la noche de Reyes.' },
+      { situation: 'Para su carta', text: '[Nombre], tu carta ha llegado a Oriente. Cuéntame cuál es el regalo que más ilusión te haría y por qué.' },
+      { situation: 'Víspera de Reyes', text: 'Esta noche los camellos y yo pasamos por tu casa, [Nombre]. Deja los zapatos preparados y acuéstate pronto.' },
+      { situation: 'La mañana de Reyes', text: '¡Buenos días, [Nombre]! Pasé por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
+    ],
+    countdown: { title: 'El Rey Melchor llega en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
+    story: {
+      title: 'La historia del Rey Melchor',
+      paragraphs: ['Según la tradición, Melchor es el más anciano de los tres Reyes: un sabio de barba blanca y larga que viene de Europa. Su nombre se suele explicar como «mi rey es luz».', 'Su regalo es el oro, el tesoro de los reyes: con él quiso decir al niño Jesús que lo reconocía como rey.', 'Por eso en las cabalgatas Melchor suele ir en el primer lugar, con su capa blanca y su corona dorada, y es el que reparte más cariño y más caramelos.'],
+    },
+    extra: {
+      title: 'Melchor, el Rey del oro',
+      text: 'El Rey Melchor tiene su propio portal: puedes abrirlo solo con él o añadir también a los otros dos Reyes. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Rey Melchor por chat?', a: 'Crea el portal de tu peque, elige al Rey Melchor y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Rey Melchor?', a: 'Según la tradición, el más anciano de los Reyes Magos, de barba blanca, que lleva oro como regalo.' },
+      { q: '¿Es gratis el chat con el Rey Melchor?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
+  'rey-gaspar': {
+    id: 'rey-gaspar',
+    path: '/chat-rey-gaspar',
+    characterId: 'gaspar',
+    short: 'Rey Gaspar',
+    title: 'Chat con el Rey Gaspar online para niños',
+    description: 'El Rey Mago Gaspar escribe a tu peque por su nombre: le habla de el incienso, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Rey Gaspar por chat: un mensaje mágico desde Oriente',
+    lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Gaspar esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
+    who: 'el Rey Gaspar',
+    steps: STEPS('el Rey Gaspar'),
+    chat: [
+      { from: 'personaje', text: 'Querido Mateo, soy Gaspar. He guardado para ti un poquito de incienso con olor a estrellas. Cuéntame, ¿qué tal te has portado?' },
+      { from: 'ninio', text: '¡Muy bien! ¿Cuándo llegáis?' },
+      { from: 'personaje', text: 'El cinco de enero por la noche, cuando todos duermen. Deja los zapatos preparados y un poco de agua para los camellos.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: 'Querido [Nombre], soy Gaspar. Vengo de muy lejos con mis camellos y quería saludarte antes de la noche de Reyes.' },
+      { situation: 'Para su carta', text: '[Nombre], tu carta ha llegado a Oriente. ¿Qué es lo que más te gustaría encontrar junto a tus zapatos?' },
+      { situation: 'Víspera de Reyes', text: 'Esta noche pasamos por tu casa, [Nombre]. Deja los zapatos listos y un poco de agua para los camellos.' },
+      { situation: 'La mañana de Reyes', text: '¡Feliz día de Reyes, [Nombre]! Anoche pasé por tu casa. ¿Has encontrado ya tus regalos?' },
+    ],
+    countdown: { title: 'El Rey Gaspar llega en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
+    story: {
+      title: 'La historia del Rey Gaspar',
+      paragraphs: ['Según la tradición, Gaspar es el Rey más joven de los tres, de rostro sonrosado y barba pelirroja, que viene de Asia.', 'Su regalo es el incienso, una resina de aroma muy especial que se quemaba en las celebraciones importantes: con él quiso mostrar su respeto y su admiración por el recién nacido.', 'En las cabalgatas suele ir en medio, con su capa verde y su sonrisa, y es el que más tiempo dedica a cada niño.'],
+    },
+    extra: {
+      title: 'Gaspar, el Rey del incienso',
+      text: 'El Rey Gaspar tiene su propio portal: puedes abrirlo solo con él o añadir también a los otros dos Reyes. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Rey Gaspar por chat?', a: 'Crea el portal de tu peque, elige al Rey Gaspar y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Rey Gaspar?', a: 'Según la tradición, el más joven de los tres Reyes Magos, de barba rojiza, que lleva incienso como regalo.' },
+      { q: '¿Es gratis el chat con el Rey Gaspar?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
+  'rey-baltasar': {
+    id: 'rey-baltasar',
+    path: '/chat-rey-baltasar',
+    characterId: 'baltasar',
+    short: 'Rey Baltasar',
+    title: 'Chat con el Rey Baltasar online para niños',
+    description: 'El Rey Mago Baltasar escribe a tu peque por su nombre: le habla de la mirra, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Rey Baltasar por chat: un mensaje mágico desde Oriente',
+    lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Baltasar esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
+    who: 'el Rey Baltasar',
+    steps: STEPS('el Rey Baltasar'),
+    chat: [
+      { from: 'personaje', text: '¡Hola, Mateo! Soy Baltasar. Llevo mirra con olor a estrella para ti. Cuéntame, ¿qué tal te has portado?' },
+      { from: 'ninio', text: '¡Muy bien! ¿Me traerás caramelos?' },
+      { from: 'personaje', text: 'Claro que sí. Pero antes, déjame los zapatos listos y un poquito de agua para los camellos.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: '¡Hola, [Nombre]! Soy Baltasar. Vengo de muy lejos con mis camellos y quería saludarte antes de la noche de Reyes.' },
+      { situation: 'Para su carta', text: '[Nombre], tu carta ha llegado a Oriente. Cuéntame cuál es el regalo que más ilusión te haría.' },
+      { situation: 'Víspera de Reyes', text: 'Esta noche pasamos por tu casa, [Nombre]. Deja los zapatos listos y acuéstate pronto.' },
+      { situation: 'La mañana de Reyes', text: '¡Feliz día de Reyes, [Nombre]! Anoche pasé por tu casa. ¿Has mirado ya junto a tus zapatos?' },
+    ],
+    countdown: { title: 'El Rey Baltasar llega en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
+    story: {
+      title: 'La historia del Rey Baltasar',
+      paragraphs: ['Según la tradición, Baltasar es el Rey de piel oscura, con barba negra, que viene de África. Es el más alegre y bonachón de los tres.', 'Su regalo es la mirra, una resina aromática que se usaba como perfume y medicina: con ella quiso mostrar su cariño por el recién nacido.', 'En las cabalgatas se le recibe con mucha alegría, porque es el que más caramelos lanza a los niños.'],
+    },
+    extra: {
+      title: 'Baltasar, el Rey de la mirra',
+      text: 'El Rey Baltasar tiene su propio portal: puedes abrirlo solo con él o añadir también a los otros dos Reyes. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Rey Baltasar por chat?', a: 'Crea el portal de tu peque, elige al Rey Baltasar y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Rey Baltasar?', a: 'Según la tradición, el Rey de piel oscura que viene de África y lleva mirra como regalo.' },
+      { q: '¿Es gratis el chat con el Rey Baltasar?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
       { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
       { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
@@ -177,6 +325,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'La noche de la visita', text: 'Esta noche he pasado por tu casa de puntillas, [Nombre]. He cogido tu diente y te he dejado una sorpresa. ¡Mira bajo la almohada!' },
       { situation: 'Para contarle qué hace con los dientes', text: 'Con los dientes como el tuyo construyo mi casita, [Nombre]. Es el mejor material que existe. ¡Gracias por tu diente!' },
     ],
+    story: {
+      title: 'La historia del Ratoncito Pérez',
+      paragraphs: [
+        'El Ratoncito Pérez nació hacia 1894, cuando el escritor Luis Coloma, jesuita, escribió un cuento para el joven rey Alfonso XIII, que acababa de perder un diente. En la historia, un ratón simpático vive en una caja de galletas y se lleva los dientes de leche a cambio de un regalo.',
+        'Desde entonces, la costumbre se extendió por toda España y por muchos países de habla hispana: se deja el diente bajo la almohada y, por la mañana, el ratoncito ha pasado dejando una sorpresa.',
+        'Tiene tanto cariño popular que hasta cuenta con su propia casa-museo en Madrid, cerca de la Puerta del Sol, donde se cuenta que vive.',
+      ],
+    },
     extra: {
       title: 'Todo el año, cada diente',
       text: 'El Ratoncito Pérez no es solo de Navidad: puedes abrir un portal cada vez que a tu peque se le caiga un diente. Le acompaña antes de que se caiga, la noche de la visita y la mañana siguiente, cuando encuentra su sorpresa.',
@@ -212,6 +368,16 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
+    links: [{ href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
+    countdown: { title: 'Chispa se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
+    story: {
+      title: 'La historia de los elfos y de Chispa',
+      paragraphs: [
+        'Los duendes y elfos de las casas vienen del folclore del norte de Europa. En Suecia y Noruega, el tomte o nisse es un pequeño guardián de la granja y del hogar que, si lo tratas bien, cuida la casa por la noche.',
+        'Con el tiempo, esos duendes se mudaron al mundo de la Navidad: se convirtieron en los ayudantes del taller de Papá Noel. Y desde hace unos años, en muchas casas hay un elfo que llega en diciembre, se mueve por las noches y aparece cada mañana en un sitio distinto.',
+        'Chispa es nuestro propio elfo: travieso, curioso y muy risueño. Llega con la primera nieve de diciembre y se queda hasta Nochebuena haciendo de las suyas.',
+      ],
+    },
     extra: {
       title: 'Una travesura nueva cada día',
       text: 'El elfo es el personaje que más se disfruta día a día: un saludo al llegar, la travesura de cada noche, el escondite de cada mañana y una despedida. Puedes escribir cuando quieras o programar los mensajes para que lleguen a primera hora.',
@@ -247,6 +413,15 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para Nochebuena', text: 'Esta noche bajo del monte con mi saco, [Nombre]. ¡Duerme bien, que los regalos llegan mientras sueñas!' },
       { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y dejé algo para ti. ¿Has mirado ya?' },
     ],
+    countdown: { title: 'Olentzero baja del monte en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
+    story: {
+      title: 'La historia de Olentzero',
+      paragraphs: [
+        'Olentzero es un carbonero que vive en el monte, en el País Vasco y Navarra. Su origen es muy antiguo y nadie lo sabe con certeza: unos dicen que era un gigante de los bosques, otros que simplemente era un hombre bueno que bajaba al pueblo cuando llegaban los días más fríos del año.',
+        'La tradición dice que en Nochebuena baja a las casas con su txapela, su pipa y su cesta de regalos, mientras los niños cantan: «Olentzero joan zaigu mendira lanera…».',
+        'Hoy se le recibe en muchos pueblos y barrios con pasacalles, canciones y villancicos, y para los niños es el gran protagonista de la Navidad vasca y navarra.',
+      ],
+    },
     extra: {
       title: 'Una tradición de aquí, en tu idioma',
       text: 'Olentzero es un personaje muy querido en el País Vasco y Navarra. Al crear el portal puedes elegir que le hable a tu peque en castellano o en euskera. El portal sigue abierto durante toda la época navideña.',
@@ -282,6 +457,15 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'La mantita', text: 'Esta noche hace mucho frío, [Nombre]. ¿Podrías taparme con una mantita para que no me resfríe?' },
       { situation: 'La canción', text: '¡Ya es Navidad, [Nombre]! Cantad conmigo la canción y dadme golpecitos con el palo. ¡Veréis qué sorpresas!' },
     ],
+    countdown: { title: 'El Tió «suelta» los regalos en…', dateText: 'Navidad · 25 de diciembre', month: 12, day: 25 },
+    story: {
+      title: 'La historia del Tió de Nadal',
+      paragraphs: [
+        'El Tió de Nadal es una tradición muy catalana: un tronco con una carita sonriente, a veces con una barretina roja, que aparece en casa a principios de diciembre.',
+        'Durante los días siguientes los niños lo cuidan como a un amigo: le dan de comer, le tapan con una mantita para que no pase frío y le cuentan cómo va todo. Así, dicen, el Tió engorda y se prepara para el gran día.',
+        'En Navidad, los niños le cantan «Caga tió» y le dan golpecitos con un palo. Al terminar, levantan la manta y ¡sorpresa!: debajo hay turrones, juguetes y golosinas.',
+      ],
+    },
     extra: {
       title: 'Una tradición catalana para cuidar y cantar',
       text: 'El Tió de Nadal es una tradición de Cataluña: se le da de comer, se le tapa con una manta y, en Navidad, se le canta para que deje los regalos. Al crear el portal puedes elegir que le hable a tu peque en castellano o en catalán.',
@@ -295,11 +479,55 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
     ],
   },
+  apalpador: {
+    id: 'apalpador',
+    path: '/chat-apalpador',
+    characterId: 'apalpador',
+    short: 'Apalpador',
+    title: 'Chat con el Apalpador online para niños',
+    description: 'El Apalpador, el gigante gallego de las castañas, escribe a tu peque por su nombre: le habla de la montaña, de comer bien y de su visita de Nochebuena. Chat privado. Gratis por ahora.',
+    h1: 'Habla con el Apalpador por chat: el gigante que reparte castañas',
+    lead: 'En Galicia, cuando llega Nochebuena, el Apalpador baja de la montaña con un saco de castañas y toca la barriguita de los niños para saber si han comido bien. Con este chat privado, tu peque abre su enlace y el Apalpador le saluda por su nombre y le cuenta cómo va su camino. Tú decides qué le dice y cuándo.',
+    who: 'el Apalpador',
+    steps: STEPS('el Apalpador'),
+    chat: [
+      { from: 'personaje', text: '¡Bo Nadal, Noa! Soy el Apalpador. Estoy en la montaña asando castañas para bajar a tu aldea en Nochebuena. ¿Has cenado bien hoy?' },
+      { from: 'ninio', text: '¡Sí! Me he comido todo el puré.' },
+      { from: 'personaje', text: '¡Eso me gusta mucho! Los niños que comen bien crecen fuertes. Esa noche te dejaré unas castañas en la puerta.' },
+    ],
+    ideas: [
+      { situation: 'Primer saludo', text: '¡Bo Nadal, [Nombre]! Soy el Apalpador, el gigante de la montaña. Bajo a las aldeas en Nochebuena y quería saludarte antes de ponerme en camino.' },
+      { situation: 'Para que coma bien', text: 'Dicen en la montaña que [Nombre] se está comiendo toda la cena. ¡A un gigante eso le llena de alegría!' },
+      { situation: 'Para Nochebuena', text: 'Esta noche bajo de la montaña con mi saco de castañas, [Nombre]. ¡Duerme bien, que paso a verte mientras sueñas!' },
+      { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y te dejé castañas para que nunca pases hambre. ¿Las has encontrado ya?' },
+    ],
+    countdown: { title: 'El Apalpador baja de la montaña en…', dateText: 'Nochebuena · 24 de diciembre (en algunos sitios, Nochevieja)', month: 12, day: 24 },
+    story: {
+      title: 'La historia del Apalpador',
+      paragraphs: [
+        'El Apalpador es un personaje de la tradición gallega, sobre todo de las montañas de O Courel, en Lugo. Se le imagina como un carbonero gigante, grande y bonachón, que vive en lo alto de la montaña.',
+        'Según la tradición, en Nochebuena baja a las aldeas con un saco de castañas. Toca la barriguita de los niños para saber si han comido bien y, si están flaquitos, les deja castañas para que no pasen hambre.',
+        'Durante un tiempo casi se olvidó, pero en los últimos años muchos pueblos de Galicia lo han recuperado, y hoy vuelve a visitar a los niños en Navidad.',
+      ],
+    },
+    extra: {
+      title: 'Una tradición gallega, hecha de castañas',
+      text: 'El Apalpador es un personaje muy querido en Galicia, sobre todo en las montañas de O Courel y sus alrededores. En Nochebuena baja a las aldeas, toca la barriguita de los niños para ver si han comido bien y les deja castañas para que nunca pasen hambre. El portal sigue abierto durante toda la época navideña.',
+    },
+    faq: [
+      { q: '¿Cómo se habla con el Apalpador por chat?', a: 'Crea el portal de tu peque, elige al Apalpador y dale su enlace privado. El Apalpador le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Quién es el Apalpador?', a: 'Un gigante bonachón de las montañas de Galicia que en Nochebuena baja a las aldeas con un saco de castañas y toca la barriga de los niños para comprobar que han comido bien.' },
+      { q: '¿Es gratis el chat con el Apalpador?', a: '__FREE__' },
+      { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
+      { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
+      { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
   ...ITFR_LANDINGS,
 };
 
 /** Landings en español, en el orden en que se enlazan entre sí. */
-export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal'];
+export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'rey-melchor', 'rey-gaspar', 'rey-baltasar', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal', 'apalpador'];
 
 export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
   lang === 'it'

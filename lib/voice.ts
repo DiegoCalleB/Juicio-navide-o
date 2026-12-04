@@ -16,10 +16,12 @@ const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
   papa_noel: 'EGuq18jUC3ilTnuBn2wj', // Ezequiel – castellano, sabio y mágico, con ronquera suave (elegido el 15-nov)
   melchor: 'QtPMrakdgePQIUwOX7Ut', // Arconte – castellano, grave y elegante (elegido el 15-nov)
   gaspar: 'DDpfIxnPLRqm8Yhvf5Ou', // «Linea Magica - Rey Gaspar»: diseñada a medida, cálida y bondadosa (15-nov)
+  reyes_magos: 'QtPMrakdgePQIUwOX7Ut', // provisional (voz de Melchor): una sola voz para los tres; hay que decidir si se mezclan
   baltasar: 'LdvLRu0MKMGFvQ4uNHdR', // «Linea Magica - Rey Baltasar»: diseñada a medida, muy grave y aterciopelada (15-nov)
   duende_chispa: 'GaI7phBFmsSUxElvPx8l', // «Linea Magica - Elfo Chispa»: diseñada a medida, muy aguda y traviesa (15-nov)
   olentzero: 'U11kvSHXxYZt6Ot3EOzC', // «Linea Magica - Olentzero»: diseñada a medida, abuelo carbonero grave y pausado (2-dic); solo suena en castellano
   tio_nadal: 'GaI7phBFmsSUxElvPx8l', // provisional (voz aguda y traviesa de Chispa): hay que elegir una propia; solo suena en castellano
+  apalpador: 'U11kvSHXxYZt6Ot3EOzC', // provisional (voz grave de Olentzero, abuelo de monte): hay que elegir una propia; solo suena en castellano
   raton_perez: 'gD1IexrzCvsXPHUuT0s3', // Sara Martín – castellana, joven (elegida el 15-nov)
   befana: 'EGuq18jUC3ilTnuBn2wj', // provisional (voz de Papá Noel): sin mensajes de voz en italiano; hay que elegir una propia
   tooth_fairy: 'gD1IexrzCvsXPHUuT0s3', // provisional (voz del Ratoncito): solo inglés, sin mensajes de voz; hay que elegir una propia

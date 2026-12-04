@@ -7,8 +7,11 @@
 - [Escribir a los Reyes Magos](/chat-reyes-magos): chat con Melchor, Gaspar y Baltasar.
 - [Chat con el Ratoncito Pérez](/chat-ratoncito-perez): para cuando se cae un diente, todo el año.
 - [Chat con el elfo de Navidad](/chat-elfo-navidad): mensajes y travesuras del elfo Chispa cada mañana.
+- [Las 24 trastadas del elfo travieso](/ideas-elfo): una idea por noche del 1 al 24 de diciembre, con material y mensaje del elfo, y la versión [sin tiempo](/ideas-elfo/sin-tiempo).
+- [Chat con el Rey Melchor](/chat-rey-melchor), [con el Rey Gaspar](/chat-rey-gaspar) y [con el Rey Baltasar](/chat-rey-baltasar): cada Rey Mago por separado, con su historia.
 - [Chat con Olentzero](/chat-olentzero): el carbonero vasco que baja del monte en Nochebuena, en castellano o euskera.
 - [Chat con el Tió de Nadal](/chat-tio-de-nadal): la tradición catalana del tronco que deja regalos, en castellano o catalán.
+- [Chat con el Apalpador](/chat-apalpador): el gigante gallego que baja de la montaña con castañas en Nochebuena.
 
 ## Para curiosos
 - [Diario de Chispa](/diario-de-chispa): lo que ha hecho el elfo Chispa cada noche de diciembre, contado por él mismo.

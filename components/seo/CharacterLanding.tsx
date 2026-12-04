@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { Countdown } from '@/components/seo/Countdown';
 import { CopyButton } from '@/components/seo/CopyButton';
 import { paymentsEnabled } from '@/lib/billing';
 import { LANDINGS, LANDING_ORDER, UI, freeAnswerLang, type Landing } from '@/lib/seoLandings';
@@ -34,6 +35,7 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{landing.lead}</p>
           <Link href={cta} className={BTN}>{ui.ctaTop}</Link>
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
+          {landing.countdown && <Countdown {...landing.countdown} units={ui.cdUnits} todayText={ui.cdToday} />}
         </header>
 
         <section aria-labelledby="pasos" className="mt-9">
@@ -74,9 +76,24 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           </ul>
         </section>
 
+        {landing.story && (
+          <section aria-labelledby="historia" className="mt-9">
+            <h2 id="historia" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.story.title}</h2>
+            {landing.story.paragraphs.map((x) => (
+              <p key={x} className="mb-3 text-[15px] leading-relaxed text-[#fff6dc]/80">{x}</p>
+            ))}
+          </section>
+        )}
         <section aria-labelledby="extra" className="mt-9">
           <h2 id="extra" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.extra.title}</h2>
           <p className="text-[15px] leading-relaxed text-[#fff6dc]/80">{landing.extra.text}</p>
+          {landing.links && (
+            <ul className="mt-3 space-y-1">
+              {landing.links.map((l) => (
+                <li key={l.href}><Link href={l.href} className="text-[14.5px] text-[#f6d77a] underline underline-offset-2">{l.label}</Link></li>
+              ))}
+            </ul>
+          )}
           <Link href={cta} className={BTN}>{ui.ctaBottom}</Link>
         </section>
 

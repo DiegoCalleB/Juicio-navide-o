@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CHILD_AUDIO_ENABLED } from '@/lib/features';
-import { useChoose } from '@/components/LocaleProvider';
+import { useChoose, useLocale } from '@/components/LocaleProvider';
+import { ARRIVAL, COUNTDOWN_WINDOW, daysUntil } from '@/lib/daysUntil';
 import { playChime } from '@/lib/chime';
 import { vibrate } from '@/lib/haptics';
 import { MAX_VOICE_SECONDS } from '@/lib/royal';
@@ -43,6 +44,8 @@ interface RoyalChatProps {
   onToggleCaps?: () => void;
   /** Si se da, no se puede escribir: se muestra esta nota del personaje en lugar del teclado. */
   closedNote?: string | null;
+  /** Enseña «faltan N días para…» (solo en el portal real del peque, en castellano o inglés). */
+  countdown?: boolean;
 }
 
 export type KingActivity = 'recording' | 'typing' | null;
@@ -67,8 +70,18 @@ export function RoyalChat({
   caps = false,
   onToggleCaps,
   closedNote = null,
+  countdown = false,
 }: RoyalChatProps) {
   const L = useChoose();
+  const locale = useLocale();
+  const [daysLeft, setDaysLeft] = useState<number | null>(null);
+  const arrival = countdown && (locale === 'es' || locale === 'es-419' || locale === 'en') ? ARRIVAL[character.id] : undefined;
+  useEffect(() => {
+    if (arrival) setDaysLeft(daysUntil(arrival.month, arrival.day));
+  }, [arrival]);
+  const countdownText = arrival && daysLeft !== null && daysLeft <= COUNTDOWN_WINDOW
+    ? daysLeft === 0 ? L(`¡Hoy es ${arrival.es}!`, `Today is ${arrival.en}!`) : daysLeft === 1 ? L(`Falta 1 día para ${arrival.es}`, `1 day until ${arrival.en}`) : L(`Faltan ${daysLeft} días para ${arrival.es}`, `${daysLeft} days until ${arrival.en}`)
+    : null;
   const { recording, elapsed, error, start, stop } = useVoiceRecorder({ simulate: simulateRecording });
   const [hint, setHint] = useState(false);
   const [draft, setDraft] = useState('');
@@ -170,6 +183,9 @@ export function RoyalChat({
           <p className="mx-auto mb-3 flex w-fit max-w-[88%] items-center gap-1.5 rounded-xl bg-[#f6d77a]/10 px-3 py-1.5 text-center text-[11.5px] leading-snug text-[#f6d77a]">
             <IconStar className="size-3 shrink-0" /> {(character.lineNote ? character.lineNote.replaceAll('{child}', childName) : L(`Línea mágica con ${character.placeLabel}: solo ${childName} y ${character.audience} pueden leerla`, `A magic line with ${character.placeLabel}: only ${childName} and ${character.audience} can read it`))}
           </p>
+          {countdownText && (
+            <p data-kid-countdown className="mx-auto mb-3 -mt-1 w-fit max-w-[88%] rounded-xl bg-white/10 px-3 py-1 text-center text-[12px] font-semibold text-[#fff6dc]">{countdownText}</p>
+          )}
 
           {messages.length === 0 && !busy && (
             <div className="mx-auto mt-6 max-w-[86%] text-center text-[15px] leading-relaxed text-[#fff6dc]/85">

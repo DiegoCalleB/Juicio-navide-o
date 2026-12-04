@@ -1,5 +1,5 @@
 /** Retrato del personaje (el mismo del chat) con aro dorado, para las tarjetas «quién escribe» de las portadas de otros idiomas. */
-export function Retrato({ id, size = 96 }: { id: 'papa_noel' | 'duende_chispa' | 'befana' | 'san_nicolas' | 'tooth_fairy'; size?: number }) {
+export function Retrato({ id, size = 96 }: { id: 'papa_noel' | 'duende_chispa' | 'befana' | 'san_nicolas' | 'reyes_magos' | 'raton_perez' | 'olentzero' | 'tio_nadal' | 'apalpador' | 'tooth_fairy'; size?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img

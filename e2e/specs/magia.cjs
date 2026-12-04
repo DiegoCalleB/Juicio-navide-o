@@ -119,7 +119,7 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
     check(`${name}: ninguna frase que delate la magia`, bad.length === 0, bad.join(', '));
   }
   const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-  check('sitemap: solo el mundo mágico (sin ideas, crear, precios…)', !/ideas-elfo|crear|precios|mayores|privacidad|terminos/.test(sm));
+  check('sitemap: solo el mundo mágico y las landings de SEO (sin crear, precios…)', !/crear|precios|mayores|privacidad|terminos/.test(sm));
 
   // ── La zona de mayores no se abre sin la puerta
   const adultPaths = ['/crear', '/precios', '/prueba', '/guia', '/ideas-elfo', '/ideas-elfo/10', '/ideas-elfo/sin-tiempo', '/privacidad', '/terminos', panelLink, ...(familyLink ? [familyLink.replace(/^https?:\/\/[^/]+/, '')] : [])];

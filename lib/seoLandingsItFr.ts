@@ -38,6 +38,15 @@ export const ITFR_LANDINGS: Record<'befana' | 'saint-nicolas', Landing> = {
       { situation: 'Vigilia dell’Epifania', text: 'Stanotte volo sopra la tua città, [Nome]. Appendi la calza e vai a dormire presto: la Befana passa quando tutti sognano.' },
       { situation: 'La mattina della Befana', text: 'Buongiorno, [Nome]! Stanotte sono passata da casa tua. Hai guardato nella calza?' },
     ],
+    countdown: { title: 'La Befana arriva tra…', dateText: 'Notte dell’Epifania · 5 gennaio', month: 1, day: 5 },
+    story: {
+      title: 'La storia della Befana',
+      paragraphs: [
+        'Secondo la tradizione, i Re Magi cercavano la strada per Betlemme e chiesero indicazioni a una vecchina. Lei non li accompagnò, ma poi se ne pentì e partì a cercarli con un sacco di dolci. Non li trovò mai, e da allora vola ogni anno nella notte dell’Epifania a lasciare doni a tutti i bambini.',
+        'Il suo nome viene da «Epifania», la festa del 6 gennaio. Arriva con la scopa, vestita di stracci e con la fuliggine sul naso, e riempie le calze appese al camino di dolci per i bambini buoni e di carbone dolce per i più birichini.',
+        'In molte città italiane, la mattina del 6 gennaio ci sono feste, mercatini e la Befana che scende dai campanili, come tradizione vuole.',
+      ],
+    },
     extra: {
       title: 'Una tradizione italiana, in italiano',
       text: 'La Befana arriva nella notte tra il 5 e il 6 gennaio e riempie le calze di dolci. Con questo portale suo figlio può chiacchierare con lei prima di quella notte, tutto in italiano e in una conversazione privata.',
@@ -79,6 +88,15 @@ export const ITFR_LANDINGS: Record<'befana' | 'saint-nicolas', Landing> = {
       { situation: 'La veille de la Saint-Nicolas', text: 'Ce soir, je passe dans ta ville, [Prénom]. Prépare tes chaussons et va te coucher tôt : je passe quand tout le monde dort.' },
       { situation: 'Le matin des cadeaux', text: 'Bonjour, [Prénom] ! Cette nuit, je suis passé chez toi. As-tu regardé près de tes chaussons ?' },
     ],
+    countdown: { title: 'Saint Nicolas arrive dans…', dateText: 'Nuit de la Saint-Nicolas · 5 décembre', month: 12, day: 5 },
+    story: {
+      title: 'L’histoire de saint Nicolas',
+      paragraphs: [
+        'Nicolas était évêque de Myre, dans l’actuelle Turquie, au IVe siècle. On raconte qu’il aidait en secret les familles qui avaient peu, en laissant des pièces la nuit pour que personne ne sache qui les avait déposées.',
+        'Une chanson célèbre en Lorraine et dans le nord de la France raconte aussi comment il aurait sauvé trois enfants perdus. C’est pour cela qu’il est devenu le grand ami des enfants.',
+        'Chaque 6 décembre, dans l’Est et le Nord de la France, les enfants laissent leurs chaussures près de la cheminée, avec une carotte pour son âne, et trouvent le lendemain des friandises, des mandarines et du pain d’épices.',
+      ],
+    },
     extra: {
       title: 'Une tradition d’ici, dans votre langue',
       text: 'Saint Nicolas passe dans la nuit du 5 au 6 décembre, notamment dans l’Est de la France. Avec ce portail, votre enfant peut discuter avec lui avant ce soir-là, en français et dans une discussion privée.',
