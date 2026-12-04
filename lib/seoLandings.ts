@@ -1,11 +1,12 @@
 import { TRIAL_DAYS } from '@/lib/billing';
 import { ITFR_LANDINGS } from '@/lib/seoLandingsItFr';
+import { MORE_LANDINGS, type MoreLandingId } from '@/lib/seoLandingsMore';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas';
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas' | MoreLandingId;
 
 export interface Idea { situation: string; text: string }
-export type LandingLang = 'es' | 'it' | 'fr';
+export type LandingLang = 'es' | 'it' | 'fr' | 'en';
 
 /** Textos fijos de la plantilla de landing, por idioma. */
 export interface LandingUi {
@@ -26,6 +27,15 @@ export const UI: Record<LandingLang, LandingUi> = {
     faqTitle: 'Preguntas frecuentes', moreTitle: 'Más personajes mágicos',
     footer: [['/', 'Inicio'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
     moreLinks: ['/privacidad', '/prueba'],
+  },
+  en: {
+    homeLabel: 'Línea Mágica', crumbsAria: 'Breadcrumb', ctaTop: 'Open their magic portal', ctaBottom: 'Create the portal for my child',
+    freeLine: (p) => `${p ? 'Free trial · no card' : 'Free for now'} · private · nothing to download`,
+    stepsTitle: 'How it works in 3 steps', chatTitle: 'This is what the conversation can look like', ideasTitle: 'Magic message ideas',
+    ideasHint: 'Replace [Name] with your child’s name and copy them as they are.', copy: 'Copy message', copied: 'Copied!',
+    cdUnits: ['days', 'hours', 'min', 'sec'], cdToday: 'It’s today!',
+    faqTitle: 'Frequently asked questions', moreTitle: 'Other pages',
+    footer: [['/en', 'Home'], ['/en/privacy', 'Privacy'], ['/en/terms', 'Terms of use']],
   },
   it: {
     homeLabel: 'Línea Mágica', crumbsAria: 'Percorso', ctaTop: 'Apra il suo portale magico', ctaBottom: 'Crei il portale di mio figlio',
@@ -524,13 +534,16 @@ export const LANDINGS: Record<LandingId, Landing> = {
     ],
   },
   ...ITFR_LANDINGS,
+  ...MORE_LANDINGS,
 };
 
 /** Landings en español, en el orden en que se enlazan entre sí. */
 export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'rey-melchor', 'rey-gaspar', 'rey-baltasar', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal', 'apalpador'];
 
 export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
-  lang === 'it'
+  lang === 'en'
+    ? payments ? `You can try it free for ${TRIAL_DAYS} days, no card needed.` : 'For now it is free, and no card is needed. If that ever changes, we will say so clearly before charging anything.'
+    : lang === 'it'
     ? payments ? `Può provarlo ${TRIAL_DAYS} giorni gratis, senza carta.` : 'Per ora sì, e non serve la carta. Se un giorno cambierà, lo diremo chiaramente prima di addebitare qualsiasi cosa.'
     : lang === 'fr'
       ? payments ? `Vous pouvez l’essayer ${TRIAL_DAYS} jours gratuitement, sans carte.` : 'Pour le moment, oui, et sans carte bancaire. Si cela change, nous le dirons clairement avant tout paiement.'
