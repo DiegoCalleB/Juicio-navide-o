@@ -19,4 +19,6 @@
 - [Italiano](/it): la Befana, Babbo Natale e un elfo birichino scrivono al tuo piccolo, in una chat privata.
 - [La Befana in chat](/it/befana): chat privata con la Befana, in italiano.
 - [Saint Nicolas en discussion](/fr/saint-nicolas): discussion privée avec Saint Nicolas, en français.
+- [Xat amb el Tió de Nadal](/ca/xat-tio-de-nadal): xat privat amb el Tió de Nadal, en català.
+- [Olentzerorekin txata](/eu/olentzero-txata): Olentzerorekin txat pribatua, euskaraz.
 - [Français](/fr): Saint Nicolas, le Père Noël et un lutin espiègle écrivent à votre petit, dans une discussion privée.

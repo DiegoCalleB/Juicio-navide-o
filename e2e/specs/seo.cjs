@@ -8,7 +8,7 @@ const LANDINGS = ['/chat-papa-noel', '/chat-reyes-magos', '/chat-ratoncito-perez
 const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
 
 (async () => {
-  for (const p of ['/', ...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas']) {
+  for (const p of ['/', ...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas', '/ca/xat-tio-de-nadal', '/eu/olentzero-txata']) {
     const { r, html } = await get(p);
     check(`${p}: 200`, r.status === 200, String(r.status));
     check(`${p}: un único <h1> en el HTML inicial`, (html.match(/<h1[ >]/g) ?? []).length === 1);
@@ -29,11 +29,11 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
     check(`${p}: botón de crear portal con el origen (?src=)`, /href="\/crear\?personaje=[a-z_]+&amp;src=[a-z-]+"/.test(html));
     check(`${p}: enlaza a las otras landings`, LANDINGS.filter((x) => x !== p).every((x) => html.includes(`href="${x}"`)));
   }
-  for (const [p, lang, ctaStart] of [['/it/befana', 'it', '/it/start'], ['/fr/saint-nicolas', 'fr', '/fr/start']]) {
+  for (const [p, lang, ctaStart] of [['/it/befana', 'it', '/it/start'], ['/fr/saint-nicolas', 'fr', '/fr/start'], ['/ca/xat-tio-de-nadal', 'ca', '/crear?personaje=tio_nadal'], ['/eu/olentzero-txata', 'eu', '/crear?personaje=olentzero']]) {
     const { html } = await get(p);
     const t = types(html);
     check(`${p}: html lang="${lang}" y FAQPage inLanguage`, html.includes(`<html lang="${lang}"`) && t.includes('FAQPage') && html.includes(`"inLanguage":"${lang}"`));
-    check(`${p}: botón al flujo de su idioma`, html.includes(`href="${ctaStart}"`));
+    check(`${p}: botón al flujo de su idioma`, html.includes(`href="${ctaStart}`));
   }
   for (const [p, lang] of [['/en', 'en'], ['/it', 'it'], ['/fr', 'fr']]) check(`${p}: <html lang="${lang}"> para el rastreador`, (await get(p, { 'accept-language': 'es-ES' })).html.includes(`<html lang="${lang}"`));
   const home = await get('/');
@@ -47,7 +47,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   const robots = (await get('/robots.txt')).html;
   check('robots.txt: permite lo público, bloquea /r/ y /api/, apunta al sitemap', /Allow: \//.test(robots) && /Disallow: \/r\//.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https?:\/\/.+\/sitemap\.xml/.test(robots));
   const sm = (await get('/sitemap.xml')).html;
-  check('sitemap: incluye todas las landings, /en, /it y /fr', [...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas'].every((x) => sm.includes(`${x}</loc>`)));
+  check('sitemap: incluye todas las landings, /en, /it y /fr', [...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas', '/ca/xat-tio-de-nadal', '/eu/olentzero-txata'].every((x) => sm.includes(`${x}</loc>`)));
   check('sitemap: sin zonas privadas', !/\/(crear|precios|paje|r|familia|api|mayores|privacidad|terminos)\b/.test(sm.replace(/https?:\/\/[^/]+/g, '')));
   const llms = (await get('/llms.txt')).html;
   check('llms.txt enlaza las landings', LANDINGS.every((x) => (llms).includes(x)));

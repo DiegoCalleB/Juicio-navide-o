@@ -1,11 +1,12 @@
 import { TRIAL_DAYS } from '@/lib/billing';
 import { ITFR_LANDINGS } from '@/lib/seoLandingsItFr';
+import { CAEU_LANDINGS } from '@/lib/seoLandingsCaEu';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'befana' | 'saint-nicolas';
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'befana' | 'saint-nicolas' | 'tio-de-nadal-ca' | 'olentzero-eu';
 
 export interface Idea { situation: string; text: string }
-export type LandingLang = 'es' | 'it' | 'fr';
+export type LandingLang = 'es' | 'it' | 'fr' | 'ca' | 'eu';
 
 /** Textos fijos de la plantilla de landing, por idioma. */
 export interface LandingUi {
@@ -40,6 +41,22 @@ export const UI: Record<LandingLang, LandingUi> = {
     ideasHint: 'Remplacez [Prénom] par celui de votre enfant et copiez-les tels quels.', copy: 'Copier le message', copied: 'Copié !',
     faqTitle: 'Questions fréquentes', moreTitle: 'Autres pages',
     footer: [['/fr', 'Accueil'], ['/fr/confidentialite', 'Confidentialité'], ['/fr/conditions', 'Conditions d’utilisation']],
+  },
+  ca: {
+    homeLabel: 'Línea Mágica', crumbsAria: 'Camí', ctaTop: 'Obre el seu portal màgic', ctaBottom: 'Crea el portal del meu fill o filla',
+    freeLine: (p) => `${p ? 'Prova gratis · sense targeta' : 'Gratis de moment'} · privat · sense descarregar res`,
+    stepsTitle: 'Com funciona en 3 passos', chatTitle: 'Així pot ser la conversa', ideasTitle: 'Idees de missatges màgics',
+    ideasHint: 'Canvia [Nom] pel del teu fill o filla i copia’ls tal qual.', copy: 'Copia el missatge', copied: 'Copiat!',
+    faqTitle: 'Preguntes freqüents', moreTitle: 'Més pàgines',
+    footer: [['/', 'Inici'], ['/privacidad', 'Privadesa (en castellà)'], ['/terminos', 'Condicions d’ús (en castellà)']],
+  },
+  eu: {
+    homeLabel: 'Línea Mágica', crumbsAria: 'Bidea', ctaTop: 'Ireki bere ate magikoa', ctaBottom: 'Sortu nire seme-alabaren atea',
+    freeLine: (p) => `${p ? 'Probatu doan · txartelik gabe' : 'Oraingoz doan'} · pribatua · ezer deskargatu gabe`,
+    stepsTitle: 'Nola dabilen 3 urratsetan', chatTitle: 'Horrelakoa izan daiteke elkarrizketa', ideasTitle: 'Mezu magikoen ideiak',
+    ideasHint: 'Aldatu [Izena] zure seme-alabarenarekin eta kopiatu bere horretan.', copy: 'Kopiatu mezua', copied: 'Kopiatuta!',
+    faqTitle: 'Maiz egiten diren galderak', moreTitle: 'Orri gehiago',
+    footer: [['/', 'Hasiera'], ['/privacidad', 'Pribatutasuna (gaztelaniaz)'], ['/terminos', 'Erabilera-baldintzak (gaztelaniaz)']],
   },
 };
 
@@ -296,6 +313,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     ],
   },
   ...ITFR_LANDINGS,
+  ...CAEU_LANDINGS,
 };
 
 /** Landings en español, en el orden en que se enlazan entre sí. */
@@ -306,4 +324,8 @@ export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
     ? payments ? `Può provarlo ${TRIAL_DAYS} giorni gratis, senza carta.` : 'Per ora sì, e non serve la carta. Se un giorno cambierà, lo diremo chiaramente prima di addebitare qualsiasi cosa.'
     : lang === 'fr'
       ? payments ? `Vous pouvez l’essayer ${TRIAL_DAYS} jours gratuitement, sans carte.` : 'Pour le moment, oui, et sans carte bancaire. Si cela change, nous le dirons clairement avant tout paiement.'
-      : freeAnswer(payments);
+      : lang === 'ca'
+        ? payments ? `Pots provar-ho ${TRIAL_DAYS} dies gratis, sense targeta.` : 'De moment sí, i no demana targeta. Si algun dia canvia, ho direm clarament abans de cobrar res.'
+        : lang === 'eu'
+          ? payments ? `${TRIAL_DAYS} egunez doan proba dezakezu, txartelik gabe.` : 'Oraingoz bai, eta ez da txartelik eskatzen. Egunen batean aldatzen bada, argi esango dugu ezer kobratu aurretik.'
+          : freeAnswer(payments);
