@@ -12,6 +12,11 @@ export interface DiaryEntry {
   text: string;
 }
 
+/** Texto público: sin el nombre «Chispa» (solo vive en los vídeos promocionales y en el nombre por defecto del portal). */
+function diaryText(message: string): string {
+  return message.replaceAll('[nombre]', 'peque').replace('Me llamo Chispa, me', 'Soy el elfo travieso, me').replaceAll('Chispa', 'el elfo');
+}
+
 const SAMPLE_DAYS = [2, 10, 4];
 
 function madridDate(now: Date): { m: number; d: number } {
@@ -20,7 +25,7 @@ function madridDate(now: Date): { m: number; d: number } {
 }
 
 export function diaryFor(now: Date): { mode: 'sample' | 'live' | 'all'; entries: DiaryEntry[] } {
-  const all = elfNights().map((n) => ({ day: n.day, title: n.title, text: n.message.replaceAll('[nombre]', 'peque') }));
+  const all = elfNights().map((n) => ({ day: n.day, title: n.title, text: diaryText(n.message) }));
   const { m, d } = madridDate(now);
   if (m === 12 && d <= 24) return { mode: 'live', entries: all.filter((e) => e.day <= d).reverse() };
   if (m === 12 || m === 1) return { mode: 'all', entries: all.slice().reverse() };
@@ -32,7 +37,7 @@ export function diaryFor(now: Date): { mode: 'sample' | 'live' | 'all'; entries:
  * «contadas» (la más reciente primero) y las demás como «próximas noches», en orden. Todo en primera persona.
  */
 export function diaryAll(now: Date): { mode: 'sample' | 'live' | 'all'; today: number | null; past: DiaryEntry[]; upcoming: DiaryEntry[]; total: number } {
-  const all = elfNights().map((n) => ({ day: n.day, title: n.title, text: n.message.replaceAll('[nombre]', 'peque') }));
+  const all = elfNights().map((n) => ({ day: n.day, title: n.title, text: diaryText(n.message) }));
   const { m, d } = madridDate(now);
   const total = all.length;
   if (m === 12 && d <= 24) return { mode: 'live', today: d, past: all.filter((e) => e.day <= d).reverse(), upcoming: all.filter((e) => e.day > d), total };
