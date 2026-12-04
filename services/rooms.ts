@@ -9,7 +9,7 @@ import { publish, publishRefresh, type Audience } from '@/services/realtime';
 import { parseLocale, type Locale } from '@/lib/i18n';
 import { RoomError } from '@/services/room-errors';
 import { getRoomStore } from '@/services/room-store';
-import type { MessageRecord } from '@/services/room-store/types';
+import type { MessageRecord, NewRoom } from '@/services/room-store/types';
 import { paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
 import { isUnlocked, scopeOf } from '@/services/pin';
@@ -66,7 +66,7 @@ function assertOpen(room: Room): void {
 // ── Portales ────────────────────────────────────────────────────────────────
 
 export async function createRoom(
-  input: { childName: string; characterId: CharacterId; characterAlias?: string; characterGender?: 'm' | 'f'; readingLevel?: ReadingLevel; passToken?: string; locale?: Locale; familyToken?: string; familyName?: string },
+  input: { childName: string; characterId: CharacterId; characterAlias?: string; characterGender?: 'm' | 'f'; readingLevel?: ReadingLevel; passToken?: string; locale?: Locale; familyToken?: string; familyName?: string; visit?: NewRoom['visit'] },
   creatorHash: string,
 ): Promise<{ childToken: string; parentToken: string; familyToken: string; plan: RoomAccess['plan'] }> {
   const store = getRoomStore();
@@ -119,6 +119,7 @@ export async function createRoom(
     familyName,
     parentPin: familyPin?.parentPin ?? null,
     pinRecovery: familyPin?.pinRecovery ?? null,
+    visit: input.visit ?? null,
   });
   return { childToken, parentToken, familyToken, plan: passId ? 'pass' : trialEndsAt ? 'trial' : 'free' };
 }

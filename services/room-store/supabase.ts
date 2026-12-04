@@ -132,6 +132,13 @@ export class SupabaseRoomStore implements RoomStore {
       family_name: room.familyName ?? null,
       parent_pin: room.parentPin ?? null,
       pin_recovery: room.pinRecovery ?? null,
+      visit_device: room.visit?.device ?? null,
+      visit_os: room.visit?.os ?? null,
+      visit_browser: room.visit?.browser ?? null,
+      visit_lang: room.visit?.lang ?? null,
+      visit_country: room.visit?.country ?? null,
+      visit_city: room.visit?.city ?? null,
+      visit_src: room.visit?.src ?? null,
     });
     if (isRateLimit(error)) throw new RoomError('RATE_LIMITED');
     if (error) throw new Error(`insertRoom: ${error.message}`);

@@ -105,6 +105,8 @@ export interface NewRoom {
   familyName?: string | null;
   parentPin?: string | null;
   pinRecovery?: string | null;
+  /** Con qué se abrió el portal (etiquetas cortas, sin IP): ver lib/visitorInfo.ts. */
+  visit?: { device?: string; os?: string; browser?: string; lang?: string; country?: string; city?: string; src?: string } | null;
 }
 
 /**
