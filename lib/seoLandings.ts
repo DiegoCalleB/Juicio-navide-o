@@ -67,6 +67,8 @@ export interface Landing {
   faq: Faq[];
   /** Cuándo y cómo escribe (párrafo de contenido útil debajo del ejemplo). */
   extra: { title: string; text: string };
+  /** La historia que hay detrás del personaje (origen de la tradición). Opcional. */
+  story?: { title: string; paragraphs: string[] };
 }
 
 /** Respuestas comunes. Los cobros están apagados de momento: el texto lo dice con honestidad y cambia solo si se encienden. */
@@ -108,6 +110,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para su carta de deseos', text: 'Cuéntame, [Nombre]: ¿qué tres cosas pondrías en tu carta? Las apunto en mi libreta dorada.' },
       { situation: 'Para Nochebuena', text: 'Esta noche paso por tu ciudad. Deja un poquito de leche y una galleta y... ¡no te quedes despierto mucho rato!' },
     ],
+    story: {
+      title: 'La historia de Papá Noel',
+      paragraphs: [
+        'Todo empezó con un obispo del siglo IV: san Nicolás de Mira, en lo que hoy es Turquía. Se cuenta que ayudaba en secreto a las familias con menos suerte, dejando monedas por las noches para que nadie supiera quién había sido.',
+        'Siglos después, los holandeses lo llamaban Sinterklaas y lo llevaron a Nueva York, donde acabó convertido en Santa Claus. Un famoso poema de 1823 le puso un trineo y ocho renos voladores, y los dibujos del siglo XIX le dieron su barba blanca, su traje rojo y su casa en el Polo Norte.',
+        'Hoy es Papá Noel: un abuelo risueño al que cada familia imagina a su manera, y que siempre tiene tiempo para leer las cartas de los niños.',
+      ],
+    },
     extra: {
       title: 'Cuándo escribe Papá Noel',
       text: 'Puedes abrir el portal en cuanto empiece diciembre y dejar que Papá Noel acompañe a tu peque hasta Nochebuena: un primer saludo, noticias del taller, preguntas sobre cómo se ha portado y, si quieres, una pantalla sorpresa para la mañana de Navidad.',
@@ -142,6 +152,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para la víspera de Reyes', text: 'Estamos preparando los camellos, [Nombre]. Esta noche dejad los zapatos listos y un poco de agua para ellos.' },
       { situation: 'Para la mañana de Reyes', text: '¡Buenos días, [Nombre]! Hemos pasado por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
     ],
+    story: {
+      title: 'La historia de los Reyes Magos',
+      paragraphs: [
+        'El Evangelio de Mateo cuenta que unos magos de Oriente siguieron una estrella hasta Belén para llevar regalos al niño Jesús: oro, incienso y mirra. No dice cuántos eran ni cómo se llamaban.',
+        'Con los siglos, la tradición fue dándoles forma: tres, por los tres regalos; reyes; y con los nombres que conocemos hoy, Melchor, Gaspar y Baltasar. En España la fiesta se hizo tan querida que la noche del 5 de enero es la más esperada por los niños.',
+        'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
+      ],
+    },
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
       text: 'Cada Rey tiene su propio portal, así que puedes elegir al favorito de tu peque o abrir uno por Rey. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
@@ -177,6 +195,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'La noche de la visita', text: 'Esta noche he pasado por tu casa de puntillas, [Nombre]. He cogido tu diente y te he dejado una sorpresa. ¡Mira bajo la almohada!' },
       { situation: 'Para contarle qué hace con los dientes', text: 'Con los dientes como el tuyo construyo mi casita, [Nombre]. Es el mejor material que existe. ¡Gracias por tu diente!' },
     ],
+    story: {
+      title: 'La historia del Ratoncito Pérez',
+      paragraphs: [
+        'El Ratoncito Pérez nació hacia 1894, cuando el escritor Luis Coloma, jesuita, escribió un cuento para el joven rey Alfonso XIII, que acababa de perder un diente. En la historia, un ratón simpático vive en una caja de galletas y se lleva los dientes de leche a cambio de un regalo.',
+        'Desde entonces, la costumbre se extendió por toda España y por muchos países de habla hispana: se deja el diente bajo la almohada y, por la mañana, el ratoncito ha pasado dejando una sorpresa.',
+        'Tiene tanto cariño popular que hasta cuenta con su propia casa-museo en Madrid, cerca de la Puerta del Sol, donde se cuenta que vive.',
+      ],
+    },
     extra: {
       title: 'Todo el año, cada diente',
       text: 'El Ratoncito Pérez no es solo de Navidad: puedes abrir un portal cada vez que a tu peque se le caiga un diente. Le acompaña antes de que se caiga, la noche de la visita y la mañana siguiente, cuando encuentra su sorpresa.',
@@ -212,6 +238,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
+    story: {
+      title: 'La historia de los elfos y de Chispa',
+      paragraphs: [
+        'Los duendes y elfos de las casas vienen del folclore del norte de Europa. En Suecia y Noruega, el tomte o nisse es un pequeño guardián de la granja y del hogar que, si lo tratas bien, cuida la casa por la noche.',
+        'Con el tiempo, esos duendes se mudaron al mundo de la Navidad: se convirtieron en los ayudantes del taller de Papá Noel. Y desde hace unos años, en muchas casas hay un elfo que llega en diciembre, se mueve por las noches y aparece cada mañana en un sitio distinto.',
+        'Chispa es nuestro propio elfo: travieso, curioso y muy risueño. Llega con la primera nieve de diciembre y se queda hasta Nochebuena haciendo de las suyas.',
+      ],
+    },
     extra: {
       title: 'Una travesura nueva cada día',
       text: 'El elfo es el personaje que más se disfruta día a día: un saludo al llegar, la travesura de cada noche, el escondite de cada mañana y una despedida. Puedes escribir cuando quieras o programar los mensajes para que lleguen a primera hora.',
@@ -247,6 +281,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para Nochebuena', text: 'Esta noche bajo del monte con mi saco, [Nombre]. ¡Duerme bien, que los regalos llegan mientras sueñas!' },
       { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y dejé algo para ti. ¿Has mirado ya?' },
     ],
+    story: {
+      title: 'La historia de Olentzero',
+      paragraphs: [
+        'Olentzero es un carbonero que vive en el monte, en el País Vasco y Navarra. Su origen es muy antiguo y nadie lo sabe con certeza: unos dicen que era un gigante de los bosques, otros que simplemente era un hombre bueno que bajaba al pueblo cuando llegaban los días más fríos del año.',
+        'La tradición dice que en Nochebuena baja a las casas con su txapela, su pipa y su cesta de regalos, mientras los niños cantan: «Olentzero joan zaigu mendira lanera…».',
+        'Hoy se le recibe en muchos pueblos y barrios con pasacalles, canciones y villancicos, y para los niños es el gran protagonista de la Navidad vasca y navarra.',
+      ],
+    },
     extra: {
       title: 'Una tradición de aquí, en tu idioma',
       text: 'Olentzero es un personaje muy querido en el País Vasco y Navarra. Al crear el portal puedes elegir que le hable a tu peque en castellano o en euskera. El portal sigue abierto durante toda la época navideña.',
@@ -282,6 +324,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'La mantita', text: 'Esta noche hace mucho frío, [Nombre]. ¿Podrías taparme con una mantita para que no me resfríe?' },
       { situation: 'La canción', text: '¡Ya es Navidad, [Nombre]! Cantad conmigo la canción y dadme golpecitos con el palo. ¡Veréis qué sorpresas!' },
     ],
+    story: {
+      title: 'La historia del Tió de Nadal',
+      paragraphs: [
+        'El Tió de Nadal es una tradición muy catalana: un tronco con una carita sonriente, a veces con una barretina roja, que aparece en casa a principios de diciembre.',
+        'Durante los días siguientes los niños lo cuidan como a un amigo: le dan de comer, le tapan con una mantita para que no pase frío y le cuentan cómo va todo. Así, dicen, el Tió engorda y se prepara para el gran día.',
+        'En Navidad, los niños le cantan «Caga tió» y le dan golpecitos con un palo. Al terminar, levantan la manta y ¡sorpresa!: debajo hay turrones, juguetes y golosinas.',
+      ],
+    },
     extra: {
       title: 'Una tradición catalana para cuidar y cantar',
       text: 'El Tió de Nadal es una tradición de Cataluña: se le da de comer, se le tapa con una manta y, en Navidad, se le canta para que deje los regalos. Al crear el portal puedes elegir que le hable a tu peque en castellano o en catalán.',
@@ -317,6 +367,14 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para Nochebuena', text: 'Esta noche bajo de la montaña con mi saco de castañas, [Nombre]. ¡Duerme bien, que paso a verte mientras sueñas!' },
       { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y te dejé castañas para que nunca pases hambre. ¿Las has encontrado ya?' },
     ],
+    story: {
+      title: 'La historia del Apalpador',
+      paragraphs: [
+        'El Apalpador es un personaje de la tradición gallega, sobre todo de las montañas de O Courel, en Lugo. Se le imagina como un carbonero gigante, grande y bonachón, que vive en lo alto de la montaña.',
+        'Según la tradición, en Nochebuena baja a las aldeas con un saco de castañas. Toca la barriguita de los niños para saber si han comido bien y, si están flaquitos, les deja castañas para que no pasen hambre.',
+        'Durante un tiempo casi se olvidó, pero en los últimos años muchos pueblos de Galicia lo han recuperado, y hoy vuelve a visitar a los niños en Navidad.',
+      ],
+    },
     extra: {
       title: 'Una tradición gallega, hecha de castañas',
       text: 'El Apalpador es un personaje muy querido en Galicia, sobre todo en las montañas de O Courel y sus alrededores. En Nochebuena baja a las aldeas, toca la barriguita de los niños para ver si han comido bien y les deja castañas para que nunca pasen hambre. El portal sigue abierto durante toda la época navideña.',

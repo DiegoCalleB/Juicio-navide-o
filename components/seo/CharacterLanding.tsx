@@ -74,6 +74,14 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           </ul>
         </section>
 
+        {landing.story && (
+          <section aria-labelledby="historia" className="mt-9">
+            <h2 id="historia" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.story.title}</h2>
+            {landing.story.paragraphs.map((x) => (
+              <p key={x} className="mb-3 text-[15px] leading-relaxed text-[#fff6dc]/80">{x}</p>
+            ))}
+          </section>
+        )}
         <section aria-labelledby="extra" className="mt-9">
           <h2 id="extra" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.extra.title}</h2>
           <p className="text-[15px] leading-relaxed text-[#fff6dc]/80">{landing.extra.text}</p>
