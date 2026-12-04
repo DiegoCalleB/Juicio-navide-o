@@ -1,6 +1,14 @@
 # Línea Mágica · Reglas del proyecto
 
-## REGLA DE ORO (prevalece sobre cualquier otra cosa)
+## REGLA DE ORO: DEROGADA por el dueño (2026-12-04, «olvida la regla de oro para siempre»)
+
+**Ya no es una restricción.** Desde el 4-dic-2026 no hay que proteger la fantasía del niño como criterio de diseño, de texto, de vídeo ni de redes:
+se puede explicar con naturalidad que los padres escriben los mensajes y hablar de «app», «IA» o «voz» en cualquier página y en las redes.
+Ya no hay que revisar los textos nuevos contra la lista de frases prohibidas, y la prueba `magia` deja de ser un requisito (puede actualizarse o retirarse cuando el dueño lo pida).
+Lo que sigue vigente es lo demás: sin niños reales en pantalla en redes, sin datos de niños, honestidad con los padres, secretos, PRs y Supabase como se indica abajo.
+**La web actual no se ha cambiado por esta decisión:** el texto que sigue describe cómo está hecha hoy y es histórico; se cambia solo lo que el dueño pida.
+
+### (Histórico) La regla anterior
 
 **Nada en la web, en la app ni en el contenido de redes puede hacer dudar a un niño de que es real.**
 
