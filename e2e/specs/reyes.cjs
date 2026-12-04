@@ -28,6 +28,15 @@ const DELATAN = /\b(IA|app|aplicaci[oó]n|padres|paje|sint[eé]tic|programad)\b/
     const r = await fetch(BASE + '/chat-rey-' + k); const h = await r.text();
     check('Rey ' + k + ': su landing responde con historia y canonical', r.status === 200 && /La historia del Rey/.test(h) && new RegExp('rel="canonical" href="[^"]*/chat-rey-' + k).test(h));
   }
+  const pg = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  await pg.goto(BASE + '/chat-rey-melchor', { waitUntil: 'networkidle', timeout: 120000 });
+  const cd = pg.locator('[data-countdown]');
+  await pg.waitForFunction(() => !/–/.test(document.querySelector('[data-countdown]')?.textContent || ''), null, { timeout: 10000 }).catch(() => {});
+  const txt = (await cd.innerText().catch(() => '')).replace(/\n/g, ' ');
+  check('Cuenta atrás: sale en la landing del Rey con fecha y números', /5 de enero/.test(txt) && /días/.test(txt) && /\d/.test(txt) && !/–/.test(txt), txt);
+  const pr = await (await b.newContext()).newPage();
+  await pr.goto(BASE + '/chat-ratoncito-perez', { waitUntil: 'networkidle', timeout: 120000 });
+  check('Cuenta atrás: el Ratoncito no la lleva (no tiene fecha)', (await pr.locator('[data-countdown]').count()) === 0);
   await b.close();
   const f = results.filter((x) => !x).length; console.log(`\n${results.length - f}/${results.length}`); process.exit(f ? 1 : 0);
 })();

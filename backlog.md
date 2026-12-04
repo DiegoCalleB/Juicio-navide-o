@@ -327,3 +327,7 @@ Ya hecho: landings por personaje con su historia (Papá Noel, Reyes, Ratoncito, 
 - [QuéEs: carta personalizada del Ratoncito Pérez](https://www.que.es/2021/10/28/una-carta-personalizada-escrita-por-el-ratoncito-perez-la-forma-de-mantener-la-ilusion-y-la-fantasia-en-los-ninos-que-estan-perdiendo-los-dientes/), [Colgate: cartas del Ratón Pérez](https://www.colgate.com/es-gt/oral-health/tooth-fairy/letter-ideas-for-the-mouse-perez)
 - [Turismo de Galicia: el Apalpador](https://blog.turismo.gal/the-apalpador-galician-christmas-tradition/), [Mundo R: el Apalpador](https://blog.mundo-r.com/es/apalpador/), [Escapada Rural: el Apalpador](https://www.escapadarural.com/blog/papa-noel-gallego-nochevieja-apalpador/)
 - [Qué.es: San Nicolás, 6 de diciembre](https://www.que.es/2025/12/06/san-nicolas-bari-santoral-6-diciembre/)
+
+### Cuenta atrás por personaje (4-dic)
+- Hecha en las landings (`components/seo/Countdown.tsx`, campo `countdown` de cada landing): Papá Noel (24-dic), los tres Reyes y el Reyes juntos (5-ene), Chispa (24-dic), Olentzero (24-dic), Tió (25-dic), Apalpador (24-dic, con nota de Nochevieja), Befana (5-ene) y Saint Nicolas (5-dic). El Ratoncito Pérez no la lleva (no tiene fecha). Hora de Madrid; se repite cada año.
+- Pendiente: cuenta atrás **dentro del portal del peque** («faltan N días», ya estaba en Producto) y página propia de fechas («cuándo vienen los Reyes»), cadena F del análisis de keywords.

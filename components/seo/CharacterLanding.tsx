@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { Countdown } from '@/components/seo/Countdown';
 import { CopyButton } from '@/components/seo/CopyButton';
 import { paymentsEnabled } from '@/lib/billing';
 import { LANDINGS, LANDING_ORDER, UI, freeAnswerLang, type Landing } from '@/lib/seoLandings';
@@ -34,6 +35,7 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{landing.lead}</p>
           <Link href={cta} className={BTN}>{ui.ctaTop}</Link>
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
+          {landing.countdown && <Countdown {...landing.countdown} units={ui.cdUnits} todayText={ui.cdToday} />}
         </header>
 
         <section aria-labelledby="pasos" className="mt-9">

@@ -12,6 +12,7 @@ export interface LandingUi {
   homeLabel: string; crumbsAria: string; ctaTop: string; ctaBottom: string;
   freeLine: (payments: boolean) => string;
   stepsTitle: string; chatTitle: string; ideasTitle: string; ideasHint: string; copy: string; copied: string;
+  cdUnits: [string, string, string, string]; cdToday: string;
   faqTitle: string; moreTitle: string; footer: [string, string][]; moreLinks?: [string, string];
 }
 
@@ -21,6 +22,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     freeLine: (p) => `${p ? 'Prueba gratis · sin tarjeta' : 'Gratis por ahora'} · privado · sin descargar nada`,
     stepsTitle: 'Cómo funciona en 3 pasos', chatTitle: 'Así puede ser la conversación', ideasTitle: 'Ideas de mensajes mágicos',
     ideasHint: 'Cambia [Nombre] por el de tu peque y cópialos tal cual.', copy: 'Copiar mensaje', copied: '¡Copiado!',
+    cdUnits: ['días', 'horas', 'min', 'seg'], cdToday: '¡Es hoy!',
     faqTitle: 'Preguntas frecuentes', moreTitle: 'Más personajes mágicos',
     footer: [['/', 'Inicio'], ['/diario-de-chispa', 'Diario de Chispa'], ['/terminos', 'Condiciones de uso']],
     moreLinks: ['/privacidad', '/prueba'],
@@ -30,6 +32,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     freeLine: (p) => `${p ? 'Prova gratis · senza carta' : 'Gratis per ora'} · privato · niente da scaricare`,
     stepsTitle: 'Come funziona in 3 passi', chatTitle: 'Così può essere la conversazione', ideasTitle: 'Idee di messaggi magici',
     ideasHint: 'Sostituisca [Nome] con quello di suo figlio e li copi così come sono.', copy: 'Copia il messaggio', copied: 'Copiato!',
+    cdUnits: ['giorni', 'ore', 'min', 'sec'], cdToday: 'È oggi!',
     faqTitle: 'Domande frequenti', moreTitle: 'Altre pagine',
     footer: [['/it', 'Home'], ['/it/privacy', 'Privacy'], ['/it/termini', 'Condizioni d’uso']],
   },
@@ -38,6 +41,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     freeLine: (p) => `${p ? 'Essai gratuit · sans carte' : 'Gratuit pour le moment'} · privé · rien à télécharger`,
     stepsTitle: 'Comment ça marche en 3 étapes', chatTitle: 'Voici à quoi peut ressembler la discussion', ideasTitle: 'Idées de messages magiques',
     ideasHint: 'Remplacez [Prénom] par celui de votre enfant et copiez-les tels quels.', copy: 'Copier le message', copied: 'Copié !',
+    cdUnits: ['jours', 'heures', 'min', 'sec'], cdToday: 'C’est aujourd’hui !',
     faqTitle: 'Questions fréquentes', moreTitle: 'Autres pages',
     footer: [['/fr', 'Accueil'], ['/fr/confidentialite', 'Confidentialité'], ['/fr/conditions', 'Conditions d’utilisation']],
   },
@@ -67,6 +71,8 @@ export interface Landing {
   faq: Faq[];
   /** Cuándo y cómo escribe (párrafo de contenido útil debajo del ejemplo). */
   extra: { title: string; text: string };
+  /** Cuenta atrás hasta la fecha en que llega el personaje (se repite cada año). Sin ella, no se pinta (p. ej. el Ratoncito, que no tiene fecha). */
+  countdown?: { title: string; dateText: string; month: number; day: number };
   /** La historia que hay detrás del personaje (origen de la tradición). Opcional. */
   story?: { title: string; paragraphs: string[] };
 }
@@ -110,6 +116,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para su carta de deseos', text: 'Cuéntame, [Nombre]: ¿qué tres cosas pondrías en tu carta? Las apunto en mi libreta dorada.' },
       { situation: 'Para Nochebuena', text: 'Esta noche paso por tu ciudad. Deja un poquito de leche y una galleta y... ¡no te quedes despierto mucho rato!' },
     ],
+    countdown: { title: 'Papá Noel llega en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de Papá Noel',
       paragraphs: [
@@ -152,6 +159,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para la víspera de Reyes', text: 'Estamos preparando los camellos, [Nombre]. Esta noche dejad los zapatos listos y un poco de agua para ellos.' },
       { situation: 'Para la mañana de Reyes', text: '¡Buenos días, [Nombre]! Hemos pasado por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
     ],
+    countdown: { title: 'Los Reyes Magos llegan en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
     story: {
       title: 'La historia de los Reyes Magos',
       paragraphs: [
@@ -195,6 +203,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Víspera de Reyes', text: 'Esta noche los camellos y yo pasamos por tu casa, [Nombre]. Deja los zapatos preparados y acuéstate pronto.' },
       { situation: 'La mañana de Reyes', text: '¡Buenos días, [Nombre]! Pasé por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
     ],
+    countdown: { title: 'El Rey Melchor llega en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
     story: {
       title: 'La historia del Rey Melchor',
       paragraphs: ['Según la tradición, Melchor es el más anciano de los tres Reyes: un sabio de barba blanca y larga que viene de Europa. Su nombre se suele explicar como «mi rey es luz».', 'Su regalo es el oro, el tesoro de los reyes: con él quiso decir al niño Jesús que lo reconocía como rey.', 'Por eso en las cabalgatas Melchor suele ir en el primer lugar, con su capa blanca y su corona dorada, y es el que reparte más cariño y más caramelos.'],
@@ -234,6 +243,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Víspera de Reyes', text: 'Esta noche pasamos por tu casa, [Nombre]. Deja los zapatos listos y un poco de agua para los camellos.' },
       { situation: 'La mañana de Reyes', text: '¡Feliz día de Reyes, [Nombre]! Anoche pasé por tu casa. ¿Has encontrado ya tus regalos?' },
     ],
+    countdown: { title: 'El Rey Gaspar llega en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
     story: {
       title: 'La historia del Rey Gaspar',
       paragraphs: ['Según la tradición, Gaspar es el Rey más joven de los tres, de rostro sonrosado y barba pelirroja, que viene de Asia.', 'Su regalo es el incienso, una resina de aroma muy especial que se quemaba en las celebraciones importantes: con él quiso mostrar su respeto y su admiración por el recién nacido.', 'En las cabalgatas suele ir en medio, con su capa verde y su sonrisa, y es el que más tiempo dedica a cada niño.'],
@@ -273,6 +283,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Víspera de Reyes', text: 'Esta noche pasamos por tu casa, [Nombre]. Deja los zapatos listos y acuéstate pronto.' },
       { situation: 'La mañana de Reyes', text: '¡Feliz día de Reyes, [Nombre]! Anoche pasé por tu casa. ¿Has mirado ya junto a tus zapatos?' },
     ],
+    countdown: { title: 'El Rey Baltasar llega en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
     story: {
       title: 'La historia del Rey Baltasar',
       paragraphs: ['Según la tradición, Baltasar es el Rey de piel oscura, con barba negra, que viene de África. Es el más alegre y bonachón de los tres.', 'Su regalo es la mirra, una resina aromática que se usaba como perfume y medicina: con ella quiso mostrar su cariño por el recién nacido.', 'En las cabalgatas se le recibe con mucha alegría, porque es el que más caramelos lanza a los niños.'],
@@ -355,6 +366,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
+    countdown: { title: 'Chispa se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de los elfos y de Chispa',
       paragraphs: [
@@ -398,6 +410,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para Nochebuena', text: 'Esta noche bajo del monte con mi saco, [Nombre]. ¡Duerme bien, que los regalos llegan mientras sueñas!' },
       { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y dejé algo para ti. ¿Has mirado ya?' },
     ],
+    countdown: { title: 'Olentzero baja del monte en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de Olentzero',
       paragraphs: [
@@ -441,6 +454,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'La mantita', text: 'Esta noche hace mucho frío, [Nombre]. ¿Podrías taparme con una mantita para que no me resfríe?' },
       { situation: 'La canción', text: '¡Ya es Navidad, [Nombre]! Cantad conmigo la canción y dadme golpecitos con el palo. ¡Veréis qué sorpresas!' },
     ],
+    countdown: { title: 'El Tió «suelta» los regalos en…', dateText: 'Navidad · 25 de diciembre', month: 12, day: 25 },
     story: {
       title: 'La historia del Tió de Nadal',
       paragraphs: [
@@ -484,6 +498,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para Nochebuena', text: 'Esta noche bajo de la montaña con mi saco de castañas, [Nombre]. ¡Duerme bien, que paso a verte mientras sueñas!' },
       { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y te dejé castañas para que nunca pases hambre. ¿Las has encontrado ya?' },
     ],
+    countdown: { title: 'El Apalpador baja de la montaña en…', dateText: 'Nochebuena · 24 de diciembre (en algunos sitios, Nochevieja)', month: 12, day: 24 },
     story: {
       title: 'La historia del Apalpador',
       paragraphs: [

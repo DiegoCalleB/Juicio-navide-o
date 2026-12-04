@@ -38,6 +38,7 @@ export const ITFR_LANDINGS: Record<'befana' | 'saint-nicolas', Landing> = {
       { situation: 'Vigilia dell’Epifania', text: 'Stanotte volo sopra la tua città, [Nome]. Appendi la calza e vai a dormire presto: la Befana passa quando tutti sognano.' },
       { situation: 'La mattina della Befana', text: 'Buongiorno, [Nome]! Stanotte sono passata da casa tua. Hai guardato nella calza?' },
     ],
+    countdown: { title: 'La Befana arriva tra…', dateText: 'Notte dell’Epifania · 5 gennaio', month: 1, day: 5 },
     story: {
       title: 'La storia della Befana',
       paragraphs: [
@@ -87,6 +88,7 @@ export const ITFR_LANDINGS: Record<'befana' | 'saint-nicolas', Landing> = {
       { situation: 'La veille de la Saint-Nicolas', text: 'Ce soir, je passe dans ta ville, [Prénom]. Prépare tes chaussons et va te coucher tôt : je passe quand tout le monde dort.' },
       { situation: 'Le matin des cadeaux', text: 'Bonjour, [Prénom] ! Cette nuit, je suis passé chez toi. As-tu regardé près de tes chaussons ?' },
     ],
+    countdown: { title: 'Saint Nicolas arrive dans…', dateText: 'Nuit de la Saint-Nicolas · 5 décembre', month: 12, day: 5 },
     story: {
       title: 'L’histoire de saint Nicolas',
       paragraphs: [
