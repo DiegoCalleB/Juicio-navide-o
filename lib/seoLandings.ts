@@ -57,6 +57,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     footer: [['/fr', 'Accueil'], ['/fr/confidentialite', 'Confidentialité'], ['/fr/conditions', 'Conditions d’utilisation']],
   },
   ca: {
+    cdUnits: ['dies', 'hores', 'min', 'seg'], cdToday: 'És avui!',
     homeLabel: 'Línea Mágica', crumbsAria: 'Camí', ctaTop: 'Obre el seu portal màgic', ctaBottom: 'Crea el portal del meu fill o filla',
     freeLine: (p) => `${p ? 'Prova gratis · sense targeta' : 'Gratis de moment'} · privat · sense descarregar res`,
     stepsTitle: 'Com funciona en 3 passos', chatTitle: 'Així pot ser la conversa', ideasTitle: 'Idees de missatges màgics',
@@ -65,6 +66,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     footer: [['/', 'Inici'], ['/privacidad', 'Privadesa (en castellà)'], ['/terminos', 'Condicions d’ús (en castellà)']],
   },
   eu: {
+    cdUnits: ['egun', 'ordu', 'min', 'seg'], cdToday: 'Gaur da!',
     homeLabel: 'Línea Mágica', crumbsAria: 'Bidea', ctaTop: 'Ireki bere ate magikoa', ctaBottom: 'Sortu nire seme-alabaren atea',
     freeLine: (p) => `${p ? 'Probatu doan · txartelik gabe' : 'Oraingoz doan'} · pribatua · ezer deskargatu gabe`,
     stepsTitle: 'Nola dabilen 3 urratsetan', chatTitle: 'Horrelakoa izan daiteke elkarrizketa', ideasTitle: 'Mezu magikoen ideiak',
