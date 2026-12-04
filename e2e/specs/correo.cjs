@@ -92,5 +92,13 @@ const DELATAN = /pap[aá] noel|trastada|no es real|no son reales|los padres (con
   check('panel: el formulario de correo se ve y la casilla de novedades no viene marcada', (await form.getByRole('checkbox').isChecked()) === false);
 
   console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
+  // 5b. Familia con PIN y panel bloqueado: mensaje claro (403), no «Enlace no encontrado»
+  await c.request.post(`${BASE}/api/rooms/${ptok}/pin`, { data: { action: 'set', pin: '4821' } });
+  await c.request.post(`${BASE}/api/rooms/${ptok}/pin`, { data: { action: 'lock' } });
+  const rl = await post('/api/contacto', { token: ftok, email: 'bloqueado@ejemplo.com' });
+  const jl = await rl.json();
+  check('con PIN y bloqueado: 403 con mensaje claro (no «Enlace no encontrado»)', rl.status === 403 && /PIN/.test(jl.error?.message ?? '') && !/no encontrado/i.test(jl.error?.message ?? ''));
+  check('con PIN y bloqueado: no se envía nada', !(await box()).outbox.some((m) => m.to === 'bloqueado@ejemplo.com'));
+
   await b.close(); process.exit(results.every(Boolean) ? 0 : 1);
 })().catch((e) => { console.error('CRASH', e.message, (e.stack || '').split('\n').slice(0, 6).join(' / ')); process.exit(2); });

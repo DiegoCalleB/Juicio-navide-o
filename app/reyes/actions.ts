@@ -6,10 +6,11 @@ import { getClientFingerprint, rateLimit } from '@/lib/security';
 import { headers } from 'next/headers';
 import { entrySource, track } from '@/lib/metrics';
 import { visitInfo } from '@/lib/visitorInfo';
+import { familyHasPin, familyLockState } from '@/services/pin';
 import { createRoom, RoomError } from '@/services/rooms';
 import type { ActionResult } from '@/types';
 
-export async function createRoomAction(raw: unknown): Promise<ActionResult<{ childToken: string; parentToken: string; familyToken: string; plan: 'free' | 'trial' | 'pass' }>> {
+export async function createRoomAction(raw: unknown): Promise<ActionResult<{ childToken: string; parentToken: string; familyToken: string; plan: 'free' | 'trial' | 'pass'; familyPin?: 'none' | 'open' | 'locked' }>> {
   try {
     const parsed = createRoomSchema.safeParse(raw);
     if (!parsed.success) return { ok: false, error: appError('VALIDATION', parsed.error.flatten().fieldErrors) };
@@ -32,7 +33,13 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
     await track('portal_creado', { src: parsed.data.src ?? 'web' });
     // Sin enlace de familia guardado = familia nueva (el primer portal de un grupo de hermanos).
     if (!parsed.data.familyToken) await track('familia_nueva', { src: parsed.data.src ?? 'web' });
-    return { ok: true, data: tokens };
+    // ¿La familia ya tenía PIN (de su primer portal)? Así la pantalla no pide «elegir» uno que ya existe.
+    let familyPin: 'none' | 'open' | 'locked' = 'none';
+    try {
+      const st = await familyLockState(tokens.familyToken);
+      familyPin = st === 'locked' ? 'locked' : (await familyHasPin(tokens.familyToken)) ? 'open' : 'none';
+    } catch { /* sin dato */ }
+    return { ok: true, data: { ...tokens, familyPin } };
   } catch (err) {
     if (err instanceof RoomError && err.code === 'RATE_LIMITED') return { ok: false, error: appError('RATE_LIMITED') };
     if (err instanceof RoomError && err.code === 'TRIAL_USED') {
