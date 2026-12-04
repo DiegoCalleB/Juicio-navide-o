@@ -23,3 +23,9 @@ export const ARRIVAL: Partial<Record<string, { month: number; day: number; es: s
 
 /** Ventana en la que se enseña: solo si faltan 60 días o menos. */
 export const COUNTDOWN_WINDOW = 60;
+
+/** Personajes que llegan el 25 de diciembre (hoy solo el Tió de Nadal): se marcan «En temporada» en el selector. */
+export const isChristmasDayArrival = (id: string): boolean => {
+  const a = ARRIVAL[id];
+  return !!a && a.month === 12 && a.day === 25;
+};

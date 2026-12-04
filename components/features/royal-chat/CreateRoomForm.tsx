@@ -18,6 +18,7 @@ import { CHARACTERS, CHARACTER_GROUPS, resolveCharacter, type CharacterId } from
 import { loadRooms, saveRoom } from '@/lib/myRooms';
 import { createRoomSchema } from '@/lib/schemas';
 import { RoyalAvatar } from './RoyalAvatar';
+import { isChristmasDayArrival } from '@/lib/daysUntil';
 import { DonateCard } from './DonateCard';
 import { InviteFamilies } from './InviteFamilies';
 import { SocialInvite } from './SocialInvite';
@@ -450,8 +451,8 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
                   <label key={id} className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 transition-colors ${group.ids.length === 1 ? 'flex-row' : 'flex-col text-center'} ${selected ? 'border-[#f6d77a] bg-[#f6d77a]/10' : 'border-white/10 bg-white/[.03]'}`}>
                     <input type="radio" name="character" value={id} checked={selected} onChange={() => setCharacterId(id)} onClick={() => setPickerOpen(false)} className="sr-only" />
                     <RoyalAvatar character={c} size={group.ids.length === 1 ? 52 : 48} />
-                    {defaultCharacter === id && (
-                      <span className="rounded-full bg-[#7ee2a8]/15 px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-[#7ee2a8]">De temporada</span>
+                    {(defaultCharacter === id || isChristmasDayArrival(id)) && (
+                      <span className="rounded-full bg-[#7ee2a8]/15 px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-[#7ee2a8]">En temporada</span>
                     )}
                     <span className={group.ids.length === 1 ? '' : 'contents'}>
                       <span className="block text-[14px] font-bold text-[#fff6dc]">{group.ids.length === 1 ? c.name : c.shortName}</span>
