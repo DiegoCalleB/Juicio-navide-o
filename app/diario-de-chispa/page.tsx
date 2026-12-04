@@ -11,8 +11,8 @@ import { ShareBar } from '@/components/features/ShareBar';
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#0d2b3a' };
 export const metadata: Metadata = {
-  title: 'Diario de travesuras del elfo Chispa',
-  description: 'Lo que ha hecho el elfo Chispa cada noche de diciembre, contado por él mismo.',
+  title: 'Diario de travesuras del elfo travieso',
+  description: 'Lo que ha hecho el elfo travieso cada noche de diciembre, contado por él mismo.',
   alternates: { canonical: '/diario-de-chispa' },
 };
 
