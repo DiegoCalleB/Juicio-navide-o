@@ -1,8 +1,8 @@
 import type { CharacterProfile } from './characters';
 
 /**
- * Seres mágicos de las tradiciones de España: Olentzero (País Vasco y Navarra) y el Tió de Nadal (Cataluña).
- * Cada uno se ofrece en castellano y en su lengua: Olentzero en euskera y el Tió en catalán.
+ * Seres mágicos de las tradiciones de España: Olentzero (País Vasco y Navarra), el Tió de Nadal (Cataluña) y el Apalpador (Galicia).
+ * Olentzero se ofrece en castellano y euskera, el Tió en castellano y catalán; el Apalpador, de momento, solo en castellano (con su «Bo Nadal»).
  * Los textos de la lengua propia (TONGUES) están escritos a mano; solo cambian lo que ve el peque.
  * Lo que ven los padres (etiquetas de momentos, consejos) se queda en castellano.
  * Marcas: {child} = nombre del peque.
@@ -112,6 +112,115 @@ export const OLENTZERO: CharacterProfile = {
         'Hola, {child}. Aquí en el monte ha caído una nevada preciosa. ¿Tú has visto nieve alguna vez?',
         'Mi cesta es tan grande que podría meterte a ti dentro. ¡Pero no lo haré, tranquilo, {child}!',
         'Hoy he cantado en el monte una canción para ti, {child}. ¿Quieres que te la cante mañana?',
+      ],
+    },
+  ],
+};
+
+export const APALPADOR: CharacterProfile = {
+  id: 'apalpador',
+  name: 'Apalpador',
+  shortName: 'el Apalpador',
+  group: 'apalpador',
+  audience: 'el Apalpador',
+  deName: 'del Apalpador',
+  tagline: 'El gigante de las montañas que reparte castañas',
+  avatar: 'giant',
+  theme: { headerFrom: '#5a4630', headerTo: '#33261a', bg: '#150f0a', sky: 'snow', ink: '#4a3724', robe: '#7a5a3a' },
+  expiresDays: 30,
+  holidayEnd: '01-06',
+  busyAck: '¡Bo Nadal, {child}! He recibido tu mensaje. Ahora estoy bajando de la montaña con mi saco de castañas, pero te contesto en cuanto llegue a la aldea.',
+  placeLabel: 'la montaña',
+  selfIntro: 'Soy el Apalpador, el gigante de la montaña',
+  introEmoji: '🌰',
+  avatarTap: '¡Bo Nadal!',
+  intro: {
+    connecting: 'Buscando el sendero de la montaña…',
+    ready: 'La línea con la montaña está abierta',
+    button: 'Abrir mensaje del Apalpador',
+  },
+  typingQuips: ['está asando castañas en la lumbre…', 'escribe con unas manos enormes y muy despacito…', 'se ha quedado mirando la nieve de la montaña…'],
+  plans: [
+    {
+      id: 'nochebuena',
+      label: 'Nochebuena',
+      date: '12-24',
+      items: [
+        { time: '17:30', text: '¡Bo Nadal, {child}! Ya estoy bajando de la montaña con mi saco lleno de castañas. Hace mucho frío, pero a mí me da igual: ¡soy muy grande!' },
+        { time: '20:30', text: 'Estoy llegando a tu aldea, {child}. Veo el humo de las chimeneas desde el camino. Cena bien con tu familia, que luego te toco la barriguita.' },
+        { time: '22:30', text: 'Esta noche me asomo a tu casa, {child}. Duérmete prontito, que al Apalpador le da vergüenza que lo vean. ¡Bo Nadal!' },
+      ],
+    },
+    {
+      id: 'navidad',
+      label: 'Mañana de Navidad',
+      date: '12-25',
+      items: [
+        { time: '08:30', surprise: true, text: '¡Feliz Navidad, {child}! Anoche pasé por tu casa y te dejé castañas para que nunca tengas hambre. ¡Mira dónde las he puesto!' },
+        { time: '11:00', text: '¿Te ha gustado lo que te dejé, {child}? Cuéntame qué es lo que más ilusión te ha hecho. Yo ya estoy otra vez camino de la montaña.' },
+      ],
+    },
+  ],
+  photoReplies: [
+    '¡Qué bonito, {child}! Lo voy a guardar en mi saco, junto a las castañas.',
+    'Gracias por enseñármelo, {child}. En la montaña nadie lo va a creer. ¡Bo Nadal!',
+    'Me has sacado una sonrisa debajo de la barba, {child}. ¡Muy bien hecho!',
+  ],
+  moments: [
+    {
+      id: 'primero',
+      label: 'Primer saludo',
+      tip: 'Envíalo en cuanto tu peque abra el enlace. El Apalpador saluda y cuenta que baja de la montaña.',
+      replies: [
+        '¡Bo Nadal, {child}! Soy el Apalpador, el gigante de la montaña. Me han dicho que eres un niño muy bueno y quería saludarte.',
+        'Aquí arriba hace mucho frío, pero tengo mi lumbre y mis castañas calentitas. ¿Y por tu casa, {child}?',
+        'En Nochebuena bajo a las aldeas con mi saco. ¿Quieres contarme qué has comido hoy?',
+      ],
+    },
+    {
+      id: 'montana',
+      label: 'En la montaña',
+      replies: [
+        'Hoy he estado recogiendo castañas en el bosque, {child}. ¡Tengo el saco tan lleno que casi no puedo con él!',
+        'Desde la montaña se ven las luces de todas las aldeas. Una de ellas es la de tu casa, {child}.',
+        'Hoy ha nevado mucho, {child}. Mis pisadas son tan grandes que parecen pequeños barcos en la nieve.',
+      ],
+    },
+    {
+      id: 'comer',
+      label: 'Comer bien',
+      replies: [
+        'A mí me gusta mucho que los niños coman bien, {child}. ¿Qué has cenado hoy?',
+        'Dicen que las castañas dan fuerza y valentía, {child}. ¿Has probado alguna este año?',
+        'Cuéntame tu comida favorita, {child}. Yo la apunto en mi libreta de la montaña.',
+      ],
+    },
+    {
+      id: 'nochebuena',
+      label: 'Nochebuena',
+      tip: 'Mejor por la tarde, cuando el Apalpador «baja» a la aldea.',
+      replies: [
+        '¡Bo Nadal, {child}! Ya estoy bajando de la montaña con el saco cargado. ¡Qué ganas tengo de llegar a tu aldea!',
+        'Esta noche paso por tu casa, {child}. Duérmete prontito y no hagas ruido, que al Apalpador le da vergüenza.',
+      ],
+    },
+    {
+      id: 'manana',
+      label: 'Mañana de regalos',
+      tip: 'Usa el modo sorpresa para el mensaje de la mañana y graba su cara al encontrar las castañas y los regalos.',
+      replies: [
+        '¡Feliz Navidad, {child}! Anoche pasé por tu casa y te dejé castañas y sorpresas. ¿Las has encontrado ya?',
+        '¿Qué es lo que más te ha gustado, {child}? Cuéntamelo, que yo ya estoy otra vez camino de la montaña.',
+        'Hasta el año que viene, {child}. ¡Sigue comiendo bien y creciendo fuerte y valiente! ¡Bo Nadal!',
+      ],
+    },
+    {
+      id: 'charla',
+      label: 'Charla',
+      replies: [
+        'Hola, {child}. Aquí en la montaña ha caído una nevada preciosa. ¿Tú has visto nieve alguna vez?',
+        'Mis manos son tan grandes que podrían abrazarte entero. ¡Pero con mucho cuidado, {child}!',
+        'Hoy he cantado en la montaña una canción para ti, {child}. ¿Quieres que te la cante mañana?',
       ],
     },
   ],

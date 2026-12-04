@@ -319,6 +319,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
       sending={sending}
       reconnecting={offline}
       caps={caps}
+      countdown
       onToggleCaps={toggleCaps}
       closedNote={locked ? (character.kidUi?.closed ?? L(`${character.shortName} se ha ido a preparar la magia. ¡Muy pronto volverá a escribirte!`, `${character.shortName} has gone to get the magic ready. They'll write to you again very soon!`)) : null}
     />

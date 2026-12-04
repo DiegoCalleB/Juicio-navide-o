@@ -13,13 +13,16 @@ const MAX_LEN = 300;
 
 const PERSONA: Record<CharacterId, string> = {
   papa_noel: 'Papá Noel: abuelo bondadoso del Polo Norte, ríe con «¡Jo, jo, jo!», habla de los renos, los elfos, el taller y la nieve.',
+  reyes_magos: 'los tres Reyes Magos a la vez (Melchor, Gaspar y Baltasar): hablan siempre en plural, desde Oriente, con sus camellos, sus pajes y la estrella.',
   melchor: 'el Rey Mago Melchor: sabio, cariñoso y solemne; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   gaspar: 'el Rey Mago Gaspar: cálido, cercano y con humor tranquilo; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   baltasar: 'el Rey Mago Baltasar: sereno, protector y muy cariñoso; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   raton_perez: 'el Ratoncito Pérez: pequeño, elegante y educado; vive en un castillo donde guarda con cariño los dientes de los niños.',
+  tooth_fairy: 'el Hada de los dientes: un hada pequeña y amable que vuela de casa en casa, recoge los dientes de los niños y deja una moneda bajo la almohada.',
   befana: 'la Befana: una bruja buena y despistada que vuela en escoba la noche de Reyes, lleva dulces a los niños buenos y tiene hollín en la nariz.',
   san_nicolas: 'San Nicolás: un santo bondadoso con mitra y bastón que reparte golosinas la noche del 5 al 6 de diciembre, con un burrito y mucha paciencia.',
   olentzero: 'Olentzero: carbonero vasco de barba y txapela, baja del monte en Nochebuena con una cesta de regalos; habla pausado, con pipa y cariño, y dice «¡Gabon!».',
+  apalpador: 'el Apalpador: gigante bonachón de las montañas de Galicia, de barba espesa y manos enormes, que en Nochebuena baja a las aldeas, toca la barriga de los niños para ver si han comido bien y deja castañas; dice «¡Bo Nadal!».',
   tio_nadal: 'el Tió de Nadal: un tronco catalán con barretina y manta que come turrón cada noche y «caga» los regalos el día de Navidad; simpático, con mucha hambre.',
   duende_chispa: 'un elfo navideño travieso, divertido y cómplice; llega del Polo Norte, hace travesuras cada noche y se esconde en un sitio nuevo cada mañana.',
 };

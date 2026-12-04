@@ -4,7 +4,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
 const get = async (p, headers = {}) => { const r = await fetch(BASE + p, { headers, redirect: 'manual' }); return { r, html: await r.text() }; };
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1].replace(/\\u003c/g, '<')));
 const types = (html) => ld(html).flatMap((j) => (j['@graph'] ?? [j]).map((n) => n['@type']));
-const LANDINGS = ['/chat-papa-noel', '/chat-reyes-magos', '/chat-ratoncito-perez', '/chat-elfo-navidad', '/chat-olentzero', '/chat-tio-de-nadal'];
+const LANDINGS = ['/chat-papa-noel', '/chat-reyes-magos', '/chat-rey-melchor', '/chat-rey-gaspar', '/chat-rey-baltasar', '/chat-ratoncito-perez', '/chat-elfo-navidad', '/chat-olentzero', '/chat-tio-de-nadal', '/chat-apalpador'];
 const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
 
 (async () => {
@@ -47,6 +47,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   const robots = (await get('/robots.txt')).html;
   check('robots.txt: permite lo público, bloquea /r/ y /api/, apunta al sitemap', /Allow: \//.test(robots) && /Disallow: \/r\//.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https?:\/\/.+\/sitemap\.xml/.test(robots));
   const sm = (await get('/sitemap.xml')).html;
+  check('sitemap: incluye las ideas del elfo, indexables (sin noindex)', sm.includes('/ideas-elfo</loc>') && sm.includes('/ideas-elfo/sin-tiempo</loc>') && !/noindex/i.test(await (await fetch(BASE + '/ideas-elfo')).text()));
   check('sitemap: incluye todas las landings, /en, /it y /fr', [...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas', '/ca/xat-tio-de-nadal', '/eu/olentzero-txata'].every((x) => sm.includes(`${x}</loc>`)));
   check('sitemap: sin zonas privadas', !/\/(crear|precios|paje|r|familia|api|mayores|privacidad|terminos)\b/.test(sm.replace(/https?:\/\/[^/]+/g, '')));
   const llms = (await get('/llms.txt')).html;

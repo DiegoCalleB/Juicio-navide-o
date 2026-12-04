@@ -5,6 +5,7 @@ import { ApoyoPortada } from './ApoyoPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
+import { QuienEscribe } from './QuienEscribe';
 import { SrcKeeper } from '../SrcKeeper';
 import { TrackedLink } from '../TrackedLink';
 import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../ui';
@@ -66,13 +67,15 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         </div>
         </div>
 
+        <QuienEscribe />
+
         {(
           <section aria-labelledby="pasos-title" className="mb-10">
             <h2 id="pasos-title" className={SECTION_TITLE}>Así de fácil</h2>
             <ol className="mx-auto grid max-w-md gap-3 lg:max-w-4xl lg:grid-cols-3">
               {([
                 ['1', 'Abres su portal', 'Solo el nombre de pila de tu peque y quién quieres que le escriba. Un minuto.'],
-                ['2', 'Le das su enlace', 'Un enlace privado, solo suyo. Chispa o Papá Noel le saludan por su nombre.'],
+                ['2', 'Le das su enlace', 'Un enlace privado, solo suyo. El elfo o Papá Noel le saludan por su nombre.'],
                 ['3', 'Tú pones lo que le cuentan', 'Con su nombre, sus gustos y sus anécdotas. Tú eliges cuándo llega y si lleva voz.'],
               ] as const).map(([n, t, d]) => (
                 <li key={n} className={`flex gap-3 p-4 ${CARD}`}>
@@ -95,15 +98,12 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav aria-label="Chat con personajes mágicos" className="flex flex-wrap justify-center gap-x-1">
-            <Link href="/chat-papa-noel" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con Papá Noel</Link>
-            <Link href="/chat-reyes-magos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Escribir a los Reyes Magos</Link>
-            <Link href="/chat-ratoncito-perez" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el Ratoncito Pérez</Link>
-            <Link href="/chat-elfo-navidad" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el elfo de Navidad</Link>
-            <Link href="/chat-olentzero" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con Olentzero</Link>
-            <Link href="/chat-tio-de-nadal" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el Tió de Nadal</Link>
+            <Link href="/chat-rey-melchor" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Melchor</Link>
+            <Link href="/chat-rey-gaspar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Gaspar</Link>
+            <Link href="/chat-rey-baltasar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Baltasar</Link>
           </nav>
           <nav aria-label="Más" className="flex flex-wrap justify-center gap-x-1">
-            <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario de Chispa</Link>
+            <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario del elfo</Link>
             <Link href="/polo-norte" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rincones del Polo Norte</Link>
             <Link href="/terminos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
             <TrackedLink href="/contacto" ev="contacto_clic" detail="pie" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Contacto</TrackedLink>

@@ -17,7 +17,8 @@ const SPANISH = /Escr[ií]beme|¡Hola|L[ií]nea m[aá]gica con|Toca para abrir|A
   check('elegir España desde /en vuelve a la portada en español', true);
   await parent.goto(BASE + '/en', { waitUntil: 'networkidle', timeout: 120000 });
   check('portada /en en inglés', (await parent.locator('h1').first().innerText()).includes('mischievous elf'));
-  check('portada /en: enseña el contador de portales («Already more than 140 magic portals opened»)', await parent.getByText(/Already more than \d+ magic portals opened/).isVisible());
+  check('portada /en: enseña el contador de portales («In all, more than 140 portals opened»)', await parent.getByText(/In all, more than \d+ portals opened/).isVisible());
+  check('portada /en: tarjeta del Hada de los dientes con su retrato', await parent.getByText('The Tooth Fairy').first().isVisible() && (await parent.locator('img[src*="tooth_fairy-192"]').count()) === 1);
   check('la portada no usa el truco (sin «parents write» en el titular)', !/parents? (write|reply)/i.test(await parent.locator('h1').first().innerText()));
   for (const [path, word] of [['/en/privacy', 'Privacy'], ['/en/terms', 'Terms of use']]) {
     await parent.goto(BASE + path, { waitUntil: 'networkidle' });
@@ -25,6 +26,7 @@ const SPANISH = /Escr[ií]beme|¡Hola|L[ií]nea m[aá]gica con|Toca para abrir|A
   }
   await parent.goto(BASE + '/en/start', { waitUntil: 'networkidle' });
   await parent.getByLabel("Your child's first name").fill('Lucy');
+  check('el selector en inglés ofrece el elfo, Santa y el Hada de los dientes', (await parent.getByRole('radio', { name: /Tooth Fairy/ }).count()) === 1 && (await parent.getByRole('radio').count()) === 3);
   await parent.getByRole('radio', { name: /Santa Claus/ }).click();
   await parent.getByRole('button', { name: 'Open the portal' }).click();
   check('sin consentimiento no se abre', await parent.locator('form [role=alert]').isVisible());

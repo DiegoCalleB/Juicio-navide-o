@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
+import { Retrato } from './RetratoTarjeta';
+import { Countdown } from '@/components/seo/Countdown';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 
 type Lang = 'it' | 'fr';
@@ -11,12 +13,13 @@ const COPY = {
     sub: 'Una chat privata, solo per lui o per lei, con la vera magia del Natale. Gratis per ora.',
     cta: 'Apri il portale magico di mio figlio',
     fam: (n: number) => `Più di ${n} famiglie hanno già aperto il loro portale magico`,
+    por: (n: number) => `In tutto, più di ${n} portali aperti, uno per ogni piccolo`,
     free: 'Gratis · privato · senza registrazione',
     who: 'Chi scrive',
     cards: [
-      ['🧙‍♀️', 'La Befana', 'Messaggi dalla notte dell’Epifania, con calze, carbone dolce e tanta strada fatta sulla scopa.'],
-      ['🎅', 'Babbo Natale', 'Notizie dal Polo Nord: l’officina, le renne e la lista dei desideri.'],
-      ['🧝', 'L’elfo birichino', 'Un nuovo nascondiglio e una nuova marachella ogni mattina.'],
+      ['befana', 'La Befana', 'Messaggi dalla notte dell’Epifania, con calze, carbone dolce e tanta strada fatta sulla scopa.'],
+      ['papa_noel', 'Babbo Natale', 'Notizie dal Polo Nord: l’officina, le renne e la lista dei desideri.'],
+      ['duende_chispa', 'L’elfo birichino', 'Un nuovo nascondiglio e una nuova marachella ogni mattina.'],
     ] as [string, string, string][],
     stepsTitle: 'Facile così',
     steps: [
@@ -37,12 +40,13 @@ const COPY = {
     sub: 'Une discussion privée, rien que pour lui ou pour elle, avec la vraie magie de Noël. Gratuit pour le moment.',
     cta: 'Ouvrir le portail magique de mon enfant',
     fam: (n: number) => `Plus de ${n} familles ont déjà ouvert leur portail magique`,
+    por: (n: number) => `Au total, plus de ${n} portails ouverts, un par enfant`,
     free: 'Gratuit · privé · sans inscription',
     who: 'Qui écrit',
     cards: [
-      ['🎄', 'Saint Nicolas', 'Des messages de la nuit du 5 au 6 décembre, avec chocolats, mandarines et pain d’épices.'],
-      ['🎅', 'Le Père Noël', 'Des nouvelles du pôle Nord : l’atelier, les rennes et la liste de cadeaux.'],
-      ['🧝', 'Le lutin espiègle', 'Une nouvelle cachette et une nouvelle bêtise chaque matin.'],
+      ['san_nicolas', 'Saint Nicolas', 'Des messages de la nuit du 5 au 6 décembre, avec chocolats, mandarines et pain d’épices.'],
+      ['papa_noel', 'Le Père Noël', 'Des nouvelles du pôle Nord : l’atelier, les rennes et la liste de cadeaux.'],
+      ['duende_chispa', 'Le lutin espiègle', 'Une nouvelle cachette et une nouvelle bêtise chaque matin.'],
     ] as [string, string, string][],
     stepsTitle: 'Simple comme bonjour',
     steps: [
@@ -66,7 +70,6 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
   const T = COPY[lang];
   await track('landing', { src: lang });
   const [portales, familias] = await Promise.all([portalesAbiertos(), familiasAbiertas()]);
-  const n = Math.max(familias, portales);
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -79,15 +82,17 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
           <h1 className="mt-3 font-serif text-[32px] leading-tight lg:text-[42px]">{T.h1}</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{T.sub}</p>
           <Link href={T.start} className={BTN}>{T.cta}</Link>
-          {n >= 100 && <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">{T.fam(Math.floor(n / 10) * 10)}</p>}
+          {familias >= 100 && <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">{T.fam(Math.floor(familias / 10) * 10)}</p>}
+          {portales >= 100 && <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>{T.por(Math.floor(portales / 10) * 10)}</p>}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{T.free}</p>
+          {lang === 'it' ? <Countdown title="La Vigilia di Natale è tra…" dateText="Vigilia di Natale · 24 dicembre" month={12} day={24} units={['giorni', 'ore', 'min', 'sec']} todayText="È oggi!" /> : <Countdown title="Le réveillon approche dans…" dateText="Réveillon de Noël · 24 décembre" month={12} day={24} units={['jours', 'heures', 'min', 'sec']} todayText="C’est aujourd’hui !" />}
         </header>
 
         <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">
           <h2 id="who" className="sr-only">{T.who}</h2>
-          {T.cards.map(([emoji, name, text]) => (
+          {T.cards.map(([id, name, text]) => (
             <div key={name} className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
-              <p aria-hidden className="text-4xl">{emoji}</p>
+              <Retrato id={id as 'papa_noel' | 'duende_chispa' | 'befana' | 'san_nicolas'} />
               <p className="mt-1 font-serif text-xl text-[#f6d77a]">{name}</p>
               <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">{text}</p>
             </div>

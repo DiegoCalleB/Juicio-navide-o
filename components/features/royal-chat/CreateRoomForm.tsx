@@ -49,6 +49,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
   const [consent, setConsent] = useState(false);
   const [trialUsed, setTrialUsed] = useState(false);
   const [plan, setPlan] = useState<'free' | 'trial' | 'pass'>('free');
+  const [familyPin, setFamilyPin] = useState<'none' | 'open' | 'locked'>('none');
   const [hasPass, setHasPass] = useState(false);
   useEffect(() => setHasPass(!!loadPass()), []);
   const [trap, setTrap] = useState('');
@@ -145,6 +146,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       let familyToken = loadFamily() ?? undefined;
       const done: CreatedRoom[] = [];
       let lastPlan: 'free' | 'trial' | 'pass' = 'free';
+      let lastPin: 'none' | 'open' | 'locked' = 'none';
       for (const [i, k] of kids.entries()) {
         const res = await createRoomAction({ ...k.payload, ...(familyToken ? { familyToken } : {}), ...(i === 0 && !familyToken && familyName.trim() ? { familyName: familyName.trim() } : {}) });
         if (!res.ok) {
@@ -155,6 +157,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         familyToken = res.data.familyToken;
         saveFamily(familyToken);
         lastPlan = res.data.plan;
+        lastPin = res.data.familyPin ?? 'none';
         const aliasOut = k.characterId === 'duende_chispa' ? (k.alias.trim() || undefined) : undefined;
         const genderOut = k.characterId === 'duende_chispa' ? k.gender : undefined;
         saveKids([{ name: k.name, reading: k.reading }]);
@@ -163,6 +166,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       }
       if (done.length > 0 && familyToken) {
         setPlan(lastPlan);
+        setFamilyPin(lastPin);
         setFamilyLink(`${origin}/familia/${familyToken}`);
         setCreated(done);
       }
@@ -202,9 +206,14 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
           </div>
         </section>
 
-        <EmailLink token={familyLink.split('/familia/')[1] ?? ''} tone="landing" />
+        {familyPin !== 'locked' && <EmailLink token={familyLink.split('/familia/')[1] ?? ''} tone="landing" />}
 
-        {pinDone ? (
+        {familyPin !== 'none' ? (
+          <p role="status" className="rounded-2xl border border-[#7ee2a8]/40 bg-[#7ee2a8]/10 p-3 text-center text-[13.5px] leading-snug text-[#7ee2a8]">
+            🔒 Tu familia ya tiene PIN: es el que elegiste al abrir tu primer portal, no hace falta poner otro.
+            {familyPin === 'locked' && <span className="mt-1 block text-[12.5px] opacity-85">Para mandarte el enlace por correo, abre antes «Mi familia» con ese PIN. Si no lo recuerdas, ahí mismo está «Olvidé el PIN» con tu código de rescate.</span>}
+          </p>
+        ) : pinDone ? (
           <p role="status" className="rounded-2xl border border-[#7ee2a8]/40 bg-[#7ee2a8]/10 p-3 text-center text-[13.5px] font-semibold text-[#7ee2a8]">🔒 Panel protegido con tu PIN</p>
         ) : (
           <PinSettings

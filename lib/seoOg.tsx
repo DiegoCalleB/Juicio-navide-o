@@ -14,8 +14,8 @@ async function asset(rel: string, mime: string): Promise<string | null> {
 }
 
 /** Tarjeta para compartir (WhatsApp, redes) de una landing: titular + retrato. Sin emojis (el motor no los dibuja). */
-export async function landingOg(title: string, kicker: string, face: 'noel' | 'reyes' | 'raton' | 'chispa' | 'olentzero' | 'tio_nadal' | 'none') {
-  const img = face === 'none' ? null : face === 'olentzero' || face === 'tio_nadal' ? await asset(`icons/characters/${face}-512.png`, 'image/png') : await asset(`og/${face}.jpg`, 'image/jpeg');
+export async function landingOg(title: string, kicker: string, face: 'noel' | 'reyes' | 'raton' | 'chispa' | 'olentzero' | 'tio_nadal' | 'apalpador' | 'befana' | 'san_nicolas' | 'none') {
+  const img = face === 'none' ? null : face === 'olentzero' || face === 'tio_nadal' || face === 'apalpador' || face === 'befana' || face === 'san_nicolas' ? await asset(`icons/characters/${face}-512.png`, 'image/png') : await asset(`og/${face}.jpg`, 'image/jpeg');
   const host = new URL(getSiteUrl()).host;
   return new ImageResponse(
     (

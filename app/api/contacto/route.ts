@@ -39,7 +39,10 @@ export async function POST(req: NextRequest) {
     const found = await resolveByToken(token);
     if (!found) return fail('NOT_FOUND', 'Enlace no encontrado', 404);
     // Con PIN, el panel tiene que estar abierto.
-    if (found.rec.parentPin && !(await isUnlocked(found.scope))) return fail('NOT_FOUND', 'Enlace no encontrado', 404);
+    // (El enlace existe: se dice qué falta en vez de un «no encontrado» que confunde.)
+    if (found.rec.parentPin && !(await isUnlocked(found.scope))) {
+      return fail('LOCKED', 'Tu panel está protegido con PIN. Ábrelo desde «Mi familia» con tu PIN y vuelve a pedir el correo.', 403);
+    }
 
     // Frena el uso para molestar a un tercero: pocas veces al día por familia y por correo.
     if (!rateLimit(`correo:s:${found.scope}`, 3, 86_400_000) || !rateLimit(`correo:e:${email}`, 3, 86_400_000)) {

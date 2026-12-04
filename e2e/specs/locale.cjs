@@ -1,79 +1,39 @@
-// Idioma: detección por el navegador, selector manual y sala que manda su propio idioma.
-const { pinSetup, childLinkOf, familyLinkOf, ensureChar } = require('../_lib.cjs');
-const { BASE, launch, openChild } = require('../_lib.cjs');
+// Idioma (decisión del dueño, 4-dic): todo el español se sirve como castellano de España y el selector ofrece ES · EN · IT · FR (sin Latinoamérica).
+const { BASE, launch } = require('../_lib.cjs');
 const results = [];
 const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
-const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
 
 (async () => {
   const b = await launch();
-  const ctx = (locale) => b.newContext({ viewport: { width: 390, height: 844 }, locale });
   const errs = [];
-  const open = async (c) => { const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 }); return p; };
+  const open = async (locale, cookies) => {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, locale });
+    if (cookies) await c.addCookies(cookies.map((v) => ({ name: 'lm-locale', value: v, url: BASE })));
+    const p = await c.newPage();
+    p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
+    return p;
+  };
 
-  // España (es-ES)
-  const cEs = await ctx('es-ES');
-  const pEs = await open(cEs);
-  check('es-ES: la portada habla de "móvil"', (await pEs.getByText(/al móvil de casa/).count()) === 1);
-  check('es-ES: <html lang="es">', (await pEs.getAttribute('html', 'lang')) === 'es');
-  check('es-ES: el selector marca España', (await pEs.getByRole('radio', { name: /España/ }).getAttribute('aria-checked')) === 'true');
+  for (const loc of ['es-ES', 'es-MX', 'es-AR']) {
+    const p = await open(loc);
+    check(`${loc}: <html lang="es"> (castellano de España)`, (await p.getAttribute('html', 'lang')) === 'es');
+    check(`${loc}: el selector marca España`, (await p.getByRole('radio', { name: /España/ }).getAttribute('aria-checked')) === 'true');
+    check(`${loc}: no aparece "celular" ni "computadora"`, !/\b(celular|computadora)\b/i.test(await p.locator('body').innerText()));
+  }
 
-  // Latinoamérica (es-MX)
-  const cMx = await ctx('es-MX');
-  const pMx = await open(cMx);
-  check('es-MX: la portada habla de "celular"', (await pMx.getByText(/al celular de casa/).count()) === 1);
-  check('es-MX: ya no aparece "móvil" en la explicación', (await pMx.getByText(/al móvil de casa/).count()) === 0);
-  check('es-MX: <html lang="es-419">', (await pMx.getAttribute('html', 'lang')) === 'es-419');
-  check('es-MX: el selector marca Latinoamérica', (await pMx.getByRole('radio', { name: /Latinoamérica/ }).getAttribute('aria-checked')) === 'true');
+  const p = await open('es-MX');
+  check('el selector no ofrece Latinoamérica', (await p.getByRole('radio', { name: /Latinoam/ }).count()) === 0);
+  check('el selector ofrece España, English, Italiano y Français', (await p.getByRole('radio').count()) === 4 && (await p.getByRole('radio', { name: /English/ }).count()) === 1);
 
-  // Selector manual: un navegador mexicano elige España y se recuerda
-  await pMx.getByRole('radio', { name: /España/ }).click();
-  await pMx.getByText(/al móvil de casa/).waitFor({ timeout: 15000 });
-  check('selector manual: elegir España cambia el texto', true);
-  await pMx.reload({ waitUntil: 'networkidle' });
-  check('selector manual: la elección se recuerda al recargar', (await pMx.getByText(/al móvil de casa/).count()) === 1);
-  await pMx.getByRole('radio', { name: /Latinoamérica/ }).click();
-  await pMx.getByText(/al celular de casa/).waitFor({ timeout: 15000 });
+  const legacy = await open('es-ES', ['es-419']);
+  check('quien tenía Latinoamérica guardada ve castellano de España', (await legacy.getAttribute('html', 'lang')) === 'es');
 
-  // Sala creada en Latinoamérica: el panel, abierto desde un móvil de España, sigue en su variante
-  await pMx.goto(BASE + '/crear', { waitUntil: 'networkidle' });
-  await pMx.fill('#child', 'Valentina');
-  await pMx.getByRole('checkbox').first().check();
-  await ensureChar(pMx); await pMx.getByRole('button', { name: /Abrir el portal/ }).click();
-  await pMx.waitForSelector('text=El portal está abierto', { timeout: 30000 });
-  check('al crear en Latinoamérica: "Celular de Valentina"', (await pMx.getByText(/el celular de Valentina/).count()) === 1);
-  const panelLink = local(await pMx.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href'));
-  const childLink = local((await childLinkOf(pMx)));
-
-  const panel = await cEs.newPage();
-  await panel.goto(panelLink, { waitUntil: 'networkidle' });
-  await pinSetup(panel);
-  const t = await panel.locator('body').innerText();
-  check('panel de sala latinoamericana: habla de "celular" aunque el navegador sea de España', /Enlace para el celular de Valentina/i.test(t.replace(/\s+/g, ' ')) || /celular de Valentina/i.test(t));
-  check('panel: no aparece "móvil" suelto en el portal latinoamericana', !/\bmóvil/i.test(t.replace(/Zona secreta[^.]*/i, '')));
-
-  // Sala de España abierta desde un navegador mexicano: sigue en español de España
-  await pEs.goto(BASE + '/crear', { waitUntil: 'networkidle' });
-  await pEs.fill('#child', 'Lucía');
-  await pEs.getByRole('checkbox').first().check();
-  await ensureChar(pEs); await pEs.getByRole('button', { name: /Abrir el portal/ }).click();
-  await pEs.waitForSelector('text=El portal está abierto', { timeout: 30000 });
-  const esPanel = local(await pEs.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href'));
-  const panelEs = await cMx.newPage();
-  await panelEs.goto(esPanel, { waitUntil: 'networkidle' });
-  await pinSetup(panelEs);
-  const t2 = (await panelEs.locator('body').innerText()).replace(/\s+/g, ' ');
-  check('panel de sala de España: sigue diciendo "móvil" en un navegador mexicano', /móvil de Lucía/i.test(t2));
-
-  // Niño del portal latinoamericana
-  const cKid = await ctx('es-ES');
-  const kid = await cKid.newPage();
-  await openChild(kid, childLink, {});
-  check('niño de sala latinoamericana: el portal abre y no muestra errores', (await kid.getByText(/Se ha perdido el camino/).count()) === 0);
-
-  // La API de salas guarda el idioma
-  const apiLocale = await pMx.evaluate(async () => document.documentElement.lang);
-  check('el documento mantiene su idioma tras crear el portal', apiLocale === 'es-419', apiLocale);
+  const en = await open('en-GB');
+  check('un navegador en inglés sigue viendo la portada en español (el inglés es manual)', (await en.getAttribute('html', 'lang')) === 'es');
+  await en.getByRole('radio', { name: /English/ }).click();
+  await en.waitForURL(/\/en$/, { timeout: 30000 });
+  check('elegir English lleva a /en', /\/en$/.test(en.url()));
 
   check('sin errores de página', errs.length === 0, errs.slice(0, 2).join(' | '));
   console.log(`\nRESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);

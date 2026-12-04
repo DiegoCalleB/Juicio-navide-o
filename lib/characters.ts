@@ -5,10 +5,10 @@
  */
 import { regionalizeDeep, type Locale } from '@/lib/i18n';
 import { EN_PROFILES } from '@/lib/characters.en';
-import { OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
+import { APALPADOR, OLENTZERO, TIO_NADAL, TONGUES } from '@/lib/characters.regional';
 import { ITFR_TONGUES, ITFR_META } from '@/lib/characters.itfr';
 
-export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'witch' | 'bishop';
+export type AvatarKind = 'crown' | 'santa' | 'mouse' | 'elf' | 'coal' | 'log' | 'giant' | 'witch' | 'bishop' | 'fairy';
 export type SkyKind = 'orient' | 'snow' | 'night' | 'candy';
 
 export interface CharacterTheme {
@@ -94,7 +94,7 @@ export interface CharacterProfile {
   name: string;
   /** "Melchor", "Papá Noel" (para frases: "¡{short} te contestará pronto!") */
   shortName: string;
-  group: 'reyes' | 'noel' | 'raton' | 'duende' | 'olentzero' | 'tio';
+  group: 'reyes' | 'noel' | 'raton' | 'duende' | 'olentzero' | 'tio' | 'apalpador';
   /** Con quién habla el niño en frases como "solo X y {audience} pueden leerla". */
   audience: string;
   /** "de Papá Noel", "del Rey Melchor": para "tienes un mensaje …". */
@@ -138,7 +138,7 @@ export interface CharacterProfile {
   mischief?: MischiefCalendar;
 }
 
-export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'befana', 'san_nicolas'] as const;
+export const CHARACTER_IDS = ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'reyes_magos', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'apalpador', 'befana', 'san_nicolas', 'tooth_fairy'] as const;
 export type CharacterId = (typeof CHARACTER_IDS)[number];
 
 const ORIENT = { bg: '#160a2b', sky: 'orient' as const, headerFrom: '#3b1466', headerTo: '#2a0f4a' };
@@ -232,6 +232,55 @@ const kingMoments: CharacterMoment[] = [
       '¡Feliz día de Reyes, {child}! Anoche dejamos los regalos en tu casa. Antes de abrirlos, cuéntame: ¿qué tal has dormido?',
       '¡Ya puedes abrir los regalos, {child}! Disfrútalos mucho y cuídalos.',
       'Los camellos han dejado huellas por todas partes. ¡Hasta el año que viene, {child}!',
+    ],
+  },
+];
+
+/** Los tres Reyes a la vez: siempre en plural («hemos», «os»). */
+const trioMoments: CharacterMoment[] = [
+  {
+    id: 'primero',
+    label: 'Primer saludo',
+    tip: 'El primero es el que más cuenta: envíalo en cuanto el niño abra el enlace.',
+    replies: [
+      `¡{child}! Los tres Reyes juntos te saludamos desde Oriente. Los camellos han levantado las orejas de la emoción al oír tu nombre.`,
+      `Tu nombre está en nuestro libro de oro, {child}. Melchor, Gaspar y Baltasar queremos saber cómo estás.`,
+    ],
+  },
+  {
+    id: 'preguntas',
+    label: 'Preguntas',
+    tip: 'Pregunta con curiosidad, sin interrogar. Lo que cuente es para ayudarle, nunca para regañarle.',
+    replies: [
+      `¿Cuál ha sido el mejor momento de tu año, {child}? Los tres lo apuntamos en el libro de oro.`,
+      `Cuéntanos, {child}: ¿qué es lo que más te gusta hacer cuando juegas? Así sabremos qué regalos te harían más feliz.`,
+      `¿Has ayudado a alguien este año, {child}? Los tres admiramos mucho a los niños generosos.`,
+    ],
+  },
+  {
+    id: 'charla',
+    label: 'Charla',
+    replies: [
+      `Hola, {child}. Aquí en Oriente hace un frío que pela, pero los tres camellos están contentísimos.`,
+      `Hemos recibido tu carta, {child}. Entre los tres la estamos leyendo con muchísima atención.`,
+      `Los camellos te mandan saludos. ¿Les dejarás un poquito de agua la noche de Reyes?`,
+    ],
+  },
+  {
+    id: 'noche',
+    label: 'Noche de Reyes',
+    replies: [
+      'Esta noche pasamos por tu casa, {child}. Deja los zapatos preparados y un poquito de agua para los camellos.',
+      'Estamos ya cerquita de tu ciudad, {child}. ¡Qué ilusión! Acuéstate pronto, que si estás despierto no podemos entrar.',
+    ],
+  },
+  {
+    id: 'manana',
+    label: 'Mañana de Reyes',
+    tip: 'Usa el modo sorpresa para el mensaje de abrir los regalos.',
+    replies: [
+      '¡Feliz día de Reyes, {child}! Anoche los tres dejamos los regalos en tu casa. Antes de abrirlos, cuéntanos: ¿qué tal has dormido?',
+      '¡Ya puedes abrir los regalos, {child}! Disfrutadlos mucho y cuidadlos. ¡Hasta el año que viene!',
     ],
   },
 ];
@@ -365,6 +414,15 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
     theme: { ...ORIENT, headerFrom: '#1f5a3d', headerTo: '#153d2a', ink: '#1f5a3d', robe: '#2f6f4f' },
     expiresDays: 45, holidayEnd: '01-20', ...ORIENT_EXTRAS, moments: kingMoments,
   },
+  reyes_magos: {
+    id: 'reyes_magos', name: 'Los Reyes Magos', shortName: 'Los tres Reyes', group: 'reyes', audience: 'los Reyes', deName: 'de los Reyes Magos',
+    tagline: 'Melchor, Gaspar y Baltasar a la vez', avatar: 'crown',
+    theme: { ...ORIENT, headerFrom: '#6a3d12', headerTo: '#43260a', ink: '#6a3d12', robe: '#b9852e' },
+    expiresDays: 45, holidayEnd: '01-20', ...ORIENT_EXTRAS,
+    selfIntro: 'Somos los tres Reyes Magos',
+    typingQuips: ['están firmando los tres con su pluma de oro…', 'escriben mientras los camellos miran…', 'se están colocando bien las coronas…'],
+    moments: trioMoments,
+  },
   baltasar: {
     id: 'baltasar', name: 'Rey Baltasar', shortName: 'Baltasar', group: 'reyes', audience: 'los Reyes', deName: 'del Rey Baltasar',
     tagline: 'Alegre y bonachón', avatar: 'crown',
@@ -452,6 +510,7 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
   },
   olentzero: OLENTZERO,
   tio_nadal: TIO_NADAL,
+  apalpador: APALPADOR,
   raton_perez: {
     id: 'raton_perez',
     name: 'Ratoncito Pérez',
@@ -555,6 +614,49 @@ export const CHARACTERS: Record<CharacterId, CharacterProfile> = {
           `Hoy he recogido muchísimos dientes. Mi palacio ya tiene hasta tres torres, {child}.`,
         ],
       },
+    ],
+  },
+  // Solo inglés (EE. UU. y resto): el Hada de los dientes es el equivalente anglosajón del Ratoncito Pérez. Los textos en castellano son la base del perfil; el selector en español no la ofrece.
+  tooth_fairy: {
+    id: 'tooth_fairy', name: 'Hada de los dientes', shortName: 'el Hada de los dientes', group: 'raton', audience: 'el Hada de los dientes', deName: 'del Hada de los dientes',
+    tagline: 'Recoge dientes y deja monedas', avatar: 'fairy',
+    theme: { headerFrom: '#7d5fc4', headerTo: '#4b3a94', bg: '#171a45', sky: 'night', ink: '#4b3a94', robe: '#b9a2f0' },
+    expiresDays: 30,
+    busyAck: '¡Hola, {child}! He recibido tu mensaje. Ahora estoy volando de casa en casa recogiendo dientes, pero te contesto en cuanto pueda.',
+    placeLabel: 'el País de las Hadas', selfIntro: 'Soy el Hada de los dientes', introEmoji: '🧚', avatarTap: '¡Cling, cling!',
+    intro: { connecting: 'Buscando el País de las Hadas…', ready: 'La línea con el País de las Hadas está abierta', button: 'Abrir mensaje del Hada de los dientes' },
+    typingQuips: ['sacude el polvo de hada de sus alas…', 'escribe con una pluma de estrella…', 'se pone las gafitas brillantes…'],
+    plans: [],
+    photoReplies: [
+      '¡Menudo dientazo, {child}! Es el más bonito que he visto esta semana.',
+      '¡Qué foto tan buena, {child}! Mis hadas y yo hemos sonreído mucho.',
+      'Gracias por enseñármelo, {child}. Con un diente así, mi castillo va a quedar precioso.',
+    ],
+    moments: [
+      { id: 'primero', label: 'Primer saludo', replies: [
+        '¡Hola, {child}! Me ha dicho una estrellita que se te ha caído un diente. ¡Enhorabuena!',
+        'Un diente que se cae es un niño que crece. ¿Me cuentas cómo ha sido, {child}?',
+      ] },
+      { id: 'diente', label: 'Se cayó el diente', replies: [
+        'Pon el diente bajo tu almohada, {child}. Esta noche paso a buscarlo.',
+        '¿Te lo has enjuagado bien, {child}? Me gustan los dientes limpios y brillantes.',
+      ] },
+      { id: 'dientes', label: 'Cuidar los dientes', replies: [
+        '¿Te lavas los dientes todas las noches, {child}? A las hadas nos encantan las sonrisas sanas.',
+        'Un truco de hada: cepíllate dos minutos, lo que dura una canción pequeñita, y brillarás.',
+      ] },
+      { id: 'noche', label: 'Esa noche', replies: [
+        'Esta noche paso por tu casa, {child}. Duérmete prontito, que si estás despierto no puedo entrar.',
+        'Ya salgo volando, {child}, con mi bolsita de monedas. ¡Qué ilusión!',
+      ] },
+      { id: 'manana', label: 'A la mañana siguiente', replies: [
+        '¡Buenos días, {child}! Anoche pasé por tu casa. Mira debajo de tu almohada, que te he dejado algo.',
+        'Gracias por tu diente, {child}. Con él estoy haciendo una estrella nueva para el cielo.',
+      ] },
+      { id: 'charla', label: 'Charla', replies: [
+        '¡Hola, {child}! En el País de las Hadas huele a flores y a galletas. ¿Y por tu casa?',
+        'Un pajarito me ha contado que eres muy valiente, {child}. Seguro que el próximo diente sale fenomenal.',
+      ] },
     ],
   },
   duende_chispa: {
@@ -775,12 +877,14 @@ export function isCharacterId(value: string): value is CharacterId {
 }
 
 /** Personajes agrupados para el selector. */
-export const CHARACTER_GROUPS: { id: 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio'; label: string; ids: CharacterId[] }[] = [
+export const CHARACTER_GROUPS: { id: 'reyes_juntos' | 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio' | 'apalpador'; label: string; ids: CharacterId[] }[] = [
   { id: 'duende', label: 'El elfo travieso', ids: ['duende_chispa'] },
   { id: 'noel', label: 'Papá Noel', ids: ['papa_noel'] },
-  { id: 'reyes', label: 'Los Reyes Magos', ids: ['melchor', 'gaspar', 'baltasar'] },
+  { id: 'reyes_juntos', label: 'Los tres Reyes a la vez', ids: ['reyes_magos'] },
+  { id: 'reyes', label: 'Un Rey Mago', ids: ['melchor', 'gaspar', 'baltasar'] },
   { id: 'olentzero', label: 'Olentzero', ids: ['olentzero'] },
   { id: 'tio', label: 'El Tió de Nadal', ids: ['tio_nadal'] },
+  { id: 'apalpador', label: 'El Apalpador', ids: ['apalpador'] },
   { id: 'raton', label: 'Cuando se cae un diente', ids: ['raton_perez'] },
 ];
 

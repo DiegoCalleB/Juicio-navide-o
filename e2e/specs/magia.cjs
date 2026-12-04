@@ -48,7 +48,7 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
   }
   await kid.goto(BASE + '/', { waitUntil: 'networkidle' });
   await kid.screenshot({ path: S + '/mg1-portada.png' });
-  check('portada: lo más vistoso es el diario de Chispa', await kid.getByRole('link', { name: 'Lee el diario de Chispa' }).isVisible());
+  check('portada: lo más vistoso es el diario de Chispa', await kid.getByRole('link', { name: 'Lee el diario del elfo' }).isVisible());
   // Decisión del dueño (2026-11-28): sin pregunta de edad ni puerta. «Mi cuenta» y «Condiciones de uso» son enlaces normales y discretos.
   const cuenta = kid.getByRole('link', { name: /^(Mi cuenta|Condiciones de uso)$/ });
   const sizes = await Promise.all([0, 1].map((i) => cuenta.nth(i).evaluate((el) => parseFloat(getComputedStyle(el).fontSize)).catch(() => 0)));
@@ -89,7 +89,7 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
     check(`${name}: ninguna frase que delate la magia`, bad.length === 0, bad.join(', '));
   }
   const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-  check('sitemap: solo el mundo mágico (sin ideas, crear, precios…)', !/ideas-elfo|crear|precios|mayores|privacidad|terminos/.test(sm));
+  check('sitemap: solo el mundo mágico y las landings de SEO (sin crear, precios…)', !/crear|precios|mayores|privacidad|terminos/.test(sm));
 
   // ── Sin puerta (decisión del dueño): la zona de mayores se abre, pero nunca se indexa
   const adultPaths = ['/crear', '/precios', '/prueba', '/guia', '/ideas-elfo', '/privacidad', '/terminos', '/mayores', panelLink];

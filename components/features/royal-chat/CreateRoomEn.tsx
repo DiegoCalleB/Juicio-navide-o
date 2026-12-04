@@ -9,7 +9,7 @@ import { saveRoom } from '@/lib/myRooms';
 import { DonateCard } from './DonateCard';
 import { RoyalAvatar } from './RoyalAvatar';
 
-const CHOICES: CharacterId[] = ['duende_chispa', 'papa_noel'];
+const CHOICES: CharacterId[] = ['duende_chispa', 'papa_noel', 'tooth_fairy'];
 const CARD = 'rounded-3xl border border-white/10 bg-white/[.05] p-4';
 
 /** Abrir un portal en inglés: nombre de pila, quién escribe (Santa o el elfo) y consentimiento. Sin voz. */
@@ -116,14 +116,14 @@ export function CreateRoomEn({ donations = false }: { donations?: boolean }) {
 
       <div role="radiogroup" aria-label="Who writes to them" className="space-y-2">
         <span className="text-[14px] font-semibold">Who should write to them?</span>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {CHOICES.map((id) => {
             const c = resolveCharacter(CHARACTERS[id], { locale: 'en' });
             const on = characterId === id;
             return (
               <button key={id} type="button" role="radio" aria-checked={on} onClick={() => setCharacterId(id)} className={`flex flex-col items-center gap-1.5 rounded-2xl border p-3 text-center active:scale-[0.98] ${on ? 'border-[#f6d77a] bg-[#f6d77a]/10' : 'border-white/15'}`}>
                 <RoyalAvatar character={c} size={52} />
-                <span className="text-[14px] font-bold">{id === 'duende_chispa' ? 'The mischievous elf' : 'Santa Claus'}</span>
+                <span className="text-[14px] font-bold">{id === 'duende_chispa' ? 'The mischievous elf' : id === 'tooth_fairy' ? 'The Tooth Fairy' : 'Santa Claus'}</span>
               </button>
             );
           })}

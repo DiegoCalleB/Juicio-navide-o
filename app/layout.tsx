@@ -9,7 +9,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: { default: 'Línea Mágica · Mensajes mágicos de Navidad', template: '%s · Línea Mágica' },
-  description: 'Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez escriben en directo a los peques desde el Polo Norte, Oriente y su castillo.',
+  description: 'Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben en directo a los peques desde el Polo Norte, Oriente y su castillo.',
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES' },
   twitter: { card: 'summary_large_image' },
   appleWebApp: { capable: true, title: 'Línea Mágica', statusBarStyle: 'black-translucent' },

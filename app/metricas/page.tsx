@@ -175,6 +175,15 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     { title: 'Contacto', event: 'contacto_clic', names: { pie: 'Enlace del pie de la portada' } },
   ];
 
+  const VISIT_GROUPS: { title: string; event: string; names: Record<string, string> }[] = [
+    { title: 'Dispositivo', event: 'vis_disp', names: { movil: 'Móvil', tablet: 'Tablet', ordenador: 'Ordenador' } },
+    { title: 'Sistema', event: 'vis_so', names: { ios: 'iPhone / iPad', android: 'Android', windows: 'Windows', macos: 'Mac', linux: 'Linux', chromeos: 'Chromebook', otro: 'Otro' } },
+    { title: 'Navegador o app', event: 'vis_nav', names: { chrome: 'Chrome', safari: 'Safari', samsung: 'Samsung Internet', firefox: 'Firefox', edge: 'Edge', opera: 'Opera', app_instagram: 'App de Instagram', app_facebook: 'App de Facebook', app_tiktok: 'App de TikTok', otro: 'Otro' } },
+    { title: 'Idioma del navegador', event: 'vis_idioma', names: { es: 'Español', en: 'Inglés', it: 'Italiano', fr: 'Francés', de: 'Alemán', pt: 'Portugués', ca: 'Catalán', eu: 'Euskera', gl: 'Gallego', desconocido: 'Desconocido' } },
+    { title: 'País', event: 'vis_pais', names: {} },
+    { title: 'Ciudad', event: 'vis_ciudad', names: {} },
+  ];
+
   const maxDay = Math.max(1, ...list.map((d) => sum('landing', 'uniq', d)));
   const site = getSiteUrl();
   const links: [string, string][] = [['Facebook', 'fb'], ['Instagram (bio)', 'ig'], ['TikTok (bio)', 'tt'], ['LinkedIn', 'li'], ['YouTube', 'yt'], ['WhatsApp', 'wa']];
@@ -265,6 +274,36 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
               </table>
             </div>
           )}
+        </section>
+
+        <section aria-label="Quién entra" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Quién entra</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">
+            Personas distintas por visita a la portada en los {days} días: dispositivo, sistema, navegador, idioma y, cuando el hosting lo indica, país y ciudad (aproximados).
+            No se guarda la IP ni nada que identifique a nadie. Solo cuentan desde que se activó.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {VISIT_GROUPS.map((g) => {
+              const d = detail(g.event).slice(0, 12);
+              return (
+                <div key={g.event} className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+                  <h3 className="mb-2 text-[14px] font-semibold text-white/80">{g.title}</h3>
+                  {d.length === 0 ? (
+                    <p className="text-[13px] text-white/40">{g.event === 'vis_pais' || g.event === 'vis_ciudad' ? 'Sin datos: el hosting no envía la ubicación.' : 'Sin datos todavía.'}</p>
+                  ) : (
+                    <ul className="space-y-1">
+                      {d.map(([k, v]) => (
+                        <li key={k} className="flex items-center justify-between text-[14px]">
+                          <span>{g.names[k] ?? (g.event === 'vis_pais' ? k.toUpperCase() : k.replace(/_/g, ' '))}</span>
+                          <span className="tabular-nums">{v.uniq}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <section aria-label="Botones" className="mt-8">

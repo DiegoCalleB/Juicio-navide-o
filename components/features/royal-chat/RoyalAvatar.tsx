@@ -9,7 +9,7 @@ const GOLD = (
   </linearGradient>
 );
 
-const PORTRAITS = new Set(['papa_noel', 'melchor', 'gaspar', 'baltasar', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal']);
+const PORTRAITS = new Set(['papa_noel', 'melchor', 'gaspar', 'baltasar', 'reyes_magos', 'raton_perez', 'duende_chispa', 'olentzero', 'tio_nadal', 'apalpador', 'befana', 'san_nicolas', 'tooth_fairy']);
 
 /**
  * Retrato de cada ser mágico (fieltro, public/icons/characters). Aro dorado y un brillo suave, más grande y cuidado
@@ -51,7 +51,7 @@ function RoyalAvatarVector({ character, size = 40 }: { character: CharacterProfi
         {GOLD}
       </defs>
       <circle cx="24" cy="24" r="23" fill={`url(#${gid})`} stroke="url(#gold)" strokeWidth="2" />
-      {character.avatar === 'coal' || character.avatar === 'log' ? <g dangerouslySetInnerHTML={{ __html: AVATAR_SVG[character.avatar] }} /> : character.avatar === 'crown' ? <Crown /> : character.avatar === 'mouse' ? <Mouse /> : character.avatar === 'elf' ? <Elf /> : character.avatar === 'witch' ? <Witch /> : character.avatar === 'bishop' ? <Bishop /> : <Santa />}
+      {character.avatar === 'coal' || character.avatar === 'log' || character.avatar === 'giant' ? <g dangerouslySetInnerHTML={{ __html: AVATAR_SVG[character.avatar] }} /> : character.avatar === 'crown' ? <Crown /> : character.avatar === 'mouse' ? <Mouse /> : character.avatar === 'elf' ? <Elf /> : character.avatar === 'witch' ? <Witch /> : character.avatar === 'bishop' ? <Bishop /> : <Santa />}
     </svg>
   );
 }

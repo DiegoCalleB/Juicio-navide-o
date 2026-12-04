@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
+import { Retrato } from '@/components/features/royal-chat/RetratoTarjeta';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
+import { Countdown } from '@/components/seo/Countdown';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
@@ -41,22 +43,28 @@ export default async function EnglishHome() {
             <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">More than {Math.floor(familias / 10) * 10} families have already opened their magic portal</p>
           )}
           {portales >= 100 && (
-            <p className="mt-3 text-[13.5px] font-semibold text-[#f6d77a]">Already more than {Math.floor(portales / 10) * 10} magic portals opened</p>
+            <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>In all, more than {Math.floor(portales / 10) * 10} portals opened, one for each little one</p>
           )}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">Free · private · no account needed</p>
+          <Countdown title="Christmas Eve is in…" dateText="Christmas Eve · 24 December" month={12} day={24} units={['days', 'hours', 'min', 'sec']} todayText="It’s today!" />
         </header>
 
-        <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-2">
+        <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">
           <h2 id="who" className="sr-only">Who writes</h2>
           <div className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
-            <p aria-hidden className="text-4xl">🎅</p>
+            <Retrato id="papa_noel" />
             <p className="mt-1 font-serif text-xl text-[#f6d77a]">Santa Claus</p>
             <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">Messages from the North Pole, with news from the workshop and his reindeer.</p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
-            <p aria-hidden className="text-4xl">🧝</p>
+            <Retrato id="duende_chispa" />
             <p className="mt-1 font-serif text-xl text-[#f6d77a]">The mischievous elf</p>
             <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">A new hiding place and a new bit of mischief every morning.</p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
+            <Retrato id="tooth_fairy" />
+            <p className="mt-1 font-serif text-xl text-[#f6d77a]">The Tooth Fairy</p>
+            <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">For the night a tooth comes out: a message from Fairyland and a surprise under the pillow.</p>
           </div>
         </section>
 

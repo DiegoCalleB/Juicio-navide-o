@@ -13,7 +13,7 @@ export function DiarioEnPortada({ now }: { now: Date }) {
   return (
     <section aria-labelledby="diario-title" className="mt-2 border-t border-white/10 pt-9 lg:mt-6">
       <div className="text-center">
-        <p className="text-[11.5px] font-bold uppercase tracking-[.22em] text-[#7ee2a8]">Escrito por Chispa</p>
+        <p className="text-[11.5px] font-bold uppercase tracking-[.22em] text-[#7ee2a8]">Lo cuenta el elfo</p>
         <h2 id="diario-title" className="mt-1.5 font-serif text-[27px] leading-tight text-[#fff6dc] lg:text-[38px]">Mi diario de travesuras</h2>
         <p className="mx-auto mt-2 max-w-md text-[14.5px] leading-relaxed text-[#fff6dc]/75">
           {mode === 'sample' ? 'El 1 de diciembre empiezo a viajar y cada noche abro una puerta nueva. Mira todo lo que me espera.' : 'Cada noche hago una trastada y abro una puerta nueva.'}

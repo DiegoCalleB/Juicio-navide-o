@@ -1,3 +1,4 @@
+import { SOCIAL } from '@/lib/social';
 import type { Metadata, Viewport } from 'next';
 import { redirect } from 'next/navigation';
 import { BRAND, heroFor } from '@/lib/brand';
@@ -20,11 +21,11 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export async function generateMetadata(): Promise<Metadata> {
   const hero = heroFor(siteNow());
   // Título estable y con las búsquedas reales (la frase de temporada vive en el titular y en la vista previa social).
-  const title = `Mensajes mágicos para niños de Papá Noel y los Reyes · ${BRAND}`;
+  const title = `${BRAND} · Elfo travieso, Papá Noel, Ratoncito Pérez y Reyes`;
   const social = `${BRAND} · ${hero.tagline}`;
   return {
     title: { absolute: title },
-    description: 'Un chat privado y en tiempo real donde Papá Noel, los Reyes Magos, el Ratoncito Pérez o el elfo de Navidad escriben a tu peque por su nombre. Sin descargas. Gratis por ahora.',
+    description: 'Un chat privado donde el elfo travieso, Papá Noel, el Ratoncito Pérez o los Reyes Magos escriben a tu peque por su nombre. Sin descargas. Gratis por ahora.',
     alternates: { canonical: '/', languages: { es: '/', en: '/en', it: '/it', fr: '/fr', 'x-default': '/' } },
     openGraph: { type: 'website', siteName: BRAND, locale: 'es_ES', url: '/', title: social, description: hero.subtitle },
     twitter: { card: 'summary_large_image', title: social, description: hero.subtitle },
@@ -46,8 +47,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, url, logo: `${url}/icon.png` },
-      { '@type': 'WebSite', '@id': `${url}/#web`, url, name: BRAND, inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: 'Mensajes mágicos de Navidad de Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez.' },
+      { '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, alternateName: 'Línea Mágica España', url, logo: `${url}/icon.png`, areaServed: 'ES', sameAs: SOCIAL.map((x) => x.url) },
+      { '@type': 'WebSite', '@id': `${url}/#web`, url, name: BRAND, inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: 'Mensajes mágicos de Navidad de Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez.' },
       webApplicationLd(),
     ],
   };

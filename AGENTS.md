@@ -1,6 +1,14 @@
 # Línea Mágica · Reglas del proyecto
 
-## REGLA DE ORO (prevalece sobre cualquier otra cosa)
+## REGLA DE ORO: DEROGADA por el dueño (2026-12-04, «olvida la regla de oro para siempre»)
+
+**Ya no es una restricción.** Desde el 4-dic-2026 no hay que proteger la fantasía del niño como criterio de diseño, de texto, de vídeo ni de redes:
+se puede explicar con naturalidad que los padres escriben los mensajes y hablar de «app», «IA» o «voz» en cualquier página y en las redes.
+Ya no hay que revisar los textos nuevos contra la lista de frases prohibidas, y la prueba `magia` deja de ser un requisito (puede actualizarse o retirarse cuando el dueño lo pida).
+Lo que sigue vigente es lo demás: sin niños reales en pantalla en redes, sin datos de niños, honestidad con los padres, secretos, PRs y Supabase como se indica abajo.
+**La web actual no se ha cambiado por esta decisión:** el texto que sigue describe cómo está hecha hoy y es histórico; se cambia solo lo que el dueño pida.
+
+### (Histórico) La regla anterior
 
 **Nada en la web, en la app ni en el contenido de redes puede hacer dudar a un niño de que es real.**
 
@@ -53,7 +61,7 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 ### Excepción: landings de SEO (decisión del dueño, 2026-12-03)
 
 El dueño ha decidido que el posicionamiento orgánico pasa por delante de la fantasía **solo en las landings públicas de SEO**
-(`/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad`; texto en `lib/seoLandings.ts`): ahí se puede
+(`/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad`, y las regionales `/chat-olentzero`, `/chat-tio-de-nadal`, `/chat-apalpador` una por Rey (`/chat-rey-melchor`, `/chat-rey-gaspar`, `/chat-rey-baltasar`) y las ideas del elfo (`/ideas-elfo` y `/ideas-elfo/sin-tiempo`, indexables desde el 4-dic por decisión del dueño; el resto de `/ideas-elfo/<noche>` no sale en el sitemap); texto en `lib/seoLandings.ts`): ahí se puede
 explicar con naturalidad que los padres escriben los mensajes. Sigue vigente la REGLA DE ORO en todo lo demás: el portal del peque
 (`/r/<token>`), el chat, el sello, las notificaciones, los audios y la portada `/`. Esas landings no se comparten en vídeos ni en
 redes con niños, y `magia` no las rastrea. Para volver atrás, retira esas rutas del sitemap y pon `robots: { index: false }`.
@@ -82,7 +90,7 @@ redes con niños, y `magia` no las rastrea. Para volver atrás, retira esas ruta
 - Gasto de voz por portal (decisión del dueño, 2-dic): `lib/spend.ts` apunta cada audio de ElevenLabs en la tabla `voice_spend` (id del portal, tipo, caracteres; nunca texto ni nombre del peque) y `/metricas` lo muestra (total, hoy frente al tope, reparto y los 10 portales que más gastan). Los créditos son una estimación: calibrar `VOICE_CREDITS_PER_CHAR` con el saldo real de ElevenLabs.
 - Correo y comentarios (decisión del dueño, 2-dic): el enlace de la familia es la única llave de los portales, así que se pide guardarlo por correo (`EmailLink` en la pantalla «portal abierto», `EmailNudge` arriba del panel y la página de la familia). Es opcional; las novedades son una casilla aparte, sin marcar y con versión (`CONSENT_VERSION`); el correo nunca se une al nombre del niño. El formulario «Cuéntanos qué mejorar» (`FeedbackForm`/`FeedbackButton`, `/contacto`, `POST /api/comentarios`, tabla `feedback`) solo vive en la zona de los padres y en `/contacto`, nunca en el portal del peque; avisa al dueño por correo (`NEXT_PUBLIC_CONTACT_EMAIL`, con «Responder» a la familia) y se lee en `/metricas/comentarios`. Nunca se guarda el token (la ruta se tapa) ni el nombre del niño. Prueba: `node e2e/run.cjs comentarios correo` (con `CHROMIUM_PATH` si hace falta).
 - Contadores públicos de la portada (`portalesAbiertos`, `familiasAbiertas` en `lib/metrics.ts`): punto de partida (`PORTALES_BASE`, `FAMILIAS_BASE`, cambiables por variable) más un contador propio acumulado (`portal_creado`, `familia_nueva`), para que no bajen cuando los portales se borran. Se enseñan redondeados a la baja y solo desde 100. Se dice «familias», nunca «registradas»: no hay registro. Origen y botones: el origen de la visita (`?src=`, `utm_source` o la red de la que viene) se arrastra hasta `portal_creado` y `familia_nueva`; los clics de botones pasan por `/api/evento` con lista blanca (`trackClick`, `lib/clientEvents.ts`) y se ven en `/metricas` («Del origen al portal» y «Botones»). Prueba: `node e2e/run.cjs botones`.
-- Métricas (`lib/metrics.ts`, `/metricas`): solo contadores propios sin cookies ni terceros (única excepción: la cookie firmada `lm_yo` que se pone al dueño al entrar al panel, para que su móvil no cuente; no sigue a nadie); nunca guardar IP, edad ni datos de niños. El panel va con `METRICS_TOKEN` y no se enlaza ni indexa.
+- Métricas (`lib/metrics.ts`, `/metricas`): solo contadores propios sin cookies ni terceros (única excepción: la cookie firmada `lm_yo` que se pone al dueño al entrar al panel, para que su móvil no cuente; no sigue a nadie); nunca guardar IP, edad ni datos de niños. «Quién entra» (decisión del dueño, 4-dic): en cada visita a la portada se suma un contador anónimo de dispositivo, sistema, navegador, idioma y, si el hosting manda la cabecera (`cf-ipcountry`/`cf-ipcity`…), país y ciudad (`lib/visitorInfo.ts`, eventos `vis_*`, sección «Quién entra» de `/metricas`); sin IP ni texto del navegador, y enlazado en `/privacidad`. Además, al abrir un portal se guardan esas mismas etiquetas y el origen en `rooms` (`visit_*`, migración `20261204000000_rooms_visit.sql`, `createRoomAction`), para saber desde dónde abren los portales; se borran con el portal. Los portales anteriores se rellenan con su primer uso (`findRoomByToken` → `lib/roomVisit.ts`, solo si estaban vacíos, sin robots ni el móvil del dueño). Si el hosting no manda cabecera, país y ciudad quedan vacíos (el bloqueo del instalador impidió añadir una base de datos de IP como `geoip-lite`). El panel va con `METRICS_TOKEN` y no se enlaza ni indexa.
 
 ## Marketing: el listón (decisión del dueño)
 

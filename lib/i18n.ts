@@ -14,10 +14,9 @@ import { FR_UI } from '@/lib/ui.fr';
 /** 'ca' y 'eu' son idiomas del personaje (Tió de Nadal en catalán, Olentzero en euskera): el panel de los padres sigue en español. */
 export type Locale = 'es' | 'es-419' | 'en' | 'ca' | 'eu' | 'it' | 'fr';
 
-/** Idiomas que se ofrecen en el selector. */
+/** Idiomas que se ofrecen en el selector. 'es-419' queda dormido (el código sigue, por si algún día hay voces latinoamericanas). */
 export const LOCALES: { id: Locale; label: string; flag: string }[] = [
   { id: 'es', label: 'España', flag: '🇪🇸' },
-  { id: 'es-419', label: 'Latinoamérica', flag: '🌎' },
   { id: 'en', label: 'English', flag: '🇬🇧' },
   { id: 'it', label: 'Italiano', flag: '🇮🇹' },
   { id: 'fr', label: 'Français', flag: '🇫🇷' },
@@ -49,7 +48,7 @@ export function localeFromAcceptLanguage(header: string | null | undefined): Loc
     .sort((a, b) => b.q - a.q);
   for (const { tag } of tags) {
     if (tag === 'es' || tag === 'es-es') return 'es';
-    if (tag.startsWith('es-')) return 'es-419';
+    if (tag.startsWith('es-')) return 'es'; // todo el español se sirve como castellano de España (decisión del dueño, 4-dic)
   }
   return DEFAULT_LOCALE;
 }

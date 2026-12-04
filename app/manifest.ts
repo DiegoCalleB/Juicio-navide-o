@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/',
     name: 'Línea Mágica',
     short_name: 'Línea Mágica',
-    description: 'Mensajes en directo de Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez.',
+    description: 'Mensajes en directo de Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez.',
     lang: 'es',
     start_url: '/?utm_source=pwa',
     scope: '/',
@@ -20,7 +20,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
     shortcuts: [
-      { name: 'Diario de Chispa', short_name: 'Diario', url: '/diario-de-chispa', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
+      { name: 'Diario del elfo travieso', short_name: 'Diario', url: '/diario-de-chispa', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
       { name: 'Cuenta y condiciones', short_name: 'Cuenta', url: '/mayores', icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }] },
     ],
   };

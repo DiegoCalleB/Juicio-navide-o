@@ -2,7 +2,7 @@
  * Dibujos (SVG, viewBox 48×48) de los seres mágicos de las tradiciones de España que aún no tienen retrato de fieltro:
  * Olentzero (carbonero con txapela y pipa) y el Tió de Nadal (tronco con barretina y manta). Sin datos ni nada externo.
  */
-export const AVATAR_SVG: Record<'coal' | 'log', string> = {
+export const AVATAR_SVG: Record<'coal' | 'log' | 'giant', string> = {
   coal: `
     <path d="M12 38c0-7 5-11 12-11s12 4 12 11z" fill="#3f6b49"/>
     <ellipse cx="24" cy="29" rx="10" ry="9" fill="#e9e4d8"/>
@@ -16,6 +16,21 @@ export const AVATAR_SVG: Record<'coal' | 'log', string> = {
     <path d="M29 31l7 4" stroke="#6b4423" stroke-width="1.6" stroke-linecap="round"/>
     <path d="M35 33.4h3.2v4.4H35z" fill="#6b4423"/>
     <circle cx="37.4" cy="31.6" r="1" fill="#f6b042"/>
+  `,
+  giant: `
+    <path d="M8 40c0-8 6-13 16-13s16 5 16 13z" fill="#6b3f26"/>
+    <path d="M17 29l7 6 7-6" stroke="#4a2917" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <circle cx="24" cy="21" r="9" fill="#e2ae82"/>
+    <path d="M14.5 22c.8 8 4.6 13 9.5 13s8.7-5 9.5-13c-2.4 3.4-5.6 5-9.5 5s-7.1-1.6-9.5-5z" fill="#3b2a22"/>
+    <path d="M11 17c0-6 5-10 13-10s13 4 13 10c-4-2.2-8.2-3-13-3s-9 .8-13 3z" fill="#2f4a32"/>
+    <path d="M9 18.5c4-2 9-3 15-3s11 1 15 3" stroke="#1f3322" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="20.4" cy="21" r="1.1" fill="#2a2018"/>
+    <circle cx="27.6" cy="21" r="1.1" fill="#2a2018"/>
+    <path d="M20 26c2.4 1.6 5.6 1.6 8 0" stroke="#e2ae82" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="12" cy="38" rx="4" ry="3.4" fill="#8a5a33" stroke="#4f2f16" stroke-width=".8"/>
+    <path d="M10.2 36.8l3.6 2.4M10.4 39.4l3-2.6" stroke="#4f2f16" stroke-width=".8" stroke-linecap="round"/>
+    <ellipse cx="36" cy="38" rx="4" ry="3.4" fill="#8a5a33" stroke="#4f2f16" stroke-width=".8"/>
+    <path d="M34.2 36.8l3.6 2.4M34.4 39.4l3-2.6" stroke="#4f2f16" stroke-width=".8" stroke-linecap="round"/>
   `,
   log: `
     <rect x="13" y="12" width="22" height="26" rx="9" fill="#8a5a33" stroke="#4f2f16" stroke-width="1"/>
