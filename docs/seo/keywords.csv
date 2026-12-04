@@ -1,21 +1,53 @@
-keyword,region,volumen,tendencia,intencion,url_destino,estado
-mensaje de papá noel personalizado,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata
-carta de papá noel para niños,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata
-chat con papá noel para niños,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata
-mensaje de los reyes magos para niños,España,sin medir,sin medir,transaccional,/chat-reyes-magos,candidata
-carta de los reyes magos para niños,España,sin medir,sin medir,transaccional,/chat-reyes-magos,candidata
-carta del ratoncito pérez,España,sin medir,sin medir (evergreen),transaccional,/chat-ratoncito-perez,candidata
-mensaje del ratoncito pérez,España,sin medir,sin medir (evergreen),transaccional,/chat-ratoncito-perez,candidata
-elfo de navidad que escribe a los niños,España,sin medir,sin medir,transaccional,/chat-elfo-navidad,candidata
-elfo travieso ideas,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata
-travesuras del elfo,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata
-qué hace el elfo de navidad cada noche,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata
-elf on the shelf ideas,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata
-olentzero carta niños,País Vasco y Navarra,sin medir,sin medir,transaccional,/chat-olentzero,candidata
-tió de nadal mensaje,Cataluña,sin medir,sin medir,transaccional,/chat-tio-de-nadal,candidata
-apalpador carta niños,Galicia,sin medir,sin medir,transaccional,sin página,sin página (hueco regional)
-lettera di babbo natale per bambini,Italia,sin medir,sin medir,transaccional,/it,candidata
-la befana messaggio bambini,Italia,sin medir,sin medir,transaccional,/it/befana,candidata
-lettre du père noël pour enfants,Francia,sin medir,sin medir,transaccional,/fr,candidata
-saint nicolas message enfants,Francia,sin medir,sin medir,transaccional,/fr/saint-nicolas,candidata
-santa claus message for kids,Internacional (EN),sin medir,sin medir,transaccional,/en,candidata
+keyword,region,volumen,tendencia,intencion,url_destino,estado,cadena,prioridad,competencia_observada
+mensaje de papá noel personalizado,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata,B. Hablar con,,sin medir
+carta de papá noel para niños,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata,B. Hablar con,,sin medir
+chat con papá noel para niños,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata,B. Hablar con,,sin medir
+mensaje de los reyes magos para niños,España,sin medir,sin medir,transaccional,/chat-reyes-magos,candidata,B. Hablar con,,sin medir
+carta de los reyes magos para niños,España,sin medir,sin medir,transaccional,/chat-reyes-magos,candidata,B. Hablar con,,sin medir
+carta del ratoncito pérez,España,sin medir,sin medir (evergreen),transaccional,/chat-ratoncito-perez,candidata,D. Ratoncito,,sin medir
+mensaje del ratoncito pérez,España,sin medir,sin medir (evergreen),transaccional,/chat-ratoncito-perez,candidata,D. Ratoncito,,sin medir
+elfo de navidad que escribe a los niños,España,sin medir,sin medir,transaccional,/chat-elfo-navidad,candidata,C. Elfo,,sin medir
+elfo travieso ideas,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
+travesuras del elfo,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
+qué hace el elfo de navidad cada noche,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
+elf on the shelf ideas,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
+olentzero carta niños,País Vasco y Navarra,sin medir,sin medir,transaccional,/chat-olentzero,candidata,E. Regional,,sin medir
+tió de nadal mensaje,Cataluña,sin medir,sin medir,transaccional,/chat-tio-de-nadal,candidata,E. Regional,,sin medir
+apalpador carta niños,Galicia,sin medir,sin medir,transaccional,sin página,sin página (hueco regional),E. Regional,,sin medir
+lettera di babbo natale per bambini,Italia,sin medir,sin medir,transaccional,/it,candidata,G. Fuera de España,,sin medir
+la befana messaggio bambini,Italia,sin medir,sin medir,transaccional,/it/befana,candidata,G. Fuera de España,,sin medir
+lettre du père noël pour enfants,Francia,sin medir,sin medir,transaccional,/fr,candidata,G. Fuera de España,,sin medir
+saint nicolas message enfants,Francia,sin medir,sin medir,transaccional,/fr/saint-nicolas,candidata,G. Fuera de España,,sin medir
+santa claus message for kids,Internacional (EN),sin medir,sin medir,transaccional,/en,candidata,G. Fuera de España,,sin medir
+carta a los reyes magos,España,sin medir,sin medir,informacional,/carta-reyes-magos (por crear),candidata,A. Carta,1,alta
+carta a los reyes magos para imprimir,España,sin medir,sin medir,informacional,/carta-reyes-magos (por crear),candidata,A. Carta,1,alta
+carta a los reyes magos online,España,sin medir,sin medir,comercial,/carta-reyes-magos (por crear),candidata,A. Carta,1,media
+respuesta de los reyes magos a la carta,España,sin medir,sin medir,comercial,/chat-reyes-magos,candidata,A. Carta,1,baja
+carta a papá noel,España,sin medir,sin medir,informacional,/carta-papa-noel (por crear),candidata,A. Carta,1,alta
+carta de papá noel para niños,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,A. Carta,1,media
+hablar con papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,B. Hablar con,1,media
+chat con papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,B. Hablar con,1,media
+llamada de papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,B. Hablar con,2,media
+videollamada con papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel (no ofrecemos vídeo),candidata,B. Hablar con,2,alta
+videollamada con los reyes magos,España,sin medir,sin medir,comercial,/chat-reyes-magos (no ofrecemos vídeo),candidata,B. Hablar con,2,alta
+hablar con los reyes magos,España,sin medir,sin medir,comercial,/chat-reyes-magos,candidata,B. Hablar con,1,media
+chat con el rey melchor,España,sin medir,sin medir,comercial,/chat-rey-melchor,candidata,B. Hablar con,2,baja
+chat con el rey gaspar,España,sin medir,sin medir,comercial,/chat-rey-gaspar,candidata,B. Hablar con,2,baja
+chat con el rey baltasar,España,sin medir,sin medir,comercial,/chat-rey-baltasar,candidata,B. Hablar con,2,baja
+elfo travieso ideas fáciles,España,sin medir,sin medir,informacional,/ideas-elfo (zona de mayores: decisión pendiente),candidata,C. Elfo,1,alta
+calendario elfo travieso 24 días,España,sin medir,sin medir,informacional,/ideas-elfo (decisión pendiente),candidata,C. Elfo,1,alta
+cuándo se va el elfo travieso,España,sin medir,sin medir,informacional,sin página,candidata,C. Elfo,3,media
+carta del elfo travieso,España,sin medir,sin medir,informacional,/chat-elfo-navidad,candidata,C. Elfo,2,media
+nombre para el elfo travieso,España,sin medir,sin medir,informacional,sin página,candidata,C. Elfo,3,media
+qué deja el ratoncito pérez,España,sin medir,sin medir,informacional,/chat-ratoncito-perez (pieza nueva),candidata,D. Ratoncito,2,media
+cuánto deja el ratoncito pérez,España,sin medir,sin medir,informacional,/chat-ratoncito-perez (pieza nueva),candidata,D. Ratoncito,2,media
+carta del ratoncito pérez para imprimir,España,sin medir,sin medir,informacional,/chat-ratoncito-perez,candidata,D. Ratoncito,2,media
+casa museo ratoncito pérez,España,sin medir,sin medir,informacional,/chat-ratoncito-perez,candidata,D. Ratoncito,3,baja
+quién es el apalpador,Galicia,sin medir,sin medir,informacional,/chat-apalpador,candidata,E. Regional,3,baja
+pandigueiro / pendigueiro,Galicia,sin medir,sin medir,informacional,/chat-apalpador (añadir nombre),candidata,E. Regional,3,baja
+cuándo viene el apalpador,Galicia,sin medir,sin medir,informacional,/chat-apalpador (añadir Nochevieja),candidata,E. Regional,3,baja
+canción de olentzero,País Vasco y Navarra,sin medir,sin medir,informacional,/chat-olentzero,candidata,E. Regional,3,baja
+caga tió canción,Cataluña,sin medir,sin medir,informacional,/chat-tio-de-nadal,candidata,E. Regional,3,baja
+cuándo vienen los reyes magos,España,sin medir,sin medir,informacional,/chat-reyes-magos (cuenta atrás por crear),candidata,F. Fechas,3,media
+cuántos días faltan para reyes,España,sin medir,sin medir,informacional,/chat-reyes-magos (cuenta atrás por crear),candidata,F. Fechas,3,media
+línea mágica,España,sin medir,sin medir,navegacional,/,candidata,H. Marca,1,baja
