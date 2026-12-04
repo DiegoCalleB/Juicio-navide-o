@@ -17,7 +17,6 @@ import { VISIT_EVENTS, visitInfo } from '@/lib/visitorInfo';
  */
 export const EVENTS = [
   'landing', // visitas a la portada
-  'landing_nueva', // …de quien aún no ha contestado a Chispa
   'edad_mayor', // contesta 18 o más
   'edad_menor', // contesta menos de 18
   'mayores_edad', // llega a /mayores y ve la pregunta de Chispa

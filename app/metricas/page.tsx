@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#0f1420' };
 export const metadata: Metadata = { title: 'Métricas', robots: { index: false, follow: false } };
 
-const SRC_NAMES: Record<string, string> = { fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web (sin origen)', en: 'Portada en inglés', compartido: 'Compartido (enlace del diario)', tg: 'Telegram', pin: 'Pinterest' };
+const SRC_NAMES: Record<string, string> = { sin_origen: 'Sin origen guardado', fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web (sin origen)', en: 'Portada en inglés', compartido: 'Compartido (enlace del diario)', tg: 'Telegram', pin: 'Pinterest' };
 
 
 export default async function MetricasPage({ searchParams }: { searchParams: Promise<{ dias?: string }> }) {

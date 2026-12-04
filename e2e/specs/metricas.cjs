@@ -75,6 +75,19 @@ const TOKEN = process.env.METRICS_TOKEN || 'clave-de-pruebas-1234';
 
   // 4. Sin METRICS_TOKEN el endpoint de entrada existe solo con clave; un peque no ve nada raro
   check('sin errores de JS', errs.length === 0, errs.join(' | '));
+  // 7. Origen de la sesión: un origen real sustituye a «directo»; «web» nunca se guarda; el primero real gana
+  const sc = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const sp = await sc.newPage();
+  const srcOf = () => sp.evaluate(() => sessionStorage.getItem('lm_src'));
+  await sp.goto(BASE + '/?src=directo', { waitUntil: 'networkidle' });
+  check('sesión: «directo» se guarda como origen genérico', (await srcOf()) === 'directo', String(await srcOf()));
+  await sp.goto(BASE + '/?src=wa', { waitUntil: 'networkidle' });
+  check('sesión: WhatsApp sustituye a «directo» si llega después', (await srcOf()) === 'wa', String(await srcOf()));
+  await sp.goto(BASE + '/?src=ig', { waitUntil: 'networkidle' });
+  check('sesión: el primer origen real gana (Instagram no pisa a WhatsApp)', (await srcOf()) === 'wa', String(await srcOf()));
+  await sp.goto(BASE + '/crear', { waitUntil: 'networkidle' });
+  check('sesión: navegar dentro de la web no pisa el origen', (await srcOf()) === 'wa', String(await srcOf()));
+
   await b.close();
   const ok = results.every(Boolean);
   console.log(ok ? '\nMÉTRICAS OK' : '\nMÉTRICAS FALLÓ');
