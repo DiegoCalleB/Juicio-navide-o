@@ -35,7 +35,7 @@ export const createRoomSchema = z.object({
   /** De dónde llegó la familia (instagram, tiktok…): solo una palabra corta para el contador; nunca un dato personal. */
   src: z.string().regex(/^[a-z0-9_]{1,20}$/).optional(),
   /** Variante de idioma elegida (o detectada) al crear el portal. */
-  locale: z.enum(['es', 'es-419', 'en', 'ca', 'eu']).optional(),
+  locale: z.enum(['es', 'es-419', 'en', 'ca', 'eu', 'it', 'fr']).optional(),
   /** Enlace de pase guardado en este móvil (propio o regalado). */
   passToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
   consent: z.literal(true, { error: 'Necesitamos tu consentimiento' }),

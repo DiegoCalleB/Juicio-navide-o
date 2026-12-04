@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { PajePanel } from '@/components/features/royal-chat/PajePanel';
 import { PanelEn } from '@/components/features/royal-chat/PanelEn';
+import { PanelItFr } from '@/components/features/royal-chat/PanelItFr';
 import { PinGate } from '@/components/features/royal-chat/PinGate';
 import { CHARACTERS, resolveCharacter } from '@/lib/characters';
 import { originFromHeaders } from '@/lib/site';
@@ -31,6 +32,13 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
     return (
       <LocaleProvider locale="en">
         <PanelEn token={token} childLink={childLink} character={character} childName={found.room.childName} hasPin={found.room.hasPin} characterAlias={found.room.characterAlias} donations={donationsEnabled()} />
+      </LocaleProvider>
+    );
+  }
+  if (found.room.locale === 'it' || found.room.locale === 'fr') {
+    return (
+      <LocaleProvider locale={found.room.locale}>
+        <PanelItFr lang={found.room.locale} token={token} childLink={childLink} character={character} childName={found.room.childName} characterAlias={found.room.characterAlias} />
       </LocaleProvider>
     );
   }

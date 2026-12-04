@@ -51,7 +51,7 @@ function RoyalAvatarVector({ character, size = 40 }: { character: CharacterProfi
         {GOLD}
       </defs>
       <circle cx="24" cy="24" r="23" fill={`url(#${gid})`} stroke="url(#gold)" strokeWidth="2" />
-      {character.avatar === 'coal' || character.avatar === 'log' ? <g dangerouslySetInnerHTML={{ __html: AVATAR_SVG[character.avatar] }} /> : character.avatar === 'crown' ? <Crown /> : character.avatar === 'mouse' ? <Mouse /> : character.avatar === 'elf' ? <Elf /> : <Santa />}
+      {character.avatar === 'coal' || character.avatar === 'log' ? <g dangerouslySetInnerHTML={{ __html: AVATAR_SVG[character.avatar] }} /> : character.avatar === 'crown' ? <Crown /> : character.avatar === 'mouse' ? <Mouse /> : character.avatar === 'elf' ? <Elf /> : character.avatar === 'witch' ? <Witch /> : character.avatar === 'bishop' ? <Bishop /> : <Santa />}
     </svg>
   );
 }
@@ -167,6 +167,45 @@ function Mouse() {
       {/* lacito */}
       <path d="M24 40l-3.6-2.4v4.8zM24 40l3.6-2.4v4.8z" fill="#e5383b" />
       <circle cx="24" cy="40" r="1.4" fill="#b32428" />
+    </g>
+  );
+}
+
+/** La Befana: sombrero negro de punta con hebilla, pelo gris y mejillas rosadas. Dibujo propio, sin imágenes de terceros. */
+function Witch() {
+  return (
+    <g>
+      <path d="M12 27c0-8 4-13 12-13s12 5 12 13v7H12z" fill="#e9e4f0" />
+      <ellipse cx="24" cy="28" rx="8.5" ry="9.5" fill="#f5c9a6" />
+      <path d="M9 19h30c-1-1.2-3-2.2-15-2.2S10 17.8 9 19z" fill="#2b2140" />
+      <path d="M17 19c1-8 3-14 7-16.5 3 4 5 10 6 16.5z" fill="#2b2140" />
+      <rect x="17" y="16" width="14" height="3" rx="1" fill="#f2c94c" />
+      <rect x="22.5" y="15.6" width="3" height="3.8" rx=".6" fill="#b8862b" />
+      <circle cx="20.5" cy="27.5" r="1.2" fill="#2b2140" />
+      <circle cx="27.5" cy="27.5" r="1.2" fill="#2b2140" />
+      <circle cx="18.5" cy="31" r="1.6" fill="#f08a8a" opacity=".6" />
+      <circle cx="29.5" cy="31" r="1.6" fill="#f08a8a" opacity=".6" />
+      <path d="M21 33.2q3 2 6 0" stroke="#7a2e2e" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <path d="M24 29l-1 2.4h2" stroke="#d99a74" strokeWidth="1" fill="none" />
+      <circle cx="26.2" cy="33.2" r=".6" fill="#2b2140" />
+    </g>
+  );
+}
+
+/** San Nicolás: mitra blanca con banda dorada y cruz, barba blanca. Dibujo propio. */
+function Bishop() {
+  return (
+    <g>
+      <path d="M15.5 28c0 9 3.8 14 8.5 14s8.5-5 8.5-14c-2 4-5 5-8.5 5s-6.5-1-8.5-5z" fill="#f4f1ea" />
+      <ellipse cx="24" cy="27" rx="8" ry="9" fill="#f5c9a6" />
+      <path d="M24 3l-7 13.5h14z" fill="#fff8e7" stroke="#f2c94c" strokeWidth="1" strokeLinejoin="round" />
+      <rect x="15.5" y="15" width="17" height="3.2" rx="1" fill="url(#gold)" />
+      <path d="M24 6v5M22 8h4" stroke="#f2c94c" strokeWidth="1.2" strokeLinecap="round" />
+      <circle cx="20.8" cy="26.5" r="1.1" fill="#2b2140" />
+      <circle cx="27.2" cy="26.5" r="1.1" fill="#2b2140" />
+      <circle cx="19" cy="30" r="1.5" fill="#f08a8a" opacity=".55" />
+      <circle cx="29" cy="30" r="1.5" fill="#f08a8a" opacity=".55" />
+      <path d="M21.5 31.2q2.5 2 5 0" stroke="#7a2e2e" strokeWidth="1.1" fill="none" strokeLinecap="round" />
     </g>
   );
 }

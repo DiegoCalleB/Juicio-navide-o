@@ -12,7 +12,22 @@ export function LegalSection({ title, children, id }: { title: string; children:
   );
 }
 
-export function ContactLine({ lang = 'es' }: { lang?: 'es' | 'en' }) {
+type LegalLang = 'es' | 'en' | 'it' | 'fr';
+
+const EXTRA: Record<'it' | 'fr', { write: string; contact: string; note: string; back: string; home: string }> = {
+  it: { write: 'Ci scriva a', contact: 'Contatto: hola@lineamagica.es', note: 'Testo informativo (bozza). Va rivisto da un professionista e completato con i dati del titolare prima del lancio pubblico.', back: 'Torna alla home', home: '/it' },
+  fr: { write: 'Écrivez-nous à', contact: 'Contact : hola@lineamagica.es', note: 'Texte informatif (brouillon). À faire relire par un professionnel et à compléter avec les coordonnées du responsable avant le lancement public.', back: 'Retour à l’accueil', home: '/fr' },
+};
+
+export function ContactLine({ lang = 'es' }: { lang?: LegalLang }) {
+  if (lang === 'it' || lang === 'fr') {
+    const X = EXTRA[lang];
+    return CONTACT ? (
+      <p>{X.write} <a className="text-[#f6d77a] underline underline-offset-2" href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+    ) : (
+      <p>{X.contact}</p>
+    );
+  }
   if (lang === 'en') {
     return CONTACT ? (
       <p>Write to us at <a className="text-[#f6d77a] underline underline-offset-2" href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
@@ -27,7 +42,7 @@ export function ContactLine({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   );
 }
 
-export function LegalPage({ title, intro, children, lang = 'es' }: { title: string; intro: string; children: ReactNode; lang?: 'es' | 'en' }) {
+export function LegalPage({ title, intro, children, lang = 'es' }: { title: string; intro: string; children: ReactNode; lang?: LegalLang }) {
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -39,10 +54,10 @@ export function LegalPage({ title, intro, children, lang = 'es' }: { title: stri
         </header>
         {children}
         <p className="text-sm text-[#fff6dc]/45">
-          {lang === 'en' ? 'Informational text. Review it with a professional and complete the controller details before a public launch.' : 'Texto informativo. Antes de lanzar públicamente, revísalo con un profesional y completa los datos del responsable.'}
+          {lang === 'it' || lang === 'fr' ? EXTRA[lang].note : lang === 'en' ? 'Informational text. Review it with a professional and complete the controller details before a public launch.' : 'Texto informativo. Antes de lanzar públicamente, revísalo con un profesional y completa los datos del responsable.'}
         </p>
-        <Link href={lang === 'en' ? '/en' : '/'} className="inline-flex min-h-12 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 font-bold text-[#2a0f4a] active:scale-[0.98]">
-          {lang === 'en' ? 'Back to home' : 'Volver al inicio'}
+        <Link href={lang === 'it' || lang === 'fr' ? EXTRA[lang].home : lang === 'en' ? '/en' : '/'} className="inline-flex min-h-12 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 font-bold text-[#2a0f4a] active:scale-[0.98]">
+          {lang === 'it' || lang === 'fr' ? EXTRA[lang].back : lang === 'en' ? 'Back to home' : 'Volver al inicio'}
         </Link>
       </article>
     </div>

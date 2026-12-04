@@ -82,6 +82,11 @@ const config: NextConfig = {
         ],
       },
       {
+        // Zona de mayores: nunca se indexa, esté o no activa la puerta (REGLA DE ORO).
+        source: '/:section(crear|precios|prueba|guia|ideas-elfo|familia|paje|pase|privacidad|terminos|demo|mayores|contacto)/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
         // La puerta de mayores puede llevar un enlace secreto en ?next=: tampoco se filtra ni se guarda.
         source: '/mayores',
         headers: [

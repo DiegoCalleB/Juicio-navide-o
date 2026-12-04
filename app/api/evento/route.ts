@@ -16,7 +16,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   compartir_red: { ev: 'compartir_red', detail: ['nativo', 'whatsapp', 'facebook', 'x', 'telegram', 'pinterest', 'copiar', 'imagen'] },
   enlace_guardar: { ev: 'enlace_guardar', detail: ['whatsapp', 'copiar'] },
   instalar: { ev: 'instalar', detail: ['clic', 'hecho'] },
-  idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu'] },
+  idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu', 'it', 'fr'] },
   video_reel: { ev: 'video_reel', detail: ['r1', 'r2'] },
   contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
 };

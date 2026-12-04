@@ -43,7 +43,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             </p>
           )}
           <p className="mx-auto mt-4 max-w-[21rem] text-balance text-[15.5px] leading-snug text-[#fff6dc]/75 lg:mx-0 lg:mt-5 lg:max-w-lg lg:text-[19px]">
-            {r('Papá Noel, los Reyes Magos, Chispa o el Ratoncito Pérez le escriben a tu peque por su nombre, en directo.')}
+            {r('Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez le escriben a tu peque por su nombre, en directo.')}
           </p>
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
             <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
@@ -94,6 +94,14 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         <DiarioEnPortada now={now} />
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
+          <nav aria-label="Chat con personajes mágicos" className="flex flex-wrap justify-center gap-x-1">
+            <Link href="/chat-papa-noel" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con Papá Noel</Link>
+            <Link href="/chat-reyes-magos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Escribir a los Reyes Magos</Link>
+            <Link href="/chat-ratoncito-perez" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el Ratoncito Pérez</Link>
+            <Link href="/chat-elfo-navidad" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el elfo de Navidad</Link>
+            <Link href="/chat-olentzero" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con Olentzero</Link>
+            <Link href="/chat-tio-de-nadal" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Chat con el Tió de Nadal</Link>
+          </nav>
           <nav aria-label="Más" className="flex flex-wrap justify-center gap-x-1">
             <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario de Chispa</Link>
             <Link href="/polo-norte" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rincones del Polo Norte</Link>

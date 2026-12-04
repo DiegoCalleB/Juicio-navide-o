@@ -1,0 +1,115 @@
+# SEO (y GEO) · Apuntes del Máster aplicados a Línea Mágica
+
+> Fuente: temario SEO y «Posicionamiento en los LLM» del Máster BIG School (solo títulos de lecciones; el detalle son prácticas estándar *(general)*).
+> **Aviso honesto:** nadie puede garantizar «el primer puesto siempre» en Google ni que ChatGPT, Gemini o Claude nos citen. Se puede **maximizar la probabilidad**, medirla y mejorarla. Este documento es la base; el plan de acción está en `Plan-SEO-Primer-Puesto.md`.
+> **Límite que manda sobre todo:** la REGLA DE ORO de `AGENTS.md`. El SEO nunca puede obligar a explicar el truco en una página pública.
+
+## 0. La tensión central: SEO vs REGLA DE ORO
+
+Google y los LLM premian páginas que **explican con claridad** qué es el servicio y cómo funciona. Nuestro producto no puede explicar en público que los padres escriben. Reglas de resolución:
+
+1. **Lo indexable (público) habla en voz del mundo mágico**: Papá Noel, los Reyes, el elfo travieso y el Ratoncito Pérez en primera persona, o descripciones del resultado («cartas y mensajes que llegan a tu peque»). Sin «app», «IA», «los padres contestan», «mensaje programado».
+2. **Lo que explica el mecanismo** (`/guia`, `/prueba`, `/crear`, `/precios`, `/familia`, `/paje`) **no se indexa** (`noindex`, fuera del sitemap) y vive tras la puerta de adultos cuando esta se reactive. *Decisión del dueño 2026-11-28: puerta apagada; esas rutas hoy no están en el sitemap ni se enlazan a buscadores.*
+3. **Pendiente de decisión del dueño:** ¿se admite una página indexable «para padres» (p. ej. «cómo mantener la magia de Navidad») redactada sin revelar el truco? Es lo que más necesitan las búsquedas de padres. Sin ella, el techo de posicionamiento comercial es bajo. Hasta que se decida: **no crear**.
+4. Todo texto nuevo pasa `npm run test:e2e -- magia` y la pregunta del niño de 6 años.
+
+## 1. Cómo funcionan los buscadores y los LLM
+
+- **Búsqueda tradicional:** rastreo (crawl) → indexación → ranking por relevancia, calidad, autoridad y experiencia de página. *Crawl budget* importa poco en un sitio pequeño.
+- **Búsqueda generativa (GEO):** el modelo recupera fragmentos de la web (o de su índice) y compone una respuesta citando fuentes. Citan páginas que **responden directo**, son **fáciles de extraer**, tienen **autoridad temática** y **menciones de marca** fuera de tu web.
+- Orden de trabajo del máster: *Del SEO al GEO: panorama honesto → búsqueda generativa por dentro → qué hace que te citen (evidencia) → on-page y extractabilidad → off-page, marca y autoridad temática → medición → control técnico de crawlers → estrategia.*
+- La base GEO **es** buen SEO: sin páginas indexables, claras y con marca conocida, no hay citas.
+
+## 2. Keyword research (módulo de 20 lecciones)
+
+Proceso: **intención** (informacional, transaccional, navegacional) × **etapa del journey** × **estacionalidad** × **dificultad**. Herramientas: Google Keyword Planner, Google Trends, Search Console, Ahrefs (optativo), AnswerThePublic *(general)*, sugerencias de Google/People Also Ask y preguntas reales a chats de IA.
+
+Semillas a validar (⚠ sin volúmenes verificados; medirlas antes de decidir):
+- **Transaccionales (padres):** «mensaje de Papá Noel personalizado», «carta de Papá Noel para niños», «mensaje de los Reyes Magos para niños», «vídeo/audio de Papá Noel para mi hijo», «elfo de Navidad que escribe a los niños».
+- **Ratoncito Pérez (evergreen todo el año):** «carta del Ratoncito Pérez», «mensaje del Ratoncito Pérez», «Ratoncito Pérez diente».
+- **Informacionales:** «ideas elfo travieso», «travesuras del elfo», «qué hace el elfo de Navidad cada noche», «cómo se llama el elfo de Papá Noel».
+- **Estacionalidad:** pico Papá Noel nov-dic, Reyes 1-6 ene, Ratoncito Pérez constante. Planificar contenido **con 4-8 semanas de antelación** (hoy, 3-dic, ya vamos justos para Navidad; los Reyes y el Ratoncito Pérez dan más margen).
+- **Concatenar** palabras clave (verbo/tipo de mensaje × personaje × lugar × situación) para encontrar colas largas.
+
+Entregable por keyword: tabla `keyword · intención · volumen · dificultad · URL destino · estado` (hoja en `docs/seo/keywords.csv`, por crear).
+
+## 3. Arquitectura web
+- **Silos por personaje y evergreen:** `/` (marca) → `/diario-de-chispa` (diario, contenido fresco diario) → `/polo-norte` → futuras `/reyes` (ya existe la ruta), `/ratoncito-perez`, `/papa-noel`.
+- Cada URL con **una intención y una keyword principal**; evitar **canibalizaciones** (dos páginas para la misma consulta).
+- Profundidad ≤ 3 clics desde la portada; migas de pan donde aplique.
+- Idiomas: existe `/en`. Si se mantiene, **hreflang** es-ES / en y no indexar traducciones pobres (SEO internacional).
+
+## 4. SEO on-page
+Por página pública:
+- `title` 50-60 caracteres con keyword + marca; `meta description` 140-155 con gancho. Todo en tono mágico, sin revelar el truco.
+- Un solo `h1`; `h2/h3` jerárquicos con subtemas y preguntas. («Mandamientos de los encabezados»: sin saltos de nivel, sin h usados como estilo.)
+- URLs cortas, minúsculas, con guiones, sin parámetros (`?src=` es solo de medición: canonical a la URL limpia).
+- Imágenes: nombre de archivo descriptivo, `alt` mágico y útil, WebP/AVIF, `width/height`, carga diferida salvo la principal.
+- **Contenidos de valor:** E-E-A-T *(general)*: experiencia, autor identificable, fecha de actualización, contenido original (el diario de Chispa lo es). Evitar contenido duplicado/delgado.
+- Enlazado interno: «teoría del primer enlace» (cuenta el primer enlace a una URL), anclas descriptivas, bloques de enlazado (relacionados al pie del diario).
+
+## 5. SEO técnico
+Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
+- ✅ `sitemap.xml` solo con `/`, `/diario-de-chispa`, `/polo-norte`. ✅ `robots.txt` con `Disallow: /r/ /api/ /mayores`. ✅ `metadataBase`, OG y Twitter por defecto. ✅ `opengraph-image` y `manifest`.
+- ⚠ **Mejoras:** `lastModified: now` en el sitemap miente (Google lo ignora si no es real): usar fecha de la última entrada del diario. Añadir `alternates.canonical` por página. **Verificado en el código (2026-12-03):** con la puerta apagada (`gateEnabled()` = `false`) el middleware ya no añade `X-Robots-Tag`, así que solo protege el `robots: { index: false }` de cada página. Lo tienen `/crear`, `/prueba`, `/guia`, `/familia/*`, `/paje/*`, `/pase/listo`, `/contacto`, `/demo/mensajeria`, `/metricas`. **Les falta** `/precios`, `/privacidad`, `/terminos`, `/ideas-elfo` (+ `/sin-tiempo` y `/[noche]`), `/pase` (raíz) y `/en`. `robots.txt` solo bloquea `/r/`, `/api/` y `/mayores`. `/ideas-elfo` explica cómo se montan las trastadas: si Google la indexa por un enlace, rompe la REGLA DE ORO. **Prioridad 0:** añadirles `noindex` (o que el middleware envíe `X-Robots-Tag` en rutas de mayores aunque la puerta esté apagada). No he tocado código.
+- **Rendimiento (Core Web Vitals):** LCP < 2,5 s, INP < 200 ms, CLS < 0,1. Medir con PageSpeed Insights / Lighthouse (hay Chromium en el entorno). Vídeo de la portada: carga diferida y póster.
+- **Datos estructurados (JSON-LD):** `Organization`/`WebSite` en portada; `Article`/`BlogPosting` en cada entrada del diario (con `datePublished`); `BreadcrumbList`; `FAQPage` solo si las preguntas son visibles y en voz mágica. **Nada que declare «app», «IA» o precio falso**. Validar con Rich Results Test. *(Speakable* opcional para asistentes de voz).*
+- Indexación: dar de alta **Google Search Console** y **Bing Webmaster Tools** (verificación DNS o meta), enviar sitemap, inspeccionar URLs, vigilar cobertura. Bing alimenta a ChatGPT Search y a otros asistentes *(general)*: no es opcional.
+- HTTPS, redirecciones 301 www ↔ no-www, 404 útil (`not-found.tsx` ya existe, que no rompa la magia), sin cadenas de redirecciones.
+- **Dominio propio:** la autoridad se acumula en un dominio. Si hoy se sirve desde un subdominio de Railway, valorar dominio propio + redirección 301 desde el antiguo.
+
+## 6. Off-page: enlaces y marca (módulos de enlaces + «Off-page, marca y autoridad temática»)
+- **Linkbaiting:** el diario de Chispa, un calendario de adviento mágico, la «cuenta atrás de Reyes» compartible, el mapa del Polo Norte: contenido que enlazan blogs de crianza y medios locales.
+- **Digital PR / menciones:** blogs de maternidad y padres, medios locales, agendas de planes navideños, directorios infantiles. Las **menciones de marca sin enlace** también cuentan para los LLM.
+- Perfiles consistentes (misma descripción, nombre y enlace) en Instagram, TikTok, YouTube, Pinterest, Facebook, LinkedIn.
+- **Prohibido:** comprar enlaces masivos o granjas (penalización; «Qué hacer si me penalizan»). Afinidad temática y calidad por encima de cantidad.
+- Revisar perfil de enlaces (Ahrefs/Search Console) y desautorizar spam si aparece.
+
+## 7. GEO: visibilidad en ChatGPT, Gemini, Claude, Perplexity y AI Overviews
+1. **Permitir rastreo de los bots de IA en lo público** (decisión consciente): `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Google-Extended`, `ClaudeBot`/`Claude-SearchBot`, `Applebot-Extended`. Distinguir *entrenamiento* de *búsqueda en vivo*. Mantener `/r/` y `/api/` bloqueados. Revisar nombres vigentes en la documentación de cada proveedor (cambian).
+2. **Extractabilidad:** respuesta directa en las 2 primeras líneas, párrafos cortos, listas y tablas, titulares en forma de pregunta, fechas visibles, datos concretos propios (p. ej. «X noches de diario»). HTML renderizado en servidor (Next.js lo cumple; no esconder contenido tras JS).
+3. **`llms.txt`** *(estándar emergente, sin garantía de uso)*: índice breve de páginas públicas con descripción mágica; **sin** explicar el truco.
+4. **Autoridad temática:** cubrir el universo (Navidad, Reyes, Ratoncito Pérez, elfo) con muchas páginas útiles que se enlazan entre sí.
+5. **Consistencia de entidad:** mismo nombre «Línea Mágica», misma descripción en todos los perfiles, `Organization` con `sameAs`. Wikipedia/Wikidata solo si hay notoriedad real: **no forzar**.
+6. **Medición** («Medición de visibilidad en IA»): lista fija de 20-30 prompts (p. ej. «¿qué servicios mandan mensajes de Papá Noel a niños en España?») lanzados cada semana en ChatGPT, Gemini, Claude y Perplexity; anotar si aparece la marca, si enlazan y qué fuentes citan. Registro en `docs/seo/geo-prompts.csv` (por crear). Es manual al principio; no inventar posiciones.
+7. Tráfico desde IA: se ve en referrers (`chatgpt.com`, `perplexity.ai`, `gemini.google.com`) → ya los recoge el origen de visita en `/metricas` (comprobar que se normalizan).
+
+## 8. Blog / diario (módulo «Blog»)
+- **Diario de Chispa = motor de contenido fresco**: una entrada diaria con título propio, `h1`, fecha, imagen con `alt`, 100-200 palabras y enlace al siguiente/anterior. Esto es SEO de frescura y linkbait a la vez, **y ya cumple la regla de oro**.
+- Calendario editorial: 4-8 semanas antes de cada pico (Navidad, Reyes, Ratoncito Pérez estable). Brief por pieza: keyword, intención, estructura, enlaces internos, CTA mágico.
+- Evitar canibalización (una keyword = una URL). Actualizar en vez de duplicar.
+
+## 9. Imágenes, local e internacional (optativos)
+- Imágenes: nomenclatura, `title`/`alt`, peso y formato, sitemap de imágenes. Marca de agua/copyright propio.
+- Local: **no aplica** (servicio nacional). SEO internacional: solo si se mantiene `/en`; si no, `noindex`.
+
+## 10. Medición SEO (sin romper el modelo sin cookies)
+| Qué | Herramienta | Cookies web |
+|---|---|---|
+| Impresiones, clics, posición, consultas | Google Search Console | No |
+| Indexación y consultas en Bing | Bing Webmaster Tools | No |
+| Visitas, origen, embudo | `/metricas` propio (`?src=`) | No |
+| Core Web Vitals | PageSpeed Insights / CrUX | No |
+| Auditoría técnica | Screaming Frog (optativo), Lighthouse | No |
+| Rankings y enlaces | Ahrefs (optativo, de pago) | No |
+| Visibilidad en IA | Registro manual de prompts | No |
+| GA4 / GTM | **No activar** sin decisión del dueño (banner de cookies y RGPD) | Sí |
+
+## 11. Lista de comprobación rápida (auditoría)
+- [x] Rutas de mayores con `noindex` en metadata (no solo en robots).
+- [x] `canonical` por página y sin parámetros.
+- [x] `lastModified` real en sitemap.
+- [x] JSON-LD válido (`Organization`, `WebSite`, `BlogPosting`).
+- [x] Un `h1` por página, jerarquía correcta.
+- [x] `title`/`description` únicos y mágicos.
+- [ ] Core Web Vitals en verde en móvil.
+- [ ] Search Console y Bing con sitemap enviado.
+- [x] Bots de IA permitidos en lo público; `llms.txt`.
+- [ ] Prueba `magia` en verde y revisión «niño de 6 años».
+
+## 12. Landings por personaje y protección de entornos (2026-12-03)
+- Rutas: `/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad` (copy en `lib/seoLandings.ts`, plantilla `components/seo/CharacterLanding.tsx`). Una intención por URL, `h1` único, 3 pasos, ejemplo de chat, ideas copiables, FAQ con JSON-LD `FAQPage`, `BreadcrumbList`, enlaces cruzados y desde la portada.
+- La portada lleva título estable con keywords y `WebApplication` (con `offers` a 0 € solo mientras `PAYMENTS_OFF` esté activo).
+- `noindex` automático por host (`lib/seoHost.ts`): `localhost`, `*.railway.app` distinto del dominio público y el entorno de pruebas (`ROOMS_STORE=memory`). Un dominio propio nunca se bloquea. `SEO_NOINDEX=1` lo fuerza; `SEO_NOINDEX=0` solo desactiva la regla del entorno de pruebas (e2e).
+- Prueba: `node e2e/run.cjs seo` (HTML inicial sin JS: `h1`, canonical, OG, JSON-LD, sitemap, robots, host).
+- Pendiente del dueño: alta en Search Console y Bing; enviar las 4 URLs nuevas («Inspección de URLs → Solicitar indexación»); decidir el dominio canónico (`www` vs sin `www`); medir Core Web Vitals.

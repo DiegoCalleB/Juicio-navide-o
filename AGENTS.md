@@ -51,6 +51,14 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
   `/pase/*`, `/privacidad`, `/terminos`, `/demo/*`. Para añadir una ruta, ponla en `ADULT_PATHS` y en el
   `matcher` del middleware. Las instrucciones nunca se comparten en redes desde la web (sin botones de compartir).
 
+### Excepción: landings de SEO (decisión del dueño, 2026-12-03)
+
+El dueño ha decidido que el posicionamiento orgánico pasa por delante de la fantasía **solo en las landings públicas de SEO**
+(`/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad`; texto en `lib/seoLandings.ts`): ahí se puede
+explicar con naturalidad que los padres escriben los mensajes. Sigue vigente la REGLA DE ORO en todo lo demás: el portal del peque
+(`/r/<token>`), el chat, el sello, las notificaciones, los audios y la portada `/`. Esas landings no se comparten en vídeos ni en
+redes con niños, y `magia` no las rastrea. Para volver atrás, retira esas rutas del sitemap y pon `robots: { index: false }`.
+
 ### Cómo comprobarlo
 
 - `npm run test:e2e -- magia`: navega como un niño y falla si cualquier página pública, metadato, manifiesto,

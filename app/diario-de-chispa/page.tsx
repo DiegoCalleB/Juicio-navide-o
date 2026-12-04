@@ -5,6 +5,7 @@ import { siteNow } from '@/lib/clock';
 import { diaryAll } from '@/lib/elfDiary';
 import { DiarioNoche } from '@/components/features/royal-chat/DiarioNoche';
 import { trackEntry } from '@/lib/metrics';
+import { getSiteUrl } from '@/lib/site';
 import { ShareBar } from '@/components/features/ShareBar';
 
 export const dynamic = 'force-dynamic';
@@ -20,7 +21,29 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   await trackEntry('diario_vista', sp.src, sp.utm_source);
   const { mode, today, past, upcoming, total } = diaryAll(siteNow());
+  const now = siteNow();
+  const siteUrl = getSiteUrl();
+  // Una BlogPosting por noche contada (ancla #noche-N de cada entrada). Sin fechas futuras.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${siteUrl}/diario-de-chispa#blog`,
+    name: 'Mi diario de travesuras',
+    url: `${siteUrl}/diario-de-chispa`,
+    inLanguage: 'es-ES',
+    blogPost: past.map((e) => ({
+      '@type': 'BlogPosting',
+      headline: e.title,
+      articleBody: e.text,
+      url: `${siteUrl}/diario-de-chispa#noche-${e.day}`,
+      datePublished: `${now.getFullYear()}-12-${String(e.day).padStart(2, '0')}`,
+      author: { '@type': 'Person', name: 'Chispa, el elfo travieso' },
+      inLanguage: 'es-ES',
+    })),
+  };
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#0d2b3a] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <article className="relative mx-auto w-full max-w-md px-4 pb-12 pt-6 lg:max-w-3xl lg:pt-10">
@@ -75,5 +98,6 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
         </footer>
       </article>
     </div>
+    </>
   );
 }

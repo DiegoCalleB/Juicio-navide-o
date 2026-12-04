@@ -6,10 +6,10 @@ import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export const metadata: Metadata = {
-  title: 'Línea Mágica · Magical Christmas messages',
+  title: { absolute: 'Línea Mágica · Magical Christmas messages' },
   description: 'Santa Claus and a mischievous elf write to your little one this Christmas, right in their own private chat.',
-  openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'en_GB', title: 'Línea Mágica · Magical Christmas messages', description: 'Santa Claus and a mischievous elf write to your little one this Christmas.' },
-  alternates: { languages: { en: '/en', es: '/' } },
+  openGraph: { type: 'website', url: '/en', siteName: 'Línea Mágica', locale: 'en_GB', title: 'Línea Mágica · Magical Christmas messages', description: 'Santa Claus and a mischievous elf write to your little one this Christmas.' },
+  alternates: { canonical: '/en', languages: { en: '/en', it: '/it', fr: '/fr', es: '/', 'x-default': '/' } },
 };
 
 const STEPS: [string, string, string][] = [

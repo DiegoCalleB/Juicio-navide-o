@@ -21,6 +21,8 @@ const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
   olentzero: 'U11kvSHXxYZt6Ot3EOzC', // «Linea Magica - Olentzero»: diseñada a medida, abuelo carbonero grave y pausado (2-dic); solo suena en castellano
   tio_nadal: 'GaI7phBFmsSUxElvPx8l', // provisional (voz aguda y traviesa de Chispa): hay que elegir una propia; solo suena en castellano
   raton_perez: 'gD1IexrzCvsXPHUuT0s3', // Sara Martín – castellana, joven (elegida el 15-nov)
+  befana: 'EGuq18jUC3ilTnuBn2wj', // provisional (voz de Papá Noel): sin mensajes de voz en italiano; hay que elegir una propia
+  san_nicolas: 'EGuq18jUC3ilTnuBn2wj', // provisional (voz de Papá Noel): sin mensajes de voz en francés; hay que elegir una propia
 };
 
 const BITRATE = 64_000;

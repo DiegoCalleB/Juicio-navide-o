@@ -1,0 +1,22 @@
+# Línea Mágica
+
+> Mensajes mágicos de Navidad: Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez escriben a los peques desde el Polo Norte, Oriente y su castillo.
+
+## Chat con cada personaje
+- [Chat con Papá Noel](/chat-papa-noel): cómo hablar con Papá Noel por chat, ideas de mensajes y preguntas frecuentes.
+- [Escribir a los Reyes Magos](/chat-reyes-magos): chat con Melchor, Gaspar y Baltasar.
+- [Chat con el Ratoncito Pérez](/chat-ratoncito-perez): para cuando se cae un diente, todo el año.
+- [Chat con el elfo de Navidad](/chat-elfo-navidad): mensajes y travesuras del elfo Chispa cada mañana.
+- [Chat con Olentzero](/chat-olentzero): el carbonero vasco que baja del monte en Nochebuena, en castellano o euskera.
+- [Chat con el Tió de Nadal](/chat-tio-de-nadal): la tradición catalana del tronco que deja regalos, en castellano o catalán.
+
+## Para curiosos
+- [Diario de Chispa](/diario-de-chispa): lo que ha hecho el elfo Chispa cada noche de diciembre, contado por él mismo.
+- [El Polo Norte](/polo-norte): chistes del elfo, adivinanzas, los renos y el mapa del Polo Norte.
+
+## Otros idiomas
+- [English](/en): Santa Claus and a mischievous elf write to your little one this Christmas, in a private chat.
+- [Italiano](/it): la Befana, Babbo Natale e un elfo birichino scrivono al tuo piccolo, in una chat privata.
+- [La Befana in chat](/it/befana): chat privata con la Befana, in italiano.
+- [Saint Nicolas en discussion](/fr/saint-nicolas): discussion privée avec Saint Nicolas, en français.
+- [Français](/fr): Saint Nicolas, le Père Noël et un lutin espiègle écrivent à votre petit, dans une discussion privée.
