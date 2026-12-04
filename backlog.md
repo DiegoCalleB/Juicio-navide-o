@@ -190,3 +190,27 @@ Ideas aparcadas. No están construidas ni verificadas.
 - Saludo al abrir el sello: «¡Hola, {nombre}!» generado por sala + cuerpo pregrabado (public/voces/saludo). Elfa: sin saludo hablado (la voz es de chico) → pendiente voz femenina.
 - El plan Creator de ElevenLabs no permite sobrecoste: sin créditos, todo va por escrito.
 - Voces definitivas (15-nov): Papá Noel Ezequiel · Elfo diseñada (GaI7…) · Elfa Lía · Ratoncito Sara Martín · Melchor Arconte · Gaspar y Baltasar diseñadas (guardadas en la cuenta de ElevenLabs como «Linea Magica - …»). Verificado en producción: saludo y escucha previa funcionan.
+
+## SEO y contenido: ideas siguientes (4-dic)
+
+Ya hecho: landings por personaje con su historia (Papá Noel, Reyes, Ratoncito, Chispa, Olentzero, Tió, Apalpador, un Rey por página, Befana y Saint Nicolas), chat con los tres Reyes a la vez, sitemap con fechas reales (18 páginas leídas por Google el 4-dic).
+
+**Orden sugerido: 1 y 2 primero (volumen de búsquedas y fecha).**
+
+1. **«Carta a los Reyes Magos» y «carta a Papá Noel»** (mucho volumen cada diciembre). Página con modelo de carta para copiar, ideas y botón para que el personaje conteste por chat. Es el contenido que más conecta con el producto.
+2. **San Nicolás en castellano** (6 de diciembre, hay que publicarlo ya o se pierde este año). Ya existe como personaje, pero solo tiene página en francés (`/fr/saint-nicolas`).
+3. **Santa Lucía (13 de diciembre)**, conocida en Suecia y el norte de Europa.
+4. **Esteru (Asturias)**: otra tradición regional, con pocas búsquedas.
+5. **«Cuándo vienen los Reyes / cuándo llega Papá Noel»** con cuenta atrás, fácil de compartir por WhatsApp.
+6. **Páginas regionales «Cómo se celebra la Navidad en Galicia, el País Vasco o Cataluña»**, enlazando a Apalpador, Olentzero y Tió.
+7. **Páginas para abuelos**: «un mensaje de Papá Noel para un nieto que vive lejos» (otra intención de búsqueda, poca competencia).
+8. **Botón de WhatsApp «cuéntaselo a otra familia»**: WhatsApp es el origen que más trae.
+
+### Pendientes de lo hecho hoy
+- **Voz del Apalpador** (provisional: la de Olentzero) y **voz de los tres Reyes juntos** (provisional: la de Melchor; una sola voz para tres suena raro). Decidir y diseñar en ElevenLabs.
+- **Apalpador en gallego** (hoy solo castellano con su «Bo Nadal»): exige idioma nuevo `gl`, migración de `rooms.locale`, textos propios y selector.
+- Retrato de fieltro propio para el Apalpador: la foto actual lleva boina y pipa y se parece a Olentzero.
+- **Search Console**: pedir indexación a mano de `/chat-reyes-magos`, `/chat-rey-melchor`, `/chat-rey-gaspar`, `/chat-rey-baltasar` y `/chat-apalpador`; revisar «Indexación de páginas» a los 3-4 días. Dar de alta Bing Webmaster.
+- Rellenar volúmenes de `docs/seo/keywords.csv` (Keyword Planner o Trends) y medir cada semana `docs/seo/geo-prompts.csv`.
+- Elegir dominio canónico (con o sin `www`) y revisar los Core Web Vitals reales (PageSpeed o CrUX).
+- Revisar a mano las fechas y datos de las historias (Ratoncito Pérez hacia 1894, poema de 1823, etc.).
