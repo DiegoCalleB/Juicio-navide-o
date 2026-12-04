@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/`, lastModified: edited, changeFrequency: 'weekly', priority: 1 },
     { url: `${base}/diario-de-chispa`, ...(diaryDate ? { lastModified: diaryDate } : {}), changeFrequency: 'daily', priority: 0.8 },
     { url: `${base}/polo-norte`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${base}/ideas-elfo`, lastModified: edited, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${base}/ideas-elfo/sin-tiempo`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/chat-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-ratoncito-perez`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },

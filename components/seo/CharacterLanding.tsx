@@ -87,6 +87,13 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
         <section aria-labelledby="extra" className="mt-9">
           <h2 id="extra" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.extra.title}</h2>
           <p className="text-[15px] leading-relaxed text-[#fff6dc]/80">{landing.extra.text}</p>
+          {landing.links && (
+            <ul className="mt-3 space-y-1">
+              {landing.links.map((l) => (
+                <li key={l.href}><Link href={l.href} className="text-[14.5px] text-[#f6d77a] underline underline-offset-2">{l.label}</Link></li>
+              ))}
+            </ul>
+          )}
           <Link href={cta} className={BTN}>{ui.ctaBottom}</Link>
         </section>
 

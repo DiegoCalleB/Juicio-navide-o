@@ -330,4 +330,6 @@ Ya hecho: landings por personaje con su historia (Papá Noel, Reyes, Ratoncito, 
 
 ### Cuenta atrás por personaje (4-dic)
 - Hecha en las landings (`components/seo/Countdown.tsx`, campo `countdown` de cada landing): Papá Noel (24-dic), los tres Reyes y el Reyes juntos (5-ene), Chispa (24-dic), Olentzero (24-dic), Tió (25-dic), Apalpador (24-dic, con nota de Nochevieja), Befana (5-ene) y Saint Nicolas (5-dic). El Ratoncito Pérez no la lleva (no tiene fecha). Hora de Madrid; se repite cada año.
-- Pendiente: cuenta atrás **dentro del portal del peque** («faltan N días», ya estaba en Producto) y página propia de fechas («cuándo vienen los Reyes»), cadena F del análisis de keywords.
+- Hecho también dentro del **portal del peque** (`lib/daysUntil.ts`, `RoyalChat`, solo `LiveChildChat`, en castellano o inglés, desde 60 días antes): «Faltan N días para Nochebuena / la noche de Reyes / Navidad». No sale en euskera, catalán, italiano ni francés (faltan los textos) ni en el Ratoncito.
+- Pendiente: página propia de fechas («cuándo vienen los Reyes»), cadena F del análisis de keywords.
+- **Las 24 trastadas del elfo, públicas (4-dic):** `/ideas-elfo` y `/ideas-elfo/sin-tiempo` entran en el sitemap (cadena C), enlazadas desde `/chat-elfo-navidad`. Las 24 páginas por noche siguen fuera del sitemap.

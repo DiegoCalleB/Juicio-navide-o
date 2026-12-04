@@ -54,7 +54,7 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
 ### Excepción: landings de SEO (decisión del dueño, 2026-12-03)
 
 El dueño ha decidido que el posicionamiento orgánico pasa por delante de la fantasía **solo en las landings públicas de SEO**
-(`/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad`, y las regionales `/chat-olentzero`, `/chat-tio-de-nadal`, `/chat-apalpador` y una por Rey (`/chat-rey-melchor`, `/chat-rey-gaspar`, `/chat-rey-baltasar`); texto en `lib/seoLandings.ts`): ahí se puede
+(`/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad`, y las regionales `/chat-olentzero`, `/chat-tio-de-nadal`, `/chat-apalpador` una por Rey (`/chat-rey-melchor`, `/chat-rey-gaspar`, `/chat-rey-baltasar`) y las ideas del elfo (`/ideas-elfo` y `/ideas-elfo/sin-tiempo`, indexables desde el 4-dic por decisión del dueño; el resto de `/ideas-elfo/<noche>` no sale en el sitemap); texto en `lib/seoLandings.ts`): ahí se puede
 explicar con naturalidad que los padres escriben los mensajes. Sigue vigente la REGLA DE ORO en todo lo demás: el portal del peque
 (`/r/<token>`), el chat, el sello, las notificaciones, los audios y la portada `/`. Esas landings no se comparten en vídeos ni en
 redes con niños, y `magia` no las rastrea. Para volver atrás, retira esas rutas del sitemap y pon `robots: { index: false }`.

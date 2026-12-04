@@ -71,6 +71,8 @@ export interface Landing {
   faq: Faq[];
   /** Cuándo y cómo escribe (párrafo de contenido útil debajo del ejemplo). */
   extra: { title: string; text: string };
+  /** Enlaces extra a contenido relacionado, tras el texto útil. */
+  links?: { href: string; label: string }[];
   /** Cuenta atrás hasta la fecha en que llega el personaje (se repite cada año). Sin ella, no se pinta (p. ej. el Ratoncito, que no tiene fecha). */
   countdown?: { title: string; dateText: string; month: number; day: number };
   /** La historia que hay detrás del personaje (origen de la tradición). Opcional. */
@@ -366,6 +368,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
+    links: [{ href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
     countdown: { title: 'Chispa se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de los elfos y de Chispa',

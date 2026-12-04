@@ -22,6 +22,8 @@ const DELATAN = /\b(IA|app|aplicaci[oó]n|padres|paje|sint[eé]tic|programad)\b/
   const chat = await kid.locator('body').innerText();
   check('Reyes juntos: el sello aparece', sealOk, intro.slice(0, 90).replace(/\n/g, ' | '));
   check('Reyes juntos: el chat habla de los Reyes', /Reyes/.test(chat), chat.slice(0, 140).replace(/\n/g, ' | '));
+  const kc = (await kid.locator('[data-kid-countdown]').innerText().catch(() => '')).trim();
+  check('Reyes juntos: el peque ve «Faltan N días para la noche de Reyes»', /Falt(an|a) \d+ días? para la noche de Reyes|¡Hoy es la noche de Reyes!/.test(kc), kc);
   check('Reyes juntos: nada que delate', !DELATAN.test(chat + intro));
   check('Reyes juntos: el icono se ve', (await fetch(BASE + '/icons/characters/reyes_magos-512.png')).status === 200);
   for (const k of ['melchor', 'gaspar', 'baltasar']) {
