@@ -53,7 +53,7 @@ export default async function OgImage() {
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, height: '100%', justifyContent: 'center', paddingRight: img ? 40 : 0 }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
             {mark && (
-              // eslint-disable-next-line @next/next/no-img-element
+               
               <img src={mark} width={84} height={84} alt="" style={{ borderRadius: 42, marginRight: 22 }} />
             )}
             <div style={{ display: 'flex', fontSize: 26, letterSpacing: 6, color: '#f6d77a', textTransform: 'uppercase' }}>
@@ -65,7 +65,7 @@ export default async function OgImage() {
           <div style={{ display: 'flex', fontSize: 28, marginTop: 'auto', paddingTop: 20, color: '#f6d77a' }}>{host}</div>
         </div>
         {img && (
-          // eslint-disable-next-line @next/next/no-img-element
+           
           <img src={img} width={440} height={440} alt="" style={{ borderRadius: 48, border: '6px solid #f6d77a', objectFit: 'cover' }} />
         )}
       </div>

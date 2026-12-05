@@ -1,6 +1,7 @@
 import 'server-only';
 import { getAdminClient } from '@/lib/supabase/admin';
 import { isMemoryStore } from '@/services/room-store';
+import { logError } from '@/lib/log';
 
 /**
  * Control de gasto de voz por portal. Cada audio sintetizado apunta su portal, su tipo y los caracteres
@@ -29,9 +30,9 @@ export async function recordVoiceSpend(roomId: string, kind: SpendKind, chars: n
       return;
     }
     const { error } = await getAdminClient().from('voice_spend').insert({ room_id: roomId, kind, chars, model });
-    if (error) console.error('[voice-spend]', error.message);
+    if (error) logError('voice-spend', error.message);
   } catch (e) {
-    console.error('[voice-spend]', e instanceof Error ? e.message : e);
+    logError('voice-spend', e instanceof Error ? e.message : e);
   }
 }
 

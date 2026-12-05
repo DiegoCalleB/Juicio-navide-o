@@ -2,6 +2,7 @@ import type { Locale } from '@/lib/i18n';
 import 'server-only';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { isStripeFake } from '@/lib/billing';
+import { logError } from '@/lib/log';
 
 /**
  * Cliente mínimo de Stripe Checkout (sin dependencias): crear la sesión de pago, consultarla
@@ -134,7 +135,7 @@ export async function retrieveCheckoutSession(id: string): Promise<CheckoutSessi
   try {
     return toSession(await stripeFetch(`checkout/sessions/${encodeURIComponent(id)}`, { method: 'GET' }));
   } catch (err) {
-    console.error('[stripe retrieve]', err instanceof Error ? err.message : err);
+    logError('stripe retrieve', err instanceof Error ? err.message : err);
     return null;
   }
 }

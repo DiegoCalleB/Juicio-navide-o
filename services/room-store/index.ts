@@ -1,4 +1,5 @@
 import 'server-only';
+import { logWarn } from '@/lib/log';
 import { MemoryRoomStore } from './memory';
 import { SupabaseRoomStore } from './supabase';
 import type { RoomStore } from './types';
@@ -24,7 +25,7 @@ export function getRoomStore(): RoomStore {
     if (!memoryAllowed()) {
       throw new Error('ROOMS_STORE=memory no está permitido en producción.');
     }
-    if (process.env.NODE_ENV === 'production') console.warn('⚠️  Almacén EN MEMORIA activo en producción: SOLO para pruebas de carga.');
+    if (process.env.NODE_ENV === 'production') logWarn('room-store', 'Almacén EN MEMORIA activo en producción: SOLO para pruebas de carga.');
     store = new MemoryRoomStore();
   } else {
     store = new SupabaseRoomStore();

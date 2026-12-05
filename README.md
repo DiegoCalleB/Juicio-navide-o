@@ -1,75 +1,116 @@
 # Línea Mágica
 
-Los padres crean un portal, eligen quién contesta (Papá Noel o un Rey Mago) y desde su móvil responden **como el personaje** al chat del niño, en tiempo real. El niño escribe, manda fotos o **audios**; los padres contestan con texto, fotos o **la voz del personaje**, y pueden **grabar su reacción** con el propio móvil.
+[![CI](https://github.com/DiegoCalleB/Juicio-navide-o/actions/workflows/ci.yml/badge.svg)](https://github.com/DiegoCalleB/Juicio-navide-o/actions/workflows/ci.yml)
 
-## Pantallas
-Regla de oro (ver `AGENTS.md`): nada de lo que pueda ver un peque delata la magia. La web se divide en un
-**mundo mágico público** y una **zona de mayores** tras una puerta (Chispa pregunta la edad en la portada —quien dice ser menor se queda en sus chistes y no ve los enlaces—, después una cuenta de cabeza en 5 s, comprobada en el
-servidor; 3 fallos bloquean el dispositivo y 9 la conexión, con bloqueos de 15 min, 1 h y 24 h; la sesión caduca a los 30 min sin uso o al cerrar el navegador).
+Web/PWA ([lineamagica.es](https://www.lineamagica.es)) donde madres y padres abren un **portal** y contestan, desde el móvil y **como el personaje** (Papá Noel, los Reyes Magos, el elfo Chispa, el Ratoncito Pérez, el Tió de Nadal, Olentzero, el Apalpador, el Hada, la Befana, Saint Nicolas…), al chat de su peque en tiempo real: texto, fotos, audios, la voz del personaje, sorpresas programadas y vídeo de la reacción (que nunca se sube).
+Sin cuentas ni contraseñas: el enlace secreto es la llave.
+
+**Tracción** (dato del dueño, 2026-12-05): más de 270 portales creados. La fuente de verdad es el panel `/metricas`.
+Este repositorio es también el caso de estudio del Trabajo de Fin de Máster del dueño: decisiones en [`docs/decisiones.md`](docs/decisiones.md), calidad medida en [`docs/calidad.md`](docs/calidad.md), operaciones en [`docs/operaciones.md`](docs/operaciones.md).
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  subgraph Cliente["Navegador / PWA"]
+    N["Niño · /r/token"]
+    P["Padres · /paje/token"]
+    F["Familia · /familia/token"]
+  end
+  subgraph App["Next.js 15 en Railway"]
+    MW["middleware: CSRF, noindex por host, idioma"]
+    API["app/api/*: guarded() = límite de frecuencia + errores"]
+    SVC["services/: rooms, passes, pin, realtime"]
+    LIB["lib/: tokens, metrics, voice, billing, log"]
+  end
+  DB[("Supabase: Postgres + Storage")]
+  EL["ElevenLabs · voz"]
+  GE["Gemini · ayudante (apagado)"]
+  ST["Stripe · pagos (apagado)"]
+  RS["Resend · correo"]
+  N --> MW
+  P --> MW
+  F --> MW
+  MW --> API --> SVC --> DB
+  SVC --> LIB
+  LIB --> EL
+  LIB --> GE
+  LIB --> ST
+  LIB --> RS
+```
+
+**Cadena de enlaces** (la base de datos guarda solo huellas, nunca los enlaces):
+
+```mermaid
+flowchart LR
+  FT["Enlace de familia · 43 car."] -- "HMAC-SHA256 + family_seed" --> PT["Enlace del panel (padres)"]
+  PT -- "SHA-256, un solo sentido" --> CT["Enlace del niño"]
+```
+
+- **Stack:** Next 15 (App Router), React 19, TypeScript estricto (`noUncheckedIndexedAccess`), Tailwind 3.4, zod 4, Supabase, Node ≥ 22.
+- **Almacenes** (`services/room-store/`): `supabase.ts` (producción) y `memory.ts` (desarrollo y pruebas, con la misma interfaz `RoomStore`). En producción el almacén en memoria se rechaza.
+- **Seguridad:** tokens de 256 bits; PIN opcional con scrypt y cookie de desbloqueo firmada (30 min); CSP, `no-store` y `noindex` en rutas privadas; límites de frecuencia por sala y por IP+navegador; alertas de seguridad por correo; tokens tapados (`:token`) en los logs.
+- **Datos:** todas las tablas y buckets sin acceso público; solo el servidor (clave secreta) accede, tras validar el token de la URL. Los portales caducan y se borran solos.
+- **Idiomas:** es (principal), en, it, fr; ca y eu para los personajes regionales (`lib/ui.<idioma>.ts`).
+
+## Rutas principales
 
 | Ruta | Quién | Qué |
 |---|---|---|
-| `/` | Todos | Portada mágica de temporada (sin precios ni instrucciones). Título de pestaña y vista previa siguen al gancho de la temporada. Chispa pregunta la edad; solo si es de mayor aparecen «Mi cuenta» y «Condiciones de uso» |
-| `/diario-de-chispa` | Todos | Lo que el elfo Chispa cuenta que hizo cada noche |
-| `/polo-norte` | Todos | Rincón para los curiosos: chistes del elfo, adivinanzas, renos y mapa (sin formularios ni datos) |
+| `/`, `/diario-de-chispa`, `/polo-norte`, `/reyes`, `/chat-*` | Todos | Portada de temporada y landings por personaje |
+| `/en`, `/it`, `/fr`, `/ca`, `/eu` | Todos | Versiones por idioma |
 | `/r/[token]` | Niño | Chat con el personaje |
-| `/mayores` | Puerta | La pregunta y, ya dentro, el menú de la zona de mayores (salas guardadas, ideas, precios, legal) |
-| `/crear`, `/precios`, `/ideas-elfo/*` | Mayores | Abrir el portal, precios e ideas de trastadas |
-| `/paje/[token]`, `/familia/[token]`, `/pase/*` | Mayores | Panel para contestar, familia y Pase |
-| `/privacidad`, `/terminos`, `/demo/*` | Mayores | Textos legales y demo |
+| `/crear`, `/precios`, `/guia`, `/prueba`, `/ideas-elfo/*` | Padres | Abrir el portal, precios, guía e ideas de trastadas |
+| `/paje/[token]`, `/familia/[token]`, `/pase/*` | Padres | Panel para contestar, familia y Pase |
+| `/mayores`, `/privacidad`, `/terminos`, `/contacto`, `/baja` | Padres | Cuenta, legal y contacto |
+| `/metricas` | Dueño | Panel privado (`METRICS_TOKEN`; sin la variable devuelve 404) |
+| `/api/health` | Monitor | Salud de la web y la base de datos |
 
-Para proteger una ruta nueva: añádela a `ADULT_PATHS` (`lib/adultGate.ts`) y al `matcher` de `middleware.ts`.
+La **puerta de adultos** está apagada desde el 28-nov (`gateEnabled()` en `lib/adultGate.ts`); `ADULT_PATHS` define qué rutas protegería. Detalle: [`docs/reglas-detalle.md`](docs/reglas-detalle.md).
 
-## Variables de entorno
-Ver `.env.example`. Imprescindibles: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SECRET_KEY`, `FINGERPRINT_SALT`, `CRON_SECRET`. Opcionales: `NEXT_PUBLIC_SITE_URL`, `ADULT_GATE_SECRET` (firma la puerta de mayores; si falta usa `FINGERPRINT_SALT`), `ELEVENLABS_API_KEY` (voz del personaje; `NEXT_PUBLIC_ENABLE_VOICE=0` la apaga), `NEXT_PUBLIC_ENABLE_CHILD_AUDIO=0` (apaga los audios del niño).
+## Desarrollo
 
-## Ayudante de mensajes (Gemini)
-Con `GEMINI_API_KEY`, el panel muestra «✨ Ayúdame a escribirlo»: los padres escriben la idea y Gemini (`GEMINI_MODEL`, por defecto `gemini-3.8-flash`, pensamiento bajo, ~2–4 s) propone 3 mensajes con la voz del personaje, en castellano de España. **No se envía el nombre del niño**: el modelo escribe «[nombre]» y el panel lo sustituye. Topes: 12 peticiones cada 10 min por sala y `GEMINI_DAILY_LIMIT` al día en total. Pruebas: `GEMINI_FAKE=1` (solo almacén en memoria).
-
-## Voz del personaje (fase 2)
-Activa por defecto (modelo `eleven_v3`); necesita `ELEVENLABS_API_KEY` con permiso de Text to Speech. `NEXT_PUBLIC_ENABLE_VOICE=0` la apaga (redeploy). Los padres eligen en cada mensaje «Con voz» o «Solo texto» y pueden **escuchar antes de enviar** (el niño recibe exactamente ese audio, sin gastar dos veces). Prueba gratis: 3 mensajes con voz; con el Pase, sin ese límite. Al abrir el sello por primera vez, el personaje **saluda al niño por su nombre**: el «¡Hola, Lucía!» se genera una vez por sala (`<sala>/saludo.mp3`, se borra con ella) y el resto está pregrabado en `public/voces/saludo/` (`node scripts/saludos.mjs` los regenera). Las voces se cambian por variable (`ELEVENLABS_VOICE_PAPA_NOEL`…) sin tocar código. Topes de coste: `VOICE_ROOM_DAILY_LIMIT` (por sala) y `VOICE_DAILY_CHAR_LIMIT` (global, por día). Si se supera un tope o ElevenLabs falla, el mensaje se entrega **por escrito** y el panel lo avisa: nunca se pierde. La sorpresa siempre va por escrito.
-
-## Grabar la reacción (fase 2)
-En el panel, “Graba su reacción”: “Con otro móvil” (recomendado) o “Con este móvil” (cámara trasera, MP4 si el navegador puede, máx. 60 s, vista previa minimizable mientras se sigue contestando). El vídeo vive solo en el móvil de los padres: se guarda o comparte desde ahí y **nunca se sube**.
-
-## Instalable (PWA)
-`manifest`, iconos y metadatos para iOS/Android: se puede añadir a la pantalla de inicio. Las rutas `/r/*` y `/paje/*` llevan `Referrer-Policy: no-referrer`, `no-store` y `noindex`.
-
-## Modo sorpresa (grabar la reacción)
-La app no graba vídeo ni usa la cámara del niño. En el panel de los padres, “Graba su reacción”: quien graba usa **otro móvil**, se pulsa “Empezar la sorpresa” y tras 5 s el mensaje llega al niño con una pantalla especial a pantalla completa (`effect = 'surprise'`).
-
-## Base de datos
-Aplicar en orden `supabase/migrations/*.sql`. Todas las tablas y buckets están sin acceso público; solo el servidor (clave secreta) accede tras validar el token de la URL.
-
-## Tiempo real
-SSE en `/api/rooms/[token]/events` (avisos `refresh` y `typing`), con sondeo de respaldo. El bus (`services/realtime.ts`) vive en memoria: válido con **una réplica**. Con varias, cambiar su implementación por Supabase Realtime Broadcast o Redis sin tocar el resto.
-
-## Borrado automático
-Programar una llamada diaria (cron de Railway o similar):
-```
-curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://TU-DOMINIO/api/cron/cleanup
+```bash
+npm ci
+ROOMS_STORE=memory npm run dev   # sin Supabase; los archivos salen de /api/dev-media/...
+npm run check                    # tipos + lint + pruebas unitarias
 ```
 
-## Métricas (`/metricas`)
-Contadores propios, sin cookies ni terceros ni JS en el cliente: por día (Madrid), evento y origen, en `metrics_daily`. `metrics_seen` guarda un hash que rota cada día (nadie es seguible entre días) y el cron de borrado lo purga. Eventos en `lib/metrics.ts` (portada, edad mayor/menor, puerta, cuenta, crear, precios, diario, Polo Norte, portal del niño). Portales y pases salen directamente de la base de datos.
-- Panel privado: poner `METRICS_TOKEN` (≥12 caracteres) en Railway y abrir `/metricas`. Sin la variable devuelve 404. Es `noindex` y no se enlaza desde ningún sitio.
-- Origen de las visitas: `?src=fb|ig|tt|yt|wa` (o con vídeo: `tt_c19`, que se agrupa en TikTok) en el enlace (p. ej. `https://www.lineamagica.es/?src=ig` en la bio); si no, se deduce del Referer o queda como «directo».
-- Migración: `supabase/migrations/20261117000000_metrics.sql`. Las métricas por publicación de Facebook/Instagram se miran en Meta Business Suite.
+Variables de entorno: ver `.env.example`. Imprescindibles: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SECRET_KEY`, `FINGERPRINT_SALT`. Recomendadas: `CRON_SECRET`, `NEXT_PUBLIC_SITE_URL`. Sin las críticas, el servidor de producción no arranca (`instrumentation.ts`).
 
-## Añadir un personaje
-1. Una entrada en `lib/characters.ts` (nombre, colores, textos, días de vida).
-2. Su voz en `lib/voice.ts`.
-3. Su avatar en `components/features/royal-chat/RoyalAvatar.tsx` si no reutiliza uno.
+Base de datos: aplicar en orden `supabase/migrations/*.sql`. **Las migraciones van antes del código que las usa.**
 
-## Pruebas E2E
-Pruebas de navegador reales (dos navegadores: padres y niño) en `e2e/specs/`: portada, audios, modo sorpresa, grabación de vídeo, pulido/SEO/cabeceras, fase 1 (tiempo real, fotos, permisos, entrega diferida) y voz.
-```
-npx playwright install chromium   # una vez
-npm run test:e2e                  # todas (menos voz real)
-npm run test:e2e -- landing       # solo una
-npm run test:e2e -- --voice       # incluye voz real (gasta créditos de ElevenLabs)
-```
-Usan el almacén en memoria: no necesitan Supabase. La prueba de fase 1 incluye una entrega diferida de 2 min.
+## Calidad
 
-## Desarrollo y pruebas sin Supabase
-`ROOMS_STORE=memory npm run dev` usa un almacén en memoria (solo fuera de producción). Los archivos se sirven desde `/api/dev-media/...`.
+| Qué | Comando | Qué comprueba |
+|---|---|---|
+| Tipos | `npm run typecheck` | TypeScript estricto, sin `any` |
+| Lint | `npm run lint:ci` | ESLint (Next + accesibilidad JSX + sin `console`); los avisos no pueden aumentar |
+| Unitarias | `npm run test:unit` | Tokens, PIN, precios, esquemas, límites, sanitizado, fechas, logger (Vitest, < 2 s) |
+| Navegador | `npm run test:e2e [-- <spec>]` | Flujos reales con dos navegadores (padres y niño), SEO, seguridad, pagos simulados |
+| Build | `npm run build` | Compilación de producción |
+
+La CI (`.github/workflows/ci.yml`) ejecuta todo esto en cada PR y en cada rama de entorno antes de publicar. Las pruebas e2e usan `ROOMS_STORE=memory` y fecha fija (`FAKE_NOW`); voz real con `-- --voice` (gasta créditos), cobros con `-- --billing`. Si Chromium no está en la ruta por defecto: `CHROMIUM_PATH`.
+
+## Funcionalidades técnicas
+
+- **Voz del personaje** (ElevenLabs, `eleven_v3`): activa por defecto con `ELEVENLABS_API_KEY`; `NEXT_PUBLIC_ENABLE_VOICE=0` la apaga (redeploy). Los padres eligen «Con voz» o «Solo texto» y pueden escuchar antes de enviar (se reutiliza el audio). Topes: `VOICE_ROOM_DAILY_LIMIT` por sala y `VOICE_DAILY_CHAR_LIMIT` global. Si se supera o falla, el mensaje llega **por escrito** y el panel lo avisa. El saludo con el nombre se genera una vez por sala; el resto está pregrabado (`public/voces/saludo/`, `node scripts/saludos.mjs`). Voces por variable (`ELEVENLABS_VOICE_*`).
+- **Ayudante de mensajes** (Gemini): con `GEMINI_API_KEY` propone 3 mensajes en la voz del personaje, en castellano de España. **No recibe el nombre del niño** (`[nombre]`). Topes: 12 peticiones/10 min por sala y `GEMINI_DAILY_LIMIT`. Apagable con `ASSISTANT_OFF=1`. Pruebas: `GEMINI_FAKE=1`.
+- **Grabar la reacción:** «Con otro móvil» (recomendado, con la pantalla de sorpresa a los 5 s) o «Con este móvil» (máx. 60 s). El vídeo vive solo en el móvil de los padres: nunca se sube.
+- **PWA:** manifiestos propios por rol, iconos, `sw.js` solo para la página sin conexión (no guarda salas ni enlaces).
+- **Tiempo real:** SSE en `/api/rooms/[token]/events` (`refresh`, `typing`) con sondeo de respaldo. El bus (`services/realtime.ts`) vive en memoria: **una sola réplica**; con varias, migrar a Supabase Realtime Broadcast o Redis (ver ADR-002).
+- **Borrado automático:** `POST /api/cron/cleanup` con `Authorization: Bearer $CRON_SECRET`, una vez al día.
+- **Métricas propias** (`/metricas`): contadores por día, evento y origen (`?src=`), sin cookies ni terceros; nunca IP ni datos de niños.
+- **Añadir un personaje:** entrada en `lib/characters.ts`, su voz en `lib/voice.ts` y su avatar en `components/features/royal-chat/RoyalAvatar.tsx` si no reutiliza uno.
+
+## Documentación
+
+| | |
+|---|---|
+| Reglas del proyecto para agentes y colaboradores | [`AGENTS.md`](AGENTS.md) |
+| Decisiones (ADR) | [`docs/decisiones.md`](docs/decisiones.md) |
+| Operaciones y qué hacer si algo falla | [`docs/operaciones.md`](docs/operaciones.md) |
+| Calidad medida | [`docs/calidad.md`](docs/calidad.md) |
+| Reglas detalladas (pagos, correo, métricas…) | [`docs/reglas-detalle.md`](docs/reglas-detalle.md) |
+| Marketing, SEO y GEO | [`Marketing.md`](Marketing.md), [`SEO.md`](SEO.md), [`Plan-SEO-Primer-Puesto.md`](Plan-SEO-Primer-Puesto.md), `docs/marketing/`, `docs/seo/` |
+| Cambios por fecha | [`CHANGELOG.md`](CHANGELOG.md) |

@@ -1,5 +1,6 @@
 import 'server-only';
 import { isMemoryStore } from '@/services/room-store';
+import { logError } from '@/lib/log';
 
 /**
  * Envío de correo con Resend (sin dependencias, como Stripe). Necesita RESEND_API_KEY (re_…) y MAIL_FROM
@@ -55,10 +56,10 @@ export async function sendMail(m: Mail): Promise<boolean> {
       signal: AbortSignal.timeout(8000),
       cache: 'no-store',
     });
-    if (!res.ok) console.error('[mail]', `Resend respondió ${res.status}`);
+    if (!res.ok) logError('mail', `Resend respondió ${res.status}`);
     return res.ok;
   } catch (err) {
-    console.error('[mail]', err instanceof Error ? err.name : 'error');
+    logError('mail', err instanceof Error ? err.name : 'error');
     return false;
   }
 }

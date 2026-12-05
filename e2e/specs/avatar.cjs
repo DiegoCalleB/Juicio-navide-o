@@ -20,11 +20,28 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const parentToken = pajeHref.split('/paje/')[1];
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
 
+  // El editor está en «⚙️ Ajustes» → desplegable «… y el portal»; tras cada recarga vuelve a estar todo cerrado.
+  const openAdmin = async (name = /^(Subir|Cambiar) foto$/) => {
+    const btn = parent.getByRole('button', { name });
+    for (let i = 0; i < 8; i++) {
+      if (await btn.isVisible()) return;
+      const sum = parent.locator('summary', { hasText: 'y el portal' });
+      if (await sum.isVisible()) {
+        if (!(await sum.evaluate((el) => el.parentElement.open))) await sum.click();
+      } else {
+        await parent.getByRole('button', { name: /Ajustes/ }).first().click();
+      }
+      await parent.waitForTimeout(700);
+    }
+    await btn.waitFor({ timeout: 5000 });
+  };
+  await openAdmin();
   check('panel: sin foto propia se ve «Subir foto»', await parent.getByRole('button', { name: 'Subir foto' }).isVisible());
   await Promise.all([
     parent.waitForNavigation({ waitUntil: 'networkidle', timeout: 30000 }),
     parent.getByLabel('Elegir foto de perfil').setInputFiles(pic),
   ]);
+  await openAdmin();
   check('panel: tras subirla pasa a «Cambiar foto»', await parent.getByRole('button', { name: 'Cambiar foto' }).isVisible());
   check('panel: la cabecera usa la foto propia', (await parent.locator('header img[src*="/avatar"]').count()) >= 1);
 
@@ -44,9 +61,10 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const noPeek = await fetch(`${BASE}/api/rooms/${'a'.repeat(43)}/avatar`, { redirect: 'manual' });
   check('un enlace inventado no da la foto', noPeek.status === 404, String(noPeek.status));
 
+  await openAdmin(/^Quitar$/);
   await parent.getByRole('button', { name: 'Quitar', exact: true }).click();
   await parent.waitForLoadState('networkidle');
-  await parent.getByRole('button', { name: 'Subir foto' }).waitFor({ timeout: 15000 });
+  await openAdmin(/^Subir foto$/);
   check('panel: «Quitar» vuelve al retrato de siempre', (await parent.locator('header img[src*="/avatar"]').count()) === 0);
   const gone = await fetch(`${BASE}/api/rooms/${childToken}/avatar`, { redirect: 'manual' });
   check('tras quitarla, la foto ya no se sirve', gone.status === 404, String(gone.status));

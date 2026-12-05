@@ -9,6 +9,7 @@ import { visitInfo } from '@/lib/visitorInfo';
 import { familyHasPin, familyLockState } from '@/services/pin';
 import { createRoom, RoomError } from '@/services/rooms';
 import type { ActionResult } from '@/types';
+import { logError } from '@/lib/log';
 
 export async function createRoomAction(raw: unknown): Promise<ActionResult<{ childToken: string; parentToken: string; familyToken: string; plan: 'free' | 'trial' | 'pass'; familyPin?: 'none' | 'open' | 'locked' }>> {
   try {
@@ -45,7 +46,7 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
     if (err instanceof RoomError && err.code === 'TRIAL_USED') {
       return { ok: false, error: appError('TRIAL_USED') };
     }
-    console.error('[createRoomAction]', err);
+    logError('createRoomAction', err);
     return { ok: false, error: appError('UNKNOWN') };
   }
 }

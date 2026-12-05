@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { getClientFingerprint, rateLimit } from '@/lib/security';
 import { secEvent } from '@/lib/securityLog';
 import { RoomError } from '@/services/room-errors';
+import { logError } from '@/lib/log';
 
 const NO_STORE = { 'Cache-Control': 'no-store, max-age=0' };
 /** Tope amplio por IP+navegador: frena abusos sin castigar a quien comparte conexión. */
@@ -39,7 +40,7 @@ export async function guarded(name: string, limit: Limit, fn: () => Promise<Next
       if (err.code === 'INVALID_FILE') return fail('VALIDATION', 'Archivo no válido.', 415);
       if (err.code === 'TRIAL_ENDED') return fail('TRIAL_ENDED', 'La prueba gratis de este portal ha terminado.', 402);
     }
-    console.error(`[${name}]`, err);
+    logError(name, err);
     return fail('UNKNOWN', 'Ha habido un problema. Inténtalo de nuevo.', 500);
   }
 }

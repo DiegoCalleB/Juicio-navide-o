@@ -8,6 +8,7 @@ import { getAdminClient } from '@/lib/supabase/admin';
 import { getServerEnv } from '@/lib/env.server';
 import { isMemoryStore } from '@/services/room-store';
 import { VISIT_EVENTS, visitInfo } from '@/lib/visitorInfo';
+import { logError } from '@/lib/log';
 
 /**
  * Métricas propias: sin cookies, sin scripts en el navegador y sin terceros. Cada evento suma a un contador
@@ -124,7 +125,7 @@ async function bump(day: string, event: MetricEvent, src: string, visitor: strin
     return;
   }
   const { error } = await getAdminClient().rpc('metrics_bump', { p_day: day, p_event: event, p_src: src, p_visitor: visitor });
-  if (error) console.error('[metrics]', error.message);
+  if (error) logError('metrics', error.message);
 }
 
 /** Apunta un evento (en segundo plano). `src` solo se pasa en las visitas de entrada. */
@@ -144,11 +145,11 @@ export async function track(event: MetricEvent, opts: { src?: string | null } = 
     const src = opts.src === undefined || opts.src === null ? sourceOf(null, h.get('referer'), ua, host || null) : opts.src;
     const info = event === 'landing' ? visitInfo(h, ua) : null;
     after(async () => {
-      await bump(day, event, src, visitor).catch((e) => console.error('[metrics]', e));
-      if (info) for (const [ev, val] of Object.entries(info)) await bump(day, ev as MetricEvent, val, visitor).catch((e) => console.error('[metrics]', e));
+      await bump(day, event, src, visitor).catch((e) => logError('metrics', e));
+      if (info) for (const [ev, val] of Object.entries(info)) await bump(day, ev as MetricEvent, val, visitor).catch((e) => logError('metrics', e));
     });
   } catch (e) {
-    console.error('[metrics]', e);
+    logError('metrics', e);
   }
 }
 
@@ -245,7 +246,7 @@ export async function familiasAbiertas(): Promise<number> {
 export async function purgeSeen(): Promise<void> {
   if (isMemoryStore()) return;
   const { error } = await getAdminClient().rpc('metrics_purge_seen');
-  if (error) console.error('[metrics purge]', error.message);
+  if (error) logError('metrics purge', error.message);
 }
 
 /** Cosas que ya guarda la base de datos: portales abiertos y pases, por día de Madrid. */

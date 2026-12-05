@@ -5,6 +5,7 @@ import { fail, json } from '@/lib/http';
 import { secAlert } from '@/lib/securityAlert';
 import { purgeSeen } from '@/lib/metrics';
 import { getRoomStore } from '@/services/room-store';
+import { logError } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,12 +32,12 @@ export async function POST(req: NextRequest) {
     await purgeSeen();
     // Correos sin consentimiento de novedades pasada la temporada. Si la tabla aún no existe (migración sin aplicar), no frena la limpieza.
     const contacts = await getRoomStore().purgeContacts(new Date(Date.now() - 150 * 86_400_000).toISOString()).catch((e) => {
-      console.error('[cleanup] contactos:', e instanceof Error ? e.message : e);
+      logError('cleanup contactos', e);
       return 0;
     });
     return json({ ok: true, data: { ...result, contacts } });
   } catch (err) {
-    console.error('[cleanup]', err);
+    logError('cleanup', err);
     return fail('UNKNOWN', 'Error en la limpieza', 500);
   }
 }

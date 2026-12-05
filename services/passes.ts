@@ -82,7 +82,7 @@ export async function revokeByPaymentIntent(paymentIntent: string, reason: 'reem
 }
 
 /** Desbloquea un portal con un pase que ya se tiene (propio o regalado). */
-export async function usePassOnRoom(roomId: string, token: string): Promise<PassState> {
+export async function applyPassToRoom(roomId: string, token: string): Promise<PassState> {
   const res = await checkPass(token);
   if (res.state !== 'ok' || !res.pass) return res.state;
   await getRoomStore().attachPass(roomId, res.pass.id);

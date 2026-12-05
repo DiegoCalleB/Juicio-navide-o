@@ -8,6 +8,8 @@
  * Railway mantiene la versión anterior), en vez de funcionar a medias o con secretos débiles.
  * Solo comprueba que existen y su longitud; nunca escribe sus valores.
  */
+import { logError, logWarn } from '@/lib/log';
+
 export function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs' || process.env.NODE_ENV !== 'production') return;
   if (process.env.ROOMS_STORE === 'memory') return; // pruebas de carga
@@ -22,9 +24,9 @@ export function register() {
   if (missing.length) throw new Error(`Variables de entorno críticas ausentes o demasiado cortas: ${missing.join(', ')}.`);
   const advice: [string, number][] = [['CRON_SECRET', 16], ['NEXT_PUBLIC_SITE_URL', 8]];
   const weak = advice.filter(([n, m]) => !need(n, m)).map(([n]) => n);
-  if (weak.length) console.error('[config]', `Faltan variables recomendadas: ${weak.join(', ')}.`);
-  if (process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_WEBHOOK_SECRET) console.error('[config]', 'Hay STRIPE_SECRET_KEY pero falta STRIPE_WEBHOOK_SECRET: los pagos cerrados sin volver a la web no se aplicarán.');
-  if (process.env.STRIPE_SECRET_KEY?.startsWith('sk_test_')) console.warn('[config]', 'Stripe está en modo de PRUEBA (sk_test_).');
+  if (weak.length) logWarn('config', `Faltan variables recomendadas: ${weak.join(', ')}.`);
+  if (process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_WEBHOOK_SECRET) logWarn('config', 'Hay STRIPE_SECRET_KEY pero falta STRIPE_WEBHOOK_SECRET: los pagos cerrados sin volver a la web no se aplicarán.');
+  if (process.env.STRIPE_SECRET_KEY?.startsWith('sk_test_')) logWarn('config', 'Stripe está en modo de PRUEBA (sk_test_).');
 }
 
 const redact = (path: string) => path.replace(/[A-Za-z0-9_-]{43}/g, ':token');
@@ -35,15 +37,11 @@ export async function onRequestError(
   context: { routerKind: string; routePath: string; routeType: string },
 ) {
   const e = err as { message?: string; digest?: string };
-  console.error(
-    '[server-error]',
-    JSON.stringify({
-      method: request.method,
-      path: redact(request.path),
-      route: context.routePath,
-      type: context.routeType,
-      message: e?.message ?? String(err),
-      digest: e?.digest,
-    }),
-  );
+  logError('server-error', e?.message ?? String(err), {
+    method: request.method,
+    path: redact(request.path),
+    route: context.routePath,
+    type: context.routeType,
+    digest: e?.digest,
+  });
 }

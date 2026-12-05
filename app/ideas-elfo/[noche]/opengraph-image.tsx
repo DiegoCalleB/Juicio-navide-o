@@ -24,7 +24,7 @@ export default async function OgImage({ params }: { params: Promise<{ noche: str
             <div style={{ display: 'flex', fontSize: 25, lineHeight: 1.3, marginTop: 20, color: '#d9cfe8' }}>{night.why.length > 130 ? `${night.why.slice(0, night.why.lastIndexOf(' ', 128))}…` : night.why}</div>
             <div style={{ display: 'flex', fontSize: 24, marginTop: 'auto', color: '#f6d77a' }}>{`Línea Mágica · ${host}/ideas-elfo`}</div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <img src={art} width={528} height={396} style={{ borderRadius: 26, border: '4px solid rgba(246,215,122,.55)' }} />
         </div>
       ),

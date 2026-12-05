@@ -4,6 +4,7 @@ import { AssistantError, assistantDailyLimit, assistantEnabled, rewriteMessage, 
 import { fail, guarded, json } from '@/lib/http';
 import { sanitizeText } from '@/lib/sanitize';
 import { findRoomByToken } from '@/services/rooms';
+import { logError } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,7 +38,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
       const suggestions = rewrite ? [await rewriteMessage(input)] : await suggestMessages(input);
       return json({ ok: true, data: { suggestions } });
     } catch (err) {
-      console.error('[assistant]', err instanceof AssistantError ? err.message : err);
+      logError('assistant', err instanceof AssistantError ? err.message : err);
       return fail('UNAVAILABLE', 'No he podido proponer mensajes ahora. Inténtalo de nuevo en un momento.', 502);
     }
   });

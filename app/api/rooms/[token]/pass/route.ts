@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { fail, guarded, json } from '@/lib/http';
-import { usePassOnRoom } from '@/services/passes';
+import { applyPassToRoom } from '@/services/passes';
 import { findRoomByToken } from '@/services/rooms';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     if (!found || found.role !== 'parent') return fail('NOT_FOUND', 'Enlace no encontrado', 404);
     const parsed = bodySchema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return fail('VALIDATION', 'Pase no válido.', 400);
-    const state = await usePassOnRoom(found.room.id, parsed.data.passToken);
+    const state = await applyPassToRoom(found.room.id, parsed.data.passToken);
     if (state !== 'ok') return fail('PASS_' + state.toUpperCase(), MESSAGES[state], 400);
     return json({ ok: true, data: null });
   });

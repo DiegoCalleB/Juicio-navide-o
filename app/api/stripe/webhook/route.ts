@@ -3,6 +3,7 @@ import { fail, json } from '@/lib/http';
 import { secAlert } from '@/lib/securityAlert';
 import { sessionFromWebhookObject, verifyWebhookSignature } from '@/lib/stripe';
 import { fulfillCheckout, revokeByPaymentIntent } from '@/services/passes';
+import { logError } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
     if (pi && event.type === 'charge.dispute.created') await revokeByPaymentIntent(pi, 'disputa');
     return json({ received: true });
   } catch (err) {
-    console.error('[stripe webhook]', err instanceof Error ? err.message : err);
+    logError('stripe webhook', err instanceof Error ? err.message : err);
     // 500 → Stripe lo reintenta más tarde.
     return fail('UNKNOWN', 'Error al procesar', 500);
   }

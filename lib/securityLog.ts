@@ -8,5 +8,6 @@ const redact = (s: string) => s.replace(/[A-Za-z0-9_-]{43}/g, ':token').slice(0,
 export function secEvent(event: string, detail: Record<string, string | number | boolean | null | undefined> = {}): void {
   const safe: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(detail)) safe[k] = typeof v === 'string' ? redact(v) : v;
+  // eslint-disable-next-line no-console -- línea de seguridad ya estructurada (JSON) y sin datos personales
   console.warn('[security]', JSON.stringify({ event, ...safe }));
 }

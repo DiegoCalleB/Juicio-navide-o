@@ -14,6 +14,7 @@ import type { MessageRecord, NewRoom } from '@/services/room-store/types';
 import { paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
 import { isUnlocked, scopeOf } from '@/services/pin';
+import { logError } from '@/lib/log';
 
 export { RoomError };
 
@@ -381,7 +382,7 @@ export async function previewVoice(room: Room, text: string): Promise<{ ok: true
     cache.set(key, { synth, exp: now + PREVIEW_TTL_MS });
     return { ok: true, audio: synth.audio };
   } catch (err) {
-    console.error('[voice-preview]', err instanceof VoiceError ? err.message : err);
+    logError('voice-preview', err instanceof VoiceError ? err.message : err);
     return { ok: false, reason: err instanceof VoiceError && err.kind === 'quota' ? 'limit' : 'unavailable' };
   }
 }
@@ -422,7 +423,7 @@ export async function addKingReply(
     try {
       synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender, roomId: room.id, kind: 'reply' });
     } catch (err) {
-      console.error('[voice]', err instanceof VoiceError ? err.message : err);
+      logError('voice', err instanceof VoiceError ? err.message : err);
       return sendText(err instanceof VoiceError && err.kind === 'quota' ? 'limit' : 'unavailable');
     }
   }
@@ -470,7 +471,7 @@ export async function greetingAudioUrl(room: Room): Promise<string | null> {
       }
       return (await store.signedUrls('voices', [path])).get(path) ?? null;
     } catch (err) {
-      console.error('[greeting]', err instanceof VoiceError ? err.message : err);
+      logError('greeting', err instanceof VoiceError ? err.message : err);
       return null;
     } finally {
       inflight.delete(room.id);
