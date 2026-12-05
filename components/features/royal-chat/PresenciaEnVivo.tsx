@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 const KEY = 'lm_presencia';
 const LATIDO_MS = 60_000;
 /** Solo se enseña si hay al menos esta cifra. */
-const MINIMO = 1;
+const MINIMO = 3;
 
 function idAnonimo(): string | null {
   try {
