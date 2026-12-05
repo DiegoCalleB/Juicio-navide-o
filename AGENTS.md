@@ -1,111 +1,133 @@
-# Línea Mágica · Reglas del proyecto
+# Línea Mágica · AGENTS.md
 
-## REGLA DE ORO: DEROGADA por el dueño (2026-12-04, «olvida la regla de oro para siempre»)
+> Léelo entero al empezar: es corto a propósito. El detalle vive en `docs/` y solo se abre si la tarea lo toca (§10).
+> Si algo de aquí choca con el código, manda el código: corrige este archivo en el mismo commit. Revisado: 2026-12-05.
 
-**Ya no es una restricción.** Desde el 4-dic-2026 no hay que proteger la fantasía del niño como criterio de diseño, de texto, de vídeo ni de redes:
-se puede explicar con naturalidad que los padres escriben los mensajes y hablar de «app», «IA» o «voz» en cualquier página y en las redes.
-Ya no hay que revisar los textos nuevos contra la lista de frases prohibidas, y la prueba `magia` deja de ser un requisito (puede actualizarse o retirarse cuando el dueño lo pida).
-Lo que sigue vigente es lo demás: sin niños reales en pantalla en redes, sin datos de niños, honestidad con los padres, secretos, PRs y Supabase como se indica abajo.
-**La web actual no se ha cambiado por esta decisión:** el texto que sigue describe cómo está hecha hoy y es histórico; se cambia solo lo que el dueño pida.
+## 1. Qué es y por qué importa
 
-### (Histórico) La regla anterior
+Web/PWA (lineamagica.es) donde madres y padres abren un **portal** y contestan, desde el móvil y **como el personaje** (Papá Noel, los Reyes Magos, el elfo Chispa, el Ratoncito Pérez, el Tió de Nadal, Olentzero, el Apalpador, el Hada, la Befana, Saint Nicolas…), al chat de su peque: texto, fotos, audios, voz del personaje, sorpresas programadas y vídeo de la reacción (se queda en el móvil de los padres, nunca se sube).
+Sin cuentas: el enlace secreto es la llave. Idiomas: es (principal), en, it, fr; ca y eu para los personajes regionales.
 
-**Nada en la web, en la app ni en el contenido de redes puede hacer dudar a un niño de que es real.**
+**Doble objetivo:** (1) un producto que las familias usen y recomienden; (2) **Trabajo de Fin de Máster** (máster de marketing digital con IA, BIG School) que aspira a matrícula de honor: rigor, medición real, documentación y cero cifras inventadas.
 
-Para un niño, Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez existen y le escriben de verdad.
-Cualquier cosa que un peque pueda ver, leer u oír, aunque llegue por casualidad, tiene que mantener esa
-fantasía intacta. Si hay duda entre «más claro para los padres» y «más seguro para la fantasía», gana la fantasía.
+**Tracción** (dato del dueño, 2026-12-05): **más de 270 portales creados**. Referencia: el contador público partió de 147 portales el 2-dic (`PORTALES_BASE`).
+La fuente de verdad es `/metricas` (`portal_creado`, `familia_nueva`, origen `?src=`). Nunca escribir cifras a mano en la web ni en copys; cuando el dueño dé una cifra nueva, se actualiza esta línea con fecha.
 
-### Qué implica
+## 2. Stack y comandos
 
-- **Lo que ve el niño** (`/r/<token>`, el chat, el sello, las notificaciones, los audios, el saludo):
-  el personaje habla siempre en primera persona y como si fuera real. Nunca aparece «app», «IA», «voz sintetizada»,
-  «tus padres contestan», «mensaje programado», «paje», ni ningún aviso técnico que rompa la magia.
-  Los errores y estados sin conexión se explican con magia, no con lenguaje técnico.
-- **Lo que ven los padres** (`/paje/<token>`, `/familia`, `/crear`, `/precios`): están protegidos por PIN y
-  por no tener enlaces públicos; aun así, un niño puede llegar a ellos. Por eso toda página que explique que
-  los padres contestan, cómo se montan las trastadas o que los personajes no son reales debe estar detrás de la
-  **puerta de adultos** y no debe poder abrirse por casualidad desde el móvil de un peque.
-- **Nunca** escribas en ninguna página pública, metadato, vista previa de enlace (OG), `alt`, título, texto
-  de compartir, sitemap o mensaje de error frases como «no somos Papá Noel», «contestas en secreto»,
-  «tú escribes como si fueras…», «los padres hacen la trastada», «el elfo no se mueve solo»…
-- **Redes sociales** (vídeos, textos, bios, comentarios): se publica **la magia, no el truco**. Se enseña el
-  resultado («mirad lo que ha hecho Chispa esta noche»), nunca cómo se prepara ni quién lo hace. Las instrucciones
-  para los padres viven solo en la parte de la web detrás de la puerta de adultos. Sin niños en pantalla.
-  Pueden publicarse a cualquier hora (decisión del dueño: ya no hay que esperar a que los peques duerman).
-- **Antes de dar algo por terminado** (texto, imagen, vídeo, error, correo, vista previa): pregúntate
-  «¿podría un niño de 6 años leerlo o verlo y sospechar algo?». Si la respuesta no es un «no» rotundo, se cambia.
+Next 15 (App Router) · React 19 · TypeScript 5.9 · Tailwind 3.4 · zod 4 · Supabase (Postgres + Storage) · Railway · ElevenLabs (voz) · Gemini (ayudante, apagado) · Stripe (apagado) · Resend (correo) · Playwright. Node ≥ 22.
 
-### Cómo está hecho
+| Qué | Comando |
+|---|---|
+| Instalar / arrancar | `npm ci` · `npm run dev` |
+| Tipos (siempre antes de commit) | `npm run typecheck` |
+| Pruebas filtradas (lo normal) | `npm run test:e2e -- <spec> [<spec>…]` (coincidencia por subcadena) |
+| Suite completa (solo antes de publicar) | `npm run test:e2e` |
+| Facturación / fecha simulada / voz real | `-- --billing` · `-- --now=2026-11-28T12:00:00+01:00` · `-- --voice` (**gasta créditos**: solo si el dueño lo pide) |
+| Carga | `npm run test:load` |
 
-- **Mundo mágico (público):** `/` (portada) y `/diario-de-chispa` (lo que Chispa cuenta que hizo, noche a noche,
-  sin instrucciones). Metadatos, vista previa (OG), manifiesto, sitemap y robots: neutros.
-- **Sin pregunta de edad ni puerta (decisión del dueño, 2026-11-28):** se quitaron la pregunta de Chispa y la puerta de adultos para eliminar fricciones.
-  `gateEnabled()` en `lib/adultGate.ts` devuelve `false`: el middleware no redirige, «Mi cuenta» y «Condiciones de uso» se ven siempre y
-  `/mayores` enseña la zona de cuenta directamente. Para reactivarla, devuelve la condición antigua de `gateEnabled()`
-  (`!(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory')`) y vuelve a pintar `ChispaEdadTarjeta`.
-  Sin uso: `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts`, `app/api/mayores/{edad,entrar}`. `magia` ya está actualizada a este estado (4-dic); `landing`, `polish` y `metricas` aún asumen la pregunta y la puerta, y hay que actualizarlas.
-- **Embudo de conversión (decisión del dueño, 2026-11-28):** la portada lleva un botón principal a `/crear` («3 días gratis»), un enlace a `/prueba`
-  («Cómo funciona y por qué es privado»), los pasos «Así de fácil» y otro botón tras el chat de ejemplo. `/crear` y `/precios` abren con un bloque de
-  confianza (solo nombre de pila, enlace privado, se borra solo, sin tarjeta). Solo afirmar lo que ya dicen `/prueba` y `/privacidad`.
-- **Disuadir a los peques:** lo más vistoso de la portada es mágico (el diario de Chispa, el chat de ejemplo, los
-  rincones del Polo Norte) y el acceso de los mayores son dos enlaces normales pero aburridos («Mi cuenta» arriba a la
-  derecha y «Condiciones de uso» abajo, 13-15 px, nunca dorados ni grandes) que solo se pintan si Chispa ya ha
-  preguntado la edad y la respuesta es de mayor. Antes de la puerta nunca aparecen
-  «mayores», «adultos», «mamás y papás», «zona secreta» ni nada que despierte curiosidad (tampoco en el manifiesto,
-  los atajos de la app o el título de la pestaña): la puerta se llama «Acceso a la cuenta». La prueba `magia` lo vigila.
-- **Zona de mayores (detrás de la puerta):** `/crear`, `/precios`, `/guia` (la guía paso a paso de cómo funciona, que explica que los mensajes los escribe el padre), `/ideas-elfo/*`, `/familia/*`, `/paje/*`,
-  `/pase/*`, `/privacidad`, `/terminos`, `/demo/*`. Para añadir una ruta, ponla en `ADULT_PATHS` y en el
-  `matcher` del middleware. Las instrucciones nunca se comparten en redes desde la web (sin botones de compartir).
+Las pruebas arrancan solas la app con `ROOMS_STORE=memory` (sin Supabase, sin gasto) y fecha fija. Si Chromium no está en la ruta por defecto: `CHROMIUM_PATH`.
+No hay linter ni pruebas unitarias: la red de seguridad son `typecheck` + e2e.
 
-### Excepción: landings de SEO (decisión del dueño, 2026-12-03)
+## 3. Mapa del repo (para no explorar a ciegas)
 
-El dueño ha decidido que el posicionamiento orgánico pasa por delante de la fantasía **solo en las landings públicas de SEO**
-(`/chat-papa-noel`, `/chat-reyes-magos`, `/chat-ratoncito-perez`, `/chat-elfo-navidad`, y las regionales `/chat-olentzero`, `/chat-tio-de-nadal`, `/chat-apalpador` una por Rey (`/chat-rey-melchor`, `/chat-rey-gaspar`, `/chat-rey-baltasar`) y las ideas del elfo (`/ideas-elfo` y `/ideas-elfo/sin-tiempo`, indexables desde el 4-dic por decisión del dueño; el resto de `/ideas-elfo/<noche>` no sale en el sitemap); texto en `lib/seoLandings.ts`): ahí se puede
-explicar con naturalidad que los padres escriben los mensajes. Sigue vigente la REGLA DE ORO en todo lo demás: el portal del peque
-(`/r/<token>`), el chat, el sello, las notificaciones, los audios y la portada `/`. Esas landings no se comparten en vídeos ni en
-redes con niños, y `magia` no las rastrea. Para volver atrás, retira esas rutas del sitemap y pon `robots: { index: false }`.
+- `app/` rutas: portada y landings públicas (`chat-*`, `diario-de-chispa`, `polo-norte`, `reyes`, `en|it|fr|ca|eu`), niño `r/[token]`, padres `paje/`, `familia/`, `pase/`, `crear`, `precios`, `guia`, `prueba`, `mayores`, `metricas` (privado), `app/api/*` (rooms, stripe, cron, evento, presencia, comentarios…).
+- `components/features/royal-chat/` (chat, `PajePanel`, `CreateRoomForm`), `components/ui/`, `components/seo/`.
+- `lib/` lógica pura y textos: `characters*.ts` (registro de personajes; **894 líneas**), `seoLandings*.ts`, `ui.<idioma>.ts`, `metrics.ts`, `spend.ts`, `adultGate.ts`, `voice.ts`, `i18n.ts`.
+- `services/` negocio: `rooms.ts`, `passes.ts`, `pin.ts`, `realtime.ts` (bus **en memoria: una sola réplica**), `room-store/{memory,supabase}.ts`.
+- `supabase/migrations/` (27, en orden) · `e2e/specs/` (46 pruebas) · `scripts/` · `docs/`.
+- Raíz: `README.md` (parcialmente desfasado), `backlog.md` (ideas aparcadas, **no vigente**), `Marketing.md`, `SEO.md`, `Plan-SEO-Primer-Puesto.md`.
 
-### Cómo comprobarlo
+**Recetas:** personaje nuevo = entrada en `lib/characters.ts` + voz en `lib/voice.ts` + avatar (`RoyalAvatar`). Ruta solo para mayores = `ADULT_PATHS` en `lib/adultGate.ts` (el `matcher` del middleware ya cubre todo). Migración nueva = fichero nuevo con fecha, nunca editar una aplicada.
 
-- `npm run test:e2e -- magia`: navega como un niño y falla si cualquier página pública, metadato, manifiesto,
-  sitemap, robots o el portal del niño contiene una frase de la lista `DELATAN`, o si alguna ruta de mayores se abre
-  sin la puerta. Si aparece una frase nueva peligrosa, añádela a esa lista.
-- Revisar los textos nuevos con la lista de frases prohibidas de arriba.
-- Cualquier cambio en `lib/characters.ts`, mensajes del niño o páginas públicas requiere esta revisión.
+## 4. Cómo trabajar (ahorro de tokens y de tiempo)
 
-## Otras reglas del proyecto
+1. **Busca antes de leer.** `Grep` por símbolo y `Read` con `offset/limit`. No leas enteros `lib/characters*.ts`, `lib/seoLandings*.ts`, `lib/ui.*.ts`, `backlog.md`, `PajePanel.tsx`, `CreateRoomForm.tsx`, `app/metricas/page.tsx`.
+2. **No releas** lo que ya está en la conversación ni verifiques una edición que no falló.
+3. **Tests dirigidos:** corre solo los specs del área tocada (tabla de abajo). Suite completa solo antes de publicar a producción.
+4. **Cambios pequeños y verificables:** un tema por commit, mensaje en español en imperativo. Edita con `Edit`, no reescribas archivos enteros.
+5. **No uses subagentes** salvo que el dueño lo pida; el repo se explora mejor con `Grep`/`Glob`.
+6. **Nunca abras** `.next*`, `node_modules`, `package-lock.json`, `public/` (binarios) ni `e2e/out`.
+7. **Respuestas breves:** qué cambiaste, qué probaste, qué queda. Sin párrafos de relleno.
+8. **Duda de producto o decisión del dueño:** pregunta una vez, con opciones y una recomendación. No inventes decisiones.
 
-- Pagos: la web puede ir en «modo gratis» con `PAYMENTS_OFF=1` (decisión del dueño, 30-nov: de momento todo gratis). Apaga los cobros y los límites de la prueba, y los textos pasan a «Gratis por ahora». Se vuelve a cobrar quitando la variable (las claves de Stripe no se tocan). Prueba: `PAYMENTS_OFF=1 node e2e/run.cjs gratis`.
+| Si tocas… | Corre |
+|---|---|
+| Personajes, mensajes, portal del niño | `reyes raton duende hada olentzero apalpador magia` |
+| Idiomas | `locale english` |
+| SEO, landings, sitemap, robots | `seo magia` |
+| Pagos, precios, pases | `gratis` · `-- --billing` · `-- --now=…` (`blackfriday`) |
+| Métricas, contadores, botones | `metricas botones` |
+| Correo, comentarios | `correo comentarios` |
+| PIN, rutas de mayores, seguridad | `pin magia` |
+| Presencia | `presence` |
+| Donativos | `STRIPE_FAKE=1 DONATIONS_ON=1 PAYMENTS_OFF=1 STRIPE_WEBHOOK_SECRET=whsec_e2e_test_secret_123456 node e2e/run.cjs donar` |
 
-- Donativos (decisión del dueño, 1-dic; de cara al público se llaman **«apoyo voluntario»** desde el 2-dic, porque «donativo» suena a ONG y tiene sentido fiscal propio: botón «Apoyar con 5 €», enlace «💛 Apoyar»; los nombres internos `donar_*`, `DONATIONS_ON` no cambian): botón «Ayúdanos a mantener la magia» con Stripe (3, 5, 10 € u otra cantidad), **apagado** hasta `DONATIONS_ON=1` (necesita `STRIPE_SECRET_KEY`; es independiente de `PAYMENTS_OFF`). En la zona de los padres y, por decisión del dueño (2-dic), también en la portada (tarjeta bajo el vídeo y enlace «Colaborar» arriba) con un texto neutro, sin voces ni nada técnico; nunca dentro del chat ni del portal del peque. Es voluntario y no da ventajas: nunca crea pases (el webhook ignora `metadata.kind=donation`). Texto honesto: «de momento es gratis», nunca «gratis esta Navidad». Antes de activarlo, consultar con un gestor (Hacienda, normas de Stripe sobre donaciones). Prueba: `STRIPE_FAKE=1 DONATIONS_ON=1 PAYMENTS_OFF=1 STRIPE_WEBHOOK_SECRET=whsec_e2e_test_secret_123456 node e2e/run.cjs donar`.
-- Ayudante de mensajes (Gemini): `ASSISTANT_OFF=1` lo apaga sin tocar la clave (apagado desde el 1-dic por falta de saldo).
-- Entornos: `desarrollo` (rama + servicio «Mensajeria-desarrollo» en Railway, almacén en memoria) y producción (rama `ccr-2a8d97cf-nbzebl` + `main`, Supabase real). Se prueba en desarrollo y se publica con fast-forward.
+`landing`, `polish` y `metricas` se escribieron cuando había pregunta de edad y puerta: si fallan, comprueba si es eso antes de culpar a tu cambio. La CI (`.github/workflows/ci.yml`) ejecuta `typecheck`, `npm audit` crítico y `magia pin metricas correo`.
 
-- Voces siempre en castellano de España. Nunca acento latinoamericano.
-- Web/PWA solo. Sin nombres, datos ni fotos de niños fuera de lo necesario; nunca niños en pantalla en redes.
-- No crear PRs sin que se pidan. Sin cambios destructivos en Supabase sin confirmación.
-- Los secretos (Railway, Stripe, claves de API) los pone el usuario; nunca pedirlos ni verlos en el chat.
-- Nada que parezca «hecho con IA» a la vista: sin avisos de IA ni ✨ decorativos en la interfaz.
-- Gasto de voz por portal (decisión del dueño, 2-dic): `lib/spend.ts` apunta cada audio de ElevenLabs en la tabla `voice_spend` (id del portal, tipo, caracteres; nunca texto ni nombre del peque) y `/metricas` lo muestra (total, hoy frente al tope, reparto y los 10 portales que más gastan). Los créditos son una estimación: calibrar `VOICE_CREDITS_PER_CHAR` con el saldo real de ElevenLabs.
-- Correo y comentarios (decisión del dueño, 2-dic): el enlace de la familia es la única llave de los portales, así que se pide guardarlo por correo (`EmailLink` en la pantalla «portal abierto», `EmailNudge` arriba del panel y la página de la familia). Es opcional; las novedades son una casilla aparte, sin marcar y con versión (`CONSENT_VERSION`); el correo nunca se une al nombre del niño. El formulario «Cuéntanos qué mejorar» (`FeedbackForm`/`FeedbackButton`, `/contacto`, `POST /api/comentarios`, tabla `feedback`) solo vive en la zona de los padres y en `/contacto`, nunca en el portal del peque; avisa al dueño por correo (`NEXT_PUBLIC_CONTACT_EMAIL`, con «Responder» a la familia) y se lee en `/metricas/comentarios`. Nunca se guarda el token (la ruta se tapa) ni el nombre del niño. Prueba: `node e2e/run.cjs comentarios correo` (con `CHROMIUM_PATH` si hace falta).
-- Contadores públicos de la portada (`portalesAbiertos`, `familiasAbiertas` en `lib/metrics.ts`): punto de partida (`PORTALES_BASE`, `FAMILIAS_BASE`, cambiables por variable) más un contador propio acumulado (`portal_creado`, `familia_nueva`), para que no bajen cuando los portales se borran. Se enseñan redondeados a la baja y solo desde 100. Se dice «familias», nunca «registradas»: no hay registro. Origen y botones: el origen de la visita (`?src=`, `utm_source` o la red de la que viene) se arrastra hasta `portal_creado` y `familia_nueva`; los clics de botones pasan por `/api/evento` con lista blanca (`trackClick`, `lib/clientEvents.ts`) y se ven en `/metricas` («Del origen al portal» y «Botones»). Prueba: `node e2e/run.cjs botones`.
-- Métricas (`lib/metrics.ts`, `/metricas`): solo contadores propios sin cookies ni terceros (única excepción: la cookie firmada `lm_yo` que se pone al dueño al entrar al panel, para que su móvil no cuente; no sigue a nadie); nunca guardar IP, edad ni datos de niños. «Quién entra» (decisión del dueño, 4-dic): en cada visita a la portada se suma un contador anónimo de dispositivo, sistema, navegador, idioma y, si el hosting manda la cabecera (`cf-ipcountry`/`cf-ipcity`…), país y ciudad (`lib/visitorInfo.ts`, eventos `vis_*`, sección «Quién entra» de `/metricas`); sin IP ni texto del navegador, y enlazado en `/privacidad`. Además, al abrir un portal se guardan esas mismas etiquetas y el origen en `rooms` (`visit_*`, migración `20261204000000_rooms_visit.sql`, `createRoomAction`), para saber desde dónde abren los portales; se borran con el portal. Los portales anteriores se rellenan con su primer uso (`findRoomByToken` → `lib/roomVisit.ts`, solo si estaban vacíos, sin robots ni el móvil del dueño). Si el hosting no manda cabecera, país y ciudad quedan vacíos (el bloqueo del instalador impidió añadir una base de datos de IP como `geoip-lite`). El panel va con `METRICS_TOKEN` y no se enlaza ni indexa.
+## 5. Reglas innegociables (vigentes)
 
-## Marketing: el listón (decisión del dueño)
+- **Niños:** sin niños reales en pantalla en redes. Sin nombres, datos ni fotos de niños fuera de lo imprescindible. Nunca se envía el nombre del niño a terceros (Gemini recibe «[nombre]»). Las métricas no guardan IP, edad ni datos de niños.
+- **Honestidad con los padres:** lo que promete un anuncio o una página existe en el producto. Precios y condiciones: solo lo que ya dicen `/prueba`, `/privacidad` y `/terminos`. «De momento es gratis», nunca «gratis esta Navidad».
+- **Secretos:** los pone el dueño en Railway. Nunca pedirlos, verlos ni imprimir sus valores; comprueba solo que existen.
+- **Tokens y enlaces:** `/r/*` y `/paje/*` van con `no-store`, `noindex` y `Referrer-Policy: no-referrer`. Nunca guardar ni loguear el token (las rutas se tapan como `:token`).
+- **Voz:** siempre castellano de España; nunca acento latinoamericano. Si la voz o el tope falla, el mensaje llega **por escrito**: no se pierde.
+- **Plataforma:** web/PWA solo, sin app nativa.
+- **UI:** sin avisos de «hecho con IA» ni ✨ decorativos en la interfaz (estética; no impide explicar con naturalidad cómo funciona, ver §6).
+- **Git y datos:** sin PRs si no se piden. Sin cambios destructivos en Supabase sin confirmación. Trabaja y empuja solo en la rama de la sesión; los fast-forward a `desarrollo` y producción los confirma el dueño.
+- **Fuera de alcance sin permiso del dueño:** activar cobros, donativos o el ayudante, publicar en redes y tocar Stripe.
 
-**Objetivo:** que la estrategia de marketing digital de Línea Mágica sea de nivel sobresaliente (matrícula de honor): rigurosa,
-medible y bien documentada, y que sirva también como caso de estudio para el máster de marketing digital con IA del dueño.
-Es una exigencia de calidad, no una promesa de resultados: nunca se inventan cifras ni se prometen ventas.
+## 6. REGLA DE ORO: derogada (2026-12-04)
 
-Toda propuesta de marketing (planes, calendarios, vídeos, anuncios, textos) debe traer, además de las piezas:
+El dueño la derogó («olvida la regla de oro para siempre»). **Ya no es criterio de diseño, texto, vídeo ni redes**: se puede explicar que los padres escriben los mensajes y hablar de «app», «IA» o «voz».
+La web **no se ha cambiado** por esa decisión: se cambia solo lo que el dueño pida. La prueba `magia` sigue en CI como red de seguridad de rutas; puede actualizarse o retirarse cuando él lo pida.
+Historial completo y la excepción SEO: `docs/regla-de-oro-historico.md`. `Marketing.md`, `SEO.md` y `Plan-SEO-Primer-Puesto.md` aún la citan como marco: léelos teniendo esto presente.
 
-1. **Público y mensaje:** a quién habla (padres, 25-45, España), qué problema resuelve y una frase única de valor.
-2. **Embudo con métricas reales:** de «han entrado» a «han comprado», con las cifras del panel `/metricas`, por red y por vídeo (`?src=`).
-3. **Hipótesis y experimentos:** qué se prueba (gancho, nombre, regalo, hora, formato), cómo se mide y qué decisión se toma con el resultado.
-4. **Calendario y recursos:** quién hace qué, cuánto tiempo y cuánto cuesta (créditos de generación, anuncios).
-5. **Riesgos y límites:** plataformas (restricciones de anuncios, enlaces), legal (RGPD, menores) y la REGLA DE ORO.
-6. **Registro de aprendizaje:** al cerrar cada semana, anotar qué funcionó, qué no y qué se repite, con datos.
+## 7. Estado de producto (interruptores)
 
-Reglas que no se saltan por el marketing: la magia ante todo (sin explicar el truco en público), sin niños reales en pantalla,
-sin datos personales ni de niños, y honestidad con los padres (lo que se promete en el anuncio existe en el producto).
+| Interruptor | Estado según decisiones del dueño | Nota |
+|---|---|---|
+| `PAYMENTS_OFF=1` | **Activo**: todo gratis (desde 30-nov) | Quitarlo reactiva cobros y límites; no toca claves de Stripe |
+| `DONATIONS_ON` | Apagado | «Apoyo voluntario» (nombres internos `donar_*`); consultar gestor antes |
+| `ASSISTANT_OFF=1` | Activo (desde 1-dic, sin saldo) | Ayudante de mensajes con Gemini |
+| `NEXT_PUBLIC_ENABLE_VOICE` | Activa por defecto; `0` la apaga | Se lee al compilar: requiere redeploy |
+| `gateEnabled()` | `false` (28-nov) | Sin puerta de adultos ni pregunta de edad |
+| `ROOMS_STORE=memory` | Solo pruebas y entorno `desarrollo` | |
+
+Verifica en Railway antes de afirmar el estado real de producción. Variables y su significado: `.env.example`.
+
+## 8. Entornos y publicación
+
+`desarrollo` (rama `desarrollo`, servicio «Mensajeria-desarrollo» en Railway, almacén en memoria) → producción (rama `ccr-2a8d97cf-nbzebl` y `main`, Supabase real). Se prueba en desarrollo y se publica con **fast-forward**. El despliegue falla si faltan claves críticas (`instrumentation.ts`): es intencionado.
+
+## 9. Definición de «terminado»
+
+1. `npm run typecheck` limpio.
+2. Specs del área en verde (§4). Si no pudiste ejecutarlos, dilo.
+3. Textos nuevos: honestos, sin cifras inventadas, en castellano de España; si hay más idiomas, los demás `ui.<idioma>.ts` también.
+4. Si cambió una decisión, un interruptor o una cifra: actualizar este archivo o `docs/` en el mismo commit.
+5. Commit en la rama de la sesión con el trailer de atribución. Sin PR salvo petición.
+
+## 10. Marketing: el listón (TFM)
+
+Exigencia de calidad, no promesa de resultados. Toda propuesta (plan, calendario, vídeo, anuncio, texto) trae:
+1. **Público y mensaje:** padres 25-45, España; problema; una frase única de valor.
+2. **Embudo con métricas reales** de `/metricas`, por red y vídeo (`?src=`): entrada → portal → familia → uso.
+3. **Hipótesis y experimentos:** qué se prueba, cómo se mide y qué decisión sale del resultado.
+4. **Calendario y recursos:** quién, cuánto tiempo, cuánto cuesta.
+5. **Riesgos y límites:** plataformas, RGPD y menores, honestidad.
+6. **Registro de aprendizaje** semanal en `docs/marketing/registro.md`, con datos.
+
+Siguen vigentes: sin niños en pantalla, sin datos de niños y honestidad con los padres.
+
+## 11. Dónde está el detalle (léelo solo si lo tocas)
+
+| Tema | Archivo |
+|---|---|
+| Reglas detalladas: pagos, donativos, correo y comentarios, métricas y privacidad, contadores, gasto de voz, gate, embudo | `docs/reglas-detalle.md` |
+| Regla de oro (histórico) y excepción SEO | `docs/regla-de-oro-historico.md` |
+| Arquitectura, variables, tiempo real, borrado, PWA | `README.md` (revisar: aún habla de la pregunta de edad) |
+| Marketing del máster · registro semanal · influencers | `Marketing.md` · `docs/marketing/` |
+| SEO y GEO · plan · keywords · prompts de IA | `SEO.md` · `Plan-SEO-Primer-Puesto.md` · `docs/seo/` |
+| Legal | `docs/legal/` |
+| Ideas aparcadas (no construidas) | `backlog.md` |
