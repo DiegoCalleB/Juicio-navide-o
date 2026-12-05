@@ -37,6 +37,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   }
   for (const [p, lang] of [['/en', 'en'], ['/it', 'it'], ['/fr', 'fr']]) check(`${p}: <html lang="${lang}"> para el rastreador`, (await get(p, { 'accept-language': 'es-ES' })).html.includes(`<html lang="${lang}"`));
   const home = await get('/');
+  check('/: etiqueta de verificación de Bing (msvalidate.01)', home.html.includes('name="msvalidate.01" content="A1FD2E6E6E05C39A8764BE3D09F1E9BB"'));
   check('/: JSON-LD WebApplication (EntertainmentApplication) + Organization + WebSite', ['WebApplication', 'Organization', 'WebSite'].every((x) => types(home.html).includes(x)) && home.html.includes('EntertainmentApplication'));
   check('/: enlaza a todas las landings (en el HTML)', LANDINGS.every((x) => home.html.includes(`href="${x}"`)));
   const en = await get('/en');
@@ -46,6 +47,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   // robots, sitemap y llms.txt
   const robots = (await get('/robots.txt')).html;
   check('robots.txt: permite lo público, bloquea /r/ y /api/, apunta al sitemap', /Allow: \//.test(robots) && /Disallow: \/r\//.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https?:\/\/.+\/sitemap\.xml/.test(robots));
+  check('robots.txt: rastreadores de IA permitidos de forma explícita y con los mismos bloqueos', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'].every((b) => robots.includes('User-Agent: ' + b) || robots.includes('User-agent: ' + b)) && (robots.match(/Disallow: \/r\//g) ?? []).length >= 2);
   const sm = (await get('/sitemap.xml')).html;
   check('sitemap: incluye las ideas del elfo, indexables (sin noindex)', sm.includes('/ideas-elfo</loc>') && sm.includes('/ideas-elfo/sin-tiempo</loc>') && !/noindex/i.test(await (await fetch(BASE + '/ideas-elfo')).text()));
   check('sitemap: incluye todas las landings, /en, /it y /fr', [...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas', '/ca/xat-tio-de-nadal', '/eu/olentzero-txata'].every((x) => sm.includes(`${x}</loc>`)));

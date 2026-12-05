@@ -8,6 +8,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
+  // Verificación de propiedad en Bing Webmaster Tools (código público).
+  verification: { other: { 'msvalidate.01': 'A1FD2E6E6E05C39A8764BE3D09F1E9BB' } },
   title: { default: 'Línea Mágica · Mensajes mágicos de Navidad', template: '%s · Línea Mágica' },
   description: 'Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben en directo a los peques desde el Polo Norte, Oriente y su castillo.',
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES' },
