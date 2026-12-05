@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 const KEY = 'lm_presencia';
 const LATIDO_MS = 60_000;
 /** Solo se enseña si hay al menos esta cifra. */
-const MINIMO = 5;
+const MINIMO = 1;
 
 function idAnonimo(): string | null {
   try {
@@ -54,7 +54,7 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
   if (silencioso || n < MINIMO) return null; // «silencioso»: solo late, no se enseña (paneles de los padres)
   return (
     <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
-      Ahora mismo, más de {n} familias están en Línea Mágica
+      {n === 1 ? 'Ahora mismo hay 1 familia en Línea Mágica' : `Ahora mismo, más de ${n} familias están en Línea Mágica`}
     </p>
   );
 }

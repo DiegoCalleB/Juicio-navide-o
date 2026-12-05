@@ -22,12 +22,13 @@ export async function latido(id: string): Promise<void> {
   if (Math.random() < 0.05) await db.from('presencia').delete().lt('visto', new Date(ahora - LIMPIEZA_MS).toISOString());
 }
 
-/** Personas conectadas ahora mismo, redondeado a la baja de 5 en 5. Si falla la base de datos, devuelve 0 (no se enseña nada). */
+/** Personas conectadas ahora mismo. Si falla la base de datos, devuelve 0 (no se enseña nada). */
 export async function conectadosAhora(): Promise<number> {
   const { count, error } = await getAdminClient()
     .from('presencia')
     .select('id', { count: 'exact', head: true })
     .gte('visto', new Date(Date.now() - VENTANA_MS).toISOString());
   if (error) return 0;
-  return Math.floor((count ?? 0) / 5) * 5;
+  const n = count ?? 0;
+  return n < 10 ? n : Math.floor(n / 5) * 5; // por debajo de 10, la cifra exacta; desde 10, redondeada a la baja de 5 en 5
 }
