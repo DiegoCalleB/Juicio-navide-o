@@ -42,6 +42,12 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   // Las 24 noches del elfo: en el sitemap, con título de búsqueda y enlazadas desde la portada, el diario y entre sí
   check('sitemap: las 24 noches del elfo (/ideas-elfo/1 … /24)', Array.from({ length: 24 }, (_, i) => i + 1).every((n) => smAll.includes(`/ideas-elfo/${n}</loc>`)));
   const n4 = await get('/ideas-elfo/4');
+  for (const q of ['/ideas-elfo', '/ideas-elfo/sin-tiempo', '/ideas-elfo/1', '/ideas-elfo/4', '/ideas-elfo/24']) {
+    const { r } = await get(q);
+    check(`${q}: sin cabecera X-Robots-Tag noindex (está en el sitemap)`, r.status === 200 && !/noindex/i.test(r.headers.get('x-robots-tag') ?? ''), r.headers.get('x-robots-tag') ?? '');
+  }
+  check('/ideas-elfo/4/imagen: la ficha de imagen sigue en noindex', /noindex/i.test((await get('/ideas-elfo/4/imagen')).r.headers.get('x-robots-tag') ?? ''));
+  check('zona de mayores sigue en noindex por cabecera (/precios, /guia)', (await Promise.all(['/precios', '/guia'].map((q) => get(q)))).every(({ r }) => /noindex/i.test(r.headers.get('x-robots-tag') ?? '')));
   check('/ideas-elfo/4: título «Idea de elfo travieso: …», indexable y canonical', /<title>Idea de elfo travieso: [^<]+<\/title>/.test(n4.html) && !ROBOTS_NOINDEX.test(n4.html) && n4.html.includes('/ideas-elfo/4"'));
   check('/ideas-elfo/4: bloque «Más ideas de elfo travieso» con enlaces internos', n4.html.includes('Más ideas de elfo travieso') && n4.html.includes('href="/carta-elfo-travieso"') && n4.html.includes('href="/ideas-elfo"'));
   const homeP = await get('/');

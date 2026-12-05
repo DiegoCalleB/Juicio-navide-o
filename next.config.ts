@@ -83,7 +83,13 @@ const config: NextConfig = {
       },
       {
         // Zona de mayores: nunca se indexa, esté o no activa la puerta (REGLA DE ORO).
-        source: '/:section(crear|precios|prueba|guia|ideas-elfo|familia|paje|pase|privacidad|terminos|demo|mayores|contacto)/:path*',
+        // /ideas-elfo NO está aquí: es indexable desde el 4-dic (decisión del dueño) y sus 24 noches van en el sitemap.
+        source: '/:section(crear|precios|prueba|guia|familia|paje|pase|privacidad|terminos|demo|mayores|contacto)/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        // Las fichas de imagen para compartir (PNG) no se indexan; las páginas de las ideas sí.
+        source: '/ideas-elfo/:noche/imagen',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {
