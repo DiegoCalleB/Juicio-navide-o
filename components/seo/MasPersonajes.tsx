@@ -22,3 +22,32 @@ export function MasPersonajes({ lang }: { lang: 'en' | 'it' | 'fr' }) {
     </nav>
   );
 }
+
+const OTROS: { lang: string; title: string; links: [string, string][] }[] = [
+  { lang: 'en', title: 'English', links: LINKS.en },
+  { lang: 'it', title: 'Italiano', links: LINKS.it },
+  { lang: 'fr', title: 'Français', links: LINKS.fr },
+];
+
+/** Bloque de la portada en español: acceso directo a los personajes de Inglaterra/EE. UU., Italia y Francia. */
+export function PersonajesOtrosPaises() {
+  return (
+    <nav aria-label="Personajes de otros países" className="mx-auto mt-9 max-w-md text-center">
+      <h2 className="mb-3 font-serif text-[20px] text-[#f6d77a]">Personajes de otros países</h2>
+      <div className="space-y-3">
+        {OTROS.map((o) => (
+          <div key={o.lang}>
+            <p className="mb-1.5 text-[12.5px] font-semibold uppercase tracking-widest text-[#fff6dc]/55">{o.title}</p>
+            <ul className="flex flex-wrap justify-center gap-2">
+              {o.links.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-3.5 text-[13.5px] font-semibold text-[#fff6dc] active:scale-95">{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </nav>
+  );
+}
