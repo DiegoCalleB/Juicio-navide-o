@@ -9,7 +9,8 @@ const NO_CACHE = { 'Cache-Control': 'no-store' };
 export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => null)) as { id?: unknown } | null;
-    if (idValido(body?.id)) await latido(body.id);
+    const pais = (req.headers.get('cf-ipcountry') ?? req.headers.get('x-vercel-ip-country') ?? '').trim().toLowerCase();
+    if (idValido(body?.id)) await latido(body.id, /^[a-z]{2}$/.test(pais) ? pais : '');
   } catch {
     /* un fallo aquí nunca rompe la página */
   }
