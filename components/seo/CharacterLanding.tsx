@@ -33,6 +33,15 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
         <header className="text-center">
           <h1 className="font-serif text-[31px] leading-tight lg:text-[42px]">{landing.h1}</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{landing.lead}</p>
+          {landing.story && (
+            <section aria-labelledby="historia" className="mt-9">
+              <h2 id="historia" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.story.title}</h2>
+              {landing.story.paragraphs.map((x) => (
+                <p key={x} className="mb-3 text-[15px] leading-relaxed text-[#fff6dc]/80">{x}</p>
+              ))}
+            </section>
+          )}
+
           <Link href={cta} className={BTN}>{ui.ctaTop}</Link>
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
           {landing.countdown && <Countdown {...landing.countdown} units={ui.cdUnits} todayText={ui.cdToday} />}
@@ -76,14 +85,6 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           </ul>
         </section>
 
-        {landing.story && (
-          <section aria-labelledby="historia" className="mt-9">
-            <h2 id="historia" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.story.title}</h2>
-            {landing.story.paragraphs.map((x) => (
-              <p key={x} className="mb-3 text-[15px] leading-relaxed text-[#fff6dc]/80">{x}</p>
-            ))}
-          </section>
-        )}
         <section aria-labelledby="extra" className="mt-9">
           <h2 id="extra" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.extra.title}</h2>
           <p className="text-[15px] leading-relaxed text-[#fff6dc]/80">{landing.extra.text}</p>

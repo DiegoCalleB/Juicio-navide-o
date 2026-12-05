@@ -14,6 +14,10 @@ const EU_PANEL = 'Zurea erabilita. Panel pribatu bat duzu elkarrizketa zuzenean 
 export const CAEU_LANDINGS: Record<'tio-de-nadal-ca' | 'olentzero-eu', Landing> = {
   'tio-de-nadal-ca': {
     id: 'tio-de-nadal-ca',
+    story: { title: 'La història del Tió de Nadal', paragraphs: [
+      'El Tió és un tronc de fusta amb una cara pintada i una manteta, que les famílies catalanes cuiden durant el mes de desembre. Cada dia li donen de menjar, i la nit de Nadal els nens i les nenes el colpegen amb un bastó mentre canten la cançó tradicional perquè «caqui» torrons, avellanes i caramels.',
+      'La tradició és antiga i molt arrelada a les comarques de Girona i a tot Catalunya. Ara el Tió també escriu als nens i nenes: els parla pel seu nom, els explica què ha fet durant la nit i els deixa un missatge per al dia de Nadal.'
+    ] },
     lang: 'ca',
     path: '/ca/xat-tio-de-nadal',
     related: [],

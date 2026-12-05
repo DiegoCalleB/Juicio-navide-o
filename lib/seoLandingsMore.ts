@@ -21,6 +21,10 @@ const FR_PANEL = 'Depuis le vôtre. Vous disposez d’un espace privé avec la d
 export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
   'en-santa': {
     id: 'en-santa',
+    story: { title: 'The story of Santa Claus', paragraphs: [
+      'It all began with a 4th-century bishop: Saint Nicholas of Myra, in what is now Turkey. Legend says he helped poor families in secret, leaving coins at night so that nobody knew who had left them.',
+      'Centuries later, the Dutch called him Sinterklaas and took him to New York, where he became Santa Claus. A famous poem from 1823 gave him a sleigh and eight flying reindeer, and 19th-century drawings gave him his white beard, red suit and home at the North Pole. Today he is a cheerful grandfather whom every family imagines a little differently, and who always has time to read the children’s letters.'
+    ] },
     lang: 'en',
     path: '/en/santa-claus',
     ctaHref: '/en/start',
@@ -63,6 +67,10 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
   },
   'en-elf': {
     id: 'en-elf',
+    story: { title: 'The story of the elves and the mischievous elf', paragraphs: [
+      'In Nordic folklore, elves and small household spirits were often playful and a little mischievous: they moved things, hid objects and played tricks on those who forgot to be kind. Over time, the idea of Christmas elves as Santa’s helpers grew, especially in the 19th and 20th centuries.',
+      'In 2005 a children’s book about an elf who watches over the house from the shelf made the idea popular around the world. Here the elf is a little different: he writes to your child in person, hides somewhere new every morning and leaves a message in each of his hiding places.'
+    ] },
     lang: 'en',
     path: '/en/elf',
     ctaHref: '/en/start',
@@ -105,6 +113,10 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
   },
   'en-tooth-fairy': {
     id: 'en-tooth-fairy',
+    story: { title: 'The story of the Tooth Fairy', paragraphs: [
+      'In many countries a child who loses a tooth leaves it under the pillow and wakes up to a little surprise. In France it is the Petite Souris (the little mouse), in Spain the Ratoncito Pérez, and in English-speaking countries the Tooth Fairy: a small fairy who collects teeth at night and leaves a coin in exchange.',
+      'The tradition is very old and changes from place to place, but the idea is always the same: the first lost tooth is a big moment, and someone magical notices it. The Tooth Fairy writes to your child on the night a tooth comes out, and leaves a message and a surprise under the pillow.'
+    ] },
     lang: 'en',
     path: '/en/tooth-fairy',
     ctaHref: '/en/start',
@@ -146,6 +158,10 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
   },
   'it-babbo-natale': {
     id: 'it-babbo-natale',
+    story: { title: 'La storia di Babbo Natale', paragraphs: [
+      'Tutto comincia con san Nicola di Mira, un vescovo del IV secolo, nell’attuale Turchia. Si racconta che aiutasse in segreto le famiglie più povere, lasciando monete di notte perché nessuno sapesse chi le aveva portate.',
+      'Nei secoli il suo nome è cambiato: in Olanda è diventato Sinterklaas e negli Stati Uniti Santa Claus. Un poema famoso del 1823 gli ha dato la slitta e le otto renne volanti, e i disegni dell’Ottocento la barba bianca, il vestito rosso e la casa al Polo Nord. Oggi Babbo Natale è un nonno allegro, che ogni famiglia immagina a modo suo e che ha sempre tempo per leggere le lettere dei bambini.'
+    ] },
     lang: 'it',
     path: '/it/babbo-natale',
     ctaHref: '/it/start',
@@ -188,6 +204,10 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
   },
   'it-elfo': {
     id: 'it-elfo',
+    story: { title: 'La storia degli elfi e dell’elfo birbante', paragraphs: [
+      'Nel folclore del nord Europa, gli elfi e gli spiritelli di casa erano spesso giocherelloni e un po’ birbanti: spostavano le cose, nascondevano gli oggetti e facevano scherzi a chi dimenticava di essere gentile. Con il tempo l’idea degli elfi di Natale, aiutanti di Babbo Natale, si è diffusa soprattutto tra Ottocento e Novecento.',
+      'Nel 2005 un libro per bambini su un elfo che sorveglia la casa dagli scaffali ha reso l’idea famosa in tutto il mondo. Il nostro elfo è un po’ diverso: scrive al bambino in persona, ogni mattina si nasconde in un posto nuovo e lascia un messaggio in ogni nascondiglio.'
+    ] },
     lang: 'it',
     path: '/it/elfo',
     ctaHref: '/it/start',
@@ -230,6 +250,10 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
   },
   'fr-pere-noel': {
     id: 'fr-pere-noel',
+    story: { title: 'L’histoire du Père Noël', paragraphs: [
+      'Tout commence avec saint Nicolas, un évêque du IVe siècle, dans l’actuelle Turquie. On raconte qu’il aidait en secret les familles pauvres, en laissant des pièces la nuit pour que personne ne sache qui les avait données.',
+      'Au fil des siècles, il est devenu Sinterklaas aux Pays-Bas puis Santa Claus aux États-Unis. Un poème célèbre de 1823 lui a donné son traîneau et ses huit rennes volantes, et les images du XIXe siècle lui ont offert sa barbe blanche, son costume rouge et sa maison au pôle Nord. Aujourd’hui, c’est un grand-père joyeux que chaque famille imagine à sa façon, et qui a toujours le temps de lire les lettres des enfants.'
+    ] },
     lang: 'fr',
     path: '/fr/pere-noel',
     ctaHref: '/fr/start',
@@ -272,6 +296,10 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
   },
   'fr-lutin': {
     id: 'fr-lutin',
+    story: { title: 'L’histoire des lutins et du lutin malicieux', paragraphs: [
+      'Dans le folklore français, le lutin est un petit esprit de la maison, souvent espiègle : il déplace les objets, cache les clés et joue des tours à ceux qui oublient d’être gentils. Au fil du temps, les lutins sont devenus les petits aides du Père Noël à l’atelier.',
+      'Notre lutin est un peu différent : il écrit à votre enfant en personne, se cache chaque matin dans un endroit nouveau et laisse un message dans chacune de ses cachettes. Il n’y a jamais deux journées pareilles, et c’est ce qui rend la veille de Noël si spéciale.'
+    ] },
     lang: 'fr',
     path: '/fr/lutin',
     ctaHref: '/fr/start',
