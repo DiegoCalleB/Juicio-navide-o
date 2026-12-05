@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { Retrato } from './RetratoTarjeta';
 import { Countdown } from '@/components/seo/Countdown';
+import { MasPersonajes } from '@/components/seo/MasPersonajes';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 
 type Lang = 'it' | 'fr';
@@ -114,6 +115,8 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
           </ol>
           <Link href={T.start} className={BTN}>{T.cta}</Link>
         </section>
+
+        <MasPersonajes lang={lang === 'it' ? 'it' : 'fr'} />
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href={T.landing[0]} className="underline underline-offset-2">{T.landing[1]}</Link>

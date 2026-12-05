@@ -4,6 +4,7 @@ import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 import { Retrato } from '@/components/features/royal-chat/RetratoTarjeta';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { Countdown } from '@/components/seo/Countdown';
+import { MasPersonajes } from '@/components/seo/MasPersonajes';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
@@ -85,6 +86,8 @@ export default async function EnglishHome() {
             Create my child's magic portal
           </Link>
         </section>
+
+        <MasPersonajes lang="en" />
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href="/en/privacy" className="underline underline-offset-2">Privacy</Link>
