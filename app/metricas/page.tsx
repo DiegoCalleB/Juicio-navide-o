@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cookieValid, METRICS_COOKIE, metricsToken } from '@/lib/metricsAuth';
 import { madridDay, readBusiness, readMetrics, type MetricRow } from '@/lib/metrics';
+import { historialDesde } from '@/lib/presence';
 import { getSiteUrl } from '@/lib/site';
 import { creditsPerChar, readAudioByRoom, readVoiceSpend, type AudioRoomRow, type SpendRow } from '@/lib/spend';
 import { voiceLimits } from '@/lib/voice';
@@ -14,7 +15,7 @@ export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#0f1420' };
 export const metadata: Metadata = { title: 'Métricas', robots: { index: false, follow: false } };
 
-const SRC_NAMES: Record<string, string> = { fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web (sin origen)', en: 'Portada en inglés', compartido: 'Compartido (enlace del diario)', tg: 'Telegram', pin: 'Pinterest' };
+const SRC_NAMES: Record<string, string> = { sin_origen: 'Sin origen guardado', fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web (sin origen)', en: 'Portada en inglés', compartido: 'Compartido (enlace del diario)', tg: 'Telegram', pin: 'Pinterest' };
 
 
 export default async function MetricasPage({ searchParams }: { searchParams: Promise<{ dias?: string }> }) {
@@ -221,6 +222,8 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
             <Card t="Han creado un portal" v={sumBiz(biz.portales, today)} />
           </div>
         </section>
+
+        <GenteConectada list={list} desde={new Date(Date.now() - days * 86_400_000).toISOString()} />
 
         <section aria-label="Origen" className="mt-8">
           <h2 className="mb-1 text-[18px] font-semibold">De dónde llegan</h2>
@@ -507,5 +510,48 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
         </section>
       </div>
     </div>
+  );
+}
+
+/** Pico de gente conectada por día, con la hora y los países en ese pico (cada 5 minutos se guarda una cifra). Hora de Madrid. */
+async function GenteConectada({ list, desde }: { list: string[]; desde: string }) {
+  const historial = await historialDesde(desde);
+  const hora = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
+  // Por franja: total y desglose por país.
+  const porFranja = new Map<string, { total: number; paises: Map<string, number> }>();
+  for (const f of historial) {
+    const cur = porFranja.get(f.franja) ?? { total: 0, paises: new Map<string, number>() };
+    cur.total += f.personas;
+    if (f.pais) cur.paises.set(f.pais, f.personas);
+    porFranja.set(f.franja, cur);
+  }
+  // Por día: la franja con más gente.
+  const porDia = new Map<string, { max: number; cuando: string; paises: Map<string, number> }>();
+  for (const [franja, v] of porFranja) {
+    const d = madridDay(new Date(franja));
+    const cur = porDia.get(d);
+    if (!cur || v.total > cur.max) porDia.set(d, { max: v.total, cuando: hora.format(new Date(franja)), paises: v.paises });
+  }
+  return (
+    <section aria-label="Gente conectada a la vez" className="mt-8">
+      <h2 className="mb-1 text-[18px] font-semibold">Gente conectada a la vez</h2>
+      <p className="mb-2 text-[12.5px] text-white/50">Cada 5 minutos se guarda cuántas familias hay en la web y de qué país. Aquí, el pico de cada día, a qué hora y desde dónde. Solo cuenta desde que se activó.</p>
+      {porDia.size === 0 ? (
+        <p className="text-[13px] text-white/60">Todavía no hay datos.</p>
+      ) : (
+        <table className="w-full text-[13.5px]">
+          <thead><tr className="text-left text-white/50"><th className="py-1">Día</th><th className="py-1">Pico</th><th className="py-1">Hora</th><th className="py-1">Desde</th></tr></thead>
+          <tbody>
+            {[...list].reverse().filter((d) => porDia.has(d)).map((d) => {
+              const v = porDia.get(d)!;
+              const paises = [...v.paises].sort((a, b) => b[1] - a[1]).map(([p, n]) => `${p.toUpperCase()} ${n}`).join(' · ') || '—';
+              return (
+                <tr key={d} className="border-t border-white/10"><td className="py-1">{d}</td><td className="py-1 font-semibold">{v.max}</td><td className="py-1">{v.cuando}</td><td className="py-1">{paises}</td></tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+    </section>
   );
 }

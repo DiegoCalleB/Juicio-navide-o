@@ -30,9 +30,9 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
       { childName: parsed.data.childName, characterId: parsed.data.characterId, characterAlias: parsed.data.characterAlias, characterGender: parsed.data.characterGender, readingLevel: parsed.data.readingLevel, passToken: parsed.data.passToken, locale: parsed.data.locale, familyToken: parsed.data.familyToken, familyName: parsed.data.familyName, visit },
       fp,
     );
-    await track('portal_creado', { src: parsed.data.src ?? 'web' });
+    await track('portal_creado', { src: parsed.data.src ?? 'sin_origen' });
     // Sin enlace de familia guardado = familia nueva (el primer portal de un grupo de hermanos).
-    if (!parsed.data.familyToken) await track('familia_nueva', { src: parsed.data.src ?? 'web' });
+    if (!parsed.data.familyToken) await track('familia_nueva', { src: parsed.data.src ?? 'sin_origen' });
     // ¿La familia ya tenía PIN (de su primer portal)? Así la pantalla no pide «elegir» uno que ya existe.
     let familyPin: 'none' | 'open' | 'locked' = 'none';
     try {
