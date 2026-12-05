@@ -1,30 +1,33 @@
+import 'server-only';
+import { getAdminClient } from '@/lib/supabase/admin';
+
 /**
  * Presencia en vivo: cuántos navegadores han dado latido en los últimos 2,5 minutos.
- * Solo guarda un identificador aleatorio (generado en el navegador) y la hora del último latido. Nunca IP, cabeceras ni datos del niño.
- * Vive en memoria del servidor: si hay varias instancias, cada una cuenta lo suyo (la cifra se enseña a la baja).
+ * Guarda solo un identificador aleatorio (generado en el navegador) y la hora del último latido. Nunca IP ni cabeceras.
+ * Está en la tabla `presencia` de Supabase, así que todas las instancias del servidor cuentan lo mismo.
  */
-const TTL_MS = 150_000;
+const VENTANA_MS = 150_000;
+const LIMPIEZA_MS = 600_000;
 const ID_OK = /^[a-z0-9]{12,40}$/;
 
-type Store = Map<string, number>;
-const g = globalThis as unknown as { __presencia?: Store };
-const store: Store = g.__presencia ?? (g.__presencia = new Map());
-
-function prune(now: number): void {
-  for (const [id, at] of store) if (now - at > TTL_MS) store.delete(id);
+export function idValido(id: unknown): id is string {
+  return typeof id === 'string' && ID_OK.test(id);
 }
 
-/** Registra un latido. Devuelve false si el identificador no tiene el formato esperado. */
-export function latido(id: unknown): boolean {
-  if (typeof id !== 'string' || !ID_OK.test(id)) return false;
-  const now = Date.now();
-  prune(now);
-  store.set(id, now);
-  return true;
+/** Registra un latido y, de vez en cuando, borra lo que lleva más de 10 minutos sin latir. */
+export async function latido(id: string): Promise<void> {
+  const db = getAdminClient();
+  const ahora = Date.now();
+  await db.from('presencia').upsert({ id, visto: new Date(ahora).toISOString() }, { onConflict: 'id' });
+  if (Math.random() < 0.05) await db.from('presencia').delete().lt('visto', new Date(ahora - LIMPIEZA_MS).toISOString());
 }
 
-/** Personas conectadas ahora mismo, redondeado a la baja de 5 en 5 (así no se ven cifras exactas en pantalla). */
-export function conectadosAhora(): number {
-  prune(Date.now());
-  return Math.floor(store.size / 5) * 5;
+/** Personas conectadas ahora mismo, redondeado a la baja de 5 en 5. Si falla la base de datos, devuelve 0 (no se enseña nada). */
+export async function conectadosAhora(): Promise<number> {
+  const { count, error } = await getAdminClient()
+    .from('presencia')
+    .select('id', { count: 'exact', head: true })
+    .gte('visto', new Date(Date.now() - VENTANA_MS).toISOString());
+  if (error) return 0;
+  return Math.floor((count ?? 0) / 5) * 5;
 }
