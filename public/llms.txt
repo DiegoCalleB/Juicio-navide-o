@@ -10,6 +10,8 @@ Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servi
 - [Escribir a los Reyes Magos](/chat-reyes-magos): chat con Melchor, Gaspar y Baltasar.
 - [Chat con el Ratoncito Pérez](/chat-ratoncito-perez): para cuando se cae un diente, todo el año.
 - [Chat con el elfo de Navidad](/chat-elfo-navidad): mensajes y travesuras del elfo Chispa cada mañana.
+- [Cartas del elfo travieso para copiar](/carta-elfo-travieso): carta de llegada, de bienvenida y de despedida del elfo, y notas para cada mañana.
+- [Cartas del Ratoncito Pérez para copiar](/carta-ratoncito-perez): carta del primer diente, de los siguientes, del último y para imprevistos.
 - [Las 24 trastadas del elfo travieso](/ideas-elfo): una idea por noche del 1 al 24 de diciembre, con material y mensaje del elfo, y la versión [sin tiempo](/ideas-elfo/sin-tiempo).
 - [Chat con el Rey Melchor](/chat-rey-melchor), [con el Rey Gaspar](/chat-rey-gaspar) y [con el Rey Baltasar](/chat-rey-baltasar): cada Rey Mago por separado, con su historia.
 - [Chat con Olentzero](/chat-olentzero): el carbonero vasco que baja del monte en Nochebuena, en castellano o euskera.

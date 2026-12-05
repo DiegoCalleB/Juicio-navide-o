@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastDay = past.reduce((m, e) => Math.max(m, e.day), 0);
   const diaryDate = lastDay ? new Date(Date.UTC(now.getFullYear(), 11, lastDay)) : undefined;
   // Última vez que cambió de verdad el contenido de las landings (historias, Reyes, Apalpador) y de la portada. Subir esta fecha solo cuando cambie el texto.
-  const edited = new Date('2026-12-04T00:00:00Z');
+  const edited = new Date('2026-12-05T00:00:00Z');
   // Solo el mundo mágico (REGLA DE ORO): la zona de mayores no se indexa.
   return [
     { url: `${base}/`, lastModified: edited, changeFrequency: 'weekly', priority: 1 },
@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/chat-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-ratoncito-perez`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-elfo-navidad`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/carta-elfo-travieso`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/carta-ratoncito-perez`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-melchor`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-gaspar`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-baltasar`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },

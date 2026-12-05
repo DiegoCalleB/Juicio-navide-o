@@ -4,7 +4,7 @@ import { CAEU_LANDINGS } from '@/lib/seoLandingsCaEu';
 import { MORE_LANDINGS, type MoreLandingId } from '@/lib/seoLandingsMore';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas' | 'tio-de-nadal-ca' | 'olentzero-eu' | MoreLandingId;
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas' | 'tio-de-nadal-ca' | 'olentzero-eu' | 'carta-ratoncito' | 'carta-elfo' | MoreLandingId;
 
 export interface Idea { situation: string; text: string }
 export type LandingLang = 'es' | 'it' | 'fr' | 'en' | 'ca' | 'eu';
@@ -97,6 +97,9 @@ export interface Landing {
   steps: [string, string][];
   chat: { from: 'ninio' | 'personaje'; text: string }[];
   ideas: Idea[];
+  /** Títulos propios del bloque de ideas (las páginas de cartas hablan de «cartas», no de «mensajes»). */
+  ideasTitle?: string;
+  ideasHint?: string;
   faq: Faq[];
   /** Cuándo y cómo escribe (párrafo de contenido útil debajo del ejemplo). */
   extra: { title: string; text: string };
@@ -130,8 +133,8 @@ export const LANDINGS: Record<LandingId, Landing> = {
     path: '/chat-papa-noel',
     characterId: 'papa_noel',
     short: 'Papá Noel',
-    title: 'Chat con Papá Noel online para niños',
-    description: 'Crea en un minuto un chat privado donde Papá Noel escribe a tu peque por su nombre: noticias del taller, preguntas y la sorpresa de Nochebuena. Gratis por ahora.',
+    title: 'Chat con Papá Noel y mensajes personalizados',
+    description: 'Habla con Papá Noel por un chat privado: mensajes personalizados con el nombre de tu peque, escritos por ti, sin descargar nada. Gratis por ahora.',
     h1: 'Habla con Papá Noel por chat: un mensaje mágico para tu peque',
     lead: 'Tu hijo o tu hija abre un enlace privado en su móvil o tablet y encuentra a Papá Noel esperándole: lo saluda por su nombre, le cuenta cómo va el taller del Polo Norte y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
     who: 'Papá Noel',
@@ -146,6 +149,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se lave los dientes', text: 'Mis elfos dicen que los dientes que brillan por la noche iluminan mejor mi trineo. ¿Te los has cepillado hoy, [Nombre]?' },
       { situation: 'Para su carta de deseos', text: 'Cuéntame, [Nombre]: ¿qué tres cosas pondrías en tu carta? Las apunto en mi libreta dorada.' },
       { situation: 'Para Nochebuena', text: 'Esta noche paso por tu ciudad. Deja un poquito de leche y una galleta y... ¡no te quedes despierto mucho rato!' },
+      { situation: 'Si se ha portado mal', text: 'He oído que hoy ha sido un día difícil, [Nombre]. A todos nos pasa. Mañana es un día nuevo y sé que vas a intentarlo con todas tus fuerzas. ¡Confío en ti!' },
     ],
     countdown: { title: 'Papá Noel llega en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
@@ -162,6 +166,10 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo puedo hablar con Papá Noel por chat?', a: 'Crea el portal de tu peque en un minuto, elige a Papá Noel y dale su enlace privado. Papá Noel le saluda por su nombre y mantenéis la conversación en tiempo real, desde cada móvil.' },
+      { q: '¿Cómo hago un mensaje de Papá Noel personalizado para mi hijo?', a: 'Crea su portal con solo su nombre de pila y escribe tú los mensajes como Papá Noel desde tu panel: con su nombre, con texto, foto o vídeo, ahora o programados para Nochebuena. No es un vídeo genérico: cada mensaje lo decides tú, y si quieres puede llevar la voz del personaje.' },
+      { q: '¿Es una videollamada o una IA que habla con mi hijo?', a: 'Ni una cosa ni otra. Es un chat privado: los mensajes de Papá Noel los escribes tú (o quien elijas de la familia) y tu peque los lee en su móvil o tablet. No hay videollamada ni nadie improvisando con tu hijo.' },
+      { q: '¿Se puede hablar con Papá Noel en español y sin app?', a: 'Sí. Está en español de España y funciona desde el navegador del móvil, la tablet o el ordenador con un enlace privado, sin descargar nada.' },
+      { q: '¿Qué mensaje le mando a un niño que se ha portado mal?', a: 'Mejor un mensaje cariñoso que un castigo: reconoce lo ocurrido, dile que Papá Noel confía en que mañana lo hará mejor y propón un pequeño reto. Tienes un ejemplo listo para copiar en «Ideas de mensajes mágicos».' },
       { q: '¿Es gratis el chat con Papá Noel?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
       { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
@@ -189,6 +197,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Los Reyes lo vemos todo desde las estrellas, [Nombre]. Me han dicho que últimamente ayudas más en casa. ¡Sigue así!' },
       { situation: 'Para la víspera de Reyes', text: 'Estamos preparando los camellos, [Nombre]. Esta noche deja los zapatos listos y un poco de agua para ellos.' },
       { situation: 'Para la mañana de Reyes', text: '¡Buenos días, [Nombre]! Hemos pasado por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
+      { situation: 'Si no llega todo lo que pidió', text: '[Nombre], he leído tu carta con mucha atención. Los camellos no pueden con todo, pero he elegido con mucho cariño lo que más te va a gustar.' },
     ],
     countdown: { title: 'Los Reyes Magos llegan en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
     story: {
@@ -205,6 +214,9 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo se escribe a los Reyes Magos online?', a: 'Crea el portal de tu peque, elige a Melchor, Gaspar o Baltasar y dale el enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Cómo respondo a la carta a los Reyes Magos de mi hijo?', a: 'Abre su portal y contesta tú como los Reyes: acusa recibo de la carta, comenta algo concreto de lo que ha pedido, pregúntale cómo se ha portado y, si hace falta, avísale con cariño de que no todo cabe en los camellos. Abajo tienes ideas de mensajes para copiar.' },
+      { q: '¿Cuándo se escribe la carta a los Reyes Magos?', a: 'No hay una fecha oficial. Lo habitual es escribirla a finales de diciembre o a principios de enero y entregarla antes de la noche del 5 de enero, que es cuando llegan los Reyes.' },
+      { q: '¿Qué hago si no puedo traerle todo lo que ha pedido?', a: 'Es lo normal. Los Reyes pueden contestar que no todo cabe en los camellos y celebrar lo que sí llega. Tienes un mensaje listo para copiar en «Ideas de mensajes mágicos».' },
       { q: '¿Puedo elegir a un Rey en concreto?', a: 'Sí. Puedes elegir a Melchor, a Gaspar o a Baltasar, o bien a los tres Reyes juntos en la misma conversación.' },
       { q: '¿Es gratis el chat con los Reyes Magos?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -245,6 +257,8 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo se habla con el Rey Melchor por chat?', a: 'Crea el portal de tu peque, elige al Rey Melchor y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Qué regalo lleva el Rey Melchor?', a: 'Oro, el tesoro de los reyes: según la tradición, con él quiso reconocer al niño Jesús como rey.' },
+      { q: '¿Cómo es el Rey Melchor: barba, ropa y de dónde viene?', a: 'Según la tradición es el más anciano de los tres Reyes Magos: barba blanca y larga, capa blanca y corona dorada, y viene de Europa. En las cabalgatas suele ir el primero.' },
       { q: '¿Quién es el Rey Melchor?', a: 'Según la tradición, el más anciano de los Reyes Magos, de barba blanca, que lleva oro como regalo.' },
       { q: '¿Es gratis el chat con el Rey Melchor?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -285,6 +299,8 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo se habla con el Rey Gaspar por chat?', a: 'Crea el portal de tu peque, elige al Rey Gaspar y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Qué regalo lleva el Rey Gaspar?', a: 'Incienso, la resina aromática que se quemaba en las celebraciones importantes: con él quiso mostrar su respeto por el recién nacido.' },
+      { q: '¿Cómo es el Rey Gaspar: barba, ropa y de dónde viene?', a: 'Según la tradición es el más joven de los tres: rostro sonrosado, barba pelirroja y capa verde, y viene de Asia. En las cabalgatas suele ir en medio.' },
       { q: '¿Quién es el Rey Gaspar?', a: 'Según la tradición, el más joven de los tres Reyes Magos, de barba rojiza, que lleva incienso como regalo.' },
       { q: '¿Es gratis el chat con el Rey Gaspar?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -325,6 +341,8 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo se habla con el Rey Baltasar por chat?', a: 'Crea el portal de tu peque, elige al Rey Baltasar y dale su enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Qué regalo lleva el Rey Baltasar?', a: 'Mirra, una resina aromática que se usaba como perfume y medicina: con ella quiso mostrar su cariño por el recién nacido.' },
+      { q: '¿Cómo es el Rey Baltasar: barba, ropa y de dónde viene?', a: 'Según la tradición es el Rey de piel oscura y barba negra que viene de África, y el más alegre y bonachón de los tres. En las cabalgatas se le recibe con mucha alegría.' },
       { q: '¿Quién es el Rey Baltasar?', a: 'Según la tradición, el Rey de piel oscura que viene de África y lleva mirra como regalo.' },
       { q: '¿Es gratis el chat con el Rey Baltasar?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -337,8 +355,8 @@ export const LANDINGS: Record<LandingId, Landing> = {
     path: '/chat-ratoncito-perez',
     characterId: 'raton_perez',
     short: 'Ratoncito Pérez',
-    title: 'Chat con el Ratoncito Pérez online',
-    description: 'Cuando a tu peque se le cae un diente, el Ratoncito Pérez le escribe por su nombre en un chat privado. Mensajes para la primera visita y la mañana después.',
+    title: 'Ratoncito Pérez: chat y carta personalizada',
+    description: 'Cartas y mensajes del Ratoncito Pérez con el nombre de tu peque, para el primer diente y el último. Chat privado, sin descargar nada. Gratis por ahora.',
     h1: 'Habla con el Ratoncito Pérez: un chat para cuando se cae un diente',
     lead: 'Un diente que se mueve es el mejor momento para que el Ratoncito Pérez aparezca. Tu peque abre su enlace privado, el Ratoncito le saluda por su nombre desde su casita y le cuenta qué hace con los dientes. Sirve todo el año, cada vez que se caiga uno.',
     who: 'el Ratoncito Pérez',
@@ -353,7 +371,10 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se lave los dientes', text: 'Los dientes limpios son los que más me gustan, [Nombre]. Los que brillan los guardo en mi colección especial.' },
       { situation: 'La noche de la visita', text: 'Esta noche he pasado por tu casa de puntillas, [Nombre]. He cogido tu diente y te he dejado una sorpresa. ¡Mira bajo la almohada!' },
       { situation: 'Para contarle qué hace con los dientes', text: 'Con los dientes como el tuyo construyo mi casita, [Nombre]. Es el mejor material que existe. ¡Gracias por tu diente!' },
+      { situation: 'Primer diente', text: '¡Enhorabuena, [Nombre]! Es tu primer diente y para mí es muy especial. Lo voy a guardar con muchísimo cuidado.' },
+      { situation: 'Si se te ha olvidado dejar el regalo', text: '[Nombre], anoche había tantos dientes que recoger que no me dio tiempo a llegar a tu casa. Esta noche paso sin falta. ¡Deja tu diente bajo la almohada otra vez!' },
     ],
+    links: [{ href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar: primer diente, último diente y más' }],
     story: {
       title: 'La historia del Ratoncito Pérez',
       paragraphs: [
@@ -368,6 +389,10 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo puedo hablar con el Ratoncito Pérez?', a: 'Crea el portal de tu peque, elige al Ratoncito Pérez y dale su enlace privado. El Ratoncito le escribe por su nombre y le contesta en el chat.' },
+      { q: '¿Qué le dejo debajo de la almohada a cambio del diente?', a: 'No hay una regla fija: cada familia decide. Lo más habitual es una moneda pequeña o un detalle sencillo, acompañado de una nota del Ratoncito con el nombre de tu peque. Lo importante es que al despertar encuentre algo y una carta suya.' },
+      { q: '¿Qué hago si se me olvida dejar el regalo?', a: 'Pasa en muchas casas. Escribe como el Ratoncito: esa noche había muchísimos dientes que recoger y no le dio tiempo a llegar, pero esta noche pasa sin falta. Tienes el mensaje listo para copiar en «Ideas de mensajes mágicos».' },
+      { q: '¿Para qué quiere el Ratoncito Pérez los dientes?', a: 'Depende de la versión que cuentes en casa. La más popular dice que los usa para construir su casita o que los guarda en una colección especial. Elige la que más guste a tu peque y cuéntala siempre igual.' },
+      { q: '¿Cuántos años tiene el Ratoncito Pérez y dónde vive?', a: 'Nació como personaje de cuento hacia 1894, así que tiene más de 130 años. Según la leyenda vive en Madrid, en una caja de galletas, y su casa-museo está cerca de la Puerta del Sol.' },
       { q: '¿Cuándo es buen momento para empezar?', a: 'Cuando el diente ya se mueve, para que el Ratoncito le prepare la visita. También puedes abrir el portal la misma noche que se caiga.' },
       { q: '¿Es gratis el chat con el Ratoncito Pérez?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -381,7 +406,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'duende_chispa',
     short: 'Elfo de Navidad',
     title: 'Chat con el elfo travieso de Navidad',
-    description: 'El elfo travieso escribe a tu peque cada mañana: dónde se escondió, qué travesura hizo y qué pasó por la noche. Un chat privado y gratis por ahora.',
+    description: 'El elfo travieso escribe a tu peque cada mañana: carta de llegada, travesuras y despedida. Un chat privado, sin descargar nada. Gratis por ahora.',
     h1: 'Chat con el elfo travieso de Navidad: mensajes y travesuras cada mañana',
     lead: 'El elfo travieso llega a casa en diciembre y escribe a tu peque por su nombre: dónde se escondió, qué travesura hizo anoche y qué ha visto desde la estantería. Puedes ponerle el nombre que quieras. Tú decides qué cuenta y cuándo.',
     who: 'el elfo',
@@ -397,7 +422,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
-    links: [{ href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
+    links: [{ href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso para copiar: llegada, bienvenida y despedida' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
     countdown: { title: 'El elfo travieso se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de los elfos y del elfo travieso',
@@ -413,6 +438,10 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo funciona el chat con el elfo de Navidad?', a: 'Creas el portal de tu peque, eliges al elfo y le das su enlace privado. El elfo le escribe por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Cuándo llega el elfo travieso y cuándo se va?', a: 'No hay una fecha oficial. Lo más habitual es que llegue a principios de diciembre (muchas familias lo reciben el 1) y se despida en Nochebuena, el 24, para volver al Polo Norte. Si empiezas más tarde no pasa nada: con una carta de llegada vale.' },
+      { q: '¿Cómo llega el elfo travieso a casa?', a: 'Lo mejor es que aparezca una mañana con una carta de llegada que cuente quién es, qué hace y cuáles son sus normas. En nuestra página de cartas del elfo tienes modelos de llegada, bienvenida y despedida para copiar.' },
+      { q: '¿Cómo funciona el elfo travieso? ¿Se puede tocar?', a: 'Cada noche el elfo vuelve al Polo Norte a contarle a Papá Noel cómo se ha portado tu peque y por la mañana aparece en un sitio distinto. La regla más extendida es no tocarlo para que no pierda su magia; si alguien lo toca, se le puede escribir una nota para que se recupere.' },
+      { q: '¿Qué nombre le pongo al elfo travieso?', a: 'Chispa es el nombre de nuestro elfo, pero puedes elegir el que más guste: Pimpón, Copito, Jengibre, Piruleta, Canela o Turrón. Lo más divertido es dejar que lo elija tu peque.' },
       { q: '¿Puedo ponerle nombre al elfo?', a: 'Sí. Por defecto se llama Chispa, pero puedes ponerle el nombre que tu peque prefiera.' },
       { q: '¿Es gratis el chat con el elfo?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -457,6 +486,10 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo se habla con Olentzero por chat?', a: 'Crea el portal de tu peque, elige a Olentzero y dale su enlace privado. Olentzero le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Cuándo viene Olentzero?', a: 'En Nochebuena, el 24 de diciembre: baja del monte con su saco de regalos. En muchos pueblos y barrios se le recibe esos días con pasacalles y villancicos.' },
+      { q: '¿Cómo se pronuncia Olentzero?', a: 'Más o menos «o-len-tsé-ro»: la tz del euskera suena como una «ts». Si prefieres el euskera, al crear el portal puedes elegir ese idioma.' },
+      { q: '¿Quién es Mari Domingi?', a: 'En muchas versiones de la tradición es la compañera de Olentzero, y por eso a veces se escribe «a Olentzero y Mari Domingi». En el portal quien escribe a tu peque es Olentzero; puedes mencionarla en tus mensajes si es tradición en tu familia.' },
+      { q: '¿Se puede pedir un mensaje personalizado de Olentzero?', a: 'Sí: con el nombre de tu peque, en un chat privado donde escribes tú como Olentzero, en castellano o en euskera, con texto, foto o vídeo.' },
       { q: '¿Puede escribirle en euskera?', a: 'Sí. Al crear el portal puedes elegir entre castellano y euskera.' },
       { q: '¿Es gratis el chat con Olentzero?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -501,6 +534,9 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo se habla con el Tió de Nadal por chat?', a: 'Crea el portal de tu peque, elige al Tió de Nadal y dale su enlace privado. El Tió le escribe por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Cuándo se empieza a cuidar al Tió de Nadal?', a: 'Según la tradición, desde el 8 de diciembre en muchas casas: cada día se le da de comer unas migas o mondas, se le tapa con una manta para que no pase frío y se le cuida. En Navidad se le canta y se le golpea con un palo para que «cague» los regalos.' },
+      { q: '¿Cómo es la canción del Tió de Nadal?', a: 'Es una canción popular que empieza «Caga tió, caga torró, avellanes i mató…». Se canta mientras se golpea al Tió con el palo. Hay varias versiones según la zona.' },
+      { q: '¿El Tió de Nadal y el Caga Tió son lo mismo?', a: 'Sí. Se le llama Tió de Nadal, Caga Tió o simplemente Tió: es el tronco con cara que deja regalos en Navidad en Cataluña.' },
       { q: '¿Puede escribirle en catalán?', a: 'Sí. Al crear el portal puedes elegir entre castellano y catalán.' },
       { q: '¿Es gratis el chat con el Tió de Nadal?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
@@ -545,11 +581,103 @@ export const LANDINGS: Record<LandingId, Landing> = {
     },
     faq: [
       { q: '¿Cómo se habla con el Apalpador por chat?', a: 'Crea el portal de tu peque, elige al Apalpador y dale su enlace privado. El Apalpador le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿De dónde viene el Apalpador y cómo se le llama?', a: 'Es un personaje de la tradición gallega, sobre todo de la sierra de O Courel, en Lugo. En algunas zonas se le conoce también como Pandigueiro.' },
+      { q: '¿Cuándo viene el Apalpador?', a: 'Tradicionalmente en Nochebuena, aunque en algunas zonas se celebra en Nochevieja. En el portal eliges tú cuándo llegan sus mensajes.' },
+      { q: '¿Se puede pedir una carta personalizada del Apalpador?', a: 'Sí: con el nombre de tu peque, en un chat privado donde escribes tú como el Apalpador, con texto, foto o vídeo.' },
       { q: '¿Quién es el Apalpador?', a: 'Un gigante bonachón de las montañas de Galicia que en Nochebuena baja a las aldeas con un saco de castañas y toca la barriga de los niños para comprobar que han comido bien.' },
       { q: '¿Es gratis el chat con el Apalpador?', a: '__FREE__' },
       { q: '¿Tengo que descargar alguna app?', a: NOAPP_ANSWER },
       { q: '¿Es seguro para mi hijo?', a: SAFE_ANSWER },
       { q: '¿Desde qué móvil contesto yo?', a: PANEL_ANSWER },
+    ],
+  },
+  'carta-ratoncito': {
+    id: 'carta-ratoncito',
+    path: '/carta-ratoncito-perez',
+    characterId: 'raton_perez',
+    short: 'Cartas del Ratoncito Pérez',
+    related: ['ratoncito-perez', 'elfo-navidad', 'papa-noel'],
+    title: 'Cartas del Ratoncito Pérez para copiar',
+    description: 'Cartas del Ratoncito Pérez para el primer diente, el segundo y el último, listas para copiar con el nombre de tu peque. O deja que le escriba en un chat privado.',
+    h1: 'Cartas del Ratoncito Pérez: primer diente, último diente y más (para copiar)',
+    lead: 'Aquí tienes cartas del Ratoncito Pérez listas para copiar: cambia [Nombre] por el de tu peque, escríbela en un papel pequeño y déjala bajo la almohada junto al diente. Hay una para el primer diente, otra para los siguientes, una para el último y otras para cuando surgen imprevistos. Si prefieres que el Ratoncito le escriba por chat, también puedes abrir su portal.',
+    who: 'el Ratoncito Pérez',
+    steps: [
+      ['Elige la carta', 'Busca la que encaje: primer diente, siguientes, último diente, diente perdido o regalo olvidado.'],
+      ['Copia el texto', 'Pulsa «Copiar mensaje», pégala donde quieras y cambia [Nombre] por el de tu peque. Puedes imprimirla o escribirla a mano.'],
+      ['Déjala con el diente', 'Colócala bajo la almohada. Si quieres más magia, abre su portal y el Ratoncito le escribe por chat.'],
+    ],
+    chat: [
+      { from: 'personaje', text: '¡Hola, Sofía! Soy el Ratoncito Pérez. Me han dicho que se te mueve un diente. ¡Qué emoción! ¿Está ya muy flojito?' },
+      { from: 'ninio', text: 'Sí, ya casi se cae.' },
+      { from: 'personaje', text: 'Cuando se caiga, déjalo bajo tu almohada con esta carta. Esa noche iré a recogerlo con mucho cuidado.' },
+    ],
+    ideasTitle: 'Cartas del Ratoncito Pérez para copiar',
+    ideasHint: 'Cambia [Nombre] por el de tu peque. Cada carta está pensada para dejarla junto al diente, bajo la almohada.',
+    ideas: [
+      { situation: 'Carta del primer diente', text: 'Querido/a [Nombre]: ¡Enhorabuena! Es tu primer diente y para mí es muy especial. Lo voy a guardar con muchísimo cuidado en mi colección y te dejo una sorpresa para celebrarlo. Sigue cepillándote los dientes, que los nuevos que vienen son los que te acompañarán toda la vida. Con cariño, el Ratoncito Pérez.' },
+      { situation: 'Carta de los siguientes dientes', text: 'Querido/a [Nombre]: ¡Otro diente para mi colección! Cada vez que te cae uno sé que creces un poquito más. Lo he recogido de puntillas para no despertarte y aquí te dejo tu sorpresa. Hasta el próximo, el Ratoncito Pérez.' },
+      { situation: 'Carta del último diente', text: 'Querido/a [Nombre]: Hoy me has traído tu último diente de leche, y eso significa que ya eres mayor. Ha sido un honor visitarte tantas noches. Guardo todos tus dientes con mucho cariño y siempre me acordaré de ti. Cuida bien los dientes nuevos. Tu amigo, el Ratoncito Pérez.' },
+      { situation: 'Si ha perdido el diente', text: 'Querido/a [Nombre]: No te preocupes si no encuentras tu diente, a mí también se me pierden cosas. Sé que se te cayó y que has sido muy valiente. Esta noche te dejo igualmente una sorpresa. Un abrazo, el Ratoncito Pérez.' },
+      { situation: 'Si se te ha olvidado dejar el regalo', text: 'Querido/a [Nombre]: Anoche había tantos dientes que recoger que no me dio tiempo a llegar a tu casa. Perdóname. Esta noche paso sin falta: deja tu diente otra vez bajo la almohada. El Ratoncito Pérez.' },
+      { situation: 'Para que se cepille los dientes', text: 'Querido/a [Nombre]: Los dientes limpios y brillantes son los que más me gustan. Si te los cepillas bien por la mañana y por la noche, los que te nazcan serán fuertes y blancos. Te estaré vigilando con cariño. El Ratoncito Pérez.' },
+    ],
+    extra: {
+      title: 'Cómo hacer que la carta parezca del Ratoncito',
+      text: 'Escríbela con letra pequeña y, si puedes, con la mano contraria, en un papelito doblado o enrollado. Déjala junto al diente y, si quieres, unas huellas de patitas con un poco de harina cerca de la almohada. Si prefieres no escribir a mano, copia el texto aquí y pégalo en tu editor; cada carta es un texto para cambiar a tu gusto.',
+    },
+    links: [{ href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez: que le escriba a tu peque por su nombre' }],
+    faq: [
+      { q: '¿Cómo escribo una carta del Ratoncito Pérez?', a: 'Elige una de las cartas de esta página, copia el texto y cambia [Nombre] por el de tu peque. Escríbela en un papel pequeño, con letra distinta a la tuya, y déjala bajo la almohada junto al diente.' },
+      { q: '¿Qué pongo en la carta del primer diente?', a: 'Una felicitación, que el Ratoncito guardará el diente con cuidado y la sorpresa que deja. Mejor corta y cariñosa: tienes un modelo listo en «Cartas del Ratoncito Pérez para copiar».' },
+      { q: '¿Hay carta del Ratoncito Pérez para imprimir o editable?', a: 'Puedes copiar cualquier carta de esta página y pegarla en tu editor (Word, Google Docs, Canva) para imprimirla o cambiarla a tu gusto.' },
+      { q: '¿Y si el diente se ha perdido?', a: 'Es muy común. Hay una carta para ese caso: el Ratoncito explica que sabe que se cayó y deja igualmente la sorpresa.' },
+      { q: '¿Puede el Ratoncito escribirle por chat en vez de con una carta?', a: 'Sí. Creas su portal, eliges al Ratoncito Pérez y le das su enlace privado: el Ratoncito le escribe por su nombre y tú contestas desde tu panel. Es gratis por ahora y funciona sin descargar nada.' },
+    ],
+  },
+  'carta-elfo': {
+    id: 'carta-elfo',
+    path: '/carta-elfo-travieso',
+    characterId: 'duende_chispa',
+    short: 'Cartas del elfo travieso',
+    related: ['elfo-navidad', 'ratoncito-perez', 'papa-noel'],
+    title: 'Cartas del elfo travieso para copiar',
+    description: 'Carta de llegada, de bienvenida y de despedida del elfo travieso, y notas para cada mañana: textos para copiar con el nombre de tu peque.',
+    h1: 'Cartas del elfo travieso: llegada, bienvenida y despedida (para copiar)',
+    lead: 'Aquí tienes cartas del elfo travieso listas para copiar: la de llegada, la de bienvenida, notas para cada mañana y la de despedida de Nochebuena. Cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y colócala junto al elfo. Si quieres que el elfo le escriba cada mañana por chat, abre su portal.',
+    who: 'el elfo',
+    steps: [
+      ['Elige la carta', 'Llegada, bienvenida, buenos días, si lo han tocado o despedida: usa la que toque cada día.'],
+      ['Copia el texto', 'Pulsa «Copiar mensaje», pégala donde quieras y cambia [Nombre] por el de tu peque.'],
+      ['Déjala junto al elfo', 'Ponla al lado del elfo por la noche. Si quieres, abre su portal y el elfo le escribe también por chat.'],
+    ],
+    chat: [
+      { from: 'personaje', text: '¡Buenos días, Lucas! Soy el elfo travieso. Anoche, mientras dormías, me colé en la cocina y... ¿Adivinas dónde me he escondido hoy?' },
+      { from: 'ninio', text: '¿En la nevera?' },
+      { from: 'personaje', text: '¡Casi! Pista: hace mucho frío, pero no es ahí. Ve a buscarme y cuéntame qué has encontrado.' },
+    ],
+    ideasTitle: 'Cartas del elfo travieso para copiar',
+    ideasHint: 'Cambia [Nombre] por el de tu peque. Cada carta se deja junto al elfo, por la noche.',
+    ideas: [
+      { situation: 'Carta de llegada', text: 'Querido/a [Nombre]: Soy tu elfo travieso y acabo de llegar del Polo Norte. Papá Noel me ha enviado para ver cómo te portas. Cada noche volveré volando a contarle y cada mañana aparecerás en un sitio distinto de casa. No me toques para que no pierda mi magia. ¡Espero que nos divirtamos mucho! Tu elfo.' },
+      { situation: 'Carta de bienvenida (si llega tarde)', text: 'Querido/a [Nombre]: Perdona que llegue un poco tarde: ¡el viaje desde el Polo Norte fue larguísimo! Ya estoy aquí y me quedo hasta Nochebuena. Cada mañana me esconderé en un sitio nuevo. ¿Me encuentras? Tu elfo.' },
+      { situation: 'Nota de buenos días', text: '¡Buenos días, [Nombre]! Anoche volé hasta el Polo Norte y le conté a Papá Noel lo bien que te has portado. Hoy me he escondido en un sitio nuevo. ¿Me encuentras? Tu elfo.' },
+      { situation: 'Si alguien ha tocado al elfo', text: 'Querido/a [Nombre]: Me han tocado y se me ha ido un poquito de magia. No pasa nada: esta noche voy al Polo Norte a recuperarla y mañana vuelvo como nuevo. Pero tengo que pedirte que no me toquemos más. ¡Gracias! Tu elfo.' },
+      { situation: 'Si el elfo no se ha movido', text: 'Querido/a [Nombre]: Hoy no he podido moverme: ¡anoche había tanto trabajo en el taller que se me hizo muy tarde! Esta noche lo compenso con una travesura enorme. Tu elfo.' },
+      { situation: 'Carta de despedida (24 de diciembre)', text: 'Querido/a [Nombre]: Hoy es Nochebuena y tengo que volver al Polo Norte para ayudar a Papá Noel. Ha sido un placer vivir contigo estas semanas y le he contado todo lo bien que te has portado. Me acordaré de ti todo el año. Hasta la próxima Navidad. Tu elfo.' },
+    ],
+    countdown: { title: 'El elfo travieso se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
+    extra: {
+      title: 'Cuándo dejar cada carta',
+      text: 'La carta de llegada va el día que el elfo aparece por primera vez, normalmente a principios de diciembre. Las notas de buenos días se dejan cada mañana junto a la travesura. La de «si lo han tocado» solo cuando haga falta. Y la de despedida, la noche del 23 al 24 de diciembre, para que la encuentren en Nochebuena.',
+    },
+    links: [{ href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso: que le escriba cada mañana' }],
+    faq: [
+      { q: '¿Cómo hago la carta de llegada del elfo travieso?', a: 'Copia la carta de llegada de esta página, cambia [Nombre] por el de tu peque y déjala junto al elfo la primera noche. Cuenta quién es, que vuelve cada noche al Polo Norte y que no se le toca.' },
+      { q: '¿Y si empiezo con el elfo a mitad de diciembre?', a: 'No pasa nada. Usa la carta de bienvenida para llegar tarde: el elfo se disculpa por el largo viaje y se queda hasta Nochebuena.' },
+      { q: '¿Cuándo se deja la carta de despedida del elfo?', a: 'La noche del 23 al 24 de diciembre, para que la encuentren en Nochebuena, cuando el elfo vuelve al Polo Norte.' },
+      { q: '¿Hay cartas del elfo travieso para imprimir o editables?', a: 'Puedes copiar cualquier carta de esta página y pegarla en tu editor (Word, Google Docs, Canva) para imprimirla o cambiarla a tu gusto.' },
+      { q: '¿Puede el elfo escribirle por chat cada mañana?', a: 'Sí. Creas su portal, eliges al elfo y le das su enlace privado: el elfo le escribe por su nombre y tú contestas desde tu panel. Es gratis por ahora y funciona sin descargar nada.' },
     ],
   },
   ...ITFR_LANDINGS,

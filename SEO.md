@@ -120,3 +120,10 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - Cuándo lanzarlo: tras desplegar y cada vez que cambie o se añada una página pública. Google no usa IndexNow: allí sigue valiendo Search Console («Solicitar indexación»).
 - En este sandbox de Claude hace falta `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`; en un ordenador normal no.
 
+## 14. Colas largas (2026-12-05)
+- Fuente: sugerencias reales del autocompletado de Google en español (www.google.com/complete/search, hl=es, gl=es) para cada personaje. **Son búsquedas reales pero sin volumen**: sirven para elegir temas, no para medir tráfico. Medir con Search Console.
+- Hallazgos: mucha demanda de **textos para copiar** («carta del elfo travieso de llegada / bienvenida / despedida», «carta Ratoncito Pérez primer / último diente», «mensaje de Papá Noel personalizado gratis») y de preguntas («cuándo llega y se va el elfo», «qué regalar / para qué quiere los dientes el Ratoncito», «cuándo viene Olentzero / cómo se pronuncia»). Las búsquedas de «para imprimir / colorear» están saturadas de webs de plantillas: no se compite ahí.
+- Hecho: 2 páginas nuevas, `/carta-elfo-travieso` y `/carta-ratoncito-perez` (6 cartas copiables cada una, FAQPage, sitemap, llms.txt, enlaces desde sus landings). Títulos y descripciones nuevos en `/chat-papa-noel` y `/chat-ratoncito-perez`, y 31 preguntas nuevas con respuesta directa en las 10 landings en español (`lib/seoLandings.ts`). `docs/seo/keywords.csv` recoge las keywords y su URL.
+- Medir (2-4 semanas tras indexar): impresiones y clics por URL en Search Console y portales con `?src=carta-elfo` / `?src=carta-ratoncito`. Decisión: si las cartas traen clics, hacer lo mismo con Papá Noel y Reyes; si no, recortar.
+- Pruebas: `node e2e/run.cjs seo` (212/212). Fallos previos y ajenos: `landing` («portada corta»), `ideas` («imagen sin sesión» y «mapa del sitio sin las ideas»), por decisiones del 4-dic.
+

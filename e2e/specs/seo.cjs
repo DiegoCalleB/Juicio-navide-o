@@ -29,6 +29,17 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
     check(`${p}: botón de crear portal con el origen (?src=)`, /href="\/crear\?personaje=[a-z_]+&amp;src=[a-z-]+"/.test(html));
     check(`${p}: enlaza a las otras landings`, LANDINGS.filter((x) => x !== p).every((x) => html.includes(`href="${x}"`)));
   }
+  // Páginas de cartas (colas largas): textos para copiar, en el HTML inicial y en el sitemap
+  const smAll = (await get('/sitemap.xml')).html;
+  const llmsAll = (await get('/llms.txt')).html;
+  for (const p of ['/carta-ratoncito-perez', '/carta-elfo-travieso']) {
+    const { r, html } = await get(p);
+    check(`${p}: 200, un único <h1>, canonical, indexable`, r.status === 200 && (html.match(/<h1[ >]/g) ?? []).length === 1 && html.includes(`rel="canonical" href="`) && html.includes(p + '"') && !ROBOTS_NOINDEX.test(html));
+    check(`${p}: JSON-LD FAQPage + BreadcrumbList`, ['FAQPage', 'BreadcrumbList'].every((x) => types(html).includes(x)));
+    check(`${p}: al menos 5 cartas para copiar con [Nombre]`, (html.match(/\[Nombre\]/g) ?? []).length >= 5 && html.includes('Cartas') && html.includes('para copiar'));
+    check(`${p}: en el sitemap y en llms.txt`, smAll.includes(`${p}</loc>`) && llmsAll.includes(`(${p})`));
+  }
+  check('/chat-ratoncito-perez y /chat-elfo-navidad enlazan a sus cartas', (await get('/chat-ratoncito-perez')).html.includes('href="/carta-ratoncito-perez"') && (await get('/chat-elfo-navidad')).html.includes('href="/carta-elfo-travieso"'));
   for (const [p, lang, ctaStart] of [['/it/befana', 'it', '/it/start'], ['/fr/saint-nicolas', 'fr', '/fr/start'], ['/ca/xat-tio-de-nadal', 'ca', '/crear?personaje=tio_nadal'], ['/eu/olentzero-txata', 'eu', '/crear?personaje=olentzero']]) {
     const { html } = await get(p);
     const t = types(html);

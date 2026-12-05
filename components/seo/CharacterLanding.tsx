@@ -72,8 +72,8 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
         </section>
 
         <section aria-labelledby="ideas" className="mt-9">
-          <h2 id="ideas" className="mb-1 text-center font-serif text-[24px] text-[#f6d77a]">{ui.ideasTitle}</h2>
-          <p className="mb-3 text-center text-[13.5px] text-[#fff6dc]/65">{ui.ideasHint}</p>
+          <h2 id="ideas" className="mb-1 text-center font-serif text-[24px] text-[#f6d77a]">{landing.ideasTitle ?? ui.ideasTitle}</h2>
+          <p className="mb-3 text-center text-[13.5px] text-[#fff6dc]/65">{landing.ideasHint ?? ui.ideasHint}</p>
           <ul className="grid gap-2.5 lg:grid-cols-2">
             {landing.ideas.map((idea) => (
               <li key={idea.situation} className={CARD}>
