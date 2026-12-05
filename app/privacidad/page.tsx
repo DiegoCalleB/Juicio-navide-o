@@ -20,6 +20,7 @@ export default async function PrivacidadPage() {
           <li>Los mensajes escritos, los audios del niño, las fotos y las notas de voz del personaje (también el saludo inicial con el nombre del niño).</li>
           <li>Si los padres lo ponen, un apodo de la familia (no hace falta apellido), que solo se ve dentro de su página de familia.</li>
           <li>Si los padres lo indican, si el niño ya lee (para mostrarle el texto en mayúsculas y dar consejos a los padres).</li>
+          <li>{r('Para mostrar cuánta gente hay en la web ahora mismo: un número aleatorio que se crea en tu navegador, se guarda solo mientras tienes la pestaña abierta y no sirve para reconocerte. No guardamos la IP ni nada más de tu dispositivo.')}</li>
           <li>{r('Un identificador técnico anónimo (hash) para limitar abusos y el número de pruebas gratis por móvil. No es reversible.')}</li>
           <li>{r('Si compráis el Pase de Navidad: un identificador del pago de Stripe, el importe y la fecha de caducidad del pase. No guardamos vuestro nombre ni tarjeta. El correo que pongáis en el pago solo se usa para enviaros el pase y no lo guardamos.')}</li>
           <li>Si los padres lo piden, su correo (para enviarles el enlace guardado) y, solo si marcan la casilla aparte, el «sí» a recibir novedades y ofertas con su fecha. El correo nunca se une al nombre del niño.</li>

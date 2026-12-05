@@ -6,6 +6,7 @@ import { DiarioEnPortada } from './DiarioEnPortada';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import { QuienEscribe } from './QuienEscribe';
+import { PresenciaEnVivo } from './PresenciaEnVivo';
 import { SrcKeeper } from '../SrcKeeper';
 import { TrackedLink } from '../TrackedLink';
 import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../ui';
@@ -53,6 +54,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
               <li>✓ Sin tarjeta</li>
               <li>✓ Bórralo cuando quieras</li>
             </ul>
+            <PresenciaEnVivo />
             {familias >= 100 && (
               <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Más de {Math.floor(familias / 10) * 10} familias ya han abierto su portal mágico</p>
             )}
