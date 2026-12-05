@@ -29,6 +29,5 @@ export async function conectadosAhora(): Promise<number> {
     .select('id', { count: 'exact', head: true })
     .gte('visto', new Date(Date.now() - VENTANA_MS).toISOString());
   if (error) return 0;
-  const n = count ?? 0;
-  return n < 10 ? n : Math.floor(n / 5) * 5; // por debajo de 10, la cifra exacta; desde 10, redondeada a la baja de 5 en 5
+  return count ?? 0;
 }

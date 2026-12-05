@@ -54,7 +54,7 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
   if (silencioso || n < MINIMO) return null; // «silencioso»: solo late, no se enseña (paneles de los padres)
   return (
     <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
-      {n === 1 ? 'Ahora mismo hay 1 familia en Línea Mágica' : `Ahora mismo, más de ${n} familias están en Línea Mágica`}
+      {n === 1 ? 'Ahora mismo hay 1 familia en Línea Mágica' : `Ahora mismo hay ${n} familias en Línea Mágica`}
     </p>
   );
 }
