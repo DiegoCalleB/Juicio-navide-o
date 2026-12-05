@@ -96,6 +96,7 @@ export default function IdeasElfoPage() {
           </span>
           <span aria-hidden className="text-[#f6d77a]">→</span>
         </Link>
+        <p className="mt-3 text-center text-[14px] text-[#fff6dc]/70">¿Prefieres textos para copiar? <Link href="/carta-elfo-travieso" className="font-semibold text-[#f6d77a] underline underline-offset-2">Cartas del elfo travieso</Link> · <Link href="/chat-elfo-navidad" className="font-semibold text-[#f6d77a] underline underline-offset-2">Chat con el elfo</Link></p>
 
         <section aria-labelledby="como" className="mt-8 rounded-3xl border border-white/10 bg-white/[.04] p-5">
           <h2 id="como" className="font-serif text-2xl text-[#f6d77a]">Cómo usar esta lista</h2>

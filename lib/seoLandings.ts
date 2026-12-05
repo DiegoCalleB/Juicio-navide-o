@@ -671,7 +671,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       title: 'Cuándo dejar cada carta',
       text: 'La carta de llegada va el día que el elfo aparece por primera vez, normalmente a principios de diciembre. Las notas de buenos días se dejan cada mañana junto a la travesura. La de «si lo han tocado» solo cuando haga falta. Y la de despedida, la noche del 23 al 24 de diciembre, para que la encuentren en Nochebuena.',
     },
-    links: [{ href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso: que le escriba cada mañana' }],
+    links: [{ href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/4', label: 'Idea de elfo travieso: se ha ido a pescar… al váter' }, { href: '/ideas-elfo/2', label: 'Idea de elfo travieso: tirolina por el salón' }, { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso: que le escriba cada mañana' }],
     faq: [
       { q: '¿Cómo hago la carta de llegada del elfo travieso?', a: 'Copia la carta de llegada de esta página, cambia [Nombre] por el de tu peque y déjala junto al elfo la primera noche. Cuenta quién es, que vuelve cada noche al Polo Norte y que no se le toca.' },
       { q: '¿Y si empiezo con el elfo a mitad de diciembre?', a: 'No pasa nada. Usa la carta de bienvenida para llegar tarde: el elfo se disculpa por el largo viaje y se queda hasta Nochebuena.' },

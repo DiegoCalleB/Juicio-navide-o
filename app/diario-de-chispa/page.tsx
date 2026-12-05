@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
 import { siteNow } from '@/lib/clock';
 import { diaryAll } from '@/lib/elfDiary';
+import { elfNights } from '@/lib/elfIdeas';
 import { DiarioNoche } from '@/components/features/royal-chat/DiarioNoche';
 import { trackEntry } from '@/lib/metrics';
 import { getSiteUrl } from '@/lib/site';
@@ -89,6 +90,18 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
             </ol>
           </section>
         )}
+
+        <section aria-labelledby="ideas-elfo" className="mt-10">
+          <h2 id="ideas-elfo" className="font-serif text-[24px] text-[#fff6dc]">Ideas de elfo travieso para hacer en casa</h2>
+          <p className="mt-1 text-[14px] text-[#fff6dc]/60">Las trastadas más queridas, paso a paso y con el mensaje del elfo.</p>
+          <ul className="mt-3 space-y-1.5 text-[15px]">
+            {elfNights().filter((n) => [4, 2, 10, 12, 8, 21].includes(n.day)).map((n) => (
+              <li key={n.day}><Link href={`/ideas-elfo/${n.day}`} className="underline underline-offset-2">{n.title}</Link> <span className="text-[13px] text-[#fff6dc]/55">· {n.minutes} min</span></li>
+            ))}
+            <li><Link href="/ideas-elfo" className="font-semibold underline underline-offset-2">Las 24 trastadas del elfo travieso</Link></li>
+            <li><Link href="/carta-elfo-travieso" className="underline underline-offset-2">Cartas del elfo travieso para copiar</Link></li>
+          </ul>
+        </section>
 
         <footer className="mt-10 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav className="flex justify-center gap-5">

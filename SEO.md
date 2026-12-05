@@ -127,3 +127,10 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - Medir (2-4 semanas tras indexar): impresiones y clics por URL en Search Console y portales con `?src=carta-elfo` / `?src=carta-ratoncito`. Decisión: si las cartas traen clics, hacer lo mismo con Papá Noel y Reyes; si no, recortar.
 - Pruebas: `node e2e/run.cjs seo` (212/212). Fallos previos y ajenos: `landing` («portada corta»), `ideas` («imagen sin sesión» y «mapa del sitio sin las ideas»), por decisiones del 4-dic.
 
+## 15. Las 24 noches del elfo, al sitemap (2026-12-05)
+- Hallazgo (captura del dueño): Google ya indexa 29 páginas de `lineamagica.es`, entre ellas `/ideas-elfo/<noche>`, que no estaban en el sitemap. Mi comprobación desde el sandbox (0 resultados) era un falso negativo: **fiarse de Search Console y del navegador real, no de bots**.
+- El problema ya no es de indexación sino de **posición**. Las noches son las mejores páginas de cola larga («ideas elfo travieso», «elfo travieso papel higiénico»…).
+- Hecho: las 24 noches en `sitemap.xml`; título `Idea de elfo travieso: <título>` y descripción con la búsqueda al principio; bloque «Más ideas de elfo travieso» en cada noche (4 noches siguientes + `/ideas-elfo` + cartas + chat); enlaces desde el pie de la portada (ideas, cartas del elfo y del Ratoncito), una sección en `/diario-de-chispa` con 6 noches, el índice `/ideas-elfo` y `/carta-elfo-travieso`.
+- Pruebas: `seo` 216/216; `ideas` 45/46 (el fallo restante es el de la puerta de mayores apagada, anterior). Se actualizaron dos pruebas de `ideas` que asumían las ideas en la zona de mayores.
+- Medir: en Search Console, «Rendimiento» filtrado por `/ideas-elfo/` y la columna «Posición» (las que estén en 11-20 son las que más rinden con un buen título y enlaces).
+

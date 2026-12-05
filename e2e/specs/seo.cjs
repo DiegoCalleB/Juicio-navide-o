@@ -39,6 +39,13 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
     check(`${p}: al menos 5 cartas para copiar con [Nombre]`, (html.match(/\[Nombre\]/g) ?? []).length >= 5 && html.includes('Cartas') && html.includes('para copiar'));
     check(`${p}: en el sitemap y en llms.txt`, smAll.includes(`${p}</loc>`) && llmsAll.includes(`(${p})`));
   }
+  // Las 24 noches del elfo: en el sitemap, con título de búsqueda y enlazadas desde la portada, el diario y entre sí
+  check('sitemap: las 24 noches del elfo (/ideas-elfo/1 … /24)', Array.from({ length: 24 }, (_, i) => i + 1).every((n) => smAll.includes(`/ideas-elfo/${n}</loc>`)));
+  const n4 = await get('/ideas-elfo/4');
+  check('/ideas-elfo/4: título «Idea de elfo travieso: …», indexable y canonical', /<title>Idea de elfo travieso: [^<]+<\/title>/.test(n4.html) && !ROBOTS_NOINDEX.test(n4.html) && n4.html.includes('/ideas-elfo/4"'));
+  check('/ideas-elfo/4: bloque «Más ideas de elfo travieso» con enlaces internos', n4.html.includes('Más ideas de elfo travieso') && n4.html.includes('href="/carta-elfo-travieso"') && n4.html.includes('href="/ideas-elfo"'));
+  const homeP = await get('/');
+  check('portada y diario enlazan a /ideas-elfo y a noches concretas', homeP.html.includes('href="/ideas-elfo"') && homeP.html.includes('href="/carta-elfo-travieso"') && (await get('/diario-de-chispa')).html.includes('href="/ideas-elfo/4"'));
   check('/chat-ratoncito-perez y /chat-elfo-navidad enlazan a sus cartas', (await get('/chat-ratoncito-perez')).html.includes('href="/carta-ratoncito-perez"') && (await get('/chat-elfo-navidad')).html.includes('href="/carta-elfo-travieso"'));
   for (const [p, lang, ctaStart] of [['/it/befana', 'it', '/it/start'], ['/fr/saint-nicolas', 'fr', '/fr/start'], ['/ca/xat-tio-de-nadal', 'ca', '/crear?personaje=tio_nadal'], ['/eu/olentzero-txata', 'eu', '/crear?personaje=olentzero']]) {
     const { html } = await get(p);

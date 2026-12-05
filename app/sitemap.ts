@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { diaryAll } from '@/lib/elfDiary';
 import { siteNow } from '@/lib/clock';
+import { elfNights } from '@/lib/elfIdeas';
 import { getSiteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/polo-norte`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/ideas-elfo`, lastModified: edited, changeFrequency: 'daily', priority: 0.9 },
     { url: `${base}/ideas-elfo/sin-tiempo`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
+    // Las 24 noches del elfo: páginas con una idea cada una (Google ya las indexa por los enlaces; así también Bing y con fecha real).
+    ...elfNights().map((n) => ({ url: `${base}/ideas-elfo/${n.day}`, lastModified: edited, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${base}/chat-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-ratoncito-perez`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },

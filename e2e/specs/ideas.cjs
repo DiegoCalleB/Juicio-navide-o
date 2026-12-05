@@ -43,7 +43,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   check('noche 3: título con gracia', await page.getByRole('heading', { level: 1 }).filter({ hasText: /Spa de nubes/i }).isVisible());
   check('noche 3: paso a paso, ficha y por qué funciona', (await page.locator('#como + ol li').count()) >= 3 && await page.getByText(/min$/).first().isVisible() && await page.getByText(/jacuzzi de nubes/).isVisible());
   check('noche 3: mensaje del elfo', (await page.locator('blockquote').count()) === 1 && /nubes/i.test(await page.locator('blockquote').innerText()));
-  check('noche 3: título de la pestaña y canonical propios', /^Noche 3 del elfo travieso/.test(await page.title()) && /\/ideas-elfo\/3$/.test((await meta(page, 'link[rel=canonical]')) ?? ''));
+  check('noche 3: título de la pestaña y canonical propios', /^Idea de elfo travieso: .*Spa de nubes/i.test(await page.title()) && /\/ideas-elfo\/3$/.test((await meta(page, 'link[rel=canonical]')) ?? ''));
   check('noche 3: navegación a la anterior y la siguiente', await page.getByRole('link', { name: '← Noche 2' }).isVisible() && await page.getByRole('link', { name: 'Noche 4 →' }).isVisible());
   const ogNight = local(await meta(page, 'meta[property="og:image"]'));
   const imgNight = await adultFetch(ogNight);
@@ -86,9 +86,11 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
 
   // Portada y mapa del sitio: las ideas viven en la zona de mayores
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  check('la portada no enlaza a las instrucciones, sí al diario de Chispa', (await page.locator('a[href^="/ideas-elfo"]').count()) === 0 && await page.getByRole('link', { name: 'diario del elfo' }).isVisible());
+  // Desde el 5-dic (SEO) la portada también enlaza a las ideas y a las cartas, además de al diario de Chispa.
+  check('la portada enlaza al diario de Chispa y a las ideas del elfo', (await page.locator('a[href="/ideas-elfo"]').count()) >= 1 && await page.getByRole('link', { name: 'diario del elfo' }).isVisible());
   const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-  check('mapa del sitio: sin las ideas (zona de mayores)', !/ideas-elfo/.test(sm));
+  // Desde el 4-dic las ideas son indexables (decisión del dueño); desde el 5-dic las 24 noches van en el mapa del sitio.
+  check('mapa del sitio: ideas del elfo y sus 24 noches', /ideas-elfo<\/loc>/.test(sm) && Array.from({ length: 24 }, (_, i) => i + 1).every((n) => sm.includes(`/ideas-elfo/${n}</loc>`)));
   await page.goto(BASE + '/mayores', { waitUntil: 'networkidle' });
   check('la zona de mayores enlaza a las ideas', await page.getByRole('link', { name: /Ideas de trastadas/ }).isVisible());
 

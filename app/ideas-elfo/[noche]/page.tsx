@@ -19,8 +19,8 @@ async function findNight(param: string) {
 export async function generateMetadata({ params }: { params: Promise<{ noche: string }> }): Promise<Metadata> {
   const night = await findNight((await params).noche);
   if (!night) return { title: 'Trastada no encontrada' };
-  const title = `Noche ${night.day} del elfo travieso: ${night.title}`;
-  const description = `${night.idea} En ${night.minutes} minutos y con ${night.need.toLowerCase()}. Paso a paso y con el mensaje del elfo para tu peque.`;
+  const title = `Idea de elfo travieso: ${night.title}`;
+  const description = `Idea de elfo travieso para la noche ${night.day}: ${night.idea} En ${night.minutes} min y con ${night.need.toLowerCase()}. Paso a paso y con el mensaje del elfo.`;
   return {
     title,
     description,
@@ -39,6 +39,8 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
   const shareText = `Trastada ${night.day} del elfo travieso: ${night.title}. ${night.why}`;
   const image = `/ideas-elfo/${night.day}/imagen`;
   const art = elfArt(night.day);
+  // Otras ideas (enlazado interno): las 4 noches siguientes, dando la vuelta al calendario, sin repetir la actual.
+  const more = elfNights().filter((x) => x.day !== night.day).sort((a, b) => ((a.day - night.day + 24) % 24) - ((b.day - night.day + 24) % 24)).slice(0, 4);
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
@@ -100,6 +102,18 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
           <p className="font-serif text-xl">Que el elfo se lo escriba de verdad</p>
           <p className="mx-auto mt-1.5 max-w-sm text-[14.5px] text-[#fff6dc]/75">Tu peque recibe este mensaje en su chat, con la foto de la trastada, y tú contestas como el elfo sin que se entere.</p>
           <Link href={CTA_HREF} className="mt-3.5 inline-flex min-h-12 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 font-bold text-[#2a0f4a]">Probar gratis</Link>
+        </section>
+
+        <section aria-labelledby="mas-ideas" className="mt-7 rounded-2xl border border-white/10 bg-white/[.05] p-4">
+          <h2 id="mas-ideas" className="font-serif text-[20px] text-[#f6d77a]">Más ideas de elfo travieso</h2>
+          <ul className="mt-2 space-y-1.5 text-[15px]">
+            {more.map((x) => (
+              <li key={x.day}><Link href={`/ideas-elfo/${x.day}`} className="underline underline-offset-2">{x.title}</Link> <span className="text-[13px] text-[#fff6dc]/55">· {x.minutes} min</span></li>
+            ))}
+            <li><Link href="/ideas-elfo" className="underline underline-offset-2">Las 24 trastadas del elfo travieso</Link></li>
+            <li><Link href="/carta-elfo-travieso" className="underline underline-offset-2">Cartas del elfo travieso para copiar</Link></li>
+            <li><Link href="/chat-elfo-navidad" className="underline underline-offset-2">Chat con el elfo: que le escriba cada mañana</Link></li>
+          </ul>
         </section>
 
         <nav aria-label="Noches" className="mt-7 flex justify-between gap-3 text-[14px]">
