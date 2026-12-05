@@ -1,6 +1,16 @@
 import Link from 'next/link';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { Retrato } from './RetratoTarjeta';
+
+/** Página de cada personaje según idioma y personaje (las tarjetas de la portada llevan a ella). */
+const PAGINA: Record<string, string> = {
+  'it:papa_noel': '/it/babbo-natale',
+  'it:duende_chispa': '/it/elfo',
+  'it:befana': '/it/befana',
+  'fr:papa_noel': '/fr/pere-noel',
+  'fr:duende_chispa': '/fr/lutin',
+  'fr:san_nicolas': '/fr/saint-nicolas',
+};
 import { Countdown } from '@/components/seo/Countdown';
 import { MasPersonajes } from '@/components/seo/MasPersonajes';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
@@ -91,13 +101,21 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
 
         <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">
           <h2 id="who" className="sr-only">{T.who}</h2>
-          {T.cards.map(([id, name, text]) => (
-            <div key={name} className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">
-              <Retrato id={id as 'papa_noel' | 'duende_chispa' | 'befana' | 'san_nicolas'} />
-              <p className="mt-1 font-serif text-xl text-[#f6d77a]">{name}</p>
-              <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">{text}</p>
-            </div>
-          ))}
+          {T.cards.map(([id, name, text]) => {
+            const href = PAGINA[`${lang}:${id}`];
+            const cuerpo = (
+              <>
+                <Retrato id={id as 'papa_noel' | 'duende_chispa' | 'befana' | 'san_nicolas'} />
+                <p className="mt-1 font-serif text-xl text-[#f6d77a]">{name}</p>
+                <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">{text}</p>
+              </>
+            );
+            return href ? (
+              <Link key={name} href={href} className="block rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center active:scale-[0.99]">{cuerpo}</Link>
+            ) : (
+              <div key={name} className="rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center">{cuerpo}</div>
+            );
+          })}
         </section>
 
         <section aria-labelledby="steps" className="mt-9">
