@@ -46,6 +46,7 @@ function CompartirWhatsApp() {
 export function ApoyoPortada({ donations, variante = 'a' }: { donations: boolean; variante?: 'a' | 'b' }) {
   return (
     <section id="donar" aria-labelledby="apoyo-title" className="mb-10 scroll-mt-4 space-y-4">
+      {donations && <DonateCard publico variante={variante} className="text-left" />}
       <CompartirWhatsApp />
       <div className="rounded-2xl border border-[#f6d77a]/40 bg-[#f6d77a]/[.07] p-4 text-center">
         <h2 id="apoyo-title" className="font-serif text-[19px] leading-snug text-[#fff6dc]">¿Te ha gustado? Ayúdanos a que la magia llegue a más casas</h2>
@@ -62,7 +63,6 @@ export function ApoyoPortada({ donations, variante = 'a' }: { donations: boolean
           ))}
         </ul>
       </div>
-      {donations && <DonateCard publico variante={variante} className="text-left" />}
     </section>
   );
 }
