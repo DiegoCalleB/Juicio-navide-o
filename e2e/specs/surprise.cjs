@@ -1,5 +1,5 @@
-const { openSurprise, OUT: S, FIX, BASE, launch, openChild, pinSetup, ensureChar } = require('../_lib.cjs');
-const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
+const { openSurprise, OUT: S, BASE, launch, openChild, ensureChar } = require('../_lib.cjs');
+const { childLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch(['--no-sandbox']);

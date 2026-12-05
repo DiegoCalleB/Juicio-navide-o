@@ -7,7 +7,7 @@ import { ARRIVAL, COUNTDOWN_WINDOW, daysUntil } from '@/lib/daysUntil';
 import { playChime } from '@/lib/chime';
 import { vibrate } from '@/lib/haptics';
 import { MAX_VOICE_SECONDS } from '@/lib/royal';
-import { IconBack, IconCamera, IconClose, IconMic, IconPen, IconSeal, IconSend, IconStar } from './icons';
+import { IconBack, IconClose, IconMic, IconPen, IconSeal, IconSend, IconStar } from './icons';
 import { Garland, MagicScene } from './MagicScene';
 import { voiceFollowUps } from './mapping';
 import { OrientPhoto } from './OrientPhoto';

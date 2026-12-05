@@ -1,5 +1,5 @@
-const { OUT: S, FIX, BASE, launch, openChild, ensureChar } = require('../_lib.cjs');
-const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
+const { OUT: S, BASE, launch, openChild, ensureChar } = require('../_lib.cjs');
+const { childLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch(['--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required']);

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { CopyMessage } from '@/components/features/CopyMessage';
 import { elfArt } from '@/lib/elfArt';
-import { ELF_HASHTAGS, elfNights, MESS_LABEL, nightDate } from '@/lib/elfIdeas';
+import { elfNights, MESS_LABEL, nightDate } from '@/lib/elfIdeas';
 
 const TITLE = 'Las 24 mejores trastadas del elfo travieso (los clásicos de internet)';
 const DESCRIPTION =
@@ -57,7 +57,6 @@ export default function IdeasElfoPage() {
       },
     ],
   };
-  const shareText = 'Las 24 mejores trastadas del elfo travieso, una por noche y con el mensaje del elfo. Ya tengo plan para diciembre:';
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">

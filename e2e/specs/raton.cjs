@@ -1,5 +1,5 @@
-const { openIdeas, OUT: S, BASE, launch, openChild, ensureChar , nextStep } = require('../_lib.cjs');
-const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
+const { openIdeas, OUT: S, BASE, launch, ensureChar, nextStep } = require('../_lib.cjs');
+const { childLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch();

@@ -8,7 +8,7 @@ import { DiarioNoche } from './DiarioNoche';
  * y debajo todas las próximas, para que los peques sepan que cada noche hay una página nueva.
  */
 export function DiarioEnPortada({ now }: { now: Date }) {
-  const { mode, today, past, upcoming, total } = diaryAll(now);
+  const { mode, today, past, total } = diaryAll(now);
   const abiertas = past.length;
   return (
     <section aria-labelledby="diario-title" className="mt-2 border-t border-white/10 pt-9 lg:mt-6">

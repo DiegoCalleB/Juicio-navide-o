@@ -1,6 +1,6 @@
 const fs = require('fs');
-const { childLinkOf, familyLinkOf, ensureChar } = require('../_lib.cjs');
-const { OUT: S, FIX, BASE, launch, openChild, openSurprise } = require('../_lib.cjs');
+const { childLinkOf, ensureChar } = require('../_lib.cjs');
+const { OUT: S, BASE, launch, openChild, openSurprise } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 
 async function setup(browser, { perm }) {

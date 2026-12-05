@@ -1,5 +1,5 @@
 const { openIdeas, OUT: S, BASE, launch, ensureChar } = require('../_lib.cjs');
-const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
+const { childLinkOf } = require('../_lib.cjs');
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok: !!ok, extra }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  → ' + extra : '')); };
 

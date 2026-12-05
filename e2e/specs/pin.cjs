@@ -1,6 +1,6 @@
 // Bloqueo de padres con PIN: nada del panel sin el PIN (ni por pantalla ni por API), intentos limitados,
 // bloqueo automático, rescate, herencia en la familia y portada que no enseña nada.
-const { pinSetup, BASE, launch, ensureChar, childLinkOf, familyLinkOf , nextStep } = require('../_lib.cjs');
+const { pinSetup, BASE, launch, ensureChar, childLinkOf, familyLinkOf } = require('../_lib.cjs');
 const results = [];
 const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);

@@ -1,5 +1,5 @@
 // Voz real con ElevenLabs (gasta pocos créditos): npm run test:e2e -- --voice
-const { openSurprise, OUT: S, BASE, launch, openChild, pinSetup, ensureChar } = require('../_lib.cjs');
+const { openSurprise, OUT: S, BASE, launch, openChild, ensureChar } = require('../_lib.cjs');
 const { childLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {

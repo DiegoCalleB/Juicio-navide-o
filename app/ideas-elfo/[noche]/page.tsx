@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CopyMessage } from '@/components/features/CopyMessage';
 import { elfArt } from '@/lib/elfArt';
-import { ELF_HASHTAGS, elfNights, MESS_LABEL, nightDate } from '@/lib/elfIdeas';
+import { elfNights, MESS_LABEL, nightDate } from '@/lib/elfIdeas';
 
 const CTA_HREF = '/crear?personaje=duende_chispa';
 
@@ -36,7 +36,6 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
   if (!night) notFound();
   const prev = night.day > 1 ? night.day - 1 : null;
   const next = night.day < 24 ? night.day + 1 : null;
-  const shareText = `Trastada ${night.day} del elfo travieso: ${night.title}. ${night.why}`;
   const image = `/ideas-elfo/${night.day}/imagen`;
   const art = elfArt(night.day);
 

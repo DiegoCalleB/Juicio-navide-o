@@ -1,5 +1,5 @@
 // Ayudante «Ayúdame a escribirlo» (Gemini simulado con GEMINI_FAKE=1)
-const { openIdeas, OUT: S, BASE, launch, pinSetup, ensureChar } = require('../_lib.cjs');
+const { openIdeas, OUT: S, BASE, launch, ensureChar } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch(['--no-sandbox']);

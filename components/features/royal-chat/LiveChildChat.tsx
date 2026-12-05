@@ -279,7 +279,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
         { id: `local-${Date.now()}`, from: 'child', kind: 'photo', caption: '', src: URL.createObjectURL(blob), time: now() },
         () => fetch(`/api/rooms/${token}/photo`, { method: 'POST', body: form }),
       );
-    } catch (err) {
+    } catch {
       setNotice(oops);
     }
   };

@@ -1,6 +1,6 @@
 # Calidad medida
 
-Cifras reales con fecha y cómo se obtuvieron. **Solo se anota lo que se midió**: si una cifra no se puede reproducir con el comando de la tabla, no va aquí. Última medición: 2026-12-05 (entorno de desarrollo en la nube, Node 22).
+Cifras reales con fecha y cómo se obtuvieron. **Solo se anota lo que se midió**: si una cifra no se puede reproducir con el comando de la tabla, no va aquí. Última medición: 2026-12-05 (entorno de desarrollo en la nube, Node 22). Tras la actualización de dependencias se repitieron build (90 páginas) y los specs `health seo magia english polish edit reyes`, todos en verde; la suite estable completa la ejecuta la CI.
 
 ## Puerta de calidad (CI)
 `.github/workflows/ci.yml`, en cada PR y en cada rama de entorno **antes** de publicar:
@@ -17,11 +17,11 @@ Pendiente del dueño: en GitHub → Ajustes → Branches, proteger la rama de pr
 | Indicador | Resultado | Cómo se mide |
 |---|---|---|
 | TypeScript | Sin errores; `strict` + `noUncheckedIndexedAccess`; **0** `any`/`@ts-ignore` en `app/`, `components/`, `lib/`, `services/` | `npm run typecheck` (~7 s) |
-| ESLint | **0 errores**, 50 avisos (tope en CI: no pueden subir) | `npm run lint:ci` |
+| ESLint | **0 errores**, 8 avisos (eran 50 el 2026-12-05 por la mañana; tope en CI: no pueden subir) | `npm run lint:ci` |
 | Pruebas unitarias | **62 de 62** en 6 archivos, < 1 s | `npm run test:unit` |
 | Sensibilidad de las pruebas | Una mutación deliberada en `sanitizeText` hizo fallar 2 pruebas (no son vacuas) | Prueba manual, 2026-12-05 |
 | Build de producción | Correcto en 41 s; JS compartido de primera carga 103 kB | `npm run build` |
-| Dependencias | `npm audit` (producción): **0 críticas, 1 moderada**: `next` ≤ 15.5.28 (3 avisos: SVG en optimización de imágenes, cookie HttpOnly en rutas Edge, inyección de respuestas en autoalojado). Arreglo disponible con una actualización de parche: `npm audit fix` + suite estable antes de publicar | `npm audit --omit=dev` |
+| Dependencias | `npm audit` (producción **y** desarrollo): **0 vulnerabilidades**. Se actualizó `next` a 15.5.29 (cerraba 3 avisos moderados) y `vitest` a 5.1.2 (cerraba 1 crítico y 1 moderado en herramientas de test) | `npm audit` |
 | Registros | `console.*` solo en `lib/log.ts` y `lib/securityLog.ts`; tokens redactados | ESLint `no-console` |
 | Salud | `GET /api/health` con prueba e2e (`health`) | `npm run test:e2e -- health` |
 

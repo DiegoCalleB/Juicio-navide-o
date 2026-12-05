@@ -1,5 +1,5 @@
 const { openIdeas, openSurprise, closeSetup, pinSetup, OUT: S, FIX, BASE, launch, openChild, ensureFixtures, ensureChar } = require('../_lib.cjs');
-const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
+const { childLinkOf } = require('../_lib.cjs');
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok: !!ok, extra }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  → ' + extra : '')); };
 const pad = (n) => String(n).padStart(2, '0');

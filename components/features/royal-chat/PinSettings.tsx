@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { R, useChoose, useLocale } from '@/components/LocaleProvider';
+import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { setLockedDevice } from '@/lib/myLock';
 
 type Mode = 'idle' | 'set' | 'remove';

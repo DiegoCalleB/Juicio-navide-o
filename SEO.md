@@ -1,8 +1,10 @@
 # SEO (y GEO) · Apuntes del Máster aplicados a Línea Mágica
 
+> **Nota (2026-12-05):** la REGLA DE ORO que se cita en este documento fue **derogada por el dueño el 4-dic-2026** (`AGENTS.md` §6, `docs/regla-de-oro-historico.md`). Los pasajes que la mencionan son el marco **histórico** con el que se redactó y ya no restringen el diseño, los textos ni las redes; la estrategia de abajo no se ha reescrito y hay que revisarla con esto presente. Siguen vigentes: sin niños en pantalla, sin datos de niños y honestidad con los padres.
+
 > Fuente: temario SEO y «Posicionamiento en los LLM» del Máster BIG School (solo títulos de lecciones; el detalle son prácticas estándar *(general)*).
 > **Aviso honesto:** nadie puede garantizar «el primer puesto siempre» en Google ni que ChatGPT, Gemini o Claude nos citen. Se puede **maximizar la probabilidad**, medirla y mejorarla. Este documento es la base; el plan de acción está en `Plan-SEO-Primer-Puesto.md`.
-> **Límite que manda sobre todo:** la REGLA DE ORO de `AGENTS.md`. El SEO nunca puede obligar a explicar el truco en una página pública.
+> **Límite histórico (derogado el 4-dic):** la REGLA DE ORO impedía explicar el truco en una página pública. Hoy mandan las reglas vigentes de `AGENTS.md` §5 (sin niños en pantalla, sin datos de niños, honestidad con los padres).
 
 ## 0. La tensión central: SEO vs REGLA DE ORO
 

@@ -1,6 +1,8 @@
 # Plan de acción · Llegar lo más alto posible en Google, ChatGPT, Gemini y Claude
 
-> Resumen ejecutable de `Marketing.md` y `SEO.md`. Fecha de partida: 2026-12-03. Marco: `AGENTS.md` (REGLA DE ORO + «Marketing: el listón»).
+> **Nota (2026-12-05):** la REGLA DE ORO que se cita en este documento fue **derogada por el dueño el 4-dic-2026** (`AGENTS.md` §6, `docs/regla-de-oro-historico.md`). Los pasajes que la mencionan son el marco **histórico** con el que se redactó y ya no restringen el diseño, los textos ni las redes; la estrategia de abajo no se ha reescrito y hay que revisarla con esto presente. Siguen vigentes: sin niños en pantalla, sin datos de niños y honestidad con los padres.
+
+> Resumen ejecutable de `Marketing.md` y `SEO.md`. Fecha de partida: 2026-12-03. Marco: `AGENTS.md` (§5 reglas vigentes y §10 «Marketing: el listón»).
 > **Honestidad:** «siempre el primero» no se puede garantizar ni prometer; el objetivo medible es **estar en el top 3 para un conjunto de consultas objetivo y aparecer citados en las respuestas de IA**, y subir cada semana con datos. No se inventan cifras: las líneas base se miden primero.
 
 ## 1. Público y mensaje

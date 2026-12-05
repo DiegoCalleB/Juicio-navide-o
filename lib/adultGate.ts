@@ -21,7 +21,10 @@ export function isAdultPath(pathname: string): boolean {
   return ADULT_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
-/** Solo las pruebas automáticas (almacén en memoria) pueden apagar la puerta. En producción, siempre activa. */
+/**
+ * Puerta de adultos APAGADA por decisión del dueño (2026-11-28, ADR-008): el middleware no redirige y las rutas de `ADULT_PATHS` son accesibles.
+ * Para reactivarla, devolver la condición antigua: `!(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory')` (ver docs/reglas-detalle.md).
+ */
 export function gateEnabled(): boolean {
   return false;
 }

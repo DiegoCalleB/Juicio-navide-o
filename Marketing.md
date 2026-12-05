@@ -1,8 +1,10 @@
 # Marketing digital · Apuntes del Máster (BIG School, Máster de Marketing Digital con IA, 9.ª ed.)
 
+> **Nota (2026-12-05):** la REGLA DE ORO que se cita en este documento fue **derogada por el dueño el 4-dic-2026** (`AGENTS.md` §6, `docs/regla-de-oro-historico.md`). Los pasajes que la mencionan son el marco **histórico** con el que se redactó y ya no restringen el diseño, los textos ni las redes; la estrategia de abajo no se ha reescrito y hay que revisarla con esto presente. Siguen vigentes: sin niños en pantalla, sin datos de niños y honestidad con los padres.
+
 > Fuente: índice del campus (módulos y lecciones) pegado el 2026-12-03. **Solo tenemos los títulos de las lecciones, no su contenido.**
 > Lo que sigue es el mapa del máster más cómo lo aplicamos a Línea Mágica. Cuando algo sea conocimiento general mío y no del temario, se marca *(general)*.
-> Marco obligatorio: `AGENTS.md` (REGLA DE ORO + «Marketing: el listón»). Nada de cifras inventadas ni promesas de ventas.
+> Marco: `AGENTS.md` (§5 reglas vigentes y §10 «Marketing: el listón»). Nada de cifras inventadas ni promesas de ventas.
 
 ## 1. Mapa del máster
 

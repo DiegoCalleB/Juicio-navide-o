@@ -17,10 +17,10 @@ export default function OgImage() {
           <div style={{ display: 'flex', fontSize: 30, marginTop: 22, color: '#f6d77a' }}>Una trastada cada noche de diciembre</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 24, flex: 1 }}>
-          {pics[0] && <img src={pics[0]} width={632} height={330} style={{ objectFit: 'cover', borderRadius: 24 }} />}
+          {pics[0] && <img alt="" src={pics[0]} width={632} height={330} style={{ objectFit: 'cover', borderRadius: 24 }} />}
           <div style={{ display: 'flex', gap: 12 }}>
             {pics.slice(1).map((p, i) => (
-              <img key={i} src={p} width={310} height={240} style={{ objectFit: 'cover', borderRadius: 20 }} />
+              <img key={i} alt="" src={p} width={310} height={240} style={{ objectFit: 'cover', borderRadius: 20 }} />
             ))}
           </div>
         </div>

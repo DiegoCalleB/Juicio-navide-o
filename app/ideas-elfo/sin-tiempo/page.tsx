@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { CopyMessage } from '@/components/features/CopyMessage';
-import { ELF_HASHTAGS, elfQuick } from '@/lib/elfIdeas';
+import { elfQuick } from '@/lib/elfIdeas';
 import { quickArt } from '@/lib/elfArt';
 
 const TITLE = '15 trastadas del elfo para cuando no hay tiempo (o se te ha olvidado)';
@@ -20,7 +20,6 @@ export const viewport: Viewport = { themeColor: '#120822' };
 
 export default function SinTiempoPage() {
   const ideas = elfQuick();
-  const image = '/ideas-elfo/sin-tiempo/imagen';
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />

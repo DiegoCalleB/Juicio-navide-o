@@ -1,5 +1,5 @@
 // Prueba gratis (acortada a 45 s), Pase de Navidad con Stripe simulado, pase de regalo y nivel de lectura.
-const { childLinkOf, familyLinkOf, ensureChar, nextStep } = require('../_lib.cjs');
+const { childLinkOf, ensureChar, nextStep } = require('../_lib.cjs');
 // Se lanza aparte: npm run test:e2e -- --billing
 const { BASE, launch, openChild } = require('../_lib.cjs');
 const results = [];

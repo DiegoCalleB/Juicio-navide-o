@@ -1,5 +1,5 @@
 const { BASE, launch, openChild, ensureChar } = require('../_lib.cjs');
-const { childLinkOf, familyLinkOf } = require('../_lib.cjs');
+const { childLinkOf } = require('../_lib.cjs');
 (async () => {
   const b = await launch(['--no-sandbox']);
   const mk = async () => (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();

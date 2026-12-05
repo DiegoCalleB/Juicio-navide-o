@@ -1,5 +1,5 @@
-const { OUT: S, FIX, BASE, launch, openChild, ensureChar } = require('../_lib.cjs');
-const { childLinkOf, familyLinkOf, adultFetch } = require('../_lib.cjs');
+const { OUT: S, BASE, launch, openChild, ensureChar } = require('../_lib.cjs');
+const { childLinkOf, adultFetch } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   // ── Metadatos, PWA, SEO y cabeceras (sin navegador)
