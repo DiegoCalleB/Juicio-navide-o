@@ -32,6 +32,7 @@ import { SchedulePlanner } from './SchedulePlanner';
 import { useReactionRecorder } from './useReactionRecorder';
 import { useRoomEvents } from './useRoomEvents';
 import { VoiceNote } from './VoiceNote';
+import { PresenciaEnVivo } from './PresenciaEnVivo';
 import { R, useLocale, useRegional } from '@/components/LocaleProvider';
 
 const MAX_CHARS = 300;
@@ -574,6 +575,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
 
   return (
     <div className="fixed inset-0 z-40 flex justify-center bg-black lg:items-center lg:bg-[radial-gradient(ellipse_at_top,#12203a,#04070d)]">
+      <PresenciaEnVivo silencioso />
       <div className="relative flex h-dvh w-full max-w-md flex-col bg-[#0a1220] text-[#e8f1ff] lg:h-[min(calc(100dvh-3rem),58rem)] lg:max-w-4xl lg:overflow-hidden lg:rounded-3xl lg:border lg:border-white/10 lg:shadow-[0_30px_90px_rgba(0,0,0,.6)]">
         <header className="flex items-center gap-3 border-b border-[#5eead4]/20 bg-[#121d33] px-4 pb-2.5 pt-[max(0.7rem,env(safe-area-inset-top))]">
           <RoyalAvatar character={character} size={40} />

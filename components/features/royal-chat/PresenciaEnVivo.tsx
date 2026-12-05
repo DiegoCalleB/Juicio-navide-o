@@ -20,7 +20,7 @@ function idAnonimo(): string | null {
 }
 
 /** «Ahora mismo» en la portada: cuántas familias hay en la web, en general (no por pantalla ni por persona). */
-export function PresenciaEnVivo() {
+export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }) {
   const [n, setN] = useState(0);
 
   useEffect(() => {
@@ -51,7 +51,7 @@ export function PresenciaEnVivo() {
     };
   }, []);
 
-  if (n < MINIMO) return null;
+  if (silencioso || n < MINIMO) return null; // «silencioso»: solo late, no se enseña (paneles de los padres)
   return (
     <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
       Ahora mismo, más de {n} familias están en Línea Mágica
