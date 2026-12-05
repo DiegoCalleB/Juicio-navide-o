@@ -37,6 +37,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   }
   for (const [p, lang] of [['/en', 'en'], ['/it', 'it'], ['/fr', 'fr']]) check(`${p}: <html lang="${lang}"> para el rastreador`, (await get(p, { 'accept-language': 'es-ES' })).html.includes(`<html lang="${lang}"`));
   const home = await get('/');
+  check('/: etiqueta de verificación de Bing (msvalidate.01)', home.html.includes('name="msvalidate.01" content="A1FD2E6E6E05C39A8764BE3D09F1E9BB"'));
   check('/: JSON-LD WebApplication (EntertainmentApplication) + Organization + WebSite', ['WebApplication', 'Organization', 'WebSite'].every((x) => types(home.html).includes(x)) && home.html.includes('EntertainmentApplication'));
   check('/: enlaza a todas las landings (en el HTML)', LANDINGS.every((x) => home.html.includes(`href="${x}"`)));
   const en = await get('/en');
