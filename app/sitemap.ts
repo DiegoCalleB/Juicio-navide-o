@@ -37,6 +37,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/it/babbo-natale`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/it/elfo`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/fr/pere-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/ca/xat-tio-de-nadal`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/eu/olentzero-txata`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/fr/lutin`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/en`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/it`, changeFrequency: 'weekly', priority: 0.7 },

@@ -44,8 +44,7 @@ fantasía intacta. Si hay duda entre «más claro para los padres» y «más seg
   `gateEnabled()` en `lib/adultGate.ts` devuelve `false`: el middleware no redirige, «Mi cuenta» y «Condiciones de uso» se ven siempre y
   `/mayores` enseña la zona de cuenta directamente. Para reactivarla, devuelve la condición antigua de `gateEnabled()`
   (`!(process.env.ADULT_GATE === '0' && process.env.ROOMS_STORE === 'memory')`) y vuelve a pintar `ChispaEdadTarjeta`.
-  Sin uso: `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts`, `app/api/mayores/{edad,entrar}`. Las pruebas e2e `magia`, `landing`, `polish`
-  y `metricas` aún asumen la pregunta y la puerta, y hay que actualizarlas.
+  Sin uso: `ChispaEdadTarjeta.tsx`, `EdadChispa.tsx`, `lib/ageServer.ts`, `app/api/mayores/{edad,entrar}`. `magia` ya está actualizada a este estado (4-dic); `landing`, `polish` y `metricas` aún asumen la pregunta y la puerta, y hay que actualizarlas.
 - **Embudo de conversión (decisión del dueño, 2026-11-28):** la portada lleva un botón principal a `/crear` («3 días gratis»), un enlace a `/prueba`
   («Cómo funciona y por qué es privado»), los pasos «Así de fácil» y otro botón tras el chat de ejemplo. `/crear` y `/precios` abren con un bloque de
   confianza (solo nombre de pila, enlace privado, se borra solo, sin tarjeta). Solo afirmar lo que ya dicen `/prueba` y `/privacidad`.

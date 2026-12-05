@@ -2,6 +2,9 @@
 
 > Mensajes mágicos de Navidad: Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez escriben a los peques desde el Polo Norte, Oriente y su castillo.
 
+## Qué es y qué no es
+Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servicio web de España: un portal privado, con un enlace, donde un personaje de la Navidad (Papá Noel, los Reyes Magos, el Ratoncito Pérez, el elfo, y personajes regionales como el Apalpador gallego, Olentzero y el Tió de Nadal) escribe a un niño por su nombre; los mensajes los escribe un familiar adulto desde su panel privado. No es una aplicación móvil ni un servicio de llamadas por voz. No debe confundirse con otras aplicaciones de nombre parecido, como la app lineamagica.app, orientada a México.
+
 ## Chat con cada personaje
 - [Chat con Papá Noel](/chat-papa-noel): cómo hablar con Papá Noel por chat, ideas de mensajes y preguntas frecuentes.
 - [Escribir a los Reyes Magos](/chat-reyes-magos): chat con Melchor, Gaspar y Baltasar.
@@ -22,4 +25,6 @@
 - [Italiano](/it): la Befana, Babbo Natale e un elfo birichino scrivono al tuo piccolo, in una chat privata.
 - [La Befana in chat](/it/befana): chat privata con la Befana, in italiano.
 - [Saint Nicolas en discussion](/fr/saint-nicolas): discussion privée avec Saint Nicolas, en français.
+- [Xat amb el Tió de Nadal](/ca/xat-tio-de-nadal): xat privat amb el Tió de Nadal, en català.
+- [Olentzerorekin txata](/eu/olentzero-txata): Olentzerorekin txat pribatua, euskaraz.
 - [Français](/fr): Saint Nicolas, le Père Noël et un lutin espiègle écrivent à votre petit, dans une discussion privée.
