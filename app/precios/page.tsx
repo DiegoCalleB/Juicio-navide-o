@@ -7,6 +7,7 @@ import { track } from '@/lib/metrics';
 import { DonateCard } from '@/components/features/royal-chat/DonateCard';
 import { BTN_PRIMARY } from '@/components/features/ui';
 import { PricingSection } from '@/components/features/royal-chat/PricingSection';
+import { ShareBar } from '@/components/features/ShareBar';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
@@ -49,6 +50,13 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
           </section>
         )}
         {!billing.enabled && billing.donations && <DonateCard variante={donarV} className="mx-auto mt-8 max-w-md" />}
+        <section aria-labelledby="compartir-precios" className="mx-auto mt-8 max-w-md rounded-2xl border border-white/10 bg-white/[.04] p-4 text-center">
+          <h2 id="compartir-precios" className="font-serif text-[18px] leading-snug text-[#fff6dc]">¿Conoces a otra familia con peques?</h2>
+          <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Compártelo por WhatsApp o en tus redes. Es gratis por ahora.</p>
+          <div className="mt-3 flex justify-center">
+            <ShareBar path="/precios" title="Línea Mágica · Papá Noel, los Reyes Magos y el elfo travieso" text="Papá Noel, los Reyes Magos o el elfo travieso pueden escribirle a tu peque esta Navidad. Es gratis por ahora:" />
+          </div>
+        </section>
         <p className="mt-6 text-center text-[13.5px]"><Link href="/prueba" className="text-[#f6d77a] underline underline-offset-2">¿Cómo funciona y qué recibe mi peque?</Link></p>
       </div>
     </div>
