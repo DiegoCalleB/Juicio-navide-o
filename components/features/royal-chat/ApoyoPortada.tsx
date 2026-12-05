@@ -45,7 +45,7 @@ function CompartirWhatsApp() {
 
 export function ApoyoPortada({ donations, variante = 'a' }: { donations: boolean; variante?: 'a' | 'b' }) {
   return (
-    <section id="donar" aria-labelledby="apoyo-title" className="mb-10 scroll-mt-4 space-y-4">
+    <section id="donar" aria-labelledby="apoyo-title" className="mb-10 mt-10 scroll-mt-4 space-y-4">
       {donations && <DonateCard publico variante={variante} className="text-left" />}
       <CompartirWhatsApp />
       <div className="rounded-2xl border border-[#f6d77a]/40 bg-[#f6d77a]/[.07] p-4 text-center">
