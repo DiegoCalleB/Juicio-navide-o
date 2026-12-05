@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 
 const KEY = 'lm_presencia';
 const LATIDO_MS = 60_000;
-/** Solo se enseña si hay al menos esta cifra: con pocas personas no se ve nada (ni se intuye quién es). */
-const MINIMO = 20;
+/** Solo se enseña si hay al menos esta cifra. */
+const MINIMO = 5;
 
 function idAnonimo(): string | null {
   try {

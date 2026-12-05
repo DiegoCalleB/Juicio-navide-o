@@ -23,8 +23,8 @@ export function latido(id: unknown): boolean {
   return true;
 }
 
-/** Personas conectadas ahora mismo, redondeado a la baja de 10 en 10 (así no se ven cifras exactas en pantalla). */
+/** Personas conectadas ahora mismo, redondeado a la baja de 5 en 5 (así no se ven cifras exactas en pantalla). */
 export function conectadosAhora(): number {
   prune(Date.now());
-  return Math.floor(store.size / 10) * 10;
+  return Math.floor(store.size / 5) * 5;
 }
