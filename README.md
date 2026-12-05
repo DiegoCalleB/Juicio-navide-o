@@ -87,7 +87,7 @@ Base de datos: aplicar en orden `supabase/migrations/*.sql`. **Las migraciones v
 | Tipos | `npm run typecheck` | TypeScript estricto, sin `any` |
 | Lint | `npm run lint:ci` | ESLint (Next + accesibilidad JSX + sin `console`); los avisos no pueden aumentar |
 | Unitarias | `npm run test:unit` | Tokens, PIN, precios, esquemas, límites, sanitizado, fechas, logger (Vitest, < 2 s) |
-| Navegador | `npm run test:e2e [-- <spec>]` | Flujos reales con dos navegadores (padres y niño), SEO, seguridad, pagos simulados |
+| Navegador | `npm run test:e2e -- --stable` (o `-- <spec>`) | Flujos reales con dos navegadores (padres y niño), SEO, seguridad, pagos simulados. 12 specs pendientes de actualizar van aparte (`-- --stale`, ver `docs/calidad.md`) |
 | Build | `npm run build` | Compilación de producción |
 
 La CI (`.github/workflows/ci.yml`) ejecuta todo esto en cada PR y en cada rama de entorno antes de publicar. Las pruebas e2e usan `ROOMS_STORE=memory` y fecha fija (`FAKE_NOW`); voz real con `-- --voice` (gasta créditos), cobros con `-- --billing`. Si Chromium no está en la ruta por defecto: `CHROMIUM_PATH`.

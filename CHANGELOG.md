@@ -4,6 +4,7 @@
 
 ## 2026-12-05
 
+- Calidad: CI bloqueante, ESLint, Vitest, /api/health, logger único, ADRs, operaciones y README con arquitectura
 - AGENTS.md: reescritura (producto, tracción, comandos, mapa, ahorro de tokens, reglas vigentes); detalle y regla de oro histórica pasan a docs/
 - Páginas de personajes: la historia va justo debajo del titular, antes del botón y la cuenta atrás
 - Verificación de Bing Webmaster Tools (msvalidate.01)

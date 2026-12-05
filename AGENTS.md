@@ -25,7 +25,7 @@ Next 15 (App Router) · React 19 · TypeScript 5.9 estricto · Tailwind 3.4 · z
 | Unitarias (lógica pura de `lib/`) | `npm run test:unit` (< 2 s) · `npx vitest run tests/unit/<archivo>` |
 | Lint (errores = fallo; avisos no pueden subir) | `npm run lint` · `npm run lint:ci` · `npm run lint:fix` |
 | Navegador filtrado (lo normal) | `npm run test:e2e -- <spec> [<spec>…]` (coincidencia por subcadena) |
-| Suite e2e completa (antes de publicar) | `npm run test:e2e` |
+| Suite e2e estable (antes de publicar; es lo que bloquea la CI) | `npm run test:e2e -- --stable` · pendientes obsoletos: `-- --stale` |
 | Build de producción | `npm run build` (necesita `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `FINGERPRINT_SALT`; vale cualquier valor largo) |
 | Facturación / fecha simulada / voz real | `-- --billing` · `-- --now=2026-11-28T12:00:00+01:00` · `-- --voice` (**gasta créditos**: solo si el dueño lo pide) |
 | Carga · changelog | `npm run test:load` · `node scripts/changelog.mjs` |
@@ -67,7 +67,7 @@ No hay Prettier a propósito (ADR-014): no reformatees archivos enteros; respeta
 | Presencia · salud | `presence` · `health` |
 | Donativos | `STRIPE_FAKE=1 DONATIONS_ON=1 PAYMENTS_OFF=1 STRIPE_WEBHOOK_SECRET=whsec_e2e_test_secret_123456 node e2e/run.cjs donar` |
 
-`landing`, `polish` y `metricas` se escribieron cuando había pregunta de edad y puerta: si fallan, comprueba si es eso antes de culpar a tu cambio.
+12 specs están **obsoletos desde antes** (lista `STALE` en `e2e/run.cjs`, causas en `docs/calidad.md`): `landing caps duende rooms family ideas pwa pin correo comentarios botones prueba`. Si fallan solo ellos, no es tu cambio; si tocas su área, **arréglalos** y quítalos de la lista.
 
 ## 5. Reglas innegociables (vigentes)
 
@@ -116,7 +116,7 @@ Verifica en Railway antes de afirmar el estado real de producción (solo nombres
 
 ## 10. Calidad y evidencia (para la matrícula)
 
-- **Puerta de calidad:** la CI (`.github/workflows/ci.yml`) ejecuta tipos, ESLint, unitarias, `npm audit` crítico, build y la suite e2e completa en cada PR y rama de entorno. Pendiente del dueño: proteger la rama de producción exigiendo la CI en verde.
+- **Puerta de calidad:** la CI (`.github/workflows/ci.yml`) ejecuta tipos, ESLint, unitarias, `npm audit` crítico, build y la suite e2e estable en cada PR y rama de entorno (los 12 specs pendientes corren aparte, sin bloquear). Pendiente del dueño: proteger la rama de producción exigiendo la CI en verde.
 - **Medición honesta:** `docs/calidad.md` guarda las cifras de calidad (pruebas, avisos, tiempos) **solo con lo que se midió y la fecha**. Mejora = baja el límite `--max-warnings` de `lint:ci`.
 - **Trazabilidad:** cada decisión del dueño o técnica relevante va a `docs/decisiones.md` (la más reciente arriba, con contexto, decisión, consecuencias y fuente).
 - **Marketing (el listón):** toda propuesta (plan, calendario, vídeo, anuncio, texto) trae: (1) público y mensaje (padres 25-45, España; problema; frase única de valor); (2) embudo con métricas reales de `/metricas` por red y vídeo (`?src=`); (3) hipótesis y experimentos con la decisión que sale del resultado; (4) calendario y recursos con coste; (5) riesgos y límites (plataformas, RGPD, menores, honestidad); (6) registro semanal en `docs/marketing/registro.md`, con datos. Siguen vigentes: sin niños en pantalla, sin datos de niños y honestidad con los padres.

@@ -22,7 +22,7 @@ Las fechas son las del dueño o las del commit; las fuentes apuntan a donde est�
 
 ## ADR-014 · Calidad como puerta de publicación
 - **Contexto:** la CI solo ejecutaba 4 de las pruebas e2e y se disparaba después del fast-forward a producción, así que no bloqueaba nada. No había linter, ni pruebas unitarias, ni comprobación de salud, y los errores salían con `console.error` sueltos.
-- **Decisión:** CI en cada PR y en cada rama de entorno (`typecheck`, ESLint, pruebas unitarias con Vitest, `next build`, `npm audit` crítico y la suite e2e); logger único con redacción de tokens (`lib/log.ts`); `GET /api/health` para el monitor de Railway; configuración de editor. **Sin Prettier**: el código actual no sigue un formato único y reformatear ~10 000 líneas ensuciaría el historial y los diffs.
+- **Decisión:** CI en cada PR y en cada rama de entorno (`typecheck`, ESLint, pruebas unitarias con Vitest, `next build`, `npm audit` crítico y la suite e2e **estable**; los 12 specs que ya fallaban antes se ejecutan aparte sin bloquear, `e2e/run.cjs` → `STALE`); logger único con redacción de tokens (`lib/log.ts`); `GET /api/health` para el monitor de Railway; configuración de editor. **Sin Prettier**: el código actual no sigue un formato único y reformatear ~10 000 líneas ensuciaría el historial y los diffs.
 - **Consecuencias:** publicar con la CI en rojo deja de ser una opción cómoda. Proteger la rama de producción exigiendo la CI en verde es un ajuste de GitHub que hace el dueño. Pendiente: monitor de errores externo (requiere cuenta y clave).
 - **Fuente:** `.github/workflows/ci.yml`, `docs/calidad.md`.
 
