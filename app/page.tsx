@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: title },
     description: 'Un chat privado donde el elfo travieso, Papá Noel, el Ratoncito Pérez o los Reyes Magos escriben a tu peque por su nombre. Sin descargas. Gratis por ahora.',
-    alternates: { canonical: '/', languages: { es: '/', en: '/en', it: '/it', fr: '/fr', 'x-default': '/' } },
+    alternates: { canonical: '/', languages: { es: '/', 'es-ES': '/', en: '/en', it: '/it', fr: '/fr', 'x-default': '/' } },
     openGraph: { type: 'website', siteName: BRAND, locale: 'es_ES', url: '/', title: social, description: hero.subtitle },
     twitter: { card: 'summary_large_image', title: social, description: hero.subtitle },
   };
