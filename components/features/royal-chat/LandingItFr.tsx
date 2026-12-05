@@ -61,7 +61,7 @@ const COPY = {
     ] as [string, string, string][],
     stepsTitle: 'Simple comme bonjour',
     steps: [
-      ['1', 'Ouvrez le portail', 'Il suffit du prénom de votre enfant et de qui vous voulez qui lui écrive. Une minute.'],
+      ['1', 'Ouvrez le portail', 'Il suffit du prénom de votre enfant et du personnage qui lui écrira. Une minute.'],
       ['2', 'Donnez-lui son lien', 'Un lien privé, rien que pour lui. Le personnage le salue par son prénom.'],
       ['3', 'Choisissez ce qu’il dit', 'Avec le prénom, les goûts et les petites histoires de l’enfant. Vous décidez quand chaque message arrive.'],
     ] as [string, string, string][],
@@ -96,7 +96,7 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
           {familias >= 100 && <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">{T.fam(Math.floor(familias / 10) * 10)}</p>}
           {portales >= 100 && <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>{T.por(Math.floor(portales / 10) * 10)}</p>}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{T.free}</p>
-          {lang === 'it' ? <Countdown title="La Vigilia di Natale è tra…" dateText="Vigilia di Natale · 24 dicembre" month={12} day={24} units={['giorni', 'ore', 'min', 'sec']} todayText="È oggi!" /> : <Countdown title="Le réveillon approche dans…" dateText="Réveillon de Noël · 24 décembre" month={12} day={24} units={['jours', 'heures', 'min', 'sec']} todayText="C’est aujourd’hui !" />}
+          {lang === 'it' ? <Countdown title="La Vigilia di Natale è tra…" dateText="Vigilia di Natale · 24 dicembre" month={12} day={24} units={['giorni', 'ore', 'min', 'sec']} todayText="È oggi!" /> : <Countdown title="Le réveillon de Noël, c’est dans…" dateText="Réveillon de Noël · 24 décembre" month={12} day={24} units={['jours', 'heures', 'min', 'sec']} todayText="C’est aujourd’hui !" />}
         </header>
 
         <section aria-labelledby="who" className="mt-9 grid gap-3 sm:grid-cols-3">

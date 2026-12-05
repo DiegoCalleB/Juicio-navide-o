@@ -68,7 +68,7 @@ export const ITFR_LANDINGS: Record<'befana' | 'saint-nicolas', Landing> = {
     characterId: 'san_nicolas',
     short: 'Saint Nicolas',
     title: 'Discuter avec Saint Nicolas en ligne',
-    description: 'Une discussion privée où Saint Nicolas écrit à votre enfant par son prénom : chocolats, mandarines et pain d’épices. Un simple lien, rien à télécharger. Gratuit pour le moment.',
+    description: 'Une discussion privée où Saint Nicolas écrit à votre enfant en l’appelant par son prénom : chocolats, mandarines et pain d’épices. Un simple lien, rien à télécharger. Gratuit pour le moment.',
     h1: 'Discutez avec Saint Nicolas : un message magique pour votre enfant',
     lead: 'Votre enfant ouvre un lien privé sur son téléphone ou sa tablette et trouve Saint Nicolas qui l’attend : il le salue par son prénom, lui parle de sa hotte et lui répond sur-le-champ. C’est vous qui décidez de ce qu’il dit et quand. Rien à télécharger.',
     who: 'Saint Nicolas',
@@ -94,7 +94,7 @@ export const ITFR_LANDINGS: Record<'befana' | 'saint-nicolas', Landing> = {
       paragraphs: [
         'Nicolas était évêque de Myre, dans l’actuelle Turquie, au IVe siècle. On raconte qu’il aidait en secret les familles qui avaient peu, en laissant des pièces la nuit pour que personne ne sache qui les avait déposées.',
         'Une chanson célèbre en Lorraine et dans le nord de la France raconte aussi comment il aurait sauvé trois enfants perdus. C’est pour cela qu’il est devenu le grand ami des enfants.',
-        'Chaque 6 décembre, dans l’Est et le Nord de la France, les enfants laissent leurs chaussures près de la cheminée, avec une carotte pour son âne, et trouvent le lendemain des friandises, des mandarines et du pain d’épices.',
+        'Chaque 6 décembre, dans l’est et le nord de la France, les enfants laissent leurs chaussures près de la cheminée, avec une carotte pour son âne, et trouvent le lendemain des friandises, des mandarines et du pain d’épices.',
       ],
     },
     extra: {

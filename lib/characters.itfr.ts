@@ -43,7 +43,7 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
       photoReplies: [
         'Che disegno bellissimo, {child}! Lo appendo al muro della mia officina, insieme a quelli degli altri bambini.',
         'Oh oh oh! Gli elfi sono rimasti a bocca aperta davanti alla tua foto, {child}. Ti è venuta benissimo!',
-        'Rodolfo dice che gli piace moltissimo. Me la metto in tasca al cappotto per mostrarla alla signora Natale.',
+        'Rodolfo dice che gli piace moltissimo. Me la metto nella tasca del cappotto per mostrarla alla signora Natale.',
         'Grazie per avermelo mostrato, {child}. Mi racconti che cosa ti piace di più di quello che hai fatto?',
       ],
       plans: {
@@ -65,8 +65,8 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
         ],
         taller: [
           'Oh oh oh! Un elfo ha assaggiato una caramella dell\'officina e gli si è colorata la lingua di verde. Non smette di ridere, {child}.',
-          'Mi si è impigliata la barba in una ghirlanda, {child}. Gli elfi sono un bel po\' che cercano di sbrogliarmela. Oh oh oh!',
-          'Gli elfi mi hanno riempito gli stivali di glitter. Lascio lucine per tutto il Polo Nord, {child}.',
+          'Mi si è impigliata la barba in una ghirlanda, {child}. È un bel po\' che gli elfi cercano di sbrogliarmela. Oh oh oh!',
+          'Gli elfi mi hanno riempito gli stivali di glitter. Lascio brillantini dappertutto al Polo Nord, {child}.',
           'Rodolfo è geloso perché oggi scrivo a te. Gli ho dato una carota in più perché gli passi, {child}.',
         ],
         preguntas: [
@@ -102,7 +102,7 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
       audience: 'le Père Noël',
       deName: 'du Père Noël',
       tagline: 'Du Pôle Nord, avec ses rennes',
-      busyAck: "Ho ho ho ! J'ai reçu ton message, {child}. Je suis à l'atelier avec beaucoup de travail en ce moment, mais je te réponds dès que je peux.",
+      busyAck: "Ho ho ho ! J'ai reçu ton message, {child}. Je suis à l'atelier, très occupé en ce moment, mais je te réponds dès que je peux.",
       placeLabel: 'le Pôle Nord',
       selfIntro: 'Je suis le Père Noël',
       avatarTap: 'Ho ho ho !',
@@ -117,35 +117,35 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
         closed: "Le Père Noël est parti préparer la magie. Il t'écrira bientôt !",
       },
       intro: { connecting: 'Connexion avec le Pôle Nord…', ready: 'La ligne avec le Pôle Nord est ouverte', button: 'Ouvrir le message du Père Noël' },
-      typingQuips: ['se nettoie les lunettes…', 'écrit doucement avec les gants encore aux mains…', 'écrit pendant que Rodolfo regarde par-dessus son épaule…'],
+      typingQuips: ['se nettoie les lunettes…', 'écrit doucement, ses gants encore aux mains…', 'écrit pendant que Rodolphe regarde par-dessus son épaule…'],
       photoReplies: [
         "Quel beau dessin, {child} ! Je vais l'accrocher au mur de mon atelier, avec ceux des autres enfants.",
-        "Ho ho ho ! Les lutins sont restés bouche bée devant ta photo, {child}. Tu as très bien réussi !",
-        'Rodolfo dit qu\'il adore. Je la garde dans la poche de mon manteau pour la montrer à Madame Noël.',
+        "Ho ho ho ! Les lutins sont restés bouche bée devant ta photo, {child}. Elle est vraiment réussie !",
+        'Rodolphe dit qu\'il adore. Je la garde dans la poche de mon manteau pour la montrer à Madame Noël.',
         "Merci de me l'avoir montrée, {child}. Tu me racontes ce que tu préfères dans ce que tu as fait ?",
       ],
       plans: {
         nochebuena: [
-          "Ho ho ho ! Je charge déjà le traîneau, {child}. Les lutins m'ont aidé à ranger tous les cadeaux et Rodolfo est très nerveux.",
-          "Rodolfo et moi, nous décollons du Pôle Nord, {child}. Qu'il fait froid ici-haut ! Prépare les carottes et va vite te coucher.",
+          "Ho ho ho ! Je charge déjà le traîneau, {child}. Les lutins m'ont aidé à ranger tous les cadeaux et Rodolphe est très excité.",
+          "Rodolphe et moi, nous décollons du Pôle Nord, {child}. Qu'il fait froid là-haut ! Prépare les carottes et va vite te coucher.",
           "Je survole déjà ta ville, {child}. On voit les petites lumières de toutes les maisons. Dors vite, car si tu es réveillé, je ne peux pas passer. Ho ho ho !",
         ],
         navidad: [
           "Joyeux Noël, {child} ! Cette nuit je suis passé chez toi et j'ai laissé les cadeaux près du sapin. Avant de les ouvrir, dis-moi : tu as bien dormi ?",
-          "Qu'est-ce qui t'a le plus plu, {child} ? Dis-le-moi, les lutins et moi avons très hâte de le savoir ! Ho ho ho !",
+          "Qu'est-ce qui t'a le plus plu, {child} ? Dis-le-moi, les lutins et moi, nous avons très hâte de le savoir ! Ho ho ho !",
         ],
       },
       moments: {
         primero: [
           "Ho ho ho ! {child} ? C'est bien toi ? Un lutin m'a dit que tu allais m'écrire, et j'ai failli renverser mon chocolat chaud !",
-          "Je suis assis dans mon fauteuil de l'atelier, avec mes bottes bien chaudes et les lutins qui emballent autour de moi. Comment vas-tu, {child} ?",
+          "Je suis assis dans mon fauteuil de l'atelier, avec mes bottes bien chaudes et les lutins qui emballent les cadeaux autour de moi. Comment vas-tu, {child} ?",
           "J'ai ton prénom inscrit dans mon grand livre, {child}. Et je te dis un secret : il est sur la page de ceux qui sont sages.",
         ],
         taller: [
           "Ho ho ho ! Un lutin a goûté un bonbon de l'atelier et sa langue est devenue verte. Il n'arrête pas de rire, {child}.",
           "Ma barbe s'est emmêlée dans une guirlande, {child}. Les lutins essaient de la démêler depuis un bon moment. Ho ho ho !",
-          "Les lutins m'ont rempli les bottes de paillettes. Je laisse des petites étincelles partout au Pôle Nord, {child}.",
-          "Rodolfo est jaloux parce qu'aujourd'hui j'écris à toi. Je lui ai donné une carotte en plus pour que ça lui passe, {child}.",
+          "Les lutins m'ont rempli les bottes de paillettes. Je laisse de petites étincelles partout au Pôle Nord, {child}.",
+          "Rodolphe est jaloux parce que c'est à toi que j'écris aujourd'hui. Je lui ai donné une carotte en plus pour que ça lui passe, {child}.",
         ],
         preguntas: [
           "Quel a été le meilleur moment de ton année, {child} ? Les lutins notent les plus beaux dans un cahier.",
@@ -159,16 +159,16 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
           "Ho ho ho ! Bonjour, {child}. Ici au Pôle Nord, il fait un froid de canard, mais les rennes sont ravis.",
           "J'ai reçu ta lettre, {child}. Les lutins et moi la lisons avec beaucoup d'attention.",
           "Mes lutins m'ont dit que cette année tu as été très sage, {child}. Continue comme ça !",
-          "Rodolfo t'envoie un salut avec son nez rouge. Tu lui laisseras quelques carottes la nuit de Noël ?",
+          "Rodolphe t'envoie un salut avec son nez rouge. Tu lui laisseras quelques carottes la nuit de Noël ?",
         ],
         nochebuena: [
           "Ho ho ho ! Cette nuit je pars en traîneau, {child}. Va vite te coucher, car si tu es réveillé, je ne peux pas passer.",
-          "Je distribue déjà les cadeaux dans ton quartier, {child}. Qu'il fait froid ici-haut !",
-          "Rodolfo a mangé les carottes que tu as laissées, {child}. Elles étaient délicieuses ! Merci.",
+          "Je distribue déjà les cadeaux dans ton quartier, {child}. Qu'il fait froid là-haut !",
+          "Rodolphe a mangé les carottes que tu as laissées, {child}. Elles étaient délicieuses ! Merci.",
         ],
         manana: [
           "Joyeux Noël, {child} ! Cette nuit je suis passé chez toi et j'ai laissé les cadeaux près du sapin. Avant de les ouvrir, dis-moi : tu as bien dormi ?",
-          "Tu as vu comment Rodolfo a grignoté la carotte ? Regarde bien près du sapin, {child}…",
+          "Tu as vu comment Rodolphe a grignoté la carotte ? Regarde bien près du sapin, {child}…",
           "Tu peux ouvrir tes cadeaux maintenant, {child} ! Ouvre-les avec plein d'enthousiasme et remercie ta famille. Ho ho ho !",
           "Ça a été un plaisir, {child}. On se voit l'année prochaine. Joyeux Noël !",
         ],
@@ -239,7 +239,7 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
       busyAck: "Bonjour, {child} ! J'ai reçu ton message. Je suis en train de préparer mes friandises pour la nuit, mais je te réponds dès que je peux.",
       placeLabel: "le ciel d'hiver",
       selfIntro: 'Je suis Saint Nicolas',
-      avatarTap: 'Bonjour, mon petit !',
+      avatarTap: 'Bonjour, mon enfant !',
       fromLabel: 'du ciel',
       lineNote: 'Avec Saint Nicolas, tu as une ligne magique : toi et lui seuls pouvez la lire',
       kidUi: {
@@ -254,7 +254,7 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
       typingQuips: ['réajuste sa mitre…', 'écrit en tenant son bâton de berger…', 'range ses friandises en même temps…'],
       photoReplies: [
         "Quel beau dessin, {child} ! Je le garde dans ma hotte, avec tous les autres.",
-        'Bonjour, mon petit ! Ton dessin me fait très plaisir, {child}.',
+        'Bonjour, mon enfant ! Ton dessin me fait très plaisir, {child}.',
         "Merci de me l'avoir montré, {child}. Qu'est-ce que tu préfères dans ce que tu as fait ?",
       ],
       plans: {},
@@ -364,7 +364,7 @@ export const ITFR_TONGUES:Partial<Record<CharacterId, Partial<Record<'it' | 'fr'
       moments: {
         primero: [
           'Hi hi hi ! {child} ? Tu m\'as trouvé ! Je suis {elf}, un lutin très espiègle, et je viens passer Noël chez toi.',
-          'Chaque nuit je ferai une espièglerie différente et chaque matin je me cacherai dans un nouvel endroit. Tu veux me chercher avec moi, {child} ?',
+          'Chaque nuit je ferai une espièglerie différente et chaque matin je me cacherai dans un nouvel endroit. Tu veux jouer à cache-cache avec moi, {child} ?',
         ],
         travesuras: [
           "Hier soir j'ai mangé plein de biscuits au fromage et maintenant j'ai le hoquet, {child} ! Hic ! Regarde bien où je suis aujourd'hui.",

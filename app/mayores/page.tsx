@@ -87,7 +87,7 @@ export default async function MayoresPage({ searchParams }: { searchParams: Prom
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-[13px] text-[#f3ecff]/55">
           <span className="space-x-4">
             <Link href="/privacidad" className="underline underline-offset-2">Privacidad</Link>
-            <Link href="/terminos" className="underline underline-offset-2">Términos de uso</Link>
+            <Link href="/terminos" className="underline underline-offset-2">Condiciones de uso</Link>
           </span>
           <CloseZone className="min-h-11 rounded-xl border border-white/20 px-4 font-semibold text-[#f3ecff]" />
         </div>

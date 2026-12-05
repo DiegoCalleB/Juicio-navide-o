@@ -98,7 +98,7 @@ export function PinGate({ token, lang = 'es' }: { token: string; lang?: 'es' | '
             {recover ? L('Volver al PIN', 'Back to PIN') : L('¿Has olvidado el PIN?', 'Forgot your PIN?')}
           </button>
           <div>
-            <Link href={lang === 'en' ? '/en' : '/'} className="opacity-60 underline underline-offset-2">{L('Ir al inicio', 'Go to home')}</Link>
+            <Link href={lang === 'en' ? '/en' : '/'} className="opacity-60 underline underline-offset-2">{L('Ir al inicio', 'Go home')}</Link>
           </div>
         </div>
       </form>

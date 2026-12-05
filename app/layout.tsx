@@ -23,7 +23,14 @@ export const viewport: Viewport = { themeColor: '#2a0f4a', width: 'device-width'
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getRequestLocale();
   return (
-    <html lang={locale}>
+    // Las páginas en español no se ofrecen a traducir: el traductor automático del navegador, si confunde el idioma,
+    // estropea los textos («nombre de pila» → «cantidad de pilas»). Las de /en, /it y /fr sí pueden traducirse.
+    <html lang={locale} translate={locale === 'es' || locale === 'es-419' ? 'no' : undefined}>
+      {(locale === 'es' || locale === 'es-419') && (
+        <head>
+          <meta name="google" content="notranslate" />
+        </head>
+      )}
       <body className="min-h-dvh font-sans">
         <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-6">
           <LocaleProvider locale={locale}>{children}</LocaleProvider>

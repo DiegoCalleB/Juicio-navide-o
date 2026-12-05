@@ -65,7 +65,7 @@ export default async function EnglishHome() {
           <Link href="/en/tooth-fairy" className="block rounded-2xl border border-white/10 bg-white/[.05] p-4 text-center active:scale-[0.99]">
             <Retrato id="tooth_fairy" />
             <p className="mt-1 font-serif text-xl text-[#f6d77a]">The Tooth Fairy</p>
-            <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">For the night a tooth comes out: a message from Fairyland and a surprise under the pillow.</p>
+            <p className="mt-1 text-[14px] leading-snug text-[#fff6dc]/75">For the night a tooth falls out: a message from Fairyland and a surprise under the pillow.</p>
           </Link>
         </section>
 

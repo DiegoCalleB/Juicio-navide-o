@@ -71,7 +71,7 @@ const COPY: Record<Lang, Copy> = {
     doneTitle: 'Il portale è aperto!',
     canWrite: 'ora può scrivere',
     keyTitle: '🔑 Salvi subito il link dei genitori',
-    keyBody: 'È l’unica chiave del portale: non ci sono né account né password. Se lo mandi su WhatsApp per poter tornare da qualsiasi telefono. Non lo condivida con suo figlio.',
+    keyBody: 'È l’unica chiave del portale: non ci sono né account né password. Lo invii a se stesso su WhatsApp per poter tornare da qualsiasi telefono. Non lo condivida con suo figlio.',
     keyWa: 'Inviarmelo su WhatsApp',
     keyWaMsg: 'Il mio link dei genitori di Línea Mágica: ',
     copy: 'Copia',
@@ -87,7 +87,7 @@ const COPY: Record<Lang, Copy> = {
   fr: {
     nameLabel: 'Le prénom de votre enfant (uniquement le prénom)',
     namePlaceholder: 'ex. Léa',
-    whoLabel: 'Qui souhaitez-vous qui lui écrive ?',
+    whoLabel: 'Qui souhaitez-vous voir lui écrire ?',
     elfLabel: 'Le nom de votre lutin (facultatif)',
     elfPlaceholder: 'Chispa',
     consentA: 'Je suis le parent ou le représentant légal de cet enfant. J’accepte la ',

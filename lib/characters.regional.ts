@@ -366,9 +366,9 @@ export const TONGUES: Partial<Record<CharacterProfile['id'], Partial<Record<'ca'
       lineNote: 'Mendiarekin lerro magikoa: {child} eta Olentzero bakarrik irakur dezakete',
       kidUi: { hello: 'Kaixo, {child}!', messageFor: 'Olentzerorentzako mezua', writeTo: 'Idatzi Olentzerori…', typing: 'Olentzero idazten ari da…', recording: 'Olentzero audio bat grabatzen ari da…', closed: 'Olentzero magia prestatzera joan da. Laster idatziko dizu berriro!' },
       intro: { connecting: 'Mendirako bidea bilatzen…', ready: 'Mendiarekiko lerroa irekita dago', button: 'Ireki Olentzeroren mezua' },
-      typingQuips: ['pipa pizten ari da…', 'ikatzez zikindutako eskuekin idazten ari da…', 'mendiko elurra begira geratu da…'],
+      typingQuips: ['pipa pizten ari da…', 'ikatzez zikindutako eskuekin idazten ari da…', 'mendiko elurrari begira geratu da…'],
       photoReplies: [
-        'Zein polita, {child}! Nire saskian gordeko dut, pipaaren ondoan.',
+        'Zein polita, {child}! Nire saskian gordeko dut, piparen ondoan.',
         'Eskerrik asko erakusteagatik, {child}. Mendian inork ez du sinetsiko!',
         'Bibote azpian irribarrea atera didazu, {child}. Oso ondo!',
       ],
@@ -385,33 +385,33 @@ export const TONGUES: Partial<Record<CharacterProfile['id'], Partial<Record<'ca'
         ],
         bueno: [
           'Mendiko txoriak esan dit etxean laguntzen duzula, {child}. Hori asko gustatzen zait!',
-          'Gaur jostailuak jaso dituzu, {child}? Haur txukunek beti dute sorpresa bat nire saskian.',
+          'Gaur jostailuak jaso al dituzu, {child}? Haur txukunek beti dute sorpresa bat nire saskian.',
           'Kontatu iezadazu aste honetan egin duzun gauza on bat, {child}. Nire mendiko koadernoan idatziko dut.',
         ],
         nochebuena: [
           'Gabon, {child}! Mendi-bidean ari naiz jaisten, saskia beteta. Zer gogoa dudan zure herrira iristeko!',
-          'Gaur gauean zure etxera hurbilduko naiz, {child}. Lo egin goiz eta ez egin zaratarik, Olentzerok lotsa ematen baitu.',
+          'Gaur gauean zure etxera hurbilduko naiz, {child}. Lo egin goiz eta ez egin zaratarik, Olentzero lotsatia baita.',
         ],
         manana: [
-          'Eguberri on, {child}! Bart zure etxetik pasa nintzen eta opariak utzi nizkizun. Aurkitu dituzu dagoeneko?',
+          'Eguberri on, {child}! Bart zure etxetik pasa nintzen eta opariak utzi nizkizun. Aurkitu al dituzu dagoeneko?',
           'Zer gustatu zaizu gehien, {child}? Kontatu iezadazu, ni berriro mendirako bidean nago.',
           'Datorren urtera arte, {child}. Jarraitu hain on eta hain ausart izaten! Agur!',
         ],
         charla: [
-          'Kaixo, {child}. Hemen mendian elurte ederra egin du. Zuk elurra ikusi duzu inoiz?',
-          'Nire saskia hain handia da, zu barruan sartzeko adina. Baina ez dut egingo, lasai, {child}!',
-          'Gaur kanta bat abestu dut mendian zuretzat, {child}. Bihar abestuko dizut?',
+          'Kaixo, {child}. Hemen mendian elurte ederra egin du. Ikusi al duzu inoiz elurra?',
+          'Nire saskia hain handia da, non zu barruan sar zaitezkeen. Baina ez dut egingo, lasai, {child}!',
+          'Gaur kanta bat abestu dut mendian zuretzat, {child}. Bihar abestea nahi duzu?',
         ],
       },
       plans: {
         nochebuena: [
           'Gabon, {child}! Mendia jaisten ari naiz oparien saskia beteta. Hotz handia dago, baina pipa ondo pizturik daukat.',
           'Zure herrira iristen ari naiz, {child}. Bidetik etxeetako argiak ikusten ditut. Joan afaltzera familiarekin, ni banoa.',
-          'Gaur gauean zure etxera hurbilduko naiz, {child}. Lo egin goiz, Olentzerok lotsa ematen baitu ikusten badute. Gabon on!',
+          'Gaur gauean zure etxera hurbilduko naiz, {child}. Lo egin goiz, Olentzero lotsatia baita eta ez baitu inork ikustea nahi. Gabon on!',
         ],
         navidad: [
           'Eguberri on, {child}! Bart zure etxetik pasa nintzen eta zerbait utzi nizun. Begiratu non jarri dudan!',
-          'Gustatu zaizkizu opariak, {child}? Kontatu zerk egin dizun ilusio handiena. Ni berriro mendirako bidean nago.',
+          'Gustatu al zaizkizu opariak, {child}? Kontatu zerk egin dizun ilusio handiena. Ni berriro mendirako bidean nago.',
         ],
       },
     },
@@ -425,7 +425,7 @@ export const TONGUES: Partial<Record<CharacterProfile['id'], Partial<Record<'ca'
       fromLabel: 'des de casa del Tió',
       lineNote: 'Línia màgica amb el Tió: només {child} i el Tió la poden llegir',
       kidUi: { hello: 'Hola, {child}!', messageFor: 'Missatge per al Tió de Nadal', writeTo: 'Escriu al Tió…', typing: 'El Tió està escrivint…', recording: 'El Tió està gravant un àudio…', closed: 'El Tió se n’ha anat a preparar la màgia. Aviat et tornarà a escriure!' },
-      intro: { connecting: 'Buscant el Tió sota la seva manteta…', ready: 'La línia amb el Tió és oberta', button: 'Obre el missatge del Tió de Nadal' },
+      intro: { connecting: 'Buscant el Tió sota la seva manteta…', ready: 'La línia amb el Tió està oberta', button: 'Obre el missatge del Tió de Nadal' },
       typingQuips: ['s’està traient la manteta…', 'escriu amb la barretina torta…', 'té tanta gana que li s’arruguen les lletres…'],
       photoReplies: [
         'Que bonic, {child}! Li ensenyaré a la meva manteta, que se’n posa molt contenta.',
@@ -456,7 +456,7 @@ export const TONGUES: Partial<Record<CharacterProfile['id'], Partial<Record<'ca'
         manana: [
           'Bon Nadal, {child}! M’he quedat tan ple que ja em surten regals. Cantes amb mi?',
           'Què ha sortit, {child}? Explica’m què t’ha tocat! I no t’oblidis de guardar la manteta.',
-          'Fins l’any que ve, {child}. Tornaré amb més gana que mai! Adéu!',
+          'Fins a l’any que ve, {child}. Tornaré amb més gana que mai! Adéu!',
         ],
         charla: [
           'Hola, {child}. Aquí a casa teva estic molt bé. S’hi senten rialles i fa olor de sopar. Què heu sopat?',
@@ -470,7 +470,7 @@ export const TONGUES: Partial<Record<CharacterProfile['id'], Partial<Record<'ca'
           'Aquesta nit m’engreixaré molt, molt, {child}. Demà potser passa alguna cosa si em cantes la cançó…',
         ],
         navidad: [
-          'Bon dia, {child}! M’he quedat tan ple que em sortiran coses… Canta’m la cançó i dona’m amb el bastó!',
+          'Bon dia, {child}! M’he quedat tan ple que em sortiran coses… Canta’m la cançó i pica’m amb el bastó!',
           'Què ha sortit de mi, {child}? Explica’m què t’ha tocat! I no t’oblidis de guardar-me la manteta.',
         ],
       },

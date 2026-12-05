@@ -64,7 +64,7 @@ export const scheduledAtSchema = z
   .refine((v) => {
     const t = Date.parse(v) - Date.now();
     return t >= 60_000 && t <= 90 * 24 * 3_600_000;
-  }, 'La fecha debe estar entre dentro de 1 minuto y 90 días.');
+  }, 'La fecha debe estar entre 1 minuto y 90 días a partir de ahora.');
 
 export const kingReplySchema = z.object({
   text: text(1, 300),

@@ -86,7 +86,7 @@ const lockedMessage = (ms: number): PinOutcome => ({
   ok: false,
   code: 'LOCKED',
   minutes: minutesOf(ms),
-  message: `Demasiados intentos. Espera ${minutesOf(ms)} minutos antes de volver a probar.`,
+  message: `Demasiados intentos. Espera ${minutesOf(ms)} ${minutesOf(ms) === 1 ? 'minuto' : 'minutos'} antes de volver a probar.`,
 });
 
 interface Resolved {
@@ -185,7 +185,7 @@ export async function recoverPin(token: string, code: string): Promise<PinOutcom
   if (wait > 0) return lockedMessage(wait);
   if (!r.rec.pinRecovery || !verifySecret(normalizeRecovery(code), r.rec.pinRecovery)) {
     const f = registerFail(key);
-    return f.locked ? lockedMessage(waitMs(key)) : { ok: false, code: 'WRONG', left: f.left, message: `Código incorrecto. Te quedan ${f.left} intentos.` };
+    return f.locked ? lockedMessage(waitMs(key)) : { ok: false, code: 'WRONG', left: f.left, message: `Código incorrecto. ${f.left === 1 ? 'Te queda 1 intento' : `Te quedan ${f.left} intentos`}.` };
   }
   registerOk(key);
   await getRoomStore().setPin({ roomId: r.rec.id, familyHash: r.rec.familyHash }, null, null);

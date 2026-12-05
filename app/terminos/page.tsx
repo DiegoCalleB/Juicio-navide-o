@@ -3,19 +3,19 @@ import { ContactLine, LegalPage, LegalSection } from '@/components/features/Lega
 import { regionalize } from '@/lib/i18n';
 import { getRequestLocale } from '@/lib/i18n.server';
 
-export const metadata: Metadata = { title: 'Términos de uso' };
+export const metadata: Metadata = { title: 'Condiciones de uso' };
 
 export default async function TerminosPage() {
   const locale = await getRequestLocale();
   const r = (t: string) => regionalize(t, locale);
   return (
-    <LegalPage title="Términos de uso" intro="Reglas sencillas para que la magia funcione bien y sea segura para los niños.">
+    <LegalPage title="Condiciones de uso" intro="Reglas sencillas para que la magia funcione bien y sea segura para los niños.">
       <LegalSection title="Qué es este servicio">
         <p>{r('Una herramienta de entretenimiento familiar: los padres escriben, desde su móvil, los mensajes que su hijo recibe como si vinieran de Papá Noel o de los Reyes Magos. No somos ni representamos a ningún personaje real ni de marca.')}</p>
       </LegalSection>
 
       <LegalSection title="Quién puede usarlo">
-        <p>Solo personas mayores de edad. El niño usa la app siempre bajo la supervisión de un adulto, que es el responsable de crear el portal y de lo que se escribe en ella.</p>
+        <p>Solo personas mayores de edad. El niño usa la app siempre bajo la supervisión de un adulto, que es el responsable de crear el portal y de lo que se escribe en él.</p>
       </LegalSection>
 
       <LegalSection title="Lo que no se puede hacer">

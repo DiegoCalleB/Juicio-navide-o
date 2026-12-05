@@ -8,14 +8,14 @@ const CA_NOAPP = 'No. Tot funciona des del navegador del mòbil, la tauleta o l�
 const CA_SAFE = 'Només demanem el nom de pila del teu fill o filla: mai cognoms, adreça ni telèfon. No hi ha comptes ni contrasenyes: el portal s’obre amb un enllaç privat que només té qui tu triïs. La conversa s’esborra sola als 45 dies, o passades les festes si és més tard, i tu pots esborrar-la abans.';
 const CA_PANEL = 'Des del teu. Tens un tauler privat amb la conversa en directe i respons com el personatge, amb text, foto o vídeo. El tauler dels pares es mostra en castellà. El teu fill o filla fa servir el seu propi enllaç al seu mòbil o tauleta.';
 const EU_NOAPP = 'Ez. Dena telefonoaren, tabletaren edo ordenagailuaren nabigatzailetik dabil, esteka batekin. Nahi baduzu, hasierako pantailara gehi dezakezu aplikazio bat bezala irekitzeko.';
-const EU_SAFE = 'Zure seme-alabaren izena soilik eskatzen dugu: inoiz ez abizenak, helbidea edo telefonoa. Ez dago konturik ez pasahitzik: atea zuk aukeratzen duzun pertsonek soilik duten esteka pribatu batekin irekitzen da. Elkarrizketa bere kabuz ezabatzen da 45 egunera, edo jaiak amaitutakoan hori geroagokoa bada, eta zuk lehenago ezaba dezakezu.';
-const EU_PANEL = 'Zurea erabilita. Panel pribatu bat duzu elkarrizketa zuzenean ikusteko, eta pertsonaia gisa erantzuten duzu, testuarekin, argazkiekin edo bideoekin. Gurasoen panela gaztelaniaz ikusten da. Zure seme-alabak bere esteka erabiltzen du bere telefonoan edo tabletan.';
+const EU_SAFE = 'Zure seme-alabaren izena soilik eskatzen dugu: inoiz ez abizenak, helbidea edo telefonoa. Ez dago konturik ez pasahitzik: ataria zuk aukeratzen duzun pertsonek soilik duten esteka pribatu batekin irekitzen da. Elkarrizketa bere kabuz ezabatzen da 45 egunera, edo jaiak amaitutakoan hori geroagokoa bada, eta zuk lehenago ezaba dezakezu.';
+const EU_PANEL = 'Zeure telefonotik. Panel pribatu bat duzu elkarrizketa zuzenean ikusteko, eta pertsonaia gisa erantzuten duzu, testuarekin, argazkiekin edo bideoekin. Gurasoen panela gaztelaniaz ikusten da. Zure seme-alabak bere esteka erabiltzen du bere telefonoan edo tabletan.';
 
 export const CAEU_LANDINGS: Record<'tio-de-nadal-ca' | 'olentzero-eu', Landing> = {
   'tio-de-nadal-ca': {
     id: 'tio-de-nadal-ca',
     story: { title: 'La història del Tió de Nadal', paragraphs: [
-      'El Tió és un tronc de fusta amb una cara pintada i una manteta, que les famílies catalanes cuiden durant el mes de desembre. Cada dia li donen de menjar, i la nit de Nadal els nens i les nenes el colpegen amb un bastó mentre canten la cançó tradicional perquè «caqui» torrons, avellanes i caramels.',
+      'El Tió és un tronc de fusta amb una cara pintada i una manteta, que les famílies catalanes cuiden durant el mes de desembre. Cada dia li donen de menjar, i la nit de Nadal els nens i les nenes el colpegen amb un bastó mentre canten la cançó tradicional perquè «cagui» torrons, avellanes i caramels.',
       'La tradició és antiga i molt arrelada a les comarques de Girona i a tot Catalunya. Ara el Tió també escriu als nens i nenes: els parla pel seu nom, els explica què ha fet durant la nit i els deixa un missatge per al dia de Nadal.'
     ] },
     lang: 'ca',
@@ -26,7 +26,7 @@ export const CAEU_LANDINGS: Record<'tio-de-nadal-ca' | 'olentzero-eu', Landing> 
     title: 'Xat amb el Tió de Nadal en català',
     description: 'El Tió de Nadal escriu al teu fill o filla pel seu nom: li demana menjar, una manteta i la cançó de sempre. Xat privat, en català. Gratis de moment.',
     h1: 'Xateja amb el Tió de Nadal: el tronc que caga regals',
-    lead: 'Quan arriba el desembre, el Tió necessita carinyo: menjar, una manteta i, per Nadal, la cançó de sempre. Amb aquest xat privat, el teu fill o filla obre el seu enllaç i el Tió li escriu pel seu nom, en català. Tu decideixes què li diu i quan. Sense descarregar res.',
+    lead: 'Quan arriba el desembre, el Tió necessita afecte: menjar, una manteta i, per Nadal, la cançó de sempre. Amb aquest xat privat, el teu fill o filla obre el seu enllaç i el Tió li escriu pel seu nom, en català. Tu decideixes què li diu i quan. Sense descarregar res.',
     who: 'el Tió de Nadal',
     steps: [
       ['Crea el seu portal', 'Escriu només el nom de pila del teu fill o filla i tria el Tió de Nadal. Tarda un minut.'],
@@ -42,7 +42,7 @@ export const CAEU_LANDINGS: Record<'tio-de-nadal-ca' | 'olentzero-eu', Landing> 
       { situation: 'Primera salutació', text: 'Hola, [Nom]! Sóc el Tió de Nadal i acabo d’arribar a casa teva. M’ajudes a cuidar-me aquests dies?' },
       { situation: 'Hora de menjar', text: 'Tinc molta gana, [Nom]. Em deixes una mica de pa, mandarina o torró al meu plat?' },
       { situation: 'La manteta', text: 'Aquesta nit fa molt de fred, [Nom]. Em podries tapar amb una manteta perquè no m’encomani un refredat?' },
-      { situation: 'La cançó', text: 'Ja és Nadal, [Nom]! Canteu amb mi la cançó i doneu-me cops de bastó. Ja veureu quines sorpreses!' },
+      { situation: 'La cançó', text: 'Ja és Nadal, [Nom]! Canta amb mi la cançó i dona’m cops de bastó. Ja veuràs quines sorpreses!' },
     ],
     extra: {
       title: 'Una tradició catalana per cuidar i cantar',
@@ -77,13 +77,13 @@ export const CAEU_LANDINGS: Record<'tio-de-nadal-ca' | 'olentzero-eu', Landing> 
     chat: [
       { from: 'personaje', text: 'Kaixo, Ane! Olentzero naiz, ikazkina. Mendian nago, Gabon gaueko ikatza eta opariak prestatzen. Nola portatu zara aurten?' },
       { from: 'ninio', text: 'Oso ondo! Nire etxera etorriko zara?' },
-      { from: 'personaje', text: 'Jakina. Gaua iristen denean jaitsiko naiz mendiatik. Utzi leihoa itxita, hotza sar ez dadin.' },
+      { from: 'personaje', text: 'Jakina. Gaua iristen denean jaitsiko naiz menditik. Utzi leihoa itxita, hotza sar ez dadin.' },
     ],
     ideas: [
-      { situation: 'Lehen agurra', text: 'Kaixo, [Izena]! Olentzero naiz, ikazkina. Gabon gauean jaisten naiz mendiatik, eta bidean jarri aurretik agurtu nahi zintudan.' },
+      { situation: 'Lehen agurra', text: 'Kaixo, [Izena]! Olentzero naiz, ikazkina. Gabon gauean jaisten naiz menditik, eta bidean jarri aurretik agurtu nahi zintudan.' },
       { situation: 'Ondo portatzeko', text: 'Mendian kontatu didate etxean lagundu duzula, [Izena]. Ikazkin bati horrek poztasun handia ematen dio.' },
-      { situation: 'Gabon gauerako', text: 'Gaur gauean zakuarekin jaisten naiz mendiatik, [Izena]. Lo ondo egin, opariak zu ametsetan zaudela iristen baitira!' },
-      { situation: 'Eguberri goizean', text: 'Eguberri on, [Izena]! Atzo gauean zure etxetik pasatu nintzen eta zerbait utzi dizut. Begiratu duzu jada?' },
+      { situation: 'Gabon gauerako', text: 'Gaur gauean zakuarekin jaisten naiz menditik, [Izena]. Lo ondo egin, opariak zu ametsetan zaudela iristen baitira!' },
+      { situation: 'Eguberri goizean', text: 'Eguberri on, [Izena]! Atzo gauean zure etxetik pasatu nintzen eta zerbait utzi nizun. Begiratu al duzu jada?' },
     ],
     extra: {
       title: 'Hemengo tradizioa, zure hizkuntzan',
@@ -92,7 +92,7 @@ export const CAEU_LANDINGS: Record<'tio-de-nadal-ca' | 'olentzero-eu', Landing> 
     faq: [
       { q: 'Nola hitz egiten da Olentzerorekin txatean?', a: 'Sortu zure seme-alabaren ataria, aukeratu Olentzero eta eman bere esteka pribatua. Olentzerok izenez idazten dio eta txatean erantzuten dio, denbora errealean.' },
       { q: 'Euskaraz idatz diezaioke?', a: 'Bai. Ataria sortzean euskara eta gaztelania artean aukera dezakezu.' },
-      { q: 'Doakoa al da Olentzerorekin txata?', a: '__FREE__' },
+      { q: 'Olentzerorekin txateatzea doakoa al da?', a: '__FREE__' },
       { q: 'Aplikaziorik deskargatu behar dut?', a: EU_NOAPP },
       { q: 'Seguru al dago nire seme-alabarentzat?', a: EU_SAFE },
       { q: 'Zein telefonotatik erantzuten dut nik?', a: EU_PANEL },

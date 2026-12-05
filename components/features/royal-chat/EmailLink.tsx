@@ -86,7 +86,7 @@ export function EmailLink({ token, onSaved, tone = 'panel' }: { token: string; o
           />
           <label className="mt-2.5 flex items-start gap-2 text-[12.5px] opacity-85">
             <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>Quiero recibir también novedades, ofertas y avisos de Línea Mágica (por ejemplo, cuando cambie lo de gratis). Puedo darme de baja cuando quiera.</span>
+            <span>Quiero recibir también novedades, ofertas y avisos de Línea Mágica (por ejemplo, cuando deje de ser gratis). Puedo darme de baja cuando quiera.</span>
           </label>
           <button type="button" onClick={send} disabled={state === 'busy' || !validEmail} className={`mt-3 min-h-11 w-full rounded-xl font-bold disabled:opacity-40 ${btn}`}>
             {state === 'busy' ? 'Enviando…' : 'Enviármelo'}

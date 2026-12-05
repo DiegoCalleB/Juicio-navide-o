@@ -175,7 +175,7 @@ export default function IdeasElfoPage() {
         <footer className="mt-10 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav aria-label="Información legal" className="flex justify-center gap-5">
             <Link href="/privacidad" className="hover:underline">Privacidad</Link>
-            <Link href="/terminos" className="hover:underline">Términos de uso</Link>
+            <Link href="/terminos" className="hover:underline">Condiciones de uso</Link>
           </nav>
           <p className="mt-2">Línea Mágica no está afiliada a ninguna marca de elfos de Navidad.</p>
         </footer>

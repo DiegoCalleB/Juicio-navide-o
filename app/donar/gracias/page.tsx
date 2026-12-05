@@ -25,7 +25,7 @@ export default async function DonationThanks({ searchParams }: { searchParams: P
         </h1>
         <p className="text-[15px] leading-relaxed text-[#fff6dc]/80">
           {paid
-            ? en ? 'Your support helps us pay for the servers and the tools, so more little ones can live the magic.' : 'Vuestro apoyo nos ayuda a pagar los servidores y las voces para que más peques vivan la magia.'
+            ? en ? 'Your support helps us pay for the servers and the tools, so more little ones can live the magic.' : 'Tu apoyo nos ayuda a pagar los servidores y las voces para que más peques vivan la magia.'
             : en ? "If you were charged, don't worry: write to us and we'll sort it out." : 'Si te han cobrado, no te preocupes: escríbenos y lo resolvemos.'}
         </p>
         {paid && (

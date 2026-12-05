@@ -171,7 +171,7 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
     title: 'Chat con Babbo Natale online per bambini',
     description: 'Una chat privata in cui Babbo Natale scrive al suo piccolo per nome: il Polo Nord, le renne e la notte di Natale. Si apre con un link, senza scaricare nulla. Gratis per ora.',
     h1: 'Parla con Babbo Natale in chat: un messaggio magico per suo figlio',
-    lead: 'Suo figlio o sua figlia apre un link privato sul suo telefono o tablet e trova Babbo Natale ad aspettarlo: lo saluta per nome, gli racconta della fabbrica e di Rudolph e gli risponde al momento. È Lei a decidere cosa dice e quando. Senza scaricare nulla.',
+    lead: 'Suo figlio o sua figlia apre un link privato sul suo telefono o tablet e trova Babbo Natale ad aspettarlo: lo saluta per nome, gli racconta dell’officina e di Rodolfo e gli risponde al momento. È Lei a decidere cosa dice e quando. Senza scaricare nulla.',
     who: 'Babbo Natale',
     steps: [
       ['Apra il portale', 'Basta il nome di battesimo di suo figlio e la scelta di Babbo Natale. Un minuto.'],
@@ -180,11 +180,11 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
     ],
     chat: [
       { from: 'personaje', text: 'Ho, ho, ho! Ciao, Luca! Sei davvero tu? Un elfo mi ha detto che mi avresti scritto!' },
-      { from: 'ninio', text: 'Sì! Ci sarà Rudolph con te?' },
+      { from: 'ninio', text: 'Sì! Ci sarà Rodolfo con te?' },
       { from: 'personaje', text: 'Certo, Luca! Ti manda un saluto con il suo nasino rosso. Sei stato bravo quest’anno?' },
     ],
     ideas: [
-      { situation: 'Primo saluto', text: 'Ho, ho, ho! Ciao, [Nome]! Sto finendo i regali nella fabbrica. Come stai?' },
+      { situation: 'Primo saluto', text: 'Ho, ho, ho! Ciao, [Nome]! Sto finendo i regali nell’officina. Come stai?' },
       { situation: 'Per fare il bravo', text: 'I miei elfi mi dicono che sei stato molto bravo quest’anno, [Nome]. Continua così: il grande libro ti tiene d’occhio!' },
       { situation: 'Vigilia di Natale', text: 'Stanotte parto, [Nome]. Vai a letto presto, perché non posso entrare se sei sveglio.' },
       { situation: 'La mattina di Natale', text: 'Buon Natale, [Nome]! Ieri sera sono passato da casa tua. Hai dormito bene?' },
@@ -252,7 +252,7 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
     id: 'fr-pere-noel',
     story: { title: 'L’histoire du Père Noël', paragraphs: [
       'Tout commence avec saint Nicolas, un évêque du IVe siècle, dans l’actuelle Turquie. On raconte qu’il aidait en secret les familles pauvres, en laissant des pièces la nuit pour que personne ne sache qui les avait données.',
-      'Au fil des siècles, il est devenu Sinterklaas aux Pays-Bas puis Santa Claus aux États-Unis. Un poème célèbre de 1823 lui a donné son traîneau et ses huit rennes volantes, et les images du XIXe siècle lui ont offert sa barbe blanche, son costume rouge et sa maison au pôle Nord. Aujourd’hui, c’est un grand-père joyeux que chaque famille imagine à sa façon, et qui a toujours le temps de lire les lettres des enfants.'
+      'Au fil des siècles, il est devenu Sinterklaas aux Pays-Bas puis Santa Claus aux États-Unis. Un poème célèbre de 1823 lui a donné son traîneau et ses huit rennes volants, et les images du XIXe siècle lui ont offert sa barbe blanche, son costume rouge et sa maison au pôle Nord. Aujourd’hui, c’est un grand-père joyeux que chaque famille imagine à sa façon, et qui a toujours le temps de lire les lettres des enfants.'
     ] },
     lang: 'fr',
     path: '/fr/pere-noel',
@@ -261,9 +261,9 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
     characterId: 'papa_noel',
     short: 'le Père Noël',
     title: 'Discuter avec le Père Noël en ligne pour enfants',
-    description: 'Une discussion privée où le Père Noël écrit à votre enfant par son prénom : le pôle Nord, les rennes et la nuit de Noël. Un simple lien, rien à télécharger. Gratuit pour le moment.',
+    description: 'Une discussion privée où le Père Noël écrit à votre enfant en l’appelant par son prénom : le pôle Nord, les rennes et la nuit de Noël. Un simple lien, rien à télécharger. Gratuit pour le moment.',
     h1: 'Discutez avec le Père Noël : un message magique pour votre enfant',
-    lead: 'Votre enfant ouvre un lien privé sur son téléphone ou sa tablette et trouve le Père Noël qui l’attend : il le salue par son prénom, lui parle de l’atelier et de Rudolphe, et répond sur-le-champ. C’est vous qui décidez de ce qu’il dit et quand. Rien à télécharger.',
+    lead: 'Votre enfant ouvre un lien privé sur son téléphone ou sa tablette et trouve le Père Noël qui l’attend : il le salue par son prénom, lui parle de l’atelier et de Rodolphe, et répond sur-le-champ. C’est vous qui décidez de ce qu’il dit et quand. Rien à télécharger.',
     who: 'le Père Noël',
     steps: [
       ['Ouvrez le portail', 'Il suffit du prénom de votre enfant et de choisir le Père Noël. Une minute.'],
@@ -272,7 +272,7 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
     ],
     chat: [
       { from: 'personaje', text: 'Ho, ho, ho ! Bonjour, Léa ! C’est bien toi ? Un lutin m’a dit que tu allais m’écrire, et j’ai failli renverser mon chocolat chaud !' },
-      { from: 'ninio', text: 'Oui ! Rudolphe est avec toi ?' },
+      { from: 'ninio', text: 'Oui ! Rodolphe est avec toi ?' },
       { from: 'personaje', text: 'Bien sûr, Léa ! Il t’envoie un bonjour avec son petit nez rouge. Tu as été sage cette année ?' },
     ],
     ideas: [
@@ -307,7 +307,7 @@ export const MORE_LANDINGS: Record<MoreLandingId, Landing> = {
     characterId: 'duende_chispa',
     short: 'le lutin espiègle',
     title: 'Discuter avec le lutin de Noël espiègle en ligne',
-    description: 'Une discussion privée avec un lutin de Noël espiègle qui écrit à votre enfant par son prénom, change de cachette chaque matin et fait des bêtises chaque nuit. Un lien suffit. Gratuit pour le moment.',
+    description: 'Une discussion privée avec un lutin de Noël espiègle qui écrit à votre enfant en l’appelant par son prénom, change de cachette chaque matin et fait des bêtises chaque nuit. Un lien suffit. Gratuit pour le moment.',
     h1: 'Discutez avec le lutin espiègle : une nouvelle cachette chaque matin',
     lead: 'Votre enfant ouvre un lien privé et trouve le lutin, qui le salue par son prénom et lui raconte la bêtise de la nuit. Chaque nuit une espièglerie, chaque matin une nouvelle cachette. Vous choisissez le nom du lutin et le moment. Rien à télécharger.',
     who: 'le lutin espiègle',

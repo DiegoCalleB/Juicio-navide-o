@@ -381,7 +381,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
           <p className="text-xs leading-snug text-[#fff6dc]/55">
             {reading === 'learning'
               ? 'Verá todo en MAYÚSCULAS y te daremos consejos para escribirle frases fáciles. ¡Querrá leer cada mensaje!'
-              : 'Verá todo en MAYÚSCULAS. Leedlo juntos y usad fotos: él puede contestar con notas de voz.'}
+              : 'Verá todo en MAYÚSCULAS. Léelo con él y usa fotos: puede contestar con notas de voz.'}
           </p>
         )}
       </fieldset>

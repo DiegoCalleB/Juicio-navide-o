@@ -176,7 +176,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     title: 'Escribe a los Reyes Magos online · Chat',
     description: 'Un chat privado con los tres Reyes Magos a la vez, o con Melchor, Gaspar o Baltasar por separado: escriben a tu peque por su nombre, le preguntan por su carta y le hablan la víspera de Reyes. Gratis por ahora.',
     h1: 'Escribe a los Reyes Magos online: chat con Melchor, Gaspar y Baltasar',
-    lead: 'Elige a los tres Reyes juntos o al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Le saludan por su nombre desde Oriente, le pregunta por su carta y le habla la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
+    lead: 'Elige a los tres Reyes juntos o al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Le saludan por su nombre desde Oriente, le preguntan por su carta y le hablan la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
     who: 'el Rey Mago',
     steps: STEPS('el Rey Mago que elijas'),
     chat: [
@@ -187,7 +187,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     ideas: [
       { situation: 'Para su carta a los Reyes', text: '[Nombre], tu carta ha llegado a Oriente. Cuéntame cuál es el regalo que más ilusión te haría y por qué.' },
       { situation: 'Para que se porte bien', text: 'Los Reyes lo vemos todo desde las estrellas, [Nombre]. Me han dicho que últimamente ayudas más en casa. ¡Sigue así!' },
-      { situation: 'Para la víspera de Reyes', text: 'Estamos preparando los camellos, [Nombre]. Esta noche dejad los zapatos listos y un poco de agua para ellos.' },
+      { situation: 'Para la víspera de Reyes', text: 'Estamos preparando los camellos, [Nombre]. Esta noche deja los zapatos listos y un poco de agua para ellos.' },
       { situation: 'Para la mañana de Reyes', text: '¡Buenos días, [Nombre]! Hemos pasado por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?' },
     ],
     countdown: { title: 'Los Reyes Magos llegan en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
@@ -218,7 +218,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'melchor',
     short: 'Rey Melchor',
     title: 'Chat con el Rey Melchor online para niños',
-    description: 'El Rey Mago Melchor escribe a tu peque por su nombre: le habla de el oro, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    description: 'El Rey Mago Melchor escribe a tu peque por su nombre: le habla del oro, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
     h1: 'Habla con el Rey Melchor por chat: un mensaje mágico desde Oriente',
     lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Melchor esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
     who: 'el Rey Melchor',
@@ -258,7 +258,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'gaspar',
     short: 'Rey Gaspar',
     title: 'Chat con el Rey Gaspar online para niños',
-    description: 'El Rey Mago Gaspar escribe a tu peque por su nombre: le habla de el incienso, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    description: 'El Rey Mago Gaspar escribe a tu peque por su nombre: le habla del incienso, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
     h1: 'Habla con el Rey Gaspar por chat: un mensaje mágico desde Oriente',
     lead: 'Tu peque abre un enlace privado en su móvil o tablet y encuentra al Rey Gaspar esperándole: le saluda por su nombre, le cuenta cómo va el viaje con sus camellos y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
     who: 'el Rey Gaspar',
@@ -484,7 +484,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Primer saludo', text: '¡Hola, [Nombre]! Soy el Tió de Nadal y acabo de llegar a tu casa. ¿Me ayudas a cuidarme estos días?' },
       { situation: 'Hora de comer', text: 'Tengo mucha hambre, [Nombre]. ¿Me dejas un poquito de pan, mandarina o turrón en mi plato?' },
       { situation: 'La mantita', text: 'Esta noche hace mucho frío, [Nombre]. ¿Podrías taparme con una mantita para que no me resfríe?' },
-      { situation: 'La canción', text: '¡Ya es Navidad, [Nombre]! Cantad conmigo la canción y dadme golpecitos con el palo. ¡Veréis qué sorpresas!' },
+      { situation: 'La canción', text: '¡Ya es Navidad, [Nombre]! Canta conmigo la canción y dame golpecitos con el palo. ¡Verás qué sorpresas!' },
     ],
     countdown: { title: 'El Tió «suelta» los regalos en…', dateText: 'Navidad · 25 de diciembre', month: 12, day: 25 },
     story: {
@@ -526,7 +526,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     ],
     ideas: [
       { situation: 'Primer saludo', text: '¡Bo Nadal, [Nombre]! Soy el Apalpador, el gigante de la montaña. Bajo a las aldeas en Nochebuena y quería saludarte antes de ponerme en camino.' },
-      { situation: 'Para que coma bien', text: 'Dicen en la montaña que [Nombre] se está comiendo toda la cena. ¡A un gigante eso le llena de alegría!' },
+      { situation: 'Para que coma bien', text: 'Dicen en la montaña que te estás comiendo toda la cena, [Nombre]. ¡A un gigante eso le llena de alegría!' },
       { situation: 'Para Nochebuena', text: 'Esta noche bajo de la montaña con mi saco de castañas, [Nombre]. ¡Duerme bien, que paso a verte mientras sueñas!' },
       { situation: 'La mañana de Navidad', text: '¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa y te dejé castañas para que nunca pases hambre. ¿Las has encontrado ya?' },
     ],

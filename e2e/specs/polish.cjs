@@ -33,10 +33,10 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   await page.goto(BASE + '/privacidad', { waitUntil: 'networkidle' });
   check('privacidad: menciona audios, ElevenLabs y el contacto configurado', await page.getByText(/ElevenLabs/).first().isVisible() && await page.getByRole('link', { name: 'hola@ejemplo.com' }).isVisible());
   await page.goto(BASE + '/terminos', { waitUntil: 'networkidle' });
-  check('términos de uso disponibles', await page.getByRole('heading', { name: 'Términos de uso' }).isVisible());
+  check('condiciones de uso disponibles', await page.getByRole('heading', { name: 'Condiciones de uso' }).isVisible());
   await page.screenshot({ path: S + '/u2-terms.png' });
   await page.goto(BASE + '/mayores', { waitUntil: 'networkidle' });
-  check('zona de mayores: enlaces a Privacidad y Términos', await page.getByRole('link', { name: 'Privacidad' }).isVisible() && await page.getByRole('link', { name: /Términos/ }).isVisible());
+  check('zona de mayores: enlaces a Privacidad y Condiciones de uso', await page.getByRole('link', { name: 'Privacidad' }).isVisible() && await page.getByRole('link', { name: /Condiciones de uso/ }).isVisible());
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   check('portada: «Mi cuenta» arriba y «Condiciones de uso» abajo', await page.getByRole('link', { name: 'Mi cuenta' }).isVisible() && await page.getByRole('link', { name: 'Condiciones de uso' }).isVisible());
   // foco visible por teclado

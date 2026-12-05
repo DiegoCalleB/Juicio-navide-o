@@ -22,7 +22,7 @@ const bodySchema = z.object({
 /** Crea el pago de Stripe de un donativo voluntario. Solo desde la zona de los padres; nunca desde el chat del peque. */
 export async function POST(req: NextRequest) {
   return guarded('donar', { key: 'donar', max: 10, windowMs: 60_000 }, async () => {
-    if (!donationsEnabled()) return fail('NOT_FOUND', 'Los donativos no están activos.', 404);
+    if (!donationsEnabled()) return fail('NOT_FOUND', 'El apoyo voluntario no está activo.', 404);
     const parsed = bodySchema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return fail('VALIDATION', 'Elige un importe entre 1 y 200 €.', 400);
 
