@@ -46,6 +46,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   // robots, sitemap y llms.txt
   const robots = (await get('/robots.txt')).html;
   check('robots.txt: permite lo público, bloquea /r/ y /api/, apunta al sitemap', /Allow: \//.test(robots) && /Disallow: \/r\//.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https?:\/\/.+\/sitemap\.xml/.test(robots));
+  check('robots.txt: rastreadores de IA permitidos de forma explícita y con los mismos bloqueos', ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'].every((b) => robots.includes('User-Agent: ' + b) || robots.includes('User-agent: ' + b)) && (robots.match(/Disallow: \/r\//g) ?? []).length >= 2);
   const sm = (await get('/sitemap.xml')).html;
   check('sitemap: incluye las ideas del elfo, indexables (sin noindex)', sm.includes('/ideas-elfo</loc>') && sm.includes('/ideas-elfo/sin-tiempo</loc>') && !/noindex/i.test(await (await fetch(BASE + '/ideas-elfo')).text()));
   check('sitemap: incluye todas las landings, /en, /it y /fr', [...LANDINGS, '/en', '/it', '/fr', '/it/befana', '/fr/saint-nicolas', '/ca/xat-tio-de-nadal', '/eu/olentzero-txata'].every((x) => sm.includes(`${x}</loc>`)));
