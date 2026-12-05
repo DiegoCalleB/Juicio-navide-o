@@ -51,8 +51,8 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
         )}
         {!billing.enabled && billing.donations && <DonateCard variante={donarV} className="mx-auto mt-8 max-w-md" />}
         <section aria-labelledby="compartir-precios" className="mx-auto mt-8 max-w-md rounded-2xl border border-white/10 bg-white/[.04] p-4 text-center">
-          <h2 id="compartir-precios" className="font-serif text-[18px] leading-snug text-[#fff6dc]">¿Conoces a otra familia con peques?</h2>
-          <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Compártelo por WhatsApp o en tus redes. Es gratis por ahora.</p>
+          <h2 id="compartir-precios" className="font-serif text-[18px] leading-snug text-[#fff6dc]">Si no puedes apoyar con dinero, compártelo con tus amigos</h2>
+          <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Mándalo por WhatsApp o en tus redes a las familias que conozcas. Es gratis por ahora.</p>
           <div className="mt-3 flex justify-center">
             <ShareBar path="/precios" title="Línea Mágica · Papá Noel, los Reyes Magos y el elfo travieso" text="Papá Noel, los Reyes Magos o el elfo travieso pueden escribirle a tu peque esta Navidad. Es gratis por ahora:" />
           </div>
