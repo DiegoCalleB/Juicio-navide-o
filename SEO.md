@@ -113,3 +113,10 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - `noindex` automático por host (`lib/seoHost.ts`): `localhost`, `*.railway.app` distinto del dominio público y el entorno de pruebas (`ROOMS_STORE=memory`). Un dominio propio nunca se bloquea. `SEO_NOINDEX=1` lo fuerza; `SEO_NOINDEX=0` solo desactiva la regla del entorno de pruebas (e2e).
 - Prueba: `node e2e/run.cjs seo` (HTML inicial sin JS: `h1`, canonical, OG, JSON-LD, sitemap, robots, host).
 - Pendiente del dueño: alta en Search Console y Bing; enviar las 4 URLs nuevas («Inspección de URLs → Solicitar indexación»); decidir el dominio canónico (`www` vs sin `www`); medir Core Web Vitals.
+
+## 13. IndexNow (Bing y ChatGPT Search, 2026-12-05)
+- Diagnóstico del 5-dic: la web en vivo está técnicamente limpia (200, canonical, JSON-LD, robots, sitemap de 29 URLs, sin `noindex`), pero `site:` en Bing no devuelve ninguna página del dominio. El cuello de botella es el rastreo y la autoridad, no el código.
+- `public/b1fa03f36aff5d3b4ceff3ed7338f940.txt` es la clave de IndexNow (pública por diseño, no es un secreto). `scripts/indexnow.mjs` lee el sitemap en vivo y avisa a Bing: `node scripts/indexnow.mjs --dry` para ver qué enviaría, sin flag para enviar, o con rutas (`/chat-papa-noel`) para avisar solo de esas. Se niega a enviar si la clave no está desplegada.
+- Cuándo lanzarlo: tras desplegar y cada vez que cambie o se añada una página pública. Google no usa IndexNow: allí sigue valiendo Search Console («Solicitar indexación»).
+- En este sandbox de Claude hace falta `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt`; en un ordenador normal no.
+
