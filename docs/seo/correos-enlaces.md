@@ -1,6 +1,7 @@
 # Correos de enlaces, listos para enviar
 
 > Preparados el 2026-12-06. **No hay destinatarios**: no pude leer las páginas de contacto de los medios (el entorno de Claude no tiene acceso a esos dominios) y no se inventa ningún correo. Para cada medio: abre su página de **contacto / redacción / «envíanos tu sugerencia»** (suele estar en el pie de la portada), copia el correo o usa su formulario, y pega el texto de abajo con tu nombre.
+> **Estado (6-dic):** los 10 correos ya están como **borradores en el Gmail del dueño**, con asunto «[Línea Mágica · enlaces n/10] …», sin destinatario y sin firma automática. Solo falta poner la dirección del medio, cambiar «[nombre]» y «[Tu nombre]», y enviar (o borrarlos si no se usan).
 > Reglas: un solo envío por medio, sin insistir; no pagar por enlaces ni por «publirreportajes» como sustituto; contar siempre la verdad del producto (los padres escriben los mensajes). Orden recomendado: 1 → 3 → 2, luego el bloque B.
 
 Firma (para todos): **[Tu nombre] · Línea Mágica · https://www.lineamagica.es**
