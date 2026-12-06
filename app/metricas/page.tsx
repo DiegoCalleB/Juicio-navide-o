@@ -202,7 +202,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     <div className="grid gap-3 sm:grid-cols-2">
       {visitGroups(p).map((g) => {
         const d = detail(g.event).slice(0, 12);
-        const label = (k: string) => g.names[k] ?? (g.geo ? (g.event.endsWith('ciudad') ? k.replace(/_/g, ' ') : regionName(k)) : k.replace(/_/g, ' '));
+        const label = (k: string) => g.names[k] ?? (g.geo === 'ip' ? (g.event.endsWith('pais') ? k.toUpperCase() : k.replace(/_/g, ' ')) : g.geo === 'region' ? regionName(k) : k.replace(/_/g, ' '));
         return (
           <div key={g.event} className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
             <h3 className="mb-2 text-[14px] font-semibold text-white/80">{g.title}</h3>
@@ -279,6 +279,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Card t="Peques abren su portal" v={sum('portal_nino', 'uniq')} s={`${sum('portal_nino', 'total')} aperturas`} />
             <Card t="Padres abren el panel" v={sum('paje_vista', 'uniq')} s={`${sum('paje_vista', 'total')} aperturas · ${sum('familia_vista', 'uniq')} a «Tu familia»`} />
+            <Card t="Aviso «espera tu primer mensaje»" v={sum('aviso_primero_vista', 'uniq')} s={`${sum('aviso_primero_clic', 'uniq')} pulsan «Escribirle»`} />
             <Card t="Mensajes de los padres" v={usageTotals.king} s={`${usageTotals.child} de los peques`} />
             <Card t="Portales con actividad" v={usageTotals.rooms.size} s={totalRoomsNow ? `de ${totalRoomsNow} que existen` : `${sumBiz(biz.portales)} creados en el periodo`} />
           </div>

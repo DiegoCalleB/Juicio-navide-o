@@ -20,6 +20,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ toke
     if (req.nextUrl.searchParams.get('v') === version) return json({ ok: true, data: { version, unchanged: true, access } });
 
     const messages = await listMessages(found.room, found.role);
-    return json({ ok: true, data: { version, messages, access } });
+    const roomCreatedAt = found.role === 'parent' ? found.room.createdAt ?? null : null;
+    return json({ ok: true, data: { version, messages, access, roomCreatedAt } });
   });
 }

@@ -22,6 +22,7 @@ import { PassOffer, type BillingInfo } from './PassOffer';
 import { InstallApp } from '@/components/features/InstallApp';
 import { EmailLink } from './EmailLink';
 import { EmailNudge } from './EmailNudge';
+import { FirstMessageNudge } from './FirstMessageNudge';
 import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
@@ -78,6 +79,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   useAutoLock(hasPin, token);
   const r = useRegional();
   const [access, setAccess] = useState<Access>({ plan: 'free', trialEndsAt: null, locked: false });
+  const [roomCreatedAt, setRoomCreatedAt] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
   const [familyHref, setFamilyHref] = useState<string | null>(null);
   useEffect(() => {
@@ -148,8 +150,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
       window.location.reload();
       return;
     }
-    const body = (await res.json()) as ApiResult<{ version: string; unchanged?: boolean; messages?: RoomMessageDTO[]; access?: Access }>;
+    const body = (await res.json()) as ApiResult<{ version: string; unchanged?: boolean; messages?: RoomMessageDTO[]; access?: Access; roomCreatedAt?: string | null }>;
     if (!body.ok || !body.data) return;
+    if (body.data.roomCreatedAt !== undefined) setRoomCreatedAt(body.data.roomCreatedAt);
     if (body.data.access) {
       const a = body.data.access;
       setAccess((prev) => (prev.plan === a.plan && prev.locked === a.locked && prev.trialEndsAt === a.trialEndsAt ? prev : a));
@@ -634,6 +637,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         </header>
 
         <EmailNudge token={token} />
+        {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
+          <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />
+        )}
 
         {access.plan === 'trial' && !access.locked && access.trialEndsAt && billing?.enabled && (
           <div className="flex items-center gap-2 border-b border-white/10 bg-[#f6d77a]/[.07] px-4 py-1.5 text-[12.5px]">

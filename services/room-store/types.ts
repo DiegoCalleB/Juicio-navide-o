@@ -34,6 +34,8 @@ export interface RoomRecord {
   pinRecovery: string | null;
   /** Foto de perfil propia del personaje (ruta en el bucket 'media'); null = la de siempre. */
   avatarPath: string | null;
+  /** Cuándo se creó el portal (ISO). Para el aviso «aún no has escrito». */
+  createdAt?: string | null;
   /** ¿Ya se sabe con qué se abrió el portal? (visit_device rellenado) */
   visitSet?: boolean;
   expiresAt: string;

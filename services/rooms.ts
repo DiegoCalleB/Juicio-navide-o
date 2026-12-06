@@ -39,6 +39,8 @@ export interface Room {
   hasPin: boolean;
   /** Foto de perfil propia del personaje (ruta en 'media'), si la familia la ha puesto. */
   avatarPath: string | null;
+  /** Cuándo se creó el portal (ISO), si se sabe. */
+  createdAt?: string | null;
 }
 
 export type ReadingLevel = 'yes' | 'learning' | 'no';
@@ -137,7 +139,7 @@ export async function findRoomByToken(token: string, opts: { allowLocked?: boole
   const locked = role === 'parent' && !!rec.parentPin && !(await isUnlocked(scopeOf(rec)));
   if (locked && !opts.allowLocked) return null;
   return {
-    room: { id: rec.id, childName: rec.childName, character: rec.characterId, characterAlias: rec.characterAlias, characterGender: rec.characterGender, childLinkVersion: rec.childLinkVersion, readingLevel: asReading(rec.readingLevel), trialEndsAt: rec.trialEndsAt, passId: rec.passId, locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin, avatarPath: rec.avatarPath },
+    room: { id: rec.id, childName: rec.childName, character: rec.characterId, characterAlias: rec.characterAlias, characterGender: rec.characterGender, childLinkVersion: rec.childLinkVersion, readingLevel: asReading(rec.readingLevel), trialEndsAt: rec.trialEndsAt, passId: rec.passId, locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin, avatarPath: rec.avatarPath, createdAt: rec.createdAt ?? null },
     role,
     locked,
   };
