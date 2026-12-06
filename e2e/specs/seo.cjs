@@ -74,6 +74,12 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   check('/ideas-elfo: bloques «Ideas de elfo travieso por tipo» (papel higiénico, peluches…)', idx.html.includes('Ideas de elfo travieso por tipo') && idx.html.includes('con papel higiénico') && idx.html.includes('con peluches'));
   check('/ideas-elfo/4: JSON-LD Article + HowTo + FAQPage + BreadcrumbList y preguntas visibles', ['Article', 'HowTo', 'FAQPage', 'BreadcrumbList'].every((x) => types(n4.html).includes(x)) && n4.html.includes('Preguntas sobre esta trastada') && n4.html.includes('dateModified'));
   const gImg = (await get('/nombres-elfo-travieso')).html.match(/"image":"https?:\/\/[^"]+(\/nombres-elfo-travieso\/opengraph-image)"/);
+  const lrg = await Promise.all(['/', '/ideas-elfo/4', '/nombres-elfo-travieso', '/chat-papa-noel'].map(async (q) => /<meta name="robots" content="[^"]*max-image-preview:large/.test((await get(q)).html)));
+  check('páginas públicas con max-image-preview:large (imágenes grandes en resultados y Discover)', lrg.every(Boolean), lrg.join());
+  // Invariante real: cada ruta privada sigue con noindex (cabecera X-Robots-Tag o meta), con o sin la directiva pública.
+  const privs = ['/precios', '/crear', '/contacto', '/privacidad', '/terminos', '/mayores', '/prueba'];
+  const prv = await Promise.all(privs.map(async (q) => { const r = await fetch(BASE + q, { redirect: 'manual' }); const h = await r.text(); return /noindex/i.test(r.headers.get('x-robots-tag') ?? '') || /<meta name="robots" content="[^"]*noindex/.test(h); }));
+  check('todas las rutas privadas siguen con noindex (cabecera o meta)', prv.every(Boolean), prv.join());
   check('guía: Article con imagen que carga (image/png)', !!gImg && /image\/png/.test((await fetch(BASE + gImg[1])).headers.get('content-type') ?? ''), gImg ? gImg[1] : 'sin image');
   check('guía con fecha visible «Actualizado el» y dateModified', (await get('/nombres-elfo-travieso')).html.includes('Actualizado el') && (await get('/nombres-elfo-travieso')).html.includes('dateModified'));
   check('/ideas-elfo/4: título «Idea de elfo travieso: …», indexable y canonical', /<title>Idea de elfo travieso: [^<]+<\/title>/.test(n4.html) && !ROBOTS_NOINDEX.test(n4.html) && n4.html.includes('/ideas-elfo/4"'));
