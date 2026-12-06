@@ -42,7 +42,10 @@ Pendiente del dueño: en GitHub → Ajustes → Branches, proteger la rama de pr
 
 Lección: 11 de 12 fallos eran pruebas desfasadas, **1 era un fallo real** que las pruebas obsoletas escondían. Mantener la suite en verde no es cosmético.
 
-**Medición final de la suite completa:** ver línea siguiente (se rellena al terminar la ejecución del 2026-12-06).
+**Medición final (2026-12-06, `npm run test:e2e`, 43 bloques, Chromium, servidor nuevo):** **938 de 940 comprobaciones en verde** en la ejecución completa. Los 2 fallos tenían causa identificada y no eran del producto:
+1. `phase1` «respuesta de los padres llega al niño en < 2,5 s» (3449 ms): umbral de latencia medido mientras yo ejecutaba a la vez lint, pruebas unitarias y cobertura en la misma máquina. Repetido en solitario: en verde. **Es frágil con la máquina cargada**: no ejecutes otras tareas pesadas mientras corre la suite.
+2. `correo` «alerta no se repite durante una hora»: el antiinundación funcionaba (0 repeticiones); el spec suponía un buzón vacío y en la suite completa otros specs ya habían mandado alertas de otros tipos. Spec acotado a su tipo de alerta.
+Tras corregirlo, se repitieron esos 2 specs y los que se editaron durante la ejecución (`magia gratis video duende plan surprise`): **206 de 206** en verde. No se ha repetido la suite completa de una sola tirada tras esas correcciones (≈ 40 min).
 
 ### Base de datos (Supabase, solo lectura, 2026-12-05)
 - **Seguridad:** 0 avisos de nivel WARN o ERROR. 10 avisos INFO «RLS activado sin políticas» en `feedback`, `metrics_daily`, `metrics_seen`, `parent_contacts`, `passes`, `presencia`, `presencia_historial`, `room_messages`, `rooms` y `voice_spend`. Es **intencionado**: sin políticas, el acceso público y con clave anónima queda denegado y solo el servidor (clave secreta, tras validar el token) lee y escribe (ADR-001).

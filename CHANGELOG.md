@@ -2,8 +2,15 @@
 
 > Generado con `node scripts/changelog.mjs` a partir del historial de git (sin merges). No editar a mano; **no hace falta leerlo para trabajar**.
 
+## 2026-12-06
+
+- Acota la comprobación de alertas del spec correo a las de su propio tipo
+- Añade pruebas unitarias de servicios, mide la cobertura con suelo en la CI y deja el lint sin avisos
+- Actualiza los 12 specs e2e obsoletos, vacía STALE y arregla el fallo de /metricas sin clave de Supabase
+
 ## 2026-12-05
 
+- Lote de limpieza: next 15.5.29 y vitest 5.1.2 (audit a 0), avisos de lint de 50 a 8, comentario de la puerta y notas de regla derogada en Marketing/SEO
 - CI: e2e estables bloquean y 12 specs obsoletos corren aparte; calidad medida y regresiones descartadas
 - Calidad: CI bloqueante, ESLint, Vitest, /api/health, logger único, ADRs, operaciones y README con arquitectura
 - AGENTS.md: reescritura (producto, tracción, comandos, mapa, ahorro de tokens, reglas vigentes); detalle y regla de oro histórica pasan a docs/
