@@ -216,7 +216,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     path: '/como-escribir-carta-papa-noel',
     short: 'Cómo escribir la carta a Papá Noel',
     title: 'Cómo escribir la carta a Papá Noel',
-    description: 'Cómo escribir la carta a Papá Noel con tu peque: cuándo se escribe, las partes de la carta y ejemplos por edad, para copiar y adaptar. Con dirección de Correos de Papá Noel.',
+    description: 'Cómo escribir la carta a Papá Noel con tu peque: cuándo se escribe, las partes de la carta, ejemplos por edad y a dónde enviarla.',
     h1: 'Cómo escribir la carta a Papá Noel: guía y ejemplos por edad',
     lead: 'La carta a Papá Noel se escribe en diciembre, mejor antes del 20, y tiene cinco partes: saludo, cómo me he portado, qué pido, agradecimiento y despedida. Aquí tienes la guía paso a paso y ejemplos para peques de 3 a 10 años, listos para adaptar.',
     characterId: 'papa_noel',
