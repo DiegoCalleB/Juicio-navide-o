@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
+import { pequesAbiertos, portalesAbiertos, track } from '@/lib/metrics';
 import { Retrato } from '@/components/features/royal-chat/RetratoTarjeta';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { Countdown } from '@/components/seo/Countdown';
 import { MasPersonajes } from '@/components/seo/MasPersonajes';
+import { DonateCard } from '@/components/features/royal-chat/DonateCard';
+import { donationsEnabled } from '@/lib/billing';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
@@ -25,7 +27,7 @@ const STEPS: [string, string, string][] = [
 export default async function EnglishHome() {
   await track('landing', { src: 'en' });
   const portales = await portalesAbiertos();
-  const familias = await familiasAbiertas();
+  const peques = await pequesAbiertos();
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -40,11 +42,11 @@ export default async function EnglishHome() {
           <Link href="/en/start" className="mx-auto mt-5 flex min-h-14 max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
             Create my child's magic portal
           </Link>
-          {familias >= 100 && (
-            <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">More than {Math.floor(familias / 10) * 10} families have already opened their magic portal</p>
+          {peques >= 100 && (
+            <p className="mt-3 text-[14px] font-bold text-[#f6d77a]">More than {Math.floor(peques / 10) * 10} little ones already have their magic portal</p>
           )}
           {portales >= 100 && (
-            <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>In all, more than {Math.floor(portales / 10) * 10} portals opened, one for each little one</p>
+            <p className={peques >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13.5px] font-semibold text-[#f6d77a]'}>In all, more than {Math.floor(portales / 10) * 10} magic portals opened</p>
           )}
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">Free · private · no account needed</p>
           <Countdown title="Christmas Eve is in…" dateText="Christmas Eve · 24 December" month={12} day={24} units={['days', 'hours', 'min', 'sec']} todayText="It’s today!" />
@@ -88,6 +90,8 @@ export default async function EnglishHome() {
         </section>
 
         <MasPersonajes lang="en" />
+
+        {donationsEnabled() && <DonateCard publico id="support" className="mt-10 text-left" />}
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href="/en/privacy" className="underline underline-offset-2">Privacy</Link>

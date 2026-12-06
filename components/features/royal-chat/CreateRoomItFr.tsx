@@ -8,6 +8,7 @@ import { CHARACTERS, resolveCharacter, type CharacterId } from '@/lib/characters
 import { ITFR_CHARACTER_IDS } from '@/lib/characters.itfr';
 import { saveRoom } from '@/lib/myRooms';
 import { RoyalAvatar } from './RoyalAvatar';
+import { DonateCard } from './DonateCard';
 
 type Lang = 'it' | 'fr';
 const CARD = 'rounded-3xl border border-white/10 bg-white/[.05] p-4';
@@ -122,7 +123,7 @@ const COPY: Record<Lang, Copy> = {
 };
 
 /** Abrir un portal en italiano o francés: nombre de pila, quién escribe y consentimiento. Sin voz. Trata a los padres de usted. */
-export function CreateRoomItFr({ lang }: { lang: Lang }) {
+export function CreateRoomItFr({ lang, donations = false }: { lang: Lang; donations?: boolean }) {
   const T = COPY[lang];
   const choices = ITFR_CHARACTER_IDS[lang];
   const [name, setName] = useState('');
@@ -212,6 +213,7 @@ export function CreateRoomItFr({ lang }: { lang: Lang }) {
             <button type="button" onClick={() => copy(done.child)} className="min-h-10 rounded-xl bg-white/10 px-3 font-semibold active:scale-[0.98]">{T.copy}</button>
           </div>
         </div>
+        {donations && <DonateCard compact />}
       </div>
     );
   }

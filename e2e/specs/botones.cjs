@@ -61,7 +61,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // 4b. Contador público de familias: arranca desde un punto de partida y sube con cada familia nueva
   const hp = await b.newPage();
   await hp.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
-  check('portada: enseña «Más de N familias ya han abierto su portal mágico»', await hp.getByText(/Más de \d+ familias ya han abierto su portal mágico/).isVisible());
+  check('portada: enseña «Más de N peques ya tienen su portal mágico»', await hp.getByText(/Más de \d+ peques ya tienen su portal mágico/).isVisible());
   check('portada: sigue enseñando el contador de portales (para no romper lo anterior)', await hp.getByText(/Ya hay más de \d+ portales mágicos abiertos/).isVisible());
 
   // 4b. Visita desde un iPhone italiano con país y ciudad por cabecera (como la daría una CDN)

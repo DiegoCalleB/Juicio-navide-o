@@ -41,6 +41,7 @@ export const EVENTS = [
   'comentarios_enviado', // envía un comentario
   'portal_creado', // se abre un portal (alimenta el contador público de la portada)
   'familia_nueva', // llega una familia nueva (el primer portal de su enlace de familia; alimenta el contador público de familias)
+  'peque_nuevo', // un peque que aún no estaba en su familia (un peque puede tener varios portales; alimenta el contador público de peques)
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
   'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
   'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
@@ -235,6 +236,31 @@ export async function familiasAbiertas(): Promise<number> {
     const rows = await readMetrics('2000-01-01');
     const n = base + rows.filter((r) => r.event === 'familia_nueva').reduce((a, r) => a + r.total, 0);
     familiasCache = { n, at: Date.now() };
+    return n;
+  } catch {
+    return base;
+  }
+}
+
+/**
+ * Peques que ya tenían portal el 6-dic: 205 nombres distintos por familia en la base de datos (273 portales, 157 familias), menos unas pruebas del dueño,
+ * y redondeado a la baja a 190. Cambiable con PEQUES_BASE. Los peques nuevos se suman con el contador propio `peque_nuevo`.
+ */
+const PEQUES_BASE = 190;
+let pequesCache: { n: number; at: number } | null = null;
+
+/**
+ * Total de peques distintos que han tenido un portal (un peque con cinco portales cuenta una vez). Como los portales se borran solos, no se
+ * cuentan en la base de datos: punto de partida + contador propio `peque_nuevo`. Es un mínimo: si una familia ya no tiene ningún portal activo
+ * y vuelve con el mismo enlace, ese peque no se vuelve a sumar. Se guarda 5 minutos. Nunca rompe la portada.
+ */
+export async function pequesAbiertos(): Promise<number> {
+  const base = Number(process.env.PEQUES_BASE) > 0 ? Number(process.env.PEQUES_BASE) : PEQUES_BASE;
+  if (pequesCache && Date.now() - pequesCache.at < 300_000) return pequesCache.n;
+  try {
+    const rows = await readMetrics('2000-01-01');
+    const n = base + rows.filter((r) => r.event === 'peque_nuevo').reduce((a, r) => a + r.total, 0);
+    pequesCache = { n, at: Date.now() };
     return n;
   } catch {
     return base;

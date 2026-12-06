@@ -16,6 +16,8 @@ const bodySchema = z.object({
   amountCents: z.number().int().min(DONATION_MIN_CENTS).max(DONATION_MAX_CENTS),
   /** Para volver al panel si se cancela (opcional). */
   variant: z.enum(['a', 'b']).optional(),
+  /** Idioma de la página desde la que se apoya (para el pago, el aviso de vuelta y la página de gracias). */
+  lang: z.enum(['es', 'en', 'it', 'fr']).optional(),
   roomToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
 });
 
@@ -33,11 +35,14 @@ export async function POST(req: NextRequest) {
       if (!found || found.role !== 'parent') return fail('NOT_FOUND', 'Enlace no encontrado', 404);
       locale = found.room.locale;
       cancel = `/paje/${parsed.data.roomToken}`;
-    } else if (locale === 'en') cancel = '/en';
+    } else if (parsed.data.lang && parsed.data.lang !== 'es') {
+      locale = parsed.data.lang;
+      cancel = `/${parsed.data.lang}`;
+    }
     const origin = originFromHeaders(await headers());
     const session = await createDonationSession({
       amountCents: parsed.data.amountCents,
-      successUrl: `${origin}/donar/gracias?session_id={CHECKOUT_SESSION_ID}${locale === 'en' ? '&l=en' : ''}`,
+      successUrl: `${origin}/donar/gracias?session_id={CHECKOUT_SESSION_ID}${locale === 'en' || locale === 'it' || locale === 'fr' ? `&l=${locale}` : ''}`,
       cancelUrl: `${origin}${cancel}`,
       locale,
     });

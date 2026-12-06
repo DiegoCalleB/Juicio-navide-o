@@ -25,6 +25,23 @@ const ON = process.env.DONATIONS_ON === '1';
     const t = await hc.innerText();
     check('el texto de la portada no menciona voces ni nada técnico', !/\b(voz|voces|IA|servidores)\b/i.test(t), t.slice(0, 120));
   }
+  // En todos los idiomas hay dónde apoyar, y tras pagar la página de gracias va en ese idioma.
+  for (const [path, name, boton, gracias, atras] of [
+    ['/en', 'Voluntary support', /Support with/, 'Thank you from the bottom of our hearts!', 'Back to home'],
+    ['/it', 'Sostegno volontario', /Sostieni con/, 'Grazie di cuore!', 'Torna alla home'],
+    ['/fr', 'Soutien volontaire', /Soutenir avec/, 'Merci de tout cœur !', 'Retour à l’accueil'],
+  ]) {
+    const pg = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+    await pg.goto(BASE + path, { waitUntil: 'networkidle', timeout: 120000 });
+    const reg = pg.getByRole('region', { name });
+    check(ON ? `${path}: la portada ofrece apoyar` : `apagado: ${path} no ofrece apoyar`, ON ? await reg.isVisible() : (await reg.count()) === 0);
+    if (ON) {
+      check(`${path}: el apoyo no sale en español`, !/(Apoyar|¿Cuánto vale|peque)/.test(await reg.innerText()));
+      await reg.getByRole('button', { name: boton }).click();
+      await pg.waitForURL(/donar\/gracias/, { timeout: 30000 });
+      check(`${path}: tras pagar, la página de gracias va en su idioma`, (await pg.getByText(gracias).isVisible()) && (await pg.getByRole('link', { name: atras }).isVisible()));
+    }
+  }
   await p.goto(BASE + '/crear', { waitUntil: 'networkidle', timeout: 120000 });
   await p.fill('#child', 'Lucía'); await p.getByRole('checkbox').check();
   await ensureChar(p); await p.getByRole('button', { name: /Abrir el portal/ }).click();

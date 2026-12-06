@@ -17,8 +17,10 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
 
   const choose = (id: Locale) => {
     if (id === current) return;
+    // Navegación completa (no «en blando»): el idioma y el `lang` del <html> los fija el layout raíz, que en una navegación en blando no se repinta
+    // y dejaba marcada la bandera del idioma anterior.
     if (id === 'en' || id === 'it' || id === 'fr') {
-      router.push(`/${id}`);
+      window.location.assign(`/${id}`);
       return;
     }
     try {
@@ -26,7 +28,7 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
     } catch {
       /* sin cookies: se queda el idioma detectado */
     }
-    if (current === 'en' || current === 'it' || current === 'fr') router.push('/');
+    if (current === 'en' || current === 'it' || current === 'fr') window.location.assign('/');
     else router.refresh();
   };
 

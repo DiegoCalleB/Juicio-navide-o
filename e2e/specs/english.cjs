@@ -17,7 +17,7 @@ const SPANISH = /Escr[ií]beme|¡Hola|L[ií]nea m[aá]gica con|Toca para abrir|A
   check('elegir España desde /en vuelve a la portada en español', true);
   await parent.goto(BASE + '/en', { waitUntil: 'networkidle', timeout: 120000 });
   check('portada /en en inglés', (await parent.locator('h1').first().innerText()).includes('mischievous elf'));
-  check('portada /en: enseña el contador de portales («In all, more than 140 portals opened»)', await parent.getByText(/In all, more than \d+ portals opened/).isVisible());
+  check('portada /en: enseña el contador de portales («more than 140 magic portals opened»)', await parent.getByText(/more than \d+ magic portals opened/).isVisible());
   check('portada /en: tarjeta del Hada de los dientes con su retrato', await parent.getByText('The Tooth Fairy').first().isVisible() && (await parent.locator('img[src*="tooth_fairy-192"]').count()) === 1);
   check('la portada no usa el truco (sin «parents write» en el titular)', !/parents? (write|reply)/i.test(await parent.locator('h1').first().innerText()));
   for (const [path, word] of [['/en/privacy', 'Privacy'], ['/en/terms', 'Terms of use']]) {

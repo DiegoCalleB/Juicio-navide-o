@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { track } from '@/lib/metrics';
+import { donationsEnabled } from '@/lib/billing';
 import { CreateRoomItFr } from '@/components/features/royal-chat/CreateRoomItFr';
 
 export const dynamic = 'force-dynamic';
@@ -27,7 +28,7 @@ export default async function StartPage() {
             <li>✓ Gratuit pour le moment, sans carte bancaire.</li>
           </ul>
         </section>
-        <CreateRoomItFr lang="fr" />
+        <CreateRoomItFr lang="fr" donations={donationsEnabled()} />
       </div>
     </div>
   );

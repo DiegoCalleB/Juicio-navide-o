@@ -10,7 +10,7 @@ import { getRequestLocale } from '@/lib/i18n.server';
 import { donarVariante } from '@/lib/ab';
 import { getSiteUrl } from '@/lib/site';
 import { webApplicationLd } from '@/lib/seo';
-import { entrySource, familiasAbiertas, portalesAbiertos, track, trackEntry } from '@/lib/metrics';
+import { entrySource, pequesAbiertos, portalesAbiertos, track, trackEntry } from '@/lib/metrics';
 
 /** Dinámica: el precio de lanzamiento cambia por fecha y los pagos se activan por variable de entorno. */
 export const dynamic = 'force-dynamic';
@@ -55,7 +55,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <RoyalLanding origen={origen} donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} familias={await familiasAbiertas()} />
+      <RoyalLanding origen={origen} donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} peques={await pequesAbiertos()} />
     </>
   );
 }

@@ -34,6 +34,22 @@ const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS '
   await en.getByRole('radio', { name: /English/ }).click();
   await en.waitForURL(/\/en$/, { timeout: 30000 });
   check('elegir English lleva a /en', /\/en$/.test(en.url()));
+  await en.waitForLoadState('networkidle');
+  check('en /en la bandera marcada es la inglesa y el <html> va en inglés', (await en.getByRole('radio', { name: /English/ }).getAttribute('aria-checked')) === 'true' && (await en.getAttribute('html', 'lang')) === 'en');
+  await en.getByRole('radio', { name: /España/ }).click();
+  await en.waitForURL((u) => u.pathname === '/', { timeout: 30000 });
+  await en.waitForLoadState('networkidle');
+  check('al volver a España se marca España (y ya no la inglesa)', (await en.getByRole('radio', { name: /España/ }).getAttribute('aria-checked')) === 'true' && (await en.getByRole('radio', { name: /English/ }).getAttribute('aria-checked')) === 'false');
+  check('al volver a España el <html> va en español y sin traducir', (await en.getAttribute('html', 'lang')) === 'es' && (await en.getAttribute('html', 'translate')) === 'no');
+
+  // Escenario real: se entra directo en /en (enlace o buscador) y se pulsa la bandera española.
+  const c2 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'es-ES' });
+  const direct = await c2.newPage();
+  await direct.goto(BASE + '/en', { waitUntil: 'networkidle', timeout: 120000 });
+  await direct.getByRole('radio', { name: /España/ }).click();
+  await direct.waitForURL((u) => u.pathname === '/', { timeout: 30000 });
+  await direct.waitForLoadState('networkidle');
+  check('desde /en directo, al pulsar España se marca España y no la inglesa', (await direct.getByRole('radio', { name: /España/ }).getAttribute('aria-checked')) === 'true' && (await direct.getByRole('radio', { name: /English/ }).getAttribute('aria-checked')) === 'false' && (await direct.getAttribute('html', 'lang')) === 'es');
 
   check('sin errores de página', errs.length === 0, errs.slice(0, 2).join(' | '));
   console.log(`\nRESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);

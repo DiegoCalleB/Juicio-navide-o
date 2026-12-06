@@ -66,19 +66,28 @@ function assertOpen(room: Room): void {
 
 // ── Portales ────────────────────────────────────────────────────────────────
 
+/** Clave para saber si dos portales son del mismo peque dentro de una familia: sin mayúsculas, acentos ni espacios de más. */
+function claveNombre(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 export async function createRoom(
   input: { childName: string; characterId: CharacterId; characterAlias?: string; characterGender?: 'm' | 'f'; readingLevel?: ReadingLevel; passToken?: string; locale?: Locale; familyToken?: string; familyName?: string; visit?: NewRoom['visit'] },
   creatorHash: string,
-): Promise<{ childToken: string; parentToken: string; familyToken: string; plan: RoomAccess['plan'] }> {
+): Promise<{ childToken: string; parentToken: string; familyToken: string; plan: RoomAccess['plan']; newChild: boolean }> {
   const store = getRoomStore();
   // Familia: se reutiliza solo si ya existe (el servidor no deja elegir un enlace de familia a medida).
   let familyToken = newToken();
   let familyName: string | null = input.familyName?.trim() || null;
   let familyPassId: string | null = null;
   let familyPin: { parentPin: string; pinRecovery: string | null } | null = null;
+  // ¿Es un peque que aún no estaba en su familia? Sin enlace de familia, sí (el primero). Con enlace, solo si ningún portal de la familia lleva ya
+  // ese nombre. Si la familia ya no tiene portales (se borran solos) no se puede saber y no se cuenta: el contador público se queda corto, nunca largo.
+  let newChild = !input.familyToken;
   if (input.familyToken && TOKEN_REGEX.test(input.familyToken)) {
     const existing = await store.listRoomsByFamilyHash(hashToken(input.familyToken));
     if (existing.length > 0) {
+      newChild = !existing.some((x) => claveNombre(x.childName) === claveNombre(input.childName));
       familyToken = input.familyToken;
       familyName = familyName ?? existing.find((x) => x.familyName)?.familyName ?? null;
       familyPassId = existing.find((x) => x.passId)?.passId ?? null;
@@ -122,7 +131,7 @@ export async function createRoom(
     pinRecovery: familyPin?.pinRecovery ?? null,
     visit: input.visit ?? null,
   });
-  return { childToken, parentToken, familyToken, plan: passId ? 'pass' : trialEndsAt ? 'trial' : 'free' };
+  return { childToken, parentToken, familyToken, plan: passId ? 'pass' : trialEndsAt ? 'trial' : 'free', newChild };
 }
 
 /** Resuelve token → sala + rol. El token se compara por hash; nunca se guarda en claro. */
