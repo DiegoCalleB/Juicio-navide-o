@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { diaryAll } from '@/lib/elfDiary';
 import { siteNow } from '@/lib/clock';
 import { elfNights } from '@/lib/elfIdeas';
+import { elfArt } from '@/lib/elfArt';
 import { getSiteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,7 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/ideas-elfo`, lastModified: edited, changeFrequency: 'daily', priority: 0.9 },
     { url: `${base}/ideas-elfo/sin-tiempo`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     // Las 24 noches del elfo: páginas con una idea cada una (Google ya las indexa por los enlaces; así también Bing y con fecha real).
-    ...elfNights().map((n) => ({ url: `${base}/ideas-elfo/${n.day}`, lastModified: edited, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    // Con la ilustración de cada noche: ayuda a aparecer en Google Imágenes («ideas elfo travieso»).
+    ...elfNights().map((n) => { const art = elfArt(n.day); return { url: `${base}/ideas-elfo/${n.day}`, lastModified: edited, changeFrequency: 'monthly' as const, priority: 0.6, ...(art ? { images: [`${base}${art.src}`] } : {}) }; }),
     { url: `${base}/recursos`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/guia`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/chat-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },

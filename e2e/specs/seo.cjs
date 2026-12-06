@@ -51,6 +51,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   check('/recursos: indexable, CollectionPage + ItemList, enlaza a todas las cartas y guías, en sitemap y llms.txt', rec.r.status === 200 && !ROBOTS_NOINDEX.test(rec.html) && !/noindex/i.test(rec.r.headers.get('x-robots-tag') ?? '') && types(rec.html).includes('CollectionPage') && recLinks.every((x) => rec.html.includes(`href="${x}"`)) && smAll.includes('/recursos</loc>') && llmsAll.includes('(/recursos)'));
   check('portada y guías enlazan a /recursos', (await get('/')).html.includes('href="/recursos"') && (await get('/nombres-elfo-travieso')).html.includes('href="/recursos"'));
   // Las 24 noches del elfo: en el sitemap, con título de búsqueda y enlazadas desde la portada, el diario y entre sí
+  check('sitemap: las 24 noches llevan su imagen (image:image)', (smAll.match(/<image:loc>[^<]+<\/image:loc>/g) ?? []).length >= 24);
   check('sitemap: las 24 noches del elfo (/ideas-elfo/1 … /24)', Array.from({ length: 24 }, (_, i) => i + 1).every((n) => smAll.includes(`/ideas-elfo/${n}</loc>`)));
   const n4 = await get('/ideas-elfo/4');
   for (const q of ['/ideas-elfo', '/ideas-elfo/sin-tiempo', '/ideas-elfo/1', '/ideas-elfo/4', '/ideas-elfo/24']) {

@@ -89,7 +89,7 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
             {art && (
               <figure className="mt-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={art.src} width={art.width} height={art.height} alt={`Ilustración: ${night.title}`} className="w-full rounded-2xl border border-white/10 shadow-xl" />
+                <img src={art.src} width={art.width} height={art.height} alt={`Idea de elfo travieso: ${night.title} (ilustración)`} className="w-full rounded-2xl border border-white/10 shadow-xl" />
               </figure>
             )}
             <p className="mt-3 text-[16.5px] leading-relaxed text-[#fff6dc]/85">{night.idea}</p>

@@ -55,7 +55,9 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   check('imagen vertical para Pinterest/Instagram: PNG 1000x1500', vert.status === 200 && /image\/png/.test(vert.headers.get('content-type') ?? '') && vbuf.readUInt32BE(16) === 1000 && vbuf.readUInt32BE(20) === 1500);
   const dl = await adultFetch(BASE + '/ideas-elfo/3/imagen?descargar=1');
   check('la imagen se puede descargar como archivo (solo con sesión de mayores)', /attachment; filename="trastada-elfo-3\.png"/.test(dl.headers.get('content-disposition') ?? ''));
-  check('sin sesión de mayores, la imagen no se sirve', [301, 302, 307, 308].includes((await fetch(BASE + '/ideas-elfo/3/imagen', { redirect: 'manual' })).status));
+  // La puerta de mayores está apagada desde el 28-nov (gateEnabled() = false): la ficha se sirve sin sesión, pero con noindex (no se indexa la imagen suelta).
+  const sinSesion = await fetch(BASE + '/ideas-elfo/3/imagen', { redirect: 'manual' });
+  check('sin sesión (puerta apagada), la ficha se sirve como PNG y con X-Robots-Tag noindex', sinSesion.status === 200 && /image\/png/.test(sinSesion.headers.get('content-type') ?? '') && /noindex/i.test(sinSesion.headers.get('x-robots-tag') ?? ''));
   check('imagen de una trastada que no existe → 404', (await adultFetch(BASE + '/ideas-elfo/25/imagen')).status === 404);
   check('la primera noche no tiene "anterior" y la última no tiene "siguiente"', await (async () => {
     await page.goto(BASE + '/ideas-elfo/1', { waitUntil: 'networkidle' });
