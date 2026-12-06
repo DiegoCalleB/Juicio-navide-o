@@ -51,6 +51,14 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   check('/recursos: indexable, CollectionPage + ItemList, enlaza a todas las cartas y guías, en sitemap y llms.txt', rec.r.status === 200 && !ROBOTS_NOINDEX.test(rec.html) && !/noindex/i.test(rec.r.headers.get('x-robots-tag') ?? '') && types(rec.html).includes('CollectionPage') && recLinks.every((x) => rec.html.includes(`href="${x}"`)) && smAll.includes('/recursos</loc>') && llmsAll.includes('(/recursos)'));
   check('portada y guías enlazan a /recursos', (await get('/')).html.includes('href="/recursos"') && (await get('/nombres-elfo-travieso')).html.includes('href="/recursos"'));
   // Las 24 noches del elfo: en el sitemap, con título de búsqueda y enlazadas desde la portada, el diario y entre sí
+  // hreflang entre equivalentes (reciprocidad) y caché de imágenes
+  const grupos = [['/chat-papa-noel', '/en/santa-claus', '/it/babbo-natale', '/fr/pere-noel'], ['/chat-elfo-navidad', '/en/elf', '/it/elfo', '/fr/lutin'], ['/chat-ratoncito-perez', '/en/tooth-fairy']];
+  const hl = async (p) => [...(await get(p)).html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g)].map((m) => m[2].replace(/^https?:\/\/[^/]+/, ''));
+  const recip = await Promise.all(grupos.flatMap((g) => g.map(async (p) => { const h = await hl(p); return g.every((q) => h.includes(q)); })));
+  check('hreflang recíproco entre equivalentes (Papá Noel, elfo, Ratoncito/Tooth Fairy en es/en/it/fr)', recip.every(Boolean), recip.join());
+  const imgH = (await fetch(BASE + '/elfo/trastadas/1.jpg')).headers.get('cache-control') ?? '';
+  const guiaH = (await get('/guia')).r.headers.get('cache-control') ?? '';
+  check('imágenes estáticas con caché de 7 días y la página /guia sin ella', /max-age=604800/.test(imgH) && !/max-age=604800/.test(guiaH), `${imgH} | ${guiaH}`);
   check('sitemap: las 24 noches llevan su imagen (image:image)', (smAll.match(/<image:loc>[^<]+<\/image:loc>/g) ?? []).length >= 24);
   check('sitemap: las 24 noches del elfo (/ideas-elfo/1 … /24)', Array.from({ length: 24 }, (_, i) => i + 1).every((n) => smAll.includes(`/ideas-elfo/${n}</loc>`)));
   const n4 = await get('/ideas-elfo/4');

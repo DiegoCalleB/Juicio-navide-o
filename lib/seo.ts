@@ -10,6 +10,23 @@ export const CONTENT_UPDATED_LABEL = '6 de diciembre de 2026';
 /** URL absoluta y canónica de una ruta del sitio (siempre sobre el dominio público configurado). */
 export const absUrl = (path = '/') => `${getSiteUrl()}${path === '/' ? '' : path}`;
 
+/**
+ * Páginas que son la misma en otro idioma (hreflang). Todas las de un grupo se declaran entre sí (reciprocidad: si no, Google la ignora)
+ * y x-default apunta a la española. Solo van aquí equivalentes reales.
+ */
+export const HREFLANG_GROUPS: Record<string, string>[] = [
+  { es: '/chat-papa-noel', en: '/en/santa-claus', it: '/it/babbo-natale', fr: '/fr/pere-noel' },
+  { es: '/chat-elfo-navidad', en: '/en/elf', it: '/it/elfo', fr: '/fr/lutin' },
+  { es: '/chat-ratoncito-perez', en: '/en/tooth-fairy' },
+];
+
+/** `alternates` de una landing: canonical propio y, si tiene equivalentes en otros idiomas, sus hreflang (rutas relativas, como el resto del sitio). */
+export function landingAlternates(path: string) {
+  const group = HREFLANG_GROUPS.find((g) => Object.values(g).includes(path));
+  if (!group) return { canonical: path };
+  return { canonical: path, languages: { ...group, 'x-default': group.es ?? path } };
+}
+
 export interface Faq { q: string; a: string }
 export interface Crumb { name: string; path: string }
 

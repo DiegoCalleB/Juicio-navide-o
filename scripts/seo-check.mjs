@@ -7,6 +7,7 @@
 //   node scripts/seo-check.mjs --allow-noindex       → no cuenta el noindex como error (solo para desarrollo, que lo lleva a propósito)
 // Errores (✗): la URL del sitemap no responde 200, redirige, lleva noindex (cabecera o meta; solo con --allow-noindex se ignora), canonical distinto,
 //   sin título, sin descripción, h1 ≠ 1, JSON-LD roto, o título/descripción repetidos entre páginas.
+// hreflang no recíproco también es error.
 // Avisos (⚠): título > 60 o descripción fuera de 70-165 caracteres (se cortan o se desaprovechan en Google), imágenes sin atributo alt,
 //   saltos en los encabezados (h1 → h3) y enlaces internos que redirigen. Además comprueba que cada og:image (vista previa) carga y que ningún
 //   enlace interno de las páginas del sitemap da 404/5xx (error).
@@ -52,7 +53,8 @@ async function audit(url) {
   if (levels.some((l, i) => i > 0 && l > levels[i - 1] + 1)) warns.push(`saltos de encabezado (${levels.join('')})`);
   const og = pick(/<meta property="og:image" content="([^"]*)"/i, html);
   const links = [...html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)].map((m) => decode(m[1])).filter((h) => !h.startsWith('//') && !/^\/(_next|api|r)(\/|$)/.test(h));
-  return { url, errors, warns, title, desc, og, links };
+  const hl = [...html.matchAll(/hrefLang="([^"]+)" href="([^"]+)"/g)].map((m) => m[2].replace(/\/$/, ''));
+  return { url, errors, warns, title, desc, og, links, hl };
 }
 
 const main = async () => {
@@ -67,6 +69,14 @@ const main = async () => {
   const dup = (key) => { const seen = new Map(); for (const x of res) if (x[key]) seen.set(x[key], [...(seen.get(x[key]) ?? []), x]); for (const g of seen.values()) if (g.length > 1) for (const x of g) x.errors.push(`${key === 'title' ? 'título' : 'descripción'} repetido en ${g.length - 1} página(s) más`); };
   dup('title'); dup('desc');
 
+  // hreflang: reciprocidad (si A declara a B como alternativa, B debe declarar a A; si no, Google ignora la anotación)
+  const byUrl = new Map(res.map((x) => [x.url.replace(/\/$/, ''), x]));
+  for (const x of res) for (const t of x.hl ?? []) {
+    const self = x.url.replace(/\/$/, '');
+    const other = byUrl.get(t);
+    if (t === self || !other) continue;
+    if (!(other.hl ?? []).includes(self)) x.errors.push(`hreflang no recíproco: apunta a ${t.replace(origin, '')}, que no la declara a ella`);
+  }
   // og:image: cada vista previa debe cargar como imagen
   const ogs = [...new Set(res.map((x) => x.og).filter(Boolean))];
   const ogBad = new Map();

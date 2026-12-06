@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { CharacterLanding } from '@/components/seo/CharacterLanding';
 import { LANDINGS } from '@/lib/seoLandings';
+import { landingAlternates } from '@/lib/seo';
 
 const L = LANDINGS['it-elfo'];
 
@@ -8,7 +9,7 @@ const L = LANDINGS['it-elfo'];
 export const metadata: Metadata = {
   title: { absolute: L.title + ' · Línea Mágica' },
   description: L.description,
-  alternates: { canonical: L.path },
+  alternates: landingAlternates(L.path),
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'it_IT', title: L.title, description: L.description, url: L.path },
   twitter: { card: 'summary_large_image', title: L.title, description: L.description },
 };
