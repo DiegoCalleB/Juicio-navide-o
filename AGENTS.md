@@ -22,8 +22,8 @@ Next 15 (App Router) · React 19 · TypeScript 5.9 estricto · Tailwind 3.4 · z
 |---|---|
 | Instalar / arrancar | `npm ci` · `ROOMS_STORE=memory npm run dev` (sin Supabase) |
 | **Antes de cada commit** | `npm run check` (= `typecheck` + `lint` + `test:unit`, ~15 s) |
-| Unitarias (lógica pura de `lib/`) | `npm run test:unit` (< 2 s) · `npx vitest run tests/unit/<archivo>` |
-| Lint (errores = fallo; avisos no pueden subir) | `npm run lint` · `npm run lint:ci` · `npm run lint:fix` |
+| Unitarias (`lib/` y `services/` sobre el almacén en memoria) | `npm run test:unit` (< 2 s) · `npx vitest run tests/unit/<archivo>` · cobertura: `npm run test:coverage` (la CI exige un suelo) |
+| Lint (errores = fallo; 0 avisos: el tope de la CI es 0) | `npm run lint` · `npm run lint:ci` · `npm run lint:fix` |
 | Navegador filtrado (lo normal) | `npm run test:e2e -- <spec> [<spec>…]` (coincidencia por subcadena) |
 | Suite e2e completa (antes de publicar; es lo que bloquea la CI) | `npm run test:e2e` (`-- --stable` excluye los de la lista `STALE`, hoy vacía) |
 | Build de producción | `npm run build` (necesita `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `FINGERPRINT_SALT`; vale cualquier valor largo) |

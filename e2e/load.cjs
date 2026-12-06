@@ -122,7 +122,7 @@ function serverStats(pids) {
       const post = await request('POST', `/api/rooms/${cl.child.token}/message`, cl.ip, cl.child.ua, { text: `hola ${Math.random()}` });
       stats.posts++; postMs.push(post.ms); account(post);
       const n = await wait; notify.push(n);
-      const t1 = performance.now(); const got = await fetchMessages(cl.parent); if (!Number.isNaN(n)) visible.push(n + (performance.now() - t1));
+      const t1 = performance.now(); await fetchMessages(cl.parent); if (!Number.isNaN(n)) visible.push(n + (performance.now() - t1));
       await new Promise((r) => setTimeout(r, 1000));
       // los padres contestan → el niño recibe
       const wait2 = waitFor(`${cl.i}c`, 8000);

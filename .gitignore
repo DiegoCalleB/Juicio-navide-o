@@ -11,3 +11,4 @@ e2e/.fixtures
 
 # Servidor de capturas
 .next-shot/
+coverage/

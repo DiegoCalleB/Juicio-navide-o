@@ -5,6 +5,7 @@ Las fechas son las del dueño o las del commit; las fuentes apuntan a donde est�
 
 | ADR | Decisión | Fecha | Estado |
 |---|---|---|---|
+| 015 | Cobertura unitaria medida y con suelo (trinquete); servicios probados sobre el almacén en memoria | 2026-12-06 | Vigente |
 | 014 | Calidad como puerta de publicación (CI bloqueante, ESLint, Vitest, `/api/health`, logger) | 2026-12-05 | Vigente |
 | 013 | REGLA DE ORO derogada | 2026-12-04 | Vigente |
 | 012 | Landings de SEO públicas pueden explicar el mecanismo | 2026-12-03 | Vigente (convive con 013) |
@@ -19,6 +20,12 @@ Las fechas son las del dueño o las del commit; las fuentes apuntan a donde est�
 | 003 | Pagos con Stripe y «Prueba mágica» gratuita; sin cuentas | 2026-11-12 | Vigente (cobros apagados por 009) |
 | 002 | Tiempo real por SSE con bus en memoria (una réplica) | 2026-11 | Vigente, con techo conocido |
 | 001 | Sin cuentas: el enlace secreto es la llave | 2026-11-01 | Vigente |
+
+## ADR-015 · Cobertura con suelo y servicios probados
+- **Contexto:** `services/` (portales, PIN, familias) concentra la lógica sensible y solo la cubrían las pruebas de navegador, lentas y con estado compartido. No se medía cobertura.
+- **Decisión:** pruebas unitarias de `services/rooms.ts` y `services/pin.ts` sobre el almacén en memoria (mismo contrato `RoomStore` que Supabase), con `next/headers` y el correo de alertas simulados; `@vitest/coverage-v8` y `npm run test:coverage`; la CI aplica un **suelo** (líneas 25 %, sentencias 23 %, funciones 21 %, ramas 17 %) que solo puede subir. No se fija un objetivo vistoso: se publica lo medido (27,2 % de líneas el 2026-12-06) y dónde está cubierto de verdad (PIN 95 %).
+- **Consecuencias:** la lógica de claves, bloqueo y enlaces se verifica en menos de un segundo. El suelo global es modesto porque incluye integraciones (Stripe, voz, correo, Supabase) que solo se prueban por e2e simulado: son los siguientes candidatos.
+- **Fuente:** `tests/unit/rooms-service.test.ts`, `vitest.config.ts`, `docs/calidad.md`.
 
 ## ADR-014 · Calidad como puerta de publicación
 - **Contexto:** la CI solo ejecutaba 4 de las pruebas e2e y se disparaba después del fast-forward a producción, así que no bloqueaba nada. No había linter, ni pruebas unitarias, ni comprobación de salud, y los errores salían con `console.error` sueltos.

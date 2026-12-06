@@ -52,7 +52,7 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const current = plan ? (rows[plan.id] ?? []) : [];
+  const current = useMemo(() => (plan ? (rows[plan.id] ?? []) : []), [plan, rows]);
   const date = plan ? (dates[plan.id] ?? '') : '';
   const chosen = useMemo(() => current.filter((r) => r.on && r.text.trim()), [current]);
 

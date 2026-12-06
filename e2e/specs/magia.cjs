@@ -17,8 +17,6 @@ const DELATAN = [
 const r255 = () => 1 + Math.floor(Math.random() * 250);
 const IP = `10.${r255()}.${r255()}.${r255()}`;
 const HDR = { 'x-forwarded-for': IP };
-// Espera a que React haya «enganchado» el campo (si se escribe antes, el texto se pierde y el botón sigue desactivado).
-const hydrated = (page, sel) => page.waitForFunction((q) => { const el = document.querySelector(q); return !!el && Object.keys(el).some((k) => k.startsWith('__reactProps')); }, sel, { timeout: 30000 });
 const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
 
 (async () => {
@@ -31,7 +29,6 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
   await a.waitForSelector('text=El portal está abierto', { timeout: 30000 });
   const childLink = (await childLinkOf(a)).replace(/^https?:\/\/[^/]+/, '');
   const panelLink = (await a.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href')).replace(/^https?:\/\/[^/]+/, '');
-  const familyLink = await a.locator('[data-family-link]').first().getAttribute('data-family-link').catch(() => null);
   await adult.close();
 
   // ── Como un niño: sin sesión de adulto

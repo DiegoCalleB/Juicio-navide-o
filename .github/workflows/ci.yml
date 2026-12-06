@@ -38,7 +38,8 @@ jobs:
       - run: npm run typecheck
       # Errores = fallo. Los avisos no pueden aumentar (límite en package.json: baja el número al arreglarlos).
       - run: npm run lint:ci
-      - run: npm run test:unit
+      # Unitarias con cobertura: el suelo de vitest.config.ts impide que baje.
+      - run: npm run test:coverage
       # Solo falla con avisos críticos en lo que se ejecuta en producción (los altos de la cadena de compilación se revisan a mano).
       - run: npm audit --omit=dev --audit-level=critical
       # Compilar de verdad: las pruebas e2e usan el servidor de desarrollo y no detectan fallos de build.

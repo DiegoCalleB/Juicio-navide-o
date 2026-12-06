@@ -17,8 +17,9 @@ Pendiente del dueño: en GitHub → Ajustes → Branches, proteger la rama de pr
 | Indicador | Resultado | Cómo se mide |
 |---|---|---|
 | TypeScript | Sin errores; `strict` + `noUncheckedIndexedAccess`; **0** `any`/`@ts-ignore` en `app/`, `components/`, `lib/`, `services/` | `npm run typecheck` (~7 s) |
-| ESLint | **0 errores**, 8 avisos (eran 50 el 2026-12-05 por la mañana; tope en CI: no pueden subir) | `npm run lint:ci` |
-| Pruebas unitarias | **65 de 65** en 7 archivos, < 1 s | `npm run test:unit` |
+| ESLint | **0 errores y 0 avisos** (eran 50 avisos el 2026-12-05 por la mañana; el tope de la CI es ahora 0) | `npm run lint:ci` |
+| Pruebas unitarias | **86 de 86** en 8 archivos, < 1 s (añadidas 21 de `services/`: portales, familias, mensajes, enlace del niño, prueba gratuita, PIN con bloqueo y rescate, sobre el almacén en memoria) | `npm run test:unit` |
+| Cobertura (solo unitarias, 2026-12-06) | **27,2 % de líneas** (570/2098), 24,8 % de sentencias, 19,1 % de ramas en `lib/` + `services/`. Por módulo crítico: `services/pin.ts` 95,5 %, `lib/pin.ts` 97 %, `lib/log.ts` 92 %, `lib/billing.ts` 62 %, `services/rooms.ts` 48 %. La CI aplica un suelo que no puede bajar. **No cuenta lo que cubren las pruebas e2e** y el global es bajo porque incluye módulos de textos y de integración (Stripe, voz, correo) sin prueba unitaria | `npm run test:coverage` |
 | Sensibilidad de las pruebas | Una mutación deliberada en `sanitizeText` hizo fallar 2 pruebas (no son vacuas) | Prueba manual, 2026-12-05 |
 | Build de producción | Correcto en 41 s; JS compartido de primera carga 103 kB | `npm run build` |
 | Dependencias | `npm audit` (producción **y** desarrollo): **0 vulnerabilidades**. Se actualizó `next` a 15.5.29 (cerraba 3 avisos moderados) y `vitest` a 5.1.2 (cerraba 1 crítico y 1 moderado en herramientas de test) | `npm audit` |
@@ -48,7 +49,7 @@ Lección: 11 de 12 fallos eran pruebas desfasadas, **1 era un fallo real** que l
 - **Rendimiento:** 1 clave foránea sin índice (`passes.parent_pass_id`) y 6 índices «sin uso». Con el tráfico actual y los cobros apagados no se tocan; se reevalúan al reactivar los pases.
 
 ## Límites conocidos (honestidad)
-- No hay medición de cobertura de código ni de Lighthouse/Core Web Vitals todavía: no se publican cifras que no existen.
+- Cobertura unitaria baja en integraciones (`lib/stripe.ts`, `lib/image.ts`, `services/passes.ts`, `room-store/supabase.ts` ≈ 0-7 %): se prueban solo por e2e simulado. No hay medición de Lighthouse/Core Web Vitals todavía: no se publican cifras que no existen.
 - Hay 27 etiquetas `<img>` y ninguna usa `next/image`.
 - Componentes grandes pendientes de dividir: `PajePanel.tsx` (1394 líneas), `CreateRoomForm.tsx` (584), `app/metricas/page.tsx` (557), `PanelItFr.tsx` (544).
 - Sin monitor externo de errores (Sentry o similar): requiere cuenta y clave del dueño. Mientras tanto, logs JSON en Railway y `/api/health`.

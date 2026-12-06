@@ -22,6 +22,8 @@ export default defineConfig({
     },
     // Las pruebas son rápidas y sin red: si una se cuelga, es un fallo.
     testTimeout: 5000,
-    coverage: { provider: 'v8', include: ['lib/**/*.ts', 'services/**/*.ts'], reporter: ['text-summary', 'json-summary'] },
+    coverage: { provider: 'v8', include: ['lib/**/*.ts', 'services/**/*.ts'], reporter: ['text-summary', 'json-summary'],
+      // Trinquete: la cobertura medida (2026-12-06: 27 % de líneas) no puede bajar. Al subirla, sube también este suelo.
+      thresholds: { lines: 25, statements: 23, functions: 21, branches: 17 } },
   },
 });

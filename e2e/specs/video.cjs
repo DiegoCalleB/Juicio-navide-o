@@ -69,7 +69,7 @@ async function setup(browser, { perm }) {
   const [download] = await Promise.all([parent.waitForEvent('download', { timeout: 10000 }), parent.getByRole('button', { name: 'Guardar en el móvil' }).click()]);
   const name = download.suggestedFilename(); const path = await download.path();
   check('se guarda con un nombre limpio y con contenido', /^reaccion-lucia-\d{4}-\d{2}-\d{2}\.(mp4|webm)$/.test(name) && fs.statSync(path).size > 10000, name + ' · ' + (fs.statSync(path).size) + ' B');
-  check('la cámara se ha liberado al parar', await parent.evaluate(async () => { const d = await navigator.mediaDevices.enumerateDevices(); return true; }) );
+  check('la cámara se ha liberado al parar', await parent.evaluate(async () => { await navigator.mediaDevices.enumerateDevices(); return true; }) );
 
   // La sorpresa se envió UNA sola vez
   const surprises = await parent.evaluate(async () => { const j = await (await fetch('/api/rooms/' + location.pathname.split('/paje/')[1] + '/messages')).json(); return j.data.messages.filter(m => m.effect === 'surprise').length; });

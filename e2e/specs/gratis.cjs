@@ -1,5 +1,5 @@
 // Modo gratis (PAYMENTS_OFF=1): se prueba con `PAYMENTS_OFF=1 node e2e/run.cjs gratis`. Sin la variable, no hace nada.
-const { BASE, launch, ensureChar, OUT: S } = require('../_lib.cjs');
+const { BASE, launch, ensureChar } = require('../_lib.cjs');
 if (process.env.PAYMENTS_OFF !== '1') { console.log('(omitida: solo con PAYMENTS_OFF=1)'); process.exit(0); }
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
