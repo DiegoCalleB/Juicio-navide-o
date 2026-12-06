@@ -46,6 +46,10 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
     check(`${p}: contenido en el HTML inicial, en el sitemap y en llms.txt`, html.includes(needle) && smAll.includes(`${p}</loc>`) && llmsAll.includes(`(${p})`));
   }
   check('/nombres-elfo-travieso: al menos 60 nombres', ((await get('/nombres-elfo-travieso')).html.match(/rounded-full border border-\[#f6d77a\]\/40/g) ?? []).length >= 60);
+  const rec = await get('/recursos');
+  const recLinks = ['/ideas-elfo', '/carta-papa-noel', '/carta-reyes-magos', '/carta-elfo-travieso', '/carta-ratoncito-perez', '/nombres-elfo-travieso', '/renos-de-papa-noel', '/cuento-ratoncito-perez', '/historia-reyes-magos', '/como-escribir-carta-papa-noel', '/como-escribir-carta-reyes-magos', '/carta-olentzero', '/carta-tio-de-nadal', '/carta-apalpador', '/guia'];
+  check('/recursos: indexable, CollectionPage + ItemList, enlaza a todas las cartas y guías, en sitemap y llms.txt', rec.r.status === 200 && !ROBOTS_NOINDEX.test(rec.html) && !/noindex/i.test(rec.r.headers.get('x-robots-tag') ?? '') && types(rec.html).includes('CollectionPage') && recLinks.every((x) => rec.html.includes(`href="${x}"`)) && smAll.includes('/recursos</loc>') && llmsAll.includes('(/recursos)'));
+  check('portada y guías enlazan a /recursos', (await get('/')).html.includes('href="/recursos"') && (await get('/nombres-elfo-travieso')).html.includes('href="/recursos"'));
   // Las 24 noches del elfo: en el sitemap, con título de búsqueda y enlazadas desde la portada, el diario y entre sí
   check('sitemap: las 24 noches del elfo (/ideas-elfo/1 … /24)', Array.from({ length: 24 }, (_, i) => i + 1).every((n) => smAll.includes(`/ideas-elfo/${n}</loc>`)));
   const n4 = await get('/ideas-elfo/4');

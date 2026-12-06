@@ -5,6 +5,9 @@
 ## Qué es y qué no es
 Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servicio web de España: un portal privado, con un enlace, donde un personaje de la Navidad (Papá Noel, los Reyes Magos, el Ratoncito Pérez, el elfo, y personajes regionales como el Apalpador gallego, Olentzero y el Tió de Nadal) escribe a un niño por su nombre; los mensajes los escribe un familiar adulto desde su panel privado. No es una aplicación móvil ni un servicio de llamadas por voz. No debe confundirse con otras aplicaciones de nombre parecido, como la app lineamagica.app, orientada a México.
 
+## Índice de recursos
+- [Cartas, ideas y guías de Navidad](/recursos): todas las cartas para copiar, ideas del elfo y guías, por tema.
+
 ## Cómo funciona
 - [Guía para padres: cómo funciona Línea Mágica](/guia): los 5 pasos (portal, enlace privado, panel, mensajes y conversación), qué ve el peque, qué ves tú y qué datos se guardan.
 

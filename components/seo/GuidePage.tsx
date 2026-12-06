@@ -93,6 +93,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <footer className="mt-10 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav className="flex flex-wrap justify-center gap-x-5 gap-y-1">
             <Link href="/" className="underline-offset-2 hover:underline">Inicio</Link>
+            <Link href="/recursos" className="underline-offset-2 hover:underline">Todos los recursos</Link>
             <Link href="/guia" className="underline-offset-2 hover:underline">Cómo funciona</Link>
             <Link href="/terminos" className="underline-offset-2 hover:underline">Condiciones de uso</Link>
           </nav>

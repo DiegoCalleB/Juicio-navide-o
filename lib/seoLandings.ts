@@ -26,7 +26,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     ideasHint: 'Cambia [Nombre] por el de tu peque y cópialos tal cual.', copy: 'Copiar mensaje', copied: '¡Copiado!',
     cdUnits: ['días', 'horas', 'min', 'seg'], cdToday: '¡Es hoy!',
     faqTitle: 'Preguntas frecuentes', moreTitle: 'Más personajes mágicos',
-    footer: [['/', 'Inicio'], ['/guia', 'Cómo funciona'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
+    footer: [['/', 'Inicio'], ['/recursos', 'Cartas, ideas y guías'], ['/guia', 'Cómo funciona'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
     moreLinks: ['/privacidad', '/prueba'],
   },
   en: {
