@@ -182,7 +182,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'reyes_magos',
     short: 'Reyes Magos',
     title: 'Escribe a los Reyes Magos online · Chat',
-    description: 'Un chat privado con los Reyes Magos: Melchor, Gaspar y Baltasar escriben a tu peque por su nombre, le preguntan por su carta y le hablan en la víspera. Gratis por ahora.',
+    description: 'Un chat privado con los Reyes Magos: Melchor, Gaspar y Baltasar escriben a tu peque por su nombre y le hablan en la víspera. Gratis por ahora.',
     h1: 'Escribe a los Reyes Magos online: chat con Melchor, Gaspar y Baltasar',
     lead: 'Elige a los tres Reyes juntos o al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Le saludan por su nombre desde Oriente, le preguntan por su carta y le hablan la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
     who: 'el Rey Mago',
