@@ -160,7 +160,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Hoy es Papá Noel: un abuelo risueño al que cada familia imagina a su manera, y que siempre tiene tiempo para leer las cartas de los niños.',
       ],
     },
-    links: [{ href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres, cuántos son y dónde vive' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel: guía y ejemplos' }, { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres, cuántos son y dónde vive' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Cuándo escribe Papá Noel',
       text: 'Puedes abrir el portal en cuanto empiece diciembre y dejar que Papá Noel acompañe a tu peque hasta Nochebuena: un primer saludo, noticias del taller, preguntas sobre cómo se ha portado y, si quieres, una pantalla sorpresa para la mañana de Navidad.',
@@ -209,7 +209,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
       ],
     },
-    links: [{ href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
       text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
@@ -717,7 +717,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       title: 'Cómo hacer que la carta parezca de Papá Noel',
       text: 'Usa un sobre rojo o con un sello de lacre y escríbela con letra distinta a la tuya, con un boli de otro color. Si puedes, déjala junto a las galletas con un poco de «nieve» (azúcar o harina) alrededor. La carta de respuesta se deja pocos días antes de Nochebuena, y la última, esa misma noche.',
     },
-    links: [{ href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres y curiosidades' }, { href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' }],
+    links: [{ href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel: guía y ejemplos' }, { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres y curiosidades' }, { href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' }],
     faq: [
       { q: '¿Cómo respondo a la carta que mi hijo escribió a Papá Noel?', a: 'Copia la carta de respuesta de esta página, cambia [Nombre] por el de tu peque, comenta algo concreto de lo que pidió y déjala en un sobre junto al árbol o con las galletas. Mejor escrita con una letra distinta a la tuya.' },
       { q: '¿Qué le escribo a un niño que se ha portado mal?', a: 'Una carta cariñosa que reconozca lo ocurrido, diga que Papá Noel confía en él y le proponga un pequeño reto hasta Nochebuena. Tienes un modelo listo en «Cartas de Papá Noel para copiar».' },
@@ -763,7 +763,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       title: 'Cuándo dejar cada carta',
       text: 'La carta de respuesta se deja unos días antes de la noche del 5 de enero, para que tu peque sepa que los Reyes han leído la suya. La de la víspera, esa misma noche, junto a los zapatos. Y la de la mañana de Reyes, junto a los regalos, para que la encuentre al despertar. Si prefieres no escribir a mano, copia el texto y pégalo en tu editor.',
     },
-    links: [{ href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque por su nombre' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' }],
+    links: [{ href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque por su nombre' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' }],
     faq: [
       { q: '¿Cómo respondo a la carta a los Reyes Magos de mi hijo?', a: 'Copia la carta de respuesta de esta página, cambia [Nombre] por el de tu peque, comenta algo concreto de lo que pidió y déjala junto a sus zapatos unos días antes del 5 de enero.' },
       { q: '¿Qué hago si pide muchas cosas?', a: 'Es normal. Los Reyes pueden contestar que no todo cabe en los camellos y que han elegido con cariño lo que más ilusión le va a hacer. Hay una carta preparada para ese caso.' },

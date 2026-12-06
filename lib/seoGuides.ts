@@ -23,7 +23,7 @@ export interface Guide {
 
 const FREE = '__FREE__';
 
-export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes';
+export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes' | 'escribir-reyes' | 'escribir-papa-noel';
 
 export const GUIDES: Record<GuideId, Guide> = {
   'nombres-elfo': {
@@ -106,6 +106,7 @@ export const GUIDES: Record<GuideId, Guide> = {
       { q: '¿Puede Papá Noel escribirle a mi peque por su nombre?', a: 'Sí: creas su portal, eliges a Papá Noel y le das su enlace privado. Los mensajes los escribes tú desde tu panel. ' + FREE },
     ],
     links: [
+      { href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel: guía y ejemplos por edad' },
       { href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' },
       { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' },
       { href: '/polo-norte', label: 'Rincones del Polo Norte: chistes, adivinanzas y el mapa' },
@@ -157,6 +158,112 @@ export const GUIDES: Record<GuideId, Guide> = {
       { href: 'https://www.gutenberg.org/ebooks/36558', label: 'El cuento original completo, gratis, en el Proyecto Gutenberg (enlace externo)' },
     ],
   },
+  'escribir-reyes': {
+    id: 'escribir-reyes',
+    path: '/como-escribir-carta-reyes-magos',
+    short: 'Cómo escribir la carta a los Reyes Magos',
+    title: 'Cómo escribir la carta a los Reyes Magos',
+    description: 'Cómo escribir la carta a los Reyes Magos con tu peque: cuándo se escribe, las partes de la carta y ejemplos por edad, para copiar y adaptar.',
+    h1: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos por edad',
+    lead: 'La carta a los Reyes Magos se escribe en las semanas previas al 5 de enero y tiene cinco partes: saludo, cómo me he portado, qué pido, agradecimiento y despedida. Aquí tienes la guía paso a paso y ejemplos para peques de 3 a 10 años, listos para adaptar.',
+    characterId: 'melchor',
+    ctaLabel: 'Que los Reyes le escriban por su nombre',
+    sections: [
+      { h2: '¿Cuándo se escribe la carta a los Reyes Magos?', paras: ['No hay una fecha oficial. Lo habitual es escribirla a finales de diciembre o a principios de enero y entregarla antes de la noche del 5 de enero, que es cuando llegan los Reyes. Muchas familias la escriben después de Nochebuena, y en algunos sitios hay buzones reales o se entrega a un paje durante la cabalgata.'] },
+      {
+        h2: 'Las 5 partes de la carta',
+        list: [
+          { label: '1. El saludo', text: '«Queridos Reyes Magos» o «Queridos Melchor, Gaspar y Baltasar», con el nombre de tu peque.' },
+          { label: '2. Cómo me he portado', text: 'Que cuente dos o tres cosas buenas del año (ayudar en casa, aprender a leer, compartir) y, si quiere, algo que quiere mejorar.' },
+          { label: '3. Qué pido', text: 'Dos o tres regalos, no una lista infinita. Una idea tradicional: uno para jugar, uno para leer y uno para necesitar (ropa, material del cole).' },
+          { label: '4. Agradecimiento y promesa', text: 'Dar las gracias y prometer algo sencillo, como dejar agua para los camellos o portarse bien estas semanas.' },
+          { label: '5. Despedida y firma', text: 'Un beso, un dibujo o la firma de tu peque. Aunque sea un garabato, es lo que más gusta guardar después.' },
+        ],
+      },
+      {
+        h2: 'Ejemplos de carta a los Reyes Magos por edad',
+        list: [
+          { label: 'De 3 a 4 años (la escribe un adulto al dictado)', text: 'Queridos Reyes Magos: Me llamo [Nombre] y tengo 4 años. Este año me he portado bien casi siempre. Me gustaría un tren y un cuento. Os dejaré agua para los camellos. Gracias por venir. Un beso.' },
+          { label: 'De 5 a 7 años', text: 'Queridos Reyes Magos: Soy [Nombre]. Este año he aprendido a leer y he ayudado a recoger mis juguetes. Os pido un juego de mesa, unos patines y un libro de dinosaurios. Gracias por todos los regalos. [Nombre].' },
+          { label: 'De 8 a 10 años', text: 'Queridos Melchor, Gaspar y Baltasar: Este año me han ido bien las notas y he intentado ser más ordenado/a. Me gustaría una bicicleta, un libro de misterio y unas zapatillas. Si no pueden ser todas, lo que más ilusión me haría es la bicicleta. Muchas gracias por todo. [Nombre].' },
+        ],
+      },
+      {
+        h2: 'Consejos para madres y padres',
+        list: [
+          { label: 'Que la escriba él o ella', text: 'Si aún no sabe escribir, que dicte y dibuje. La carta es suya aunque la mano sea la tuya.' },
+          { label: 'Hacedla con calma', text: 'Hablad antes de qué ha pasado este año. Así la carta es más personal y menos una lista de pedidos.' },
+          { label: 'Haced una foto', text: 'Guardad una foto de la carta: dentro de unos años será un recuerdo muy bonito.' },
+          { label: 'Preparad la respuesta', text: 'Para que los Reyes contesten, tienes cartas de respuesta listas para copiar, con la víspera y la mañana del 6 de enero.' },
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿Cuándo se escribe la carta a los Reyes Magos?', a: 'No hay fecha oficial. Lo habitual es escribirla a finales de diciembre o principios de enero y entregarla antes de la noche del 5 de enero.' },
+      { q: '¿Cómo se escribe una carta a los Reyes Magos?', a: 'Con cinco partes: saludo, cómo me he portado, qué pido (dos o tres regalos), agradecimiento y despedida con firma.' },
+      { q: '¿Cuántos regalos hay que pedir a los Reyes Magos?', a: 'No hay una regla, pero dos o tres suele ser lo mejor. Una idea tradicional: uno para jugar, uno para leer y uno que se necesite.' },
+      { q: '¿Qué hago con la carta una vez escrita?', a: 'Se puede dejar junto a los zapatos la noche del 5, entregar en un buzón real o a un paje en la cabalgata, o guardarla como recuerdo y que los Reyes la lean por la noche.' },
+      { q: '¿Pueden los Reyes responder a la carta?', a: 'Sí: tienes cartas de respuesta de los Reyes Magos listas para copiar. También pueden escribirle por chat: creas su portal y los mensajes los escribes tú desde tu panel. ' + FREE },
+    ],
+    links: [
+      { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' },
+      { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' },
+      { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque' },
+    ],
+  },
+  'escribir-papa-noel': {
+    id: 'escribir-papa-noel',
+    path: '/como-escribir-carta-papa-noel',
+    short: 'Cómo escribir la carta a Papá Noel',
+    title: 'Cómo escribir la carta a Papá Noel',
+    description: 'Cómo escribir la carta a Papá Noel con tu peque: cuándo se escribe, las partes de la carta y ejemplos por edad, para copiar y adaptar. Con dirección de Correos de Papá Noel.',
+    h1: 'Cómo escribir la carta a Papá Noel: guía y ejemplos por edad',
+    lead: 'La carta a Papá Noel se escribe en diciembre, mejor antes del 20, y tiene cinco partes: saludo, cómo me he portado, qué pido, agradecimiento y despedida. Aquí tienes la guía paso a paso y ejemplos para peques de 3 a 10 años, listos para adaptar.',
+    characterId: 'papa_noel',
+    ctaLabel: 'Que Papá Noel le escriba por su nombre',
+    sections: [
+      { h2: '¿Cuándo se escribe la carta a Papá Noel?', paras: ['No hay una fecha oficial. Lo habitual es escribirla a principios o mediados de diciembre, con tiempo para que Papá Noel y sus duendes preparen los regalos antes de Nochebuena. Si la escribes tarde, no pasa nada: Papá Noel tiene muy buenos duendes.'] },
+      {
+        h2: 'Las 5 partes de la carta',
+        list: [
+          { label: '1. El saludo', text: '«Querido Papá Noel», con el nombre de tu peque y su edad.' },
+          { label: '2. Cómo me he portado', text: 'Que cuente dos o tres cosas buenas del año y, si quiere, algo que quiere mejorar.' },
+          { label: '3. Qué pido', text: 'Dos o tres regalos, ordenados de más a menos ilusión. Una carta corta es más fácil de «leer» en el taller.' },
+          { label: '4. Agradecimiento y promesa', text: 'Dar las gracias por el trabajo del taller y prometer algo, como dejar galletas y zanahorias para los renos.' },
+          { label: '5. Despedida y firma', text: 'Un abrazo, un dibujo o la firma de tu peque.' },
+        ],
+      },
+      {
+        h2: 'Ejemplos de carta a Papá Noel por edad',
+        list: [
+          { label: 'De 3 a 4 años (la escribe un adulto al dictado)', text: 'Querido Papá Noel: Me llamo [Nombre] y tengo 4 años. Me he portado bien. Me gustaría un camión y un peluche. Te dejaré galletas. Gracias. Un abrazo.' },
+          { label: 'De 5 a 7 años', text: 'Querido Papá Noel: Soy [Nombre]. Este año he aprendido a nadar y he ayudado en casa. Te pido unos patines, un juego de mesa y un libro. Dejaré zanahorias para tus renos. Gracias por todo. [Nombre].' },
+          { label: 'De 8 a 10 años', text: 'Querido Papá Noel: Este año he sacado buenas notas y he cuidado a mi hermano. Me gustaría una bicicleta, un libro y un juego para la consola. Si hay mucho trabajo en el taller, lo entiendo. Gracias por tu esfuerzo. [Nombre].' },
+        ],
+      },
+      { h2: '¿Dónde se envía la carta a Papá Noel?', paras: ['Hay muchas tradiciones. En muchos sitios hay buzones de Papá Noel en centros comerciales y ayuntamientos. Finlandia, además, tiene la Oficina Principal de Correos de Papá Noel en Rovaniemi (Laponia), que recibe cartas de niños de todo el mundo. Y en casa, lo más sencillo es dejarla junto al árbol.'] },
+      {
+        h2: 'Consejos para madres y padres',
+        list: [
+          { label: 'Que la escriba él o ella', text: 'Si aún no sabe escribir, que dicte y dibuje.' },
+          { label: 'Hacedla con calma', text: 'Hablad antes de qué ha pasado este año. Así la carta es más personal.' },
+          { label: 'Preparad la respuesta', text: 'Papá Noel puede contestar: tienes cartas de respuesta listas para copiar, también para quien se ha portado regular o pide algo imposible.' },
+        ],
+      },
+    ],
+    faq: [
+      { q: '¿Cuándo se escribe la carta a Papá Noel?', a: 'No hay fecha oficial. Lo habitual es a principios o mediados de diciembre, con tiempo antes de Nochebuena.' },
+      { q: '¿Cómo se escribe una carta a Papá Noel?', a: 'Con cinco partes: saludo, cómo me he portado, qué pido (dos o tres regalos), agradecimiento y despedida con firma.' },
+      { q: '¿Dónde se envía la carta a Papá Noel?', a: 'Hay buzones de Papá Noel en muchos sitios; Finlandia tiene la Oficina Principal de Correos de Papá Noel en Rovaniemi, que recibe cartas de todo el mundo; y en casa se puede dejar junto al árbol.' },
+      { q: '¿Cuántos regalos hay que pedir a Papá Noel?', a: 'Dos o tres suele ser lo mejor; una carta corta es más fácil de leer en el taller.' },
+      { q: '¿Puede Papá Noel responder a la carta?', a: 'Sí: tienes cartas de respuesta de Papá Noel listas para copiar. También puede escribirle por chat: creas su portal y los mensajes los escribes tú desde tu panel. ' + FREE },
+    ],
+    links: [
+      { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' },
+      { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres y dónde vive' },
+      { href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' },
+    ],
+  },
   'historia-reyes': {
     id: 'historia-reyes',
     path: '/historia-reyes-magos',
@@ -197,6 +304,7 @@ export const GUIDES: Record<GuideId, Guide> = {
       { q: '¿Pueden los Reyes escribirle a mi peque por su nombre?', a: 'Sí: creas su portal, eliges a los Reyes (o a uno solo) y le das su enlace privado. Los mensajes los escribes tú desde tu panel. ' + FREE },
     ],
     links: [
+      { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos por edad' },
       { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' },
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque' },
       { href: '/chat-rey-melchor', label: 'Chat con el Rey Melchor' },

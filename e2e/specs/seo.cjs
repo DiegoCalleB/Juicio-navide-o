@@ -40,7 +40,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
     check(`${p}: en el sitemap y en llms.txt`, smAll.includes(`${p}</loc>`) && llmsAll.includes(`(${p})`));
   }
   // Guías informativas (nombres del elfo, renos, cuento del Ratoncito, historia de los Reyes)
-  for (const [p, needle] of [['/nombres-elfo-travieso', 'Jengibre'], ['/renos-de-papa-noel', 'Rudolph'], ['/cuento-ratoncito-perez', 'Luis Coloma'], ['/historia-reyes-magos', 'Melchor']]) {
+  for (const [p, needle] of [['/nombres-elfo-travieso', 'Jengibre'], ['/renos-de-papa-noel', 'Rudolph'], ['/cuento-ratoncito-perez', 'Luis Coloma'], ['/historia-reyes-magos', 'Melchor'], ['/como-escribir-carta-reyes-magos', 'Queridos Reyes Magos'], ['/como-escribir-carta-papa-noel', 'Querido Papá Noel']]) {
     const { r, html } = await get(p);
     check(`${p}: 200, un único <h1>, canonical, indexable, Article + FAQPage + BreadcrumbList`, r.status === 200 && (html.match(/<h1[ >]/g) ?? []).length === 1 && html.includes(p + '"') && !ROBOTS_NOINDEX.test(html) && !/noindex/i.test(r.headers.get('x-robots-tag') ?? '') && ['Article', 'FAQPage', 'BreadcrumbList'].every((x) => types(html).includes(x)));
     check(`${p}: contenido en el HTML inicial, en el sitemap y en llms.txt`, html.includes(needle) && smAll.includes(`${p}</loc>`) && llmsAll.includes(`(${p})`));

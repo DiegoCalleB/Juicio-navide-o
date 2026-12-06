@@ -158,4 +158,5 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - Revisar con calma los datos históricos antes de promocionarlas (todos dichos con cautela: «según la tradición»; casa-museo en la calle Arenal, mosaico de Rávena del siglo VI, cabalgata de Alcoy, poema de 1823, Rudolph en 1939).
 - Pruebas: `seo` 245/245.
 - **Línea base** (`docs/seo/linea-base-2026-12-06.md`): Google indexa 29 páginas y Bing 1 (capturas del dueño); en cinco consultas objetivo no aparecemos aún, y los competidores son Quillbot y Etsy (cartas, nombres) y medios de tecnología (ideas). **Corrección de contenido:** las fuentes no coinciden en la fecha del cuento del Ratoncito Pérez (1891, 1894, 1902); la guía lo dice así y enlaza al original en Project Gutenberg. Se retiró de mi resumen la frase de que la reina pidió ayuda al ratón, que no se puede respaldar.
+- **Guías de la carta que escribe el niño:** `/como-escribir-carta-reyes-magos` y `/como-escribir-carta-papa-noel` (cuándo se escribe, las 5 partes, ejemplos de 3 a 10 años, consejos y a dónde enviarla). Enlazadas con las cartas de respuesta, que son nuestro diferencial. Competidas: medir antes de insistir.
 
