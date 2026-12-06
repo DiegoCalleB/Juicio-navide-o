@@ -79,8 +79,10 @@ const DELATAN = /pap[aá] noel|trastada|no es real|no son reales|los padres (con
   await post('/api/metricas/entrar', { token: 'otra-clave-equivocada' });
   await post('/api/metricas/entrar', { token: 'y-otra-mas' });
   const alertas = (await box()).outbox.filter((m) => m.to === 'alertas@ejemplo.com');
-  check('alerta: una clave incorrecta en las métricas avisa al dueño', alertas.length >= 1 && /métricas/i.test(alertas.at(-1).subject) && /Alerta/.test(alertas.at(-1).subject));
-  check('alerta: no se repite durante una hora (sin llenar el buzón)', alertas.length - antes <= 1 && alertas.length <= 1, `${antes} → ${alertas.length}`);
+  // Se cuentan solo las alertas de ESTE tipo: en la suite completa, otros specs (bloqueos de PIN, cron…) ya han mandado alertas de otros tipos al mismo buzón.
+  const deMetricas = alertas.filter((m) => /métricas/i.test(m.subject));
+  check('alerta: una clave incorrecta en las métricas avisa al dueño', deMetricas.length >= 1 && /Alerta/.test(deMetricas.at(-1).subject));
+  check('alerta: no se repite durante una hora (sin llenar el buzón)', alertas.length - antes <= 1 && deMetricas.length <= 1, `${antes} → ${alertas.length} (de métricas: ${deMetricas.length})`);
   check('alerta: sin datos personales ni enlaces secretos', !/https?:\/\//.test(alertas.at(-1).text) && !/clave-equivocada/.test(alertas.at(-1).text + alertas.at(-1).html));
 
   // 7. Interfaz: el formulario aparece en el panel y la casilla de novedades viene SIN marcar
