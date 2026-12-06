@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CopyMessage } from '@/components/features/CopyMessage';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { absUrl, breadcrumbLd, graphLd, SITE_NAME } from '@/lib/seo';
+import { absUrl, breadcrumbLd, CONTENT_UPDATED, faqLd, graphLd, SITE_NAME, type Faq } from '@/lib/seo';
 import { elfArt } from '@/lib/elfArt';
 import { ELF_HASHTAGS, elfNights, MESS_LABEL, nightDate } from '@/lib/elfIdeas';
 
@@ -45,11 +45,20 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
   const image = `/ideas-elfo/${night.day}/imagen`;
   const art = elfArt(night.day);
   const url = absUrl(`/ideas-elfo/${night.day}`);
+  // Preguntas con respuesta sacada de los datos reales de la trastada (tiempo, material, lío y mensaje): contenido propio de cada noche.
+  const lio: Record<1 | 2 | 3, string> = { 1: 'Poco lío: apenas hay que recoger por la mañana.', 2: 'Algo de lío: tendrás que recoger un poco por la mañana.', 3: 'Lío gordo: reserva unos minutos para recoger.' };
+  const faqs: Faq[] = [
+    { q: `¿Cuánto tarda en montarse la trastada «${night.title}»?`, a: `Unos ${night.minutes} minutos. ${night.idea}` },
+    { q: `¿Qué material necesito para «${night.title}»?`, a: `${night.need}. Son cosas que suele haber en casa.` },
+    { q: `¿Ensucia mucho «${night.title}»?`, a: lio[night.mess] },
+    { q: `¿Qué mensaje puede dejar el elfo con esta trastada?`, a: night.message },
+  ];
   const ld = graphLd(
     {
       '@type': 'Article', '@id': `${url}#article`, mainEntityOfPage: url, url, inLanguage: 'es-ES',
       headline: `Idea de elfo travieso: ${night.title}`, description: night.idea,
       image: art ? absUrl(art.src) : absUrl(`/ideas-elfo/${night.day}/opengraph-image`),
+      dateModified: CONTENT_UPDATED,
       author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') }, publisher: { '@id': `${absUrl('/')}#org` },
     },
     {
@@ -57,6 +66,7 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
       totalTime: `PT${night.minutes}M`, supply: [{ '@type': 'HowToSupply', name: night.need }],
       step: night.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })),
     },
+    faqLd(`/ideas-elfo/${night.day}`, faqs),
     breadcrumbLd(`/ideas-elfo/${night.day}`, [{ name: SITE_NAME, path: '/' }, { name: 'Ideas de elfo travieso', path: '/ideas-elfo' }, { name: night.title, path: `/ideas-elfo/${night.day}` }]),
   );
   // Otras ideas (enlazado interno): las 4 noches siguientes, dando la vuelta al calendario, sin repetir la actual.
@@ -123,6 +133,18 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
           <p className="font-serif text-xl">Que el elfo se lo escriba de verdad</p>
           <p className="mx-auto mt-1.5 max-w-sm text-[14.5px] text-[#fff6dc]/75">Tu peque recibe este mensaje en su chat, con la foto de la trastada, y tú contestas como el elfo sin que se entere.</p>
           <Link href={CTA_HREF} className="mt-3.5 inline-flex min-h-12 items-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 font-bold text-[#2a0f4a]">Probar gratis</Link>
+        </section>
+
+        <section aria-labelledby="faq-noche" className="mt-7">
+          <h2 id="faq-noche" className="font-serif text-[22px] text-[#f6d77a]">Preguntas sobre esta trastada</h2>
+          <div className="mt-2 space-y-2.5">
+            {faqs.map((f) => (
+              <details key={f.q} className="rounded-2xl border border-white/10 bg-white/[.05] p-4">
+                <summary className="cursor-pointer text-[15.5px] font-bold">{f.q}</summary>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-[#fff6dc]/80">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="mas-ideas" className="mt-7 rounded-2xl border border-white/10 bg-white/[.05] p-4">

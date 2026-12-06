@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const diaryDate = lastDay ? new Date(Date.UTC(now.getFullYear(), 11, lastDay)) : undefined;
   // Última vez que cambió de verdad el contenido de las landings (historias, Reyes, Apalpador) y de la portada. Subir esta fecha solo cuando cambie el texto.
   const edited = new Date('2026-12-05T00:00:00Z');
+  // Páginas publicadas el 6-dic (cartas, guías, recursos): su fecha real de creación.
+  const nuevo = new Date('2026-12-06T00:00:00Z');
   // Solo el mundo mágico (REGLA DE ORO): la zona de mayores no se indexa.
   return [
     { url: `${base}/`, lastModified: edited, changeFrequency: 'weekly', priority: 1 },
@@ -22,25 +24,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/ideas-elfo/sin-tiempo`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     // Las 24 noches del elfo: páginas con una idea cada una (Google ya las indexa por los enlaces; así también Bing y con fecha real).
     ...elfNights().map((n) => ({ url: `${base}/ideas-elfo/${n.day}`, lastModified: edited, changeFrequency: 'monthly' as const, priority: 0.6 })),
-    { url: `${base}/recursos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${base}/guia`, lastModified: edited, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/recursos`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/guia`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/chat-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-ratoncito-perez`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-elfo-navidad`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/carta-elfo-travieso`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${base}/carta-ratoncito-perez`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${base}/carta-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${base}/carta-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${base}/nombres-elfo-travieso`, lastModified: edited, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/renos-de-papa-noel`, lastModified: edited, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/cuento-ratoncito-perez`, lastModified: edited, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/historia-reyes-magos`, lastModified: edited, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/como-escribir-carta-reyes-magos`, lastModified: edited, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/como-escribir-carta-papa-noel`, lastModified: edited, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/carta-olentzero`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${base}/carta-tio-de-nadal`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${base}/carta-apalpador`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/carta-elfo-travieso`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/carta-ratoncito-perez`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/carta-papa-noel`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/carta-reyes-magos`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/nombres-elfo-travieso`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/renos-de-papa-noel`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/cuento-ratoncito-perez`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/historia-reyes-magos`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/como-escribir-carta-reyes-magos`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/como-escribir-carta-papa-noel`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/carta-olentzero`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/carta-tio-de-nadal`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/carta-apalpador`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/chat-rey-melchor`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-gaspar`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-baltasar`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },

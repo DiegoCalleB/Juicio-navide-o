@@ -3,6 +3,10 @@ import { getSiteUrl } from '@/lib/site';
 
 export const SITE_NAME = 'Línea Mágica';
 
+/** Última revisión de fondo de los contenidos informativos (guías, noches del elfo). Subir solo cuando cambie de verdad el texto. */
+export const CONTENT_UPDATED = '2026-12-06';
+export const CONTENT_UPDATED_LABEL = '6 de diciembre de 2026';
+
 /** URL absoluta y canónica de una ruta del sitio (siempre sobre el dominio público configurado). */
 export const absUrl = (path = '/') => `${getSiteUrl()}${path === '/' ? '' : path}`;
 
