@@ -32,7 +32,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   // Páginas de cartas (colas largas): textos para copiar, en el HTML inicial y en el sitemap
   const smAll = (await get('/sitemap.xml')).html;
   const llmsAll = (await get('/llms.txt')).html;
-  for (const p of ['/carta-ratoncito-perez', '/carta-elfo-travieso', '/carta-papa-noel', '/carta-reyes-magos']) {
+  for (const p of ['/carta-ratoncito-perez', '/carta-elfo-travieso', '/carta-papa-noel', '/carta-reyes-magos', '/carta-olentzero', '/carta-tio-de-nadal', '/carta-apalpador']) {
     const { r, html } = await get(p);
     check(`${p}: 200, un único <h1>, canonical, indexable`, r.status === 200 && (html.match(/<h1[ >]/g) ?? []).length === 1 && html.includes(`rel="canonical" href="`) && html.includes(p + '"') && !ROBOTS_NOINDEX.test(html));
     check(`${p}: JSON-LD FAQPage + BreadcrumbList`, ['FAQPage', 'BreadcrumbList'].every((x) => types(html).includes(x)));
