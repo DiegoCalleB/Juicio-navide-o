@@ -63,6 +63,6 @@ export async function historialDesde(desde: string): Promise<{ franja: string; p
     if (error) return [];
     return data ?? [];
   } catch {
-    return []; // sin base de datos (almacén en memoria) o sin claves: el panel sigue sin esta sección
+    return []; // si la base de datos no responde, /metricas sigue abriendo sin esta sección
   }
 }

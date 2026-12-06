@@ -21,7 +21,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   check('hay un enlace a cada noche', (await page.locator('a[href^="/ideas-elfo/"]').count()) >= 24);
 
   // SEO
-  check('título de la pestaña descriptivo', /24 mejores trastadas del elfo travieso/.test(await page.title()));
+  check('título de la pestaña descriptivo', /^Ideas de elfo travieso: las 24 mejores trastadas$/.test(await page.title()));
   check('descripción', ((await meta(page, 'meta[name=description]')) ?? '').length > 80);
   check('canonical', /\/ideas-elfo$/.test((await meta(page, 'link[rel=canonical]')) ?? ''));
   check('Open Graph: título, descripción e imagen', !!(await meta(page, 'meta[property="og:title"]')) && !!(await meta(page, 'meta[property="og:description"]')) && !!(await meta(page, 'meta[property="og:image"]')));
@@ -43,7 +43,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   check('noche 3: título con gracia', await page.getByRole('heading', { level: 1 }).filter({ hasText: /Spa de nubes/i }).isVisible());
   check('noche 3: paso a paso, ficha y por qué funciona', (await page.locator('#como + ol li').count()) >= 3 && await page.getByText(/min$/).first().isVisible() && await page.getByText(/jacuzzi de nubes/).isVisible());
   check('noche 3: mensaje del elfo', (await page.locator('blockquote').count()) === 1 && /nubes/i.test(await page.locator('blockquote').innerText()));
-  check('noche 3: título de la pestaña y canonical propios', /^Noche 3 del elfo travieso/.test(await page.title()) && /\/ideas-elfo\/3$/.test((await meta(page, 'link[rel=canonical]')) ?? ''));
+  check('noche 3: título de la pestaña y canonical propios', /^Idea de elfo travieso: .*Spa de nubes/i.test(await page.title()) && /\/ideas-elfo\/3$/.test((await meta(page, 'link[rel=canonical]')) ?? ''));
   check('noche 3: navegación a la anterior y la siguiente', await page.getByRole('link', { name: '← Noche 2' }).isVisible() && await page.getByRole('link', { name: 'Noche 4 →' }).isVisible());
   const ogNight = local(await meta(page, 'meta[property="og:image"]'));
   const imgNight = await adultFetch(ogNight);
@@ -55,7 +55,9 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   check('imagen vertical para Pinterest/Instagram: PNG 1000x1500', vert.status === 200 && /image\/png/.test(vert.headers.get('content-type') ?? '') && vbuf.readUInt32BE(16) === 1000 && vbuf.readUInt32BE(20) === 1500);
   const dl = await adultFetch(BASE + '/ideas-elfo/3/imagen?descargar=1');
   check('la imagen se puede descargar como archivo (solo con sesión de mayores)', /attachment; filename="trastada-elfo-3\.png"/.test(dl.headers.get('content-disposition') ?? ''));
-  check('sin sesión de mayores, la imagen no se sirve', [301, 302, 307, 308].includes((await fetch(BASE + '/ideas-elfo/3/imagen', { redirect: 'manual' })).status));
+  // La puerta de mayores está apagada desde el 28-nov (gateEnabled() = false): la ficha se sirve sin sesión, pero con noindex (no se indexa la imagen suelta).
+  const sinSesion = await fetch(BASE + '/ideas-elfo/3/imagen', { redirect: 'manual' });
+  check('sin sesión (puerta apagada), la ficha se sirve como PNG y con X-Robots-Tag noindex', sinSesion.status === 200 && /image\/png/.test(sinSesion.headers.get('content-type') ?? '') && /noindex/i.test(sinSesion.headers.get('x-robots-tag') ?? ''));
   check('imagen de una trastada que no existe → 404', (await adultFetch(BASE + '/ideas-elfo/25/imagen')).status === 404);
   check('la primera noche no tiene "anterior" y la última no tiene "siguiente"', await (async () => {
     await page.goto(BASE + '/ideas-elfo/1', { waitUntil: 'networkidle' });
@@ -86,9 +88,11 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
 
   // Portada y mapa del sitio: las ideas viven en la zona de mayores
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-  check('la portada no enlaza a las instrucciones, sí al diario de Chispa', (await page.locator('a[href^="/ideas-elfo"]').count()) === 0 && await page.getByRole('link', { name: 'diario del elfo' }).isVisible());
+  // Desde el 5-dic (SEO) la portada también enlaza a las ideas y a las cartas, además de al diario de Chispa.
+  check('la portada enlaza al diario de Chispa y a las ideas del elfo', (await page.locator('a[href="/ideas-elfo"]').count()) >= 1 && await page.getByRole('link', { name: 'diario del elfo' }).isVisible());
   const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-  check('mapa del sitio: sin las ideas (zona de mayores)', !/ideas-elfo/.test(sm));
+  // Desde el 4-dic las ideas son indexables (decisión del dueño); desde el 5-dic las 24 noches van en el mapa del sitio.
+  check('mapa del sitio: ideas del elfo y sus 24 noches', /ideas-elfo<\/loc>/.test(sm) && Array.from({ length: 24 }, (_, i) => i + 1).every((n) => sm.includes(`/ideas-elfo/${n}</loc>`)));
   await page.goto(BASE + '/mayores', { waitUntil: 'networkidle' });
   check('la zona de mayores enlaza a las ideas', await page.getByRole('link', { name: /Ideas de trastadas/ }).isVisible());
 
@@ -111,7 +115,7 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   check('sin tiempo: se llega desde la lista de las 24', true);
   check('sin tiempo: 15 trastadas exprés, cada una con su mensaje', (await page.locator('ol[aria-label="Trastadas exprés"] > li').count()) === 15 && (await page.locator('blockquote').count()) === 15);
   // Tras navegar en el cliente el título tarda un instante en cambiar: se espera a que cambie.
-  const qTitle = await page.waitForFunction(() => /^15 trastadas del elfo para cuando no hay tiempo/.test(document.title), null, { timeout: 8000 }).then(() => true, () => false);
+  const qTitle = await page.waitForFunction(() => /^Ideas de elfo travieso sin tiempo: 15 trastadas exprés$/.test(document.title), null, { timeout: 8000 }).then(() => true, () => false);
   check('sin tiempo: título propio', qTitle, await page.title());
   const qImgs = await page.locator('ol[aria-label="Trastadas exprés"] > li figure img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
   const qOk = await Promise.all(qImgs.map((src) => adultFetch(BASE + src).then((r) => r.ok && /image\/jpeg/.test(r.headers.get('content-type') || ''))));

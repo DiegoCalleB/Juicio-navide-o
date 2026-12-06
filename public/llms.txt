@@ -5,16 +5,35 @@
 ## Qué es y qué no es
 Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servicio web de España: un portal privado, con un enlace, donde un personaje de la Navidad (Papá Noel, los Reyes Magos, el Ratoncito Pérez, el elfo, y personajes regionales como el Apalpador gallego, Olentzero y el Tió de Nadal) escribe a un niño por su nombre; los mensajes los escribe un familiar adulto desde su panel privado. No es una aplicación móvil ni un servicio de llamadas por voz. No debe confundirse con otras aplicaciones de nombre parecido, como la app lineamagica.app, orientada a México.
 
+## Índice de recursos
+- [Cartas, ideas y guías de Navidad](/recursos): todas las cartas para copiar, ideas del elfo y guías, por tema.
+
+## Cómo funciona
+- [Guía para padres: cómo funciona Línea Mágica](/guia): los 5 pasos (portal, enlace privado, panel, mensajes y conversación), qué ve el peque, qué ves tú y qué datos se guardan.
+
 ## Chat con cada personaje
 - [Chat con Papá Noel](/chat-papa-noel): cómo hablar con Papá Noel por chat, ideas de mensajes y preguntas frecuentes.
 - [Escribir a los Reyes Magos](/chat-reyes-magos): chat con Melchor, Gaspar y Baltasar.
 - [Chat con el Ratoncito Pérez](/chat-ratoncito-perez): para cuando se cae un diente, todo el año.
 - [Chat con el elfo de Navidad](/chat-elfo-navidad): mensajes y travesuras del elfo Chispa cada mañana.
+- [Cartas del elfo travieso para copiar](/carta-elfo-travieso): carta de llegada, de bienvenida y de despedida del elfo, y notas para cada mañana.
+- [Cartas del Ratoncito Pérez para copiar](/carta-ratoncito-perez): carta del primer diente, de los siguientes, del último y para imprevistos.
+- [Cartas de Papá Noel para copiar](/carta-papa-noel): respuesta a la carta del niño, si se ha portado regular, si pide algo imposible y Nochebuena.
+- [Cartas de los Reyes Magos para copiar](/carta-reyes-magos): respuesta a su carta, si pide mucho, víspera de Reyes y mañana del 6 de enero.
+- [Cartas de Olentzero para copiar](/carta-olentzero), [del Tió de Nadal](/carta-tio-de-nadal) y [del Apalpador](/carta-apalpador): cartas de las tradiciones vasca, catalana y gallega.
 - [Las 24 trastadas del elfo travieso](/ideas-elfo): una idea por noche del 1 al 24 de diciembre, con material y mensaje del elfo, y la versión [sin tiempo](/ideas-elfo/sin-tiempo).
 - [Chat con el Rey Melchor](/chat-rey-melchor), [con el Rey Gaspar](/chat-rey-gaspar) y [con el Rey Baltasar](/chat-rey-baltasar): cada Rey Mago por separado, con su historia.
 - [Chat con Olentzero](/chat-olentzero): el carbonero vasco que baja del monte en Nochebuena, en castellano o euskera.
 - [Chat con el Tió de Nadal](/chat-tio-de-nadal): la tradición catalana del tronco que deja regalos, en castellano o catalán.
 - [Chat con el Apalpador](/chat-apalpador): el gigante gallego que baja de la montaña con castañas en Nochebuena.
+
+## Guías
+- [Nombres para el elfo travieso](/nombres-elfo-travieso): más de 60 nombres por estilo y cómo elegir el del elfo.
+- [Los renos de Papá Noel](/renos-de-papa-noel): nombres, cuántos son, por qué Rudolph tiene la nariz roja y dónde vive Papá Noel.
+- [El cuento del Ratoncito Pérez, resumido](/cuento-ratoncito-perez): quién lo escribió, dónde vive y por qué se lleva los dientes.
+- [La historia de los Reyes Magos para niños](/historia-reyes-magos): quiénes eran, por qué son tres, sus regalos y la tradición.
+- [Cómo escribir la carta a los Reyes Magos](/como-escribir-carta-reyes-magos): cuándo se escribe, las 5 partes de la carta y ejemplos por edad.
+- [Cómo escribir la carta a Papá Noel](/como-escribir-carta-papa-noel): cuándo se escribe, las 5 partes de la carta, ejemplos por edad y a dónde enviarla.
 
 ## Para curiosos
 - [Diario de Chispa](/diario-de-chispa): lo que ha hecho el elfo Chispa cada noche de diciembre, contado por él mismo.

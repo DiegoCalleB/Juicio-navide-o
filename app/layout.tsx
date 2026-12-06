@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: { default: 'Línea Mágica · Mensajes mágicos de Navidad', template: '%s · Línea Mágica' },
   description: 'Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben en directo a los peques desde el Polo Norte, Oriente y su castillo.',
+  // Permite imágenes grandes y fragmentos completos en los resultados (y Discover). Las páginas privadas definen su propio noindex y no heredan esto.
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES' },
   twitter: { card: 'summary_large_image' },
   appleWebApp: { capable: true, title: 'Línea Mágica', statusBarStyle: 'black-translucent' },

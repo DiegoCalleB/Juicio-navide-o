@@ -74,6 +74,16 @@ const config: NextConfig = {
         ],
       },
       {
+        // Imágenes y vídeo estáticos: 7 días + revalidación en segundo plano (los archivos no llevan hash, así que no se marcan inmutables).
+        // Solo ficheros: /guia es también una página y no debe heredar esta caché.
+        source: '/:dir(elfo|video|brand|og|icons)/:file(.+\\.(?:webp|jpg|jpeg|png|svg|mp4|webm))',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      },
+      {
+        source: '/guia/:file(.+\\.(?:webp|jpg|jpeg|png))',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      },
+      {
         // Rutas con enlace secreto: sin Referer ni caché, para que el token no se filtre ni se guarde.
         source: '/:section(r|paje|familia)/:path*',
         headers: [
@@ -83,7 +93,13 @@ const config: NextConfig = {
       },
       {
         // Zona de mayores: nunca se indexa, esté o no activa la puerta (REGLA DE ORO).
-        source: '/:section(crear|precios|prueba|guia|ideas-elfo|familia|paje|pase|privacidad|terminos|demo|mayores|contacto)/:path*',
+        // /ideas-elfo (desde el 4-dic) y /guia (desde el 6-dic) NO están aquí: son indexables y van en el sitemap.
+        source: '/:section(crear|precios|prueba|familia|paje|pase|privacidad|terminos|demo|mayores|contacto)/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        // Las fichas de imagen para compartir (PNG) no se indexan; las páginas de las ideas sí.
+        source: '/ideas-elfo/:noche/imagen',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
       {

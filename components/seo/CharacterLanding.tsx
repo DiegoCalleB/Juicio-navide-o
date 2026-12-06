@@ -17,9 +17,10 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
   const lang = landing.lang ?? 'es';
   const ui = UI[lang];
   const pay = paymentsEnabled();
-  const faqs = landing.faq.map((f) => ({ ...f, a: f.a === '__FREE__' ? freeAnswerLang(lang, pay) : f.a }));
+  const faqs = landing.faq.map((f) => ({ ...f, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay)) }));
   const cta = landing.ctaHref ?? `/crear?personaje=${landing.characterId}&src=${landing.id}`;
-  const homePath = lang === 'es' ? '/' : `/${lang}`;
+  // Solo existen portadas propias en /en, /it y /fr: el catalán y el euskera cuelgan de la portada principal (antes enlazaban a /ca y /eu, que dan 404).
+  const homePath = lang === 'en' || lang === 'it' || lang === 'fr' ? `/${lang}` : '/';
   const others = (landing.related ?? LANDING_ORDER.filter((id) => id !== landing.id)).map((id) => LANDINGS[id]);
   return (
     <div data-scroll-root lang={lang} className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
@@ -72,8 +73,8 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
         </section>
 
         <section aria-labelledby="ideas" className="mt-9">
-          <h2 id="ideas" className="mb-1 text-center font-serif text-[24px] text-[#f6d77a]">{ui.ideasTitle}</h2>
-          <p className="mb-3 text-center text-[13.5px] text-[#fff6dc]/65">{ui.ideasHint}</p>
+          <h2 id="ideas" className="mb-1 text-center font-serif text-[24px] text-[#f6d77a]">{landing.ideasTitle ?? ui.ideasTitle}</h2>
+          <p className="mb-3 text-center text-[13.5px] text-[#fff6dc]/65">{landing.ideasHint ?? ui.ideasHint}</p>
           <ul className="grid gap-2.5 lg:grid-cols-2">
             {landing.ideas.map((idea) => (
               <li key={idea.situation} className={CARD}>
