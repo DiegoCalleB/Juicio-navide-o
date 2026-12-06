@@ -118,7 +118,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     title: 'El cuento del Ratoncito Pérez, resumido',
     description: 'El cuento del Ratoncito Pérez resumido para niños: quién lo escribió, dónde vive y por qué se lleva los dientes. Con su historia real y cartas para copiar.',
     h1: 'El cuento del Ratoncito Pérez (resumido para leer en voz alta)',
-    lead: 'El Ratoncito Pérez lo inventó el escritor Luis Coloma hacia 1894 para el rey niño Alfonso XIII, al que se le acababa de caer un diente. Aquí tienes el cuento resumido, en nuestras palabras, para leerlo en voz alta en un par de minutos.',
+    lead: 'El Ratoncito Pérez lo inventó el escritor Luis Coloma, a finales del siglo XIX, para el rey niño Alfonso XIII, al que se le movía un diente. Aquí tienes el cuento resumido, en nuestras palabras, para leerlo en voz alta en un par de minutos.',
     characterId: 'raton_perez',
     ctaLabel: 'Que el Ratoncito le escriba por su nombre',
     sections: [
@@ -126,13 +126,13 @@ export const GUIDES: Record<GuideId, Guide> = {
         h2: 'El cuento, en versión resumida',
         paras: [
           'Había una vez un rey muy pequeño al que se le movía un diente. Un día, el diente se le cayó, y el rey se quedó muy serio mirando el huequito.',
-          'En Madrid, en una caja de galletas de una confitería, vivía un ratoncito simpático llamado Pérez. Cuando la reina, preocupada, pidió ayuda, Pérez dijo que él se encargaría.',
+          'En Madrid, en una caja de galletas de una confitería, vivía un ratoncito simpático llamado Pérez, que se enteró de lo que le pasaba al rey y decidió ayudarle.',
           'Esa noche, cuando todo el palacio dormía, el ratoncito salió de su caja, subió por las cortinas y llegó hasta la cama del niño. Con mucho cuidado, buscó el diente bajo la almohada y lo guardó.',
           'A cambio, dejó un regalo. Y por la mañana, el rey encontró su sorpresa y se olvidó de la pena del huequito. Desde entonces, cada vez que a un niño se le cae un diente, el Ratoncito Pérez sabe que tiene una visita que hacer.',
-          'Esta es una versión libre y corta; el cuento original, de Luis Coloma, es más largo y tiene más detalles.',
+          'Esta es una versión libre y muy corta, no el texto original: el cuento de Luis Coloma es más largo y tiene muchos más detalles.',
         ],
       },
-      { h2: 'Quién lo escribió y cuándo', paras: ['El Ratoncito Pérez nació como personaje de cuento hacia 1894. Lo escribió Luis Coloma, un escritor y sacerdote jesuita, para el rey Alfonso XIII cuando era un niño. Desde entonces, la costumbre de dejar el diente bajo la almohada se extendió por España y por muchos países de habla hispana.'] },
+      { h2: 'Quién lo escribió y cuándo', paras: ['Lo escribió Luis Coloma, un escritor y sacerdote jesuita, para el rey Alfonso XIII cuando era un niño; según la tradición, por encargo de su madre, la reina regente María Cristina. Las fuentes no coinciden en la fecha exacta: se suele citar 1894, aunque algunas apuntan a 1891. Desde entonces, la costumbre de dejar el diente bajo la almohada se extendió por España y por muchos países de habla hispana.', 'El cuento original, completo y gratuito, está en el Proyecto Gutenberg: «Ratón Pérez: cuento infantil», de Luis Coloma.'] },
       { h2: '¿Dónde vive el Ratoncito Pérez?', paras: ['Según la leyenda, vive en Madrid, en una caja de galletas. La casa-museo del Ratoncito Pérez está en la calle Arenal, cerca de la Puerta del Sol, y mucha gente la visita en familia.'] },
       { h2: '¿Para qué quiere los dientes?', paras: ['Depende de la versión que cuentes en casa. La más popular dice que los usa para construir su casita o que los guarda en una colección muy especial. Lo importante es elegir una y contarla siempre igual para que no se líe tu peque.'] },
       {
@@ -145,7 +145,7 @@ export const GUIDES: Record<GuideId, Guide> = {
       },
     ],
     faq: [
-      { q: '¿Quién inventó al Ratoncito Pérez?', a: 'El escritor y sacerdote jesuita Luis Coloma, hacia 1894, para el rey niño Alfonso XIII, al que se le acababa de caer un diente.' },
+      { q: '¿Quién inventó al Ratoncito Pérez?', a: 'El escritor y sacerdote jesuita Luis Coloma, a finales del siglo XIX (se suele citar 1894, aunque algunas fuentes dicen 1891), para el rey niño Alfonso XIII, al que se le movía un diente.' },
       { q: '¿Dónde vive el Ratoncito Pérez?', a: 'Según la leyenda, en una caja de galletas de una confitería de Madrid. La casa-museo está en la calle Arenal, cerca de la Puerta del Sol.' },
       { q: '¿Para qué quiere el Ratoncito Pérez los dientes?', a: 'Depende de la versión. La más popular dice que construye su casita con ellos o que los guarda en una colección. Elige una y cuéntala siempre igual.' },
       { q: '¿Es lo mismo que el Hada de los dientes?', a: 'Es la versión española. En los países de habla inglesa se llama Tooth Fairy (el Hada de los dientes) y deja una moneda bajo la almohada.' },
@@ -154,6 +154,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     links: [
       { href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar: primer diente, último diente y más' },
       { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez: que le escriba a tu peque' },
+      { href: 'https://www.gutenberg.org/ebooks/36558', label: 'El cuento original completo, gratis, en el Proyecto Gutenberg (enlace externo)' },
     ],
   },
   'historia-reyes': {

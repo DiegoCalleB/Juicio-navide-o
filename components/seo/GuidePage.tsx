@@ -81,7 +81,11 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <section aria-labelledby="mas" className="mt-10">
           <h2 id="mas" className="mb-2 font-serif text-[22px] text-[#f6d77a]">Te puede interesar</h2>
           <ul className="space-y-1.5 text-[15px]">
-            {guide.links.map((l) => <li key={l.href}><Link href={l.href} className="underline underline-offset-2">{l.label}</Link></li>)}
+            {guide.links.map((l) => (
+              <li key={l.href}>
+                {l.href.startsWith('http') ? <a href={l.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{l.label}</a> : <Link href={l.href} className="underline underline-offset-2">{l.label}</Link>}
+              </li>
+            ))}
           </ul>
           <Link href={cta} className={BTN}>{guide.ctaLabel}</Link>
         </section>
