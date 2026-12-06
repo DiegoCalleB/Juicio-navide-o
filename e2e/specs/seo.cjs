@@ -39,6 +39,13 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
     check(`${p}: al menos 5 cartas para copiar con [Nombre]`, (html.match(/\[Nombre\]/g) ?? []).length >= 5 && html.includes('Cartas') && html.includes('para copiar'));
     check(`${p}: en el sitemap y en llms.txt`, smAll.includes(`${p}</loc>`) && llmsAll.includes(`(${p})`));
   }
+  // Guías informativas (nombres del elfo, renos, cuento del Ratoncito, historia de los Reyes)
+  for (const [p, needle] of [['/nombres-elfo-travieso', 'Jengibre'], ['/renos-de-papa-noel', 'Rudolph'], ['/cuento-ratoncito-perez', 'Luis Coloma'], ['/historia-reyes-magos', 'Melchor']]) {
+    const { r, html } = await get(p);
+    check(`${p}: 200, un único <h1>, canonical, indexable, Article + FAQPage + BreadcrumbList`, r.status === 200 && (html.match(/<h1[ >]/g) ?? []).length === 1 && html.includes(p + '"') && !ROBOTS_NOINDEX.test(html) && !/noindex/i.test(r.headers.get('x-robots-tag') ?? '') && ['Article', 'FAQPage', 'BreadcrumbList'].every((x) => types(html).includes(x)));
+    check(`${p}: contenido en el HTML inicial, en el sitemap y en llms.txt`, html.includes(needle) && smAll.includes(`${p}</loc>`) && llmsAll.includes(`(${p})`));
+  }
+  check('/nombres-elfo-travieso: al menos 60 nombres', ((await get('/nombres-elfo-travieso')).html.match(/rounded-full border border-\[#f6d77a\]\/40/g) ?? []).length >= 60);
   // Las 24 noches del elfo: en el sitemap, con título de búsqueda y enlazadas desde la portada, el diario y entre sí
   check('sitemap: las 24 noches del elfo (/ideas-elfo/1 … /24)', Array.from({ length: 24 }, (_, i) => i + 1).every((n) => smAll.includes(`/ideas-elfo/${n}</loc>`)));
   const n4 = await get('/ideas-elfo/4');
@@ -60,6 +67,11 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   const pares = [['/chat-ratoncito-perez', '/carta-ratoncito-perez'], ['/chat-elfo-navidad', '/carta-elfo-travieso'], ['/chat-papa-noel', '/carta-papa-noel'], ['/chat-reyes-magos', '/carta-reyes-magos']];
   const enlaces = await Promise.all(pares.map(async ([a, b]) => (await get(a)).html.includes(`href="${b}"`)));
   check('las landings de chat enlazan a sus cartas (ratoncito, elfo, Papá Noel, Reyes)', enlaces.every(Boolean), enlaces.join());
+  // Migas de pan y marcado de ca/eu: sin enlaces a /ca ni /eu (no existen)
+  for (const p of ['/ca/xat-tio-de-nadal', '/eu/olentzero-txata']) {
+    const { html } = await get(p);
+    check(`${p}: sin enlaces a /ca ni /eu (404)`, !/href="\/(ca|eu)"/.test(html) && !/"item":"https?:\/\/[^"]+\/(ca|eu)"/.test(html));
+  }
   for (const [p, lang, ctaStart] of [['/it/befana', 'it', '/it/start'], ['/fr/saint-nicolas', 'fr', '/fr/start'], ['/ca/xat-tio-de-nadal', 'ca', '/crear?personaje=tio_nadal'], ['/eu/olentzero-txata', 'eu', '/crear?personaje=olentzero']]) {
     const { html } = await get(p);
     const t = types(html);

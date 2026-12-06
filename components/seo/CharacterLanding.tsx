@@ -19,7 +19,8 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
   const pay = paymentsEnabled();
   const faqs = landing.faq.map((f) => ({ ...f, a: f.a === '__FREE__' ? freeAnswerLang(lang, pay) : f.a }));
   const cta = landing.ctaHref ?? `/crear?personaje=${landing.characterId}&src=${landing.id}`;
-  const homePath = lang === 'es' ? '/' : `/${lang}`;
+  // Solo existen portadas propias en /en, /it y /fr: el catalán y el euskera cuelgan de la portada principal (antes enlazaban a /ca y /eu, que dan 404).
+  const homePath = lang === 'en' || lang === 'it' || lang === 'fr' ? `/${lang}` : '/';
   const others = (landing.related ?? LANDING_ORDER.filter((id) => id !== landing.id)).map((id) => LANDINGS[id]);
   return (
     <div data-scroll-root lang={lang} className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">

@@ -7,7 +7,9 @@
 //   node scripts/seo-check.mjs --allow-noindex       → no cuenta el noindex como error (solo para desarrollo, que lo lleva a propósito)
 // Errores (✗): la URL del sitemap no responde 200, redirige, lleva noindex (cabecera o meta; solo con --allow-noindex se ignora), canonical distinto,
 //   sin título, sin descripción, h1 ≠ 1, JSON-LD roto, o título/descripción repetidos entre páginas.
-// Avisos (⚠): título > 60 o descripción fuera de 70-165 caracteres (se cortan o se desaprovechan en Google).
+// Avisos (⚠): título > 60 o descripción fuera de 70-165 caracteres (se cortan o se desaprovechan en Google), imágenes sin atributo alt,
+//   saltos en los encabezados (h1 → h3) y enlaces internos que redirigen. Además comprueba que cada og:image (vista previa) carga y que ningún
+//   enlace interno de las páginas del sitemap da 404/5xx (error).
 // No guarda nada ni envía nada: solo hace GET a tu propia web.
 const SITE = (process.env.SITE_URL ?? 'https://www.lineamagica.es').replace(/\/$/, '');
 const STRICT = process.argv.includes('--strict');
@@ -44,7 +46,13 @@ async function audit(url) {
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1].replace(/\\u003c/g, '<')); } catch { errors.push('JSON-LD no válido'); }
   }
-  return { url, errors, warns, title, desc };
+  const noAlt = (html.match(/<img(?![^>]*\balt=)[^>]*>/gi) ?? []).length;
+  if (noAlt) warns.push(`${noAlt} imagen(es) sin alt`);
+  const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]));
+  if (levels.some((l, i) => i > 0 && l > levels[i - 1] + 1)) warns.push(`saltos de encabezado (${levels.join('')})`);
+  const og = pick(/<meta property="og:image" content="([^"]*)"/i, html);
+  const links = [...html.matchAll(/<a [^>]*href="(\/[^"#?]*)/g)].map((m) => decode(m[1])).filter((h) => !h.startsWith('//') && !/^\/(_next|api|r)(\/|$)/.test(h));
+  return { url, errors, warns, title, desc, og, links };
 }
 
 const main = async () => {
@@ -58,6 +66,24 @@ const main = async () => {
   // Repetidos entre páginas (canibalización y fragmentos indistinguibles en Google)
   const dup = (key) => { const seen = new Map(); for (const x of res) if (x[key]) seen.set(x[key], [...(seen.get(x[key]) ?? []), x]); for (const g of seen.values()) if (g.length > 1) for (const x of g) x.errors.push(`${key === 'title' ? 'título' : 'descripción'} repetido en ${g.length - 1} página(s) más`); };
   dup('title'); dup('desc');
+
+  // og:image: cada vista previa debe cargar como imagen
+  const ogs = [...new Set(res.map((x) => x.og).filter(Boolean))];
+  const ogBad = new Map();
+  await pool(ogs, 6, async (u) => { try { const r = await fetch(u, { redirect: 'follow' }); if (!r.ok || !/^image\//.test(r.headers.get('content-type') ?? '')) ogBad.set(u, `HTTP ${r.status} ${r.headers.get('content-type') ?? ''}`); await r.arrayBuffer(); } catch (e) { ogBad.set(u, e.message); } });
+  for (const x of res) if (x.og && ogBad.has(x.og)) x.errors.push(`og:image no carga (${ogBad.get(x.og)})`);
+  // Enlaces internos: ningún 404/5xx; los que redirigen se avisan
+  const targets = new Map();
+  for (const x of res) for (const l of x.links ?? []) { if (!targets.has(l)) targets.set(l, x.url); }
+  const linkRes = await pool([...targets.keys()], 6, async (l) => { try { const r = await fetch(origin + l, { redirect: 'manual' }); await r.arrayBuffer(); return [l, r.status, r.headers.get('location') ?? '']; } catch (e) { return [l, 0, e.message]; } });
+  for (const [l, st, loc] of linkRes) {
+    const from = (targets.get(l) ?? '').replace(origin, '') || '/';
+    const x = res.find((y) => y.url === targets.get(l));
+    if (!x) continue;
+    if (st === 0 || st >= 400) x.errors.push(`enlace interno roto: ${l} (HTTP ${st || loc})`);
+    else if (st >= 300) x.warns.push(`enlace interno redirige: ${l} → ${loc}`);
+  }
+  console.log(`(${ogs.length} imágenes og:image y ${targets.size} enlaces internos distintos comprobados)\n`);
 
   let bad = 0, warn = 0;
   for (const x of res) {

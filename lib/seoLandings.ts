@@ -160,7 +160,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Hoy es Papá Noel: un abuelo risueño al que cada familia imagina a su manera, y que siempre tiene tiempo para leer las cartas de los niños.',
       ],
     },
-    links: [{ href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres, cuántos son y dónde vive' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Cuándo escribe Papá Noel',
       text: 'Puedes abrir el portal en cuanto empiece diciembre y dejar que Papá Noel acompañe a tu peque hasta Nochebuena: un primer saludo, noticias del taller, preguntas sobre cómo se ha portado y, si quieres, una pantalla sorpresa para la mañana de Navidad.',
@@ -209,7 +209,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
       ],
     },
-    links: [{ href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
       text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
@@ -376,7 +376,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Primer diente', text: '¡Enhorabuena, [Nombre]! Es tu primer diente y para mí es muy especial. Lo voy a guardar con muchísimo cuidado.' },
       { situation: 'Si se te ha olvidado dejar el regalo', text: '[Nombre], anoche había tantos dientes que recoger que no me dio tiempo a llegar a tu casa. Esta noche paso sin falta. ¡Deja tu diente bajo la almohada otra vez!' },
     ],
-    links: [{ href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar: primer diente, último diente y más' }],
+    links: [{ href: '/cuento-ratoncito-perez', label: 'El cuento del Ratoncito Pérez, resumido' }, { href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar: primer diente, último diente y más' }],
     story: {
       title: 'La historia del Ratoncito Pérez',
       paragraphs: [
@@ -424,7 +424,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
-    links: [{ href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso para copiar: llegada, bienvenida y despedida' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
+    links: [{ href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso: más de 60 ideas' }, { href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso para copiar: llegada, bienvenida y despedida' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
     countdown: { title: 'El elfo travieso se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de los elfos y del elfo travieso',
@@ -628,7 +628,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       title: 'Cómo hacer que la carta parezca del Ratoncito',
       text: 'Escríbela con letra pequeña y, si puedes, con la mano contraria, en un papelito doblado o enrollado. Déjala junto al diente y, si quieres, unas huellas de patitas con un poco de harina cerca de la almohada. Si prefieres no escribir a mano, copia el texto aquí y pégalo en tu editor; cada carta es un texto para cambiar a tu gusto.',
     },
-    links: [{ href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez: que le escriba a tu peque por su nombre' }],
+    links: [{ href: '/cuento-ratoncito-perez', label: 'El cuento del Ratoncito Pérez, resumido' }, { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez: que le escriba a tu peque por su nombre' }],
     faq: [
       { q: '¿Cómo escribo una carta del Ratoncito Pérez?', a: 'Elige una de las cartas de esta página, copia el texto y cambia [Nombre] por el de tu peque. Escríbela en un papel pequeño, con letra distinta a la tuya, y déjala bajo la almohada junto al diente.' },
       { q: '¿Qué pongo en la carta del primer diente?', a: 'Una felicitación, que el Ratoncito guardará el diente con cuidado y la sorpresa que deja. Mejor corta y cariñosa: tienes un modelo listo en «Cartas del Ratoncito Pérez para copiar».' },
@@ -673,7 +673,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       title: 'Cuándo dejar cada carta',
       text: 'La carta de llegada va el día que el elfo aparece por primera vez, normalmente a principios de diciembre. Las notas de buenos días se dejan cada mañana junto a la travesura. La de «si lo han tocado» solo cuando haga falta. Y la de despedida, la noche del 23 al 24 de diciembre, para que la encuentren en Nochebuena.',
     },
-    links: [{ href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/4', label: 'Idea de elfo travieso: se ha ido a pescar… al váter' }, { href: '/ideas-elfo/2', label: 'Idea de elfo travieso: tirolina por el salón' }, { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso: que le escriba cada mañana' }],
+    links: [{ href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso: más de 60 ideas' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/4', label: 'Idea de elfo travieso: se ha ido a pescar… al váter' }, { href: '/ideas-elfo/2', label: 'Idea de elfo travieso: tirolina por el salón' }, { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso: que le escriba cada mañana' }],
     faq: [
       { q: '¿Cómo hago la carta de llegada del elfo travieso?', a: 'Copia la carta de llegada de esta página, cambia [Nombre] por el de tu peque y déjala junto al elfo la primera noche. Cuenta quién es, que vuelve cada noche al Polo Norte y que no se le toca.' },
       { q: '¿Y si empiezo con el elfo a mitad de diciembre?', a: 'No pasa nada. Usa la carta de bienvenida para llegar tarde: el elfo se disculpa por el largo viaje y se queda hasta Nochebuena.' },
@@ -717,7 +717,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       title: 'Cómo hacer que la carta parezca de Papá Noel',
       text: 'Usa un sobre rojo o con un sello de lacre y escríbela con letra distinta a la tuya, con un boli de otro color. Si puedes, déjala junto a las galletas con un poco de «nieve» (azúcar o harina) alrededor. La carta de respuesta se deja pocos días antes de Nochebuena, y la última, esa misma noche.',
     },
-    links: [{ href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' }],
+    links: [{ href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres y curiosidades' }, { href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' }],
     faq: [
       { q: '¿Cómo respondo a la carta que mi hijo escribió a Papá Noel?', a: 'Copia la carta de respuesta de esta página, cambia [Nombre] por el de tu peque, comenta algo concreto de lo que pidió y déjala en un sobre junto al árbol o con las galletas. Mejor escrita con una letra distinta a la tuya.' },
       { q: '¿Qué le escribo a un niño que se ha portado mal?', a: 'Una carta cariñosa que reconozca lo ocurrido, diga que Papá Noel confía en él y le proponga un pequeño reto hasta Nochebuena. Tienes un modelo listo en «Cartas de Papá Noel para copiar».' },
@@ -763,7 +763,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       title: 'Cuándo dejar cada carta',
       text: 'La carta de respuesta se deja unos días antes de la noche del 5 de enero, para que tu peque sepa que los Reyes han leído la suya. La de la víspera, esa misma noche, junto a los zapatos. Y la de la mañana de Reyes, junto a los regalos, para que la encuentre al despertar. Si prefieres no escribir a mano, copia el texto y pégalo en tu editor.',
     },
-    links: [{ href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque por su nombre' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' }],
+    links: [{ href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque por su nombre' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' }],
     faq: [
       { q: '¿Cómo respondo a la carta a los Reyes Magos de mi hijo?', a: 'Copia la carta de respuesta de esta página, cambia [Nombre] por el de tu peque, comenta algo concreto de lo que pidió y déjala junto a sus zapatos unos días antes del 5 de enero.' },
       { q: '¿Qué hago si pide muchas cosas?', a: 'Es normal. Los Reyes pueden contestar que no todo cabe en los camellos y que han elegido con cariño lo que más ilusión le va a hacer. Hay una carta preparada para ese caso.' },

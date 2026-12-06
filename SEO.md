@@ -152,3 +152,9 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - **Correos de enlaces:** `docs/seo/correos-enlaces.md` (10 correos personalizados, sin destinatarios: no se pudieron leer las páginas de contacto).
 - **Aviso para el dueño (registrador):** el reenvío de `lineamagica.es` (sin `www`) manda **cualquier ruta a la portada** (`/ideas-elfo/4` → `/`). Cambiarlo a reenvío «con ruta» (301) en el panel del registrador, o apuntar el apex a Railway.
 
+## 18. Guías informativas y auditor ampliado (2026-12-06, tarde)
+- **Auditor** (`scripts/seo-check.mjs`): ahora también comprueba cada `og:image`, imágenes sin `alt`, saltos de encabezado y **todos los enlaces internos** de las páginas del sitemap. Primer hallazgo real: `/ca/xat-tio-de-nadal` y `/eu/olentzero-txata` enlazaban a `/ca` y `/eu` (404) en las migas de pan y el JSON-LD. Arreglado (`CharacterLanding`); hay prueba.
+- **4 guías informativas** (plantilla `components/seo/GuidePage.tsx`, datos en `lib/seoGuides.ts`), elegidas con autocompletado real de Google: `/nombres-elfo-travieso` (63 nombres por estilo), `/renos-de-papa-noel` (9 renos, Rudolph, dónde vive Papá Noel), `/cuento-ratoncito-perez` (versión libre del cuento de Luis Coloma e historia), `/historia-reyes-magos` (Evangelio vs. tradición, regalos, cabalgata). Cada una con `Article` + `FAQPage` + migas, sitemap, `llms.txt` y enlaces desde sus landings y cartas.
+- Revisar con calma los datos históricos antes de promocionarlas (todos dichos con cautela: «según la tradición»; casa-museo en la calle Arenal, mosaico de Rávena del siglo VI, cabalgata de Alcoy, poema de 1823, Rudolph en 1939).
+- Pruebas: `seo` 245/245.
+
