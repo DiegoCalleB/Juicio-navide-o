@@ -11,6 +11,7 @@ import { originFromHeaders } from '@/lib/site';
 import { deriveChildToken } from '@/lib/tokens';
 import { billingInfo, donationsEnabled } from '@/lib/billing';
 import { assistantEnabled } from '@/lib/assistant';
+import { track } from '@/lib/metrics';
 import { avatarSrc, findRoomByToken } from '@/services/rooms';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +25,7 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   const { token } = await params;
   const found = await findRoomByToken(token, { allowLocked: true });
   if (!found || found.role !== 'parent') notFound();
+  await track('paje_vista', { src: 'web' });
   // Con PIN: sin desbloquear no se envía NINGÚN dato del portal (ni el nombre del peque).
   if (found.locked) return <PinGate token={token} lang={found.room.locale === 'en' ? 'en' : 'es'} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;

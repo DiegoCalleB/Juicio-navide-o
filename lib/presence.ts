@@ -53,12 +53,16 @@ export async function guardarFranja(): Promise<number> {
 
 /** Franjas de 5 minutos por país desde una fecha (para /metricas). Si falla, lista vacía. */
 export async function historialDesde(desde: string): Promise<{ franja: string; pais: string; personas: number }[]> {
-  const { data, error } = await getAdminClient()
-    .from('presencia_historial')
-    .select('franja,pais,personas')
-    .gte('franja', desde)
-    .order('franja', { ascending: true })
-    .limit(10000);
-  if (error) return [];
-  return data ?? [];
+  try {
+    const { data, error } = await getAdminClient()
+      .from('presencia_historial')
+      .select('franja,pais,personas')
+      .gte('franja', desde)
+      .order('franja', { ascending: true })
+      .limit(10000);
+    if (error) return [];
+    return data ?? [];
+  } catch {
+    return []; // sin base de datos (almacén en memoria) o sin claves: el panel sigue sin esta sección
+  }
 }

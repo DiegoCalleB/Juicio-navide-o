@@ -7,7 +7,7 @@ import { after } from 'next/server';
 import { getAdminClient } from '@/lib/supabase/admin';
 import { getServerEnv } from '@/lib/env.server';
 import { isMemoryStore } from '@/services/room-store';
-import { VISIT_EVENTS, visitInfo } from '@/lib/visitorInfo';
+import { VISIT_EVENTS, visitInfo, type VisitPrefix } from '@/lib/visitorInfo';
 
 /**
  * Métricas propias: sin cookies, sin scripts en el navegador y sin terceros. Cada evento suma a un contador
@@ -30,7 +30,9 @@ export const EVENTS = [
   'prueba_vista', // ve «Pruébalo gratis» (qué recibe el peque, por qué es privado)
   'diario_vista', // diario de Chispa
   'polo_norte_vista', // rincón del Polo Norte
-  'portal_nino', // un peque abre su portal
+  'portal_nino', // un peque abre su portal (con sus etiquetas pa_*: con qué y desde dónde)
+  'paje_vista', // unos padres abren el panel de un portal
+  'familia_vista', // unos padres abren la página de su familia
   'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)
   'video_ig_clic', // pulsa «Comenta en Instagram» bajo el vídeo de la portada
   'video_seguir_clic', // pulsa «Seguir en Instagram» bajo el vídeo de la portada
@@ -39,7 +41,7 @@ export const EVENTS = [
   'correo_novedades', // …y además acepta novedades
   'comentarios_abrir', // abre el formulario de comentarios
   'comentarios_enviado', // envía un comentario
-  'portal_creado', // se abre un portal (alimenta el contador público de la portada)
+  'portal_creado', // se abre un portal (alimenta el contador público de la portada; con sus etiquetas pc_*)
   'familia_nueva', // llega una familia nueva (el primer portal de su enlace de familia; alimenta el contador público de familias)
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
   'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
@@ -56,11 +58,14 @@ export const EVENTS = [
   'donar_clic_b', // pulsa «Colaborar» con el titular B
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
-  ...VISIT_EVENTS, // quién entra (una vez por visita a la portada): dispositivo, sistema, navegador, idioma, país y ciudad
+  ...VISIT_EVENTS, // quién entra: dispositivo, sistema, navegador, idioma, región, país y ciudad (vis_ portada, pc_ portal creado, pa_ acceso del peque)
 ] as const;
 export type MetricEvent = (typeof EVENTS)[number];
 
 export const BOT = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|preview|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python|node-fetch|axios|go-http|java\/|okhttp|whatsapp|telegram|slack|discord|twitter|linkedin/i;
+
+/** Eventos que, además de contarse, apuntan con qué y desde dónde ocurren (etiquetas sueltas, nunca la IP). */
+const VISIT_PREFIX_OF: Partial<Record<MetricEvent, VisitPrefix>> = { landing: 'vis', portal_creado: 'pc', portal_nino: 'pa' };
 
 /** Madrid, formato YYYY-MM-DD. */
 export function madridDay(d = new Date()): string {
@@ -142,10 +147,11 @@ export async function track(event: MetricEvent, opts: { src?: string | null } = 
     const visitor = createHash('sha256').update(`${getServerEnv().FINGERPRINT_SALT}|m|${day}|${ip}|${ua}`).digest('hex').slice(0, 32);
     const host = (h.get('x-forwarded-host') ?? h.get('host') ?? '').split(',')[0]!.trim().replace(/:\d+$/, '');
     const src = opts.src === undefined || opts.src === null ? sourceOf(null, h.get('referer'), ua, host || null) : opts.src;
-    const info = event === 'landing' ? visitInfo(h, ua) : null;
+    const prefix = VISIT_PREFIX_OF[event];
+    const info = prefix ? visitInfo(h, ua) : null;
     after(async () => {
       await bump(day, event, src, visitor).catch((e) => console.error('[metrics]', e));
-      if (info) for (const [ev, val] of Object.entries(info)) await bump(day, ev as MetricEvent, val, visitor).catch((e) => console.error('[metrics]', e));
+      if (info && prefix) for (const [ev, val] of Object.entries(info)) await bump(day, ev.replace(/^vis_/, `${prefix}_`) as MetricEvent, val, visitor).catch((e) => console.error('[metrics]', e));
     });
   } catch (e) {
     console.error('[metrics]', e);
@@ -246,6 +252,29 @@ export async function purgeSeen(): Promise<void> {
   if (isMemoryStore()) return;
   const { error } = await getAdminClient().rpc('metrics_purge_seen');
   if (error) console.error('[metrics purge]', error.message);
+}
+
+export interface UsageDay { king: number; child: number; rooms: Set<string> }
+
+/** Uso real por día (hora de Madrid): mensajes de los padres («king») y de los peques, y portales con actividad. Sin textos ni nombres. */
+export async function readUsage(fromDay: string): Promise<Map<string, UsageDay>> {
+  const out = new Map<string, UsageDay>();
+  if (isMemoryStore()) return out;
+  const db = getAdminClient();
+  const from = `${fromDay}T00:00:00+02:00`;
+  for (let i = 0; ; i += 1000) {
+    const { data, error } = await db.from('room_messages').select('room_id,sender,created_at').in('sender', ['king', 'child']).gte('created_at', from).order('created_at', { ascending: true }).range(i, i + 999);
+    if (error) throw new Error(error.message);
+    for (const m of (data ?? []) as { room_id: string; sender: string; created_at: string }[]) {
+      const d = madridDay(new Date(m.created_at));
+      const u = out.get(d) ?? { king: 0, child: 0, rooms: new Set<string>() };
+      if (m.sender === 'king') u.king += 1; else u.child += 1;
+      u.rooms.add(m.room_id);
+      out.set(d, u);
+    }
+    if (!data || data.length < 1000) break;
+  }
+  return out;
 }
 
 /** Cosas que ya guarda la base de datos: portales abiertos y pases, por día de Madrid. */

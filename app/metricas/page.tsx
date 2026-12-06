@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cookieValid, METRICS_COOKIE, metricsToken } from '@/lib/metricsAuth';
-import { madridDay, readBusiness, readMetrics, type MetricRow } from '@/lib/metrics';
+import { madridDay, readBusiness, readMetrics, readUsage, type MetricRow, type UsageDay } from '@/lib/metrics';
 import { historialDesde } from '@/lib/presence';
 import { getSiteUrl } from '@/lib/site';
 import { creditsPerChar, readAudioByRoom, readVoiceSpend, type AudioRoomRow, type SpendRow } from '@/lib/spend';
@@ -37,6 +37,15 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     [rows, biz] = await Promise.all([readMetrics(from), readBusiness(from)]);
   } catch (e) {
     problem = e instanceof Error ? e.message : 'Error leyendo las métricas';
+  }
+
+  // Uso real: mensajes y portales con actividad por día (sale de los mensajes, sin textos ni nombres).
+  let usage = new Map<string, UsageDay>();
+  let usageProblem = '';
+  try {
+    usage = await readUsage(from);
+  } catch (e) {
+    usageProblem = e instanceof Error ? e.message : 'Error leyendo el uso';
   }
 
   // Gasto de voz por portal (ElevenLabs): solo cuenta desde que se activó el registro.
@@ -176,15 +185,48 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     { title: 'Contacto', event: 'contacto_clic', names: { pie: 'Enlace del pie de la portada' } },
   ];
 
-  const VISIT_GROUPS: { title: string; event: string; names: Record<string, string> }[] = [
-    { title: 'Dispositivo', event: 'vis_disp', names: { movil: 'Móvil', tablet: 'Tablet', ordenador: 'Ordenador' } },
-    { title: 'Sistema', event: 'vis_so', names: { ios: 'iPhone / iPad', android: 'Android', windows: 'Windows', macos: 'Mac', linux: 'Linux', chromeos: 'Chromebook', otro: 'Otro' } },
-    { title: 'Navegador o app', event: 'vis_nav', names: { chrome: 'Chrome', safari: 'Safari', samsung: 'Samsung Internet', firefox: 'Firefox', edge: 'Edge', opera: 'Opera', app_instagram: 'App de Instagram', app_facebook: 'App de Facebook', app_tiktok: 'App de TikTok', otro: 'Otro' } },
-    { title: 'Idioma del navegador', event: 'vis_idioma', names: { es: 'Español', en: 'Inglés', it: 'Italiano', fr: 'Francés', de: 'Alemán', pt: 'Portugués', ca: 'Catalán', eu: 'Euskera', gl: 'Gallego', desconocido: 'Desconocido' } },
-    { title: 'País', event: 'vis_pais', names: {} },
-    { title: 'Ciudad', event: 'vis_ciudad', names: {} },
+  const regionName = (() => {
+    try { const dn = new Intl.DisplayNames(['es'], { type: 'region' }); return (c: string) => { try { return dn.of(c.toUpperCase()) ?? c.toUpperCase(); } catch { return c.toUpperCase(); } }; } catch { return (c: string) => c.toUpperCase(); }
+  })();
+  // Mismas etiquetas para tres momentos: vis = visita a la portada, pc = portal creado, pa = el peque abre su portal.
+  const visitGroups = (p: 'vis' | 'pc' | 'pa'): { title: string; event: string; names: Record<string, string>; geo?: 'region' | 'ip' }[] => [
+    { title: 'Dispositivo', event: `${p}_disp`, names: { movil: 'Móvil', tablet: 'Tablet', ordenador: 'Ordenador' } },
+    { title: 'Sistema', event: `${p}_so`, names: { ios: 'iPhone / iPad', android: 'Android', windows: 'Windows', macos: 'Mac', linux: 'Linux', chromeos: 'Chromebook', otro: 'Otro' } },
+    { title: 'Navegador o app', event: `${p}_nav`, names: { chrome: 'Chrome', safari: 'Safari', samsung: 'Samsung Internet', firefox: 'Firefox', edge: 'Edge', opera: 'Opera', app_instagram: 'App de Instagram', app_facebook: 'App de Facebook', app_tiktok: 'App de TikTok', otro: 'Otro' } },
+    { title: 'Idioma del navegador', event: `${p}_idioma`, names: { es: 'Español', en: 'Inglés', it: 'Italiano', fr: 'Francés', de: 'Alemán', pt: 'Portugués', ca: 'Catalán', eu: 'Euskera', gl: 'Gallego', desconocido: 'Desconocido' } },
+    { title: 'País aproximado (región del idioma del navegador)', event: `${p}_region`, names: {}, geo: 'region' },
+    { title: 'País (por la conexión)', event: `${p}_pais`, names: {}, geo: 'ip' },
+    { title: 'Ciudad (por la conexión)', event: `${p}_ciudad`, names: {}, geo: 'ip' },
   ];
+  const visitGrid = (p: 'vis' | 'pc' | 'pa') => (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {visitGroups(p).map((g) => {
+        const d = detail(g.event).slice(0, 12);
+        const label = (k: string) => g.names[k] ?? (g.geo ? (g.event.endsWith('ciudad') ? k.replace(/_/g, ' ') : regionName(k)) : k.replace(/_/g, ' '));
+        return (
+          <div key={g.event} className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+            <h3 className="mb-2 text-[14px] font-semibold text-white/80">{g.title}</h3>
+            {d.length === 0 ? (
+              <p className="text-[13px] text-white/40">{g.geo === 'ip' ? 'Sin datos: el hosting no envía la ubicación de la conexión.' : g.geo === 'region' ? 'Sin datos todavía (hace falta que el navegador indique región, p. ej. es-ES).' : 'Sin datos todavía.'}</p>
+            ) : (
+              <ul className="space-y-1">
+                {d.map(([k, v]) => (
+                  <li key={k} className="flex items-center justify-between text-[14px]">
+                    <span>{label(k)}</span>
+                    <span className="tabular-nums">{v.uniq}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
 
+  const usageTotals = { king: 0, child: 0, rooms: new Set<string>() };
+  for (const u of usage.values()) { usageTotals.king += u.king; usageTotals.child += u.child; u.rooms.forEach((r) => usageTotals.rooms.add(r)); }
+  const totalRoomsNow = totalRooms;
   const maxDay = Math.max(1, ...list.map((d) => sum('landing', 'uniq', d)));
   const site = getSiteUrl();
   const links: [string, string][] = [['Facebook', 'fb'], ['Instagram (bio)', 'ig'], ['TikTok (bio)', 'tt'], ['LinkedIn', 'li'], ['YouTube', 'yt'], ['WhatsApp', 'wa']];
@@ -220,10 +262,66 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
             <Card t="Ayer entraron" v={sum('landing', 'uniq', list[list.length - 2] ?? today)} />
             <Card t="Han pulsado «Mi cuenta»" v={sum('mayores_cuenta', 'uniq', today)} />
             <Card t="Han creado un portal" v={sumBiz(biz.portales, today)} />
+            <Card t="Peques abren su portal" v={sum('portal_nino', 'uniq', today)} s={`${sum('portal_nino', 'total', today)} aperturas`} />
+            <Card t="Mensajes hoy" v={(usage.get(today)?.king ?? 0) + (usage.get(today)?.child ?? 0)} s={`${usage.get(today)?.rooms.size ?? 0} portales con actividad`} />
           </div>
         </section>
 
         <GenteConectada list={list} desde={new Date(Date.now() - days * 86_400_000).toISOString()} />
+
+        <section aria-label="Accesos y uso" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Accesos y uso</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">
+            Qué se hace de verdad en los {days} días: peques que abren su portal, padres que entran a su panel y mensajes que se escriben (sin textos ni nombres).
+            «Personas» suma las de cada día; una misma familia en días distintos cuenta una vez por día.
+          </p>
+          {usageProblem && <p role="alert" className="mb-3 rounded-xl border border-[#ff9a9a]/40 bg-[#ff9a9a]/10 p-3 text-[13px]">No se ha podido leer el uso: {usageProblem}</p>}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Card t="Peques abren su portal" v={sum('portal_nino', 'uniq')} s={`${sum('portal_nino', 'total')} aperturas`} />
+            <Card t="Padres abren el panel" v={sum('paje_vista', 'uniq')} s={`${sum('paje_vista', 'total')} aperturas · ${sum('familia_vista', 'uniq')} a «Tu familia»`} />
+            <Card t="Mensajes de los padres" v={usageTotals.king} s={`${usageTotals.child} de los peques`} />
+            <Card t="Portales con actividad" v={usageTotals.rooms.size} s={totalRoomsNow ? `de ${totalRoomsNow} que existen` : `${sumBiz(biz.portales)} creados en el periodo`} />
+          </div>
+          <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+            <table className="w-full min-w-[40rem] text-left text-[13.5px]">
+              <thead className="bg-white/[.04] text-[11.5px] uppercase tracking-wider text-white/50">
+                <tr><th className="px-3 py-2">Día</th><th className="px-3 py-2 text-right">Portada</th><th className="px-3 py-2 text-right">Portales creados</th><th className="px-3 py-2 text-right">Peques (aperturas)</th><th className="px-3 py-2 text-right">Padres panel</th><th className="px-3 py-2 text-right">Mens. padres</th><th className="px-3 py-2 text-right">Mens. peques</th><th className="px-3 py-2 text-right">Portales activos</th></tr>
+              </thead>
+              <tbody>
+                {[...list].reverse().map((d) => {
+                  const u = usage.get(d);
+                  return (
+                    <tr key={d} className="border-t border-white/10 tabular-nums">
+                      <td className="px-3 py-1.5 text-white/60">{d.slice(5)}</td>
+                      <td className="px-3 py-1.5 text-right">{sum('landing', 'uniq', d)}</td>
+                      <td className="px-3 py-1.5 text-right font-semibold">{sumBiz(biz.portales, d)}</td>
+                      <td className="px-3 py-1.5 text-right">{sum('portal_nino', 'uniq', d)} <span className="text-[11.5px] text-white/45">({sum('portal_nino', 'total', d)})</span></td>
+                      <td className="px-3 py-1.5 text-right">{sum('paje_vista', 'uniq', d)}</td>
+                      <td className="px-3 py-1.5 text-right">{u?.king ?? 0}</td>
+                      <td className="px-3 py-1.5 text-right">{u?.child ?? 0}</td>
+                      <td className="px-3 py-1.5 text-right">{u?.rooms.size ?? 0}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-label="Desde dónde se crean los portales" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Portales creados: con qué y desde dónde</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">
+            Cada portal nuevo apunta etiquetas sueltas (dispositivo, sistema, navegador, idioma, país aproximado). Se guardan como contadores y no se borran con el portal.
+            Solo cuentan los portales creados desde que se activó esta etiqueta. Total en el periodo: <strong className="text-white/80">{sumBiz(biz.portales)}</strong> portales.
+          </p>
+          {visitGrid('pc')}
+        </section>
+
+        <section aria-label="Desde dónde abren los peques" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Accesos de los peques: con qué y desde dónde</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">Mismas etiquetas, cada vez que un peque abre su portal (personas distintas por día). Sirve para ver qué dispositivos usan en casa.</p>
+          {visitGrid('pa')}
+        </section>
 
         <section aria-label="Origen" className="mt-8">
           <h2 className="mb-1 text-[18px] font-semibold">De dónde llegan</h2>
@@ -282,31 +380,10 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
         <section aria-label="Quién entra" className="mt-8">
           <h2 className="mb-1 text-[18px] font-semibold">Quién entra</h2>
           <p className="mb-3 text-[12.5px] text-white/50">
-            Personas distintas por visita a la portada en los {days} días: dispositivo, sistema, navegador, idioma y, cuando el hosting lo indica, país y ciudad (aproximados).
-            No se guarda la IP ni nada que identifique a nadie. Solo cuentan desde que se activó.
+            Personas distintas que visitan la portada en los {days} días: dispositivo, sistema, navegador, idioma y país aproximado. El país exacto y la ciudad solo salen si el hosting los manda con la conexión; mientras no, la «región del idioma» (es-ES, es-MX…) es la mejor pista.
+            No se guarda la IP ni nada que identifique a nadie. Solo cuentan desde que se activó cada etiqueta.
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {VISIT_GROUPS.map((g) => {
-              const d = detail(g.event).slice(0, 12);
-              return (
-                <div key={g.event} className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
-                  <h3 className="mb-2 text-[14px] font-semibold text-white/80">{g.title}</h3>
-                  {d.length === 0 ? (
-                    <p className="text-[13px] text-white/40">{g.event === 'vis_pais' || g.event === 'vis_ciudad' ? 'Sin datos: el hosting no envía la ubicación.' : 'Sin datos todavía.'}</p>
-                  ) : (
-                    <ul className="space-y-1">
-                      {d.map(([k, v]) => (
-                        <li key={k} className="flex items-center justify-between text-[14px]">
-                          <span>{g.names[k] ?? (g.event === 'vis_pais' ? k.toUpperCase() : k.replace(/_/g, ' '))}</span>
-                          <span className="tabular-nums">{v.uniq}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          {visitGrid('vis')}
         </section>
 
         <section aria-label="Botones" className="mt-8">
