@@ -47,7 +47,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, alternateName: 'Línea Mágica España', url, logo: `${url}/icon.png`, areaServed: 'ES', sameAs: SOCIAL.map((x) => x.url) },
+      {
+        '@type': 'Organization', '@id': `${url}/#org`, name: BRAND, alternateName: 'Línea Mágica España', url, logo: `${url}/icon.png`, areaServed: 'ES', sameAs: SOCIAL.map((x) => x.url),
+        description: 'Línea Mágica es un servicio web de España: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez escriben a un niño por su nombre; los mensajes los escribe un familiar adulto.',
+        disambiguatingDescription: 'Servicio web de mensajes mágicos de Navidad para familias de España (lineamagica.es). No es una aplicación móvil.',
+        ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: process.env.NEXT_PUBLIC_CONTACT_EMAIL, availableLanguage: ['es'] } } : {}),
+      },
       { '@type': 'WebSite', '@id': `${url}/#web`, url, name: BRAND, inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: 'Mensajes mágicos de Navidad de Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez.' },
       webApplicationLd(),
     ],

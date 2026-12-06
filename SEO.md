@@ -146,3 +146,9 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - **Cartas de Papá Noel y de los Reyes** (`/carta-papa-noel`, `/carta-reyes-magos`): misma plantilla que las del elfo y el Ratoncito (6 cartas copiables con `[Nombre]`, FAQPage, sitemap, llms.txt, enlaces desde sus landings y el pie de la portada). Intención: «carta de Papá Noel para niños / personalizada», «respuesta de los Reyes a la carta», «cuando no llega un regalo». Mismo ciclo que las anteriores: medir en Search Console a las 2-4 semanas.
 - Tras publicar: `node scripts/seo-check.mjs --strict` (producción: 0 errores y 0 avisos en las URLs del sitemap) y `node scripts/indexnow.mjs`.
 
+## 17. Trabajo autónomo del 6-dic (noche) y avisos pendientes
+- **Velocidad (Playwright, móvil, 4G lento y CPU ×4, producción):** LCP 0,76-1,54 s en guía, cartas, landings, ideas y noches; portada 2,48 s y diario 2,34 s (elemento principal = imagen, ya precargada); CLS 0 en todas. Sin cambios necesarios.
+- **Entidad de marca:** `Organization` de la portada ahora lleva `description`, `disambiguatingDescription` («servicio web … de España; no es una aplicación móvil») y `contactPoint` (si existe `NEXT_PUBLIC_CONTACT_EMAIL`).
+- **Correos de enlaces:** `docs/seo/correos-enlaces.md` (10 correos personalizados, sin destinatarios: no se pudieron leer las páginas de contacto).
+- **Aviso para el dueño (registrador):** el reenvío de `lineamagica.es` (sin `www`) manda **cualquier ruta a la portada** (`/ideas-elfo/4` → `/`). Cambiarlo a reenvío «con ruta» (301) en el panel del registrador, o apuntar el apex a Railway.
+
