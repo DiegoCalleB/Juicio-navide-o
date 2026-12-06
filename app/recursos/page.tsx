@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { absUrl, breadcrumbLd, graphLd, SITE_NAME } from '@/lib/seo';
 
-const TITLE = 'Cartas, ideas y guías de Navidad para familias';
-const DESCRIPTION = 'Todos los recursos de Línea Mágica en un sitio: cartas de Papá Noel, los Reyes, el elfo y el Ratoncito Pérez para copiar, ideas del elfo travieso y guías para familias.';
+const TITLE = 'Cartas, ideas y guías de Navidad';
+const DESCRIPTION = 'Todos los recursos de Línea Mágica: cartas de Papá Noel, los Reyes, el elfo y el Ratoncito Pérez para copiar, ideas del elfo travieso y guías.';
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
