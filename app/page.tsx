@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export async function generateMetadata(): Promise<Metadata> {
   const hero = heroFor(siteNow());
   // Título estable y con las búsquedas reales (la frase de temporada vive en el titular y en la vista previa social).
-  const title = `${BRAND} · Elfo travieso, Papá Noel, Ratoncito Pérez y Reyes`;
+  const title = `${BRAND} · Elfo travieso, Papá Noel, Ratoncito y Reyes`;
   const social = `${BRAND} · ${hero.tagline}`;
   return {
     title: { absolute: title },

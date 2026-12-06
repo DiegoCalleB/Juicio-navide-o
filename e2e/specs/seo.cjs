@@ -47,7 +47,12 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
     check(`${q}: sin cabecera X-Robots-Tag noindex (está en el sitemap)`, r.status === 200 && !/noindex/i.test(r.headers.get('x-robots-tag') ?? ''), r.headers.get('x-robots-tag') ?? '');
   }
   check('/ideas-elfo/4/imagen: la ficha de imagen sigue en noindex', /noindex/i.test((await get('/ideas-elfo/4/imagen')).r.headers.get('x-robots-tag') ?? ''));
-  check('zona de mayores sigue en noindex por cabecera (/precios, /guia)', (await Promise.all(['/precios', '/guia'].map((q) => get(q)))).every(({ r }) => /noindex/i.test(r.headers.get('x-robots-tag') ?? '')));
+  check('zona de mayores sigue en noindex por cabecera (/precios, /crear)', (await Promise.all(['/precios', '/crear'].map((q) => get(q)))).every(({ r }) => /noindex/i.test(r.headers.get('x-robots-tag') ?? '')));
+  const guia = await get('/guia');
+  check('/guia: indexable (sin noindex), canonical, HowTo + FAQPage, en sitemap y llms.txt', guia.r.status === 200 && !/noindex/i.test(guia.r.headers.get('x-robots-tag') ?? '') && !ROBOTS_NOINDEX.test(guia.html) && guia.html.includes('/guia"') && ['HowTo', 'FAQPage'].every((x) => types(guia.html).includes(x)) && smAll.includes('/guia</loc>') && llmsAll.includes('(/guia)'));
+  const idx = await get('/ideas-elfo');
+  check('/ideas-elfo: bloques «Ideas de elfo travieso por tipo» (papel higiénico, peluches…)', idx.html.includes('Ideas de elfo travieso por tipo') && idx.html.includes('con papel higiénico') && idx.html.includes('con peluches'));
+  check('/ideas-elfo/4: JSON-LD Article + HowTo + BreadcrumbList', ['Article', 'HowTo', 'BreadcrumbList'].every((x) => types(n4.html).includes(x)));
   check('/ideas-elfo/4: título «Idea de elfo travieso: …», indexable y canonical', /<title>Idea de elfo travieso: [^<]+<\/title>/.test(n4.html) && !ROBOTS_NOINDEX.test(n4.html) && n4.html.includes('/ideas-elfo/4"'));
   check('/ideas-elfo/4: bloque «Más ideas de elfo travieso» con enlaces internos', n4.html.includes('Más ideas de elfo travieso') && n4.html.includes('href="/carta-elfo-travieso"') && n4.html.includes('href="/ideas-elfo"'));
   const homeP = await get('/');

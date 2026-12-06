@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CopyMessage } from '@/components/features/CopyMessage';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { absUrl, breadcrumbLd, graphLd, SITE_NAME } from '@/lib/seo';
 import { elfArt } from '@/lib/elfArt';
 import { ELF_HASHTAGS, elfNights, MESS_LABEL, nightDate } from '@/lib/elfIdeas';
 
@@ -19,10 +21,13 @@ async function findNight(param: string) {
 export async function generateMetadata({ params }: { params: Promise<{ noche: string }> }): Promise<Metadata> {
   const night = await findNight((await params).noche);
   if (!night) return { title: 'Trastada no encontrada' };
-  const title = `Idea de elfo travieso: ${night.title}`;
-  const description = `Idea de elfo travieso para la noche ${night.day}: ${night.idea} En ${night.minutes} min y con ${night.need.toLowerCase()}. Paso a paso y con el mensaje del elfo.`;
+  // Título de búsqueda (≤ 60 caracteres, sin el sufijo de marca) y descripción recortada a ~158: Google corta lo que sobra.
+  const title = [`Idea de elfo travieso: ${night.title}`, `Elfo travieso: ${night.title}`, night.title].find((c) => c.length <= 60) ?? night.title;
+  const tail = ` Paso a paso, en ${night.minutes} min.`;
+  const lead = `Idea de elfo travieso, noche ${night.day}: ${night.idea}`;
+  const description = (lead.length + tail.length <= 158 ? lead : lead.slice(0, 158 - tail.length - 1).replace(/[\s,;:.]+\S*$/, '') + '…') + tail;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/ideas-elfo/${night.day}` },
     openGraph: { type: 'article', title, description, locale: 'es_ES', siteName: 'Línea Mágica' },
@@ -39,11 +44,27 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
   const shareText = `Trastada ${night.day} del elfo travieso: ${night.title}. ${night.why}`;
   const image = `/ideas-elfo/${night.day}/imagen`;
   const art = elfArt(night.day);
+  const url = absUrl(`/ideas-elfo/${night.day}`);
+  const ld = graphLd(
+    {
+      '@type': 'Article', '@id': `${url}#article`, mainEntityOfPage: url, url, inLanguage: 'es-ES',
+      headline: `Idea de elfo travieso: ${night.title}`, description: night.idea,
+      image: art ? absUrl(art.src) : absUrl(`/ideas-elfo/${night.day}/opengraph-image`),
+      author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') }, publisher: { '@id': `${absUrl('/')}#org` },
+    },
+    {
+      '@type': 'HowTo', '@id': `${url}#howto`, name: `Cómo hacer la trastada del elfo: ${night.title}`, description: night.idea,
+      totalTime: `PT${night.minutes}M`, supply: [{ '@type': 'HowToSupply', name: night.need }],
+      step: night.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })),
+    },
+    breadcrumbLd(`/ideas-elfo/${night.day}`, [{ name: SITE_NAME, path: '/' }, { name: 'Ideas de elfo travieso', path: '/ideas-elfo' }, { name: night.title, path: `/ideas-elfo/${night.day}` }]),
+  );
   // Otras ideas (enlazado interno): las 4 noches siguientes, dando la vuelta al calendario, sin repetir la actual.
   const more = elfNights().filter((x) => x.day !== night.day).sort((a, b) => ((a.day - night.day + 24) % 24) - ((b.day - night.day + 24) % 24)).slice(0, 4);
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
+      <JsonLd data={ld} />
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <article className="relative mx-auto w-full max-w-xl px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 lg:max-w-5xl lg:px-8">
         <nav aria-label="Navegación" className="mb-6 flex items-center justify-between text-[13px]">

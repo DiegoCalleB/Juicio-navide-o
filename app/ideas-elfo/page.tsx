@@ -9,8 +9,9 @@ const DESCRIPTION =
   'Los clásicos de internet del elfo de Navidad: tirolina, pesca en el váter, la puerta envuelta… Una trastada por noche del 1 al 24 de diciembre, paso a paso, con el material y el mensaje del elfo para tu peque.';
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  // Título y descripción de búsqueda (el TITLE largo se queda para el titular y el JSON-LD).
+  title: { absolute: 'Ideas de elfo travieso: las 24 mejores trastadas' },
+  description: 'Ideas de elfo travieso, una por noche del 1 al 24 de diciembre: tirolina, pesca en el váter, la puerta envuelta… Paso a paso y con el mensaje del elfo.',
   alternates: { canonical: '/ideas-elfo' },
   openGraph: { type: 'article', title: TITLE, description: DESCRIPTION, locale: 'es_ES', siteName: 'Línea Mágica' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
@@ -38,8 +39,19 @@ const FAQ = [
   },
 ];
 
+/** Grupos de búsqueda real («elfo travieso con peluches», «con papel higiénico»…): enlazado interno con anclas descriptivas. */
+const GRUPOS: { h: string; test: (n: ReturnType<typeof elfNights>[number]) => boolean }[] = [
+  { h: 'fáciles y rápidas (3 minutos o menos)', test: (n) => n.minutes <= 3 },
+  { h: 'con papel higiénico', test: (n) => /papel higi[eé]nico/i.test(`${n.title} ${n.idea} ${n.need} ${n.steps.join(' ')}`) },
+  { h: 'con peluches', test: (n) => /peluche/i.test(`${n.title} ${n.idea} ${n.need}`) },
+  { h: 'con harina o azúcar (nieve)', test: (n) => /harina|az[uú]car/i.test(`${n.idea} ${n.need}`) },
+  { h: 'en el baño', test: (n) => /v[aá]ter|espejo|ba[ñn]o/i.test(`${n.title} ${n.idea}`) },
+  { h: 'con comida', test: (n) => /galleta|donut|rosquilla|nubes|palomitas|leche|colorante/i.test(`${n.title} ${n.idea} ${n.need}`) },
+];
+
 export default function IdeasElfoPage() {
   const days = elfNights();
+  const grupos = GRUPOS.map((g) => ({ ...g, noches: days.filter(g.test) })).filter((g) => g.noches.length > 0);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -153,6 +165,22 @@ export default function IdeasElfoPage() {
               );
             })}
           </ol>
+        </section>
+
+        <section aria-labelledby="tipos" className="mt-12">
+          <h2 id="tipos" className="font-serif text-2xl text-[#f6d77a]">Ideas de elfo travieso por tipo</h2>
+          <div className="mt-3 grid gap-3 lg:grid-cols-2">
+            {grupos.map((g) => (
+              <div key={g.h} className="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+                <h3 className="font-serif text-[19px] text-[#fff6dc]">Ideas de elfo travieso {g.h}</h3>
+                <ul className="mt-2 space-y-1 text-[15px]">
+                  {g.noches.map((n) => (
+                    <li key={n.day}><Link href={`/ideas-elfo/${n.day}`} className="underline underline-offset-2">{n.title}</Link> <span className="text-[13px] text-[#fff6dc]/55">· {n.minutes} min</span></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="faq" className="mt-12">

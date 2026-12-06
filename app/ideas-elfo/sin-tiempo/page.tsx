@@ -10,8 +10,8 @@ const DESCRIPTION =
 const CTA_HREF = '/crear?personaje=duende_chispa';
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: { absolute: 'Ideas de elfo travieso sin tiempo: 15 trastadas exprés' },
+  description: 'Trastadas exprés del elfo travieso: menos de un minuto y sin material, para las mañanas sin ganas o de «¡se me ha olvidado mover el elfo!».',
   alternates: { canonical: '/ideas-elfo/sin-tiempo' },
   openGraph: { type: 'article', title: TITLE, description: DESCRIPTION, locale: 'es_ES', siteName: 'Línea Mágica' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },

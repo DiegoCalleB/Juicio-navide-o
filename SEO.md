@@ -135,3 +135,12 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - Medir: en Search Console, «Rendimiento» filtrado por `/ideas-elfo/` y la columna «Posición» (las que estén en 11-20 son las que más rinden con un buen título y enlaces).
 - **Corrección importante (mismo día):** `next.config.ts` enviaba `X-Robots-Tag: noindex, nofollow` en **todo** `/ideas-elfo/*` (incluido `/ideas-elfo` y `/sin-tiempo`, que el sitemap ya listaba desde el 4-dic). La decisión del dueño no se había aplicado en esa cabecera y la prueba solo miraba la meta del HTML, no las cabeceras. Se quita `ideas-elfo` de esa regla (las fichas `/imagen` siguen en noindex) y la prueba SEO ahora comprueba las cabeceras de 5 URLs de ideas, la ficha de imagen y `/precios`/`/guia`. Lección: **comprobar siempre cabecera y meta**, y revisar tras publicar con `curl -I` en producción.
 
+## 16. Segunda tanda de mejoras (2026-12-06)
+- **Auditoría automática:** `node scripts/seo-check.mjs` recorre todas las URLs del sitemap en vivo y comprueba estado, redirecciones, `noindex` (cabecera y meta), canonical, título, descripción, `h1`, JSON-LD y duplicados. Primera pasada en producción: 55/55 sin errores y 38 avisos de longitud (títulos > 60 y descripciones > 165). **Ejecutarla tras cada despliegue** (`--allow-noindex` en desarrollo).
+- **Títulos y descripciones:** noches (`Idea de elfo travieso: …`, sin sufijo, ≤ 60), índice y «sin tiempo», portada, Apalpador, Reyes y Tió recortados. Quedan sin tocar los textos en inglés, italiano y francés.
+- **Marcado:** las 24 noches llevan `Article` + `HowTo` (pasos, minutos y material) + `BreadcrumbList`. `/guia` lleva `HowTo` + `FAQPage` + `BreadcrumbList`.
+- **`/guia` indexable** («Cómo funciona Línea Mágica: guía para padres»): es la página de entidad que faltaba para GEO y para «¿qué es / cómo funciona Línea Mágica?». Enlazada desde el pie de la portada y de las landings, en sitemap y en `llms.txt`. Si se reactiva la puerta de mayores, hay que sacar `/guia` de `ADULT_PATHS` (`lib/adultGate.ts`), o Googlebot recibirá una redirección.
+- **Bloques por tipo en `/ideas-elfo`:** «fáciles y rápidas», «con papel higiénico», «con peluches», «con harina o azúcar», «en el baño» y «con comida», con enlaces a cada noche.
+- **Plan de enlaces:** `docs/seo/enlaces.md` con objetivos reales (medios que ya listan ideas del elfo y apps de Papá Noel), plantilla de correo, Pinterest y calendario. **Es lo que más mueve ahora.**
+- Pruebas: `seo` 226/226; `landing` 16/16; `ideas` 45/46 (el fallo restante es el de la puerta apagada).
+

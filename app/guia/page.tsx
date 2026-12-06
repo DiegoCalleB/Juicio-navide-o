@@ -2,11 +2,21 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
 import { billingInfo } from '@/lib/billing';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { absUrl, breadcrumbLd, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
-// Zona de mayores (detrás de la pregunta de edad): la guía completa de cómo funciona. Nunca en el mundo público.
-export const metadata: Metadata = { title: 'Guía paso a paso', robots: { index: false, follow: false } };
+// Página pública de «cómo funciona» (indexable desde el 6-dic, con la REGLA DE ORO derogada): es la que buscan los padres y los asistentes de IA para saber qué es Línea Mágica.
+const TITLE = 'Cómo funciona Línea Mágica: guía para padres';
+const DESCRIPTION = 'Cómo funciona Línea Mágica en 5 pasos: abres el portal de tu peque, le das su enlace privado y escribes los mensajes del personaje. Privado y sin descargas.';
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/guia' },
+  openGraph: { type: 'article', siteName: 'Línea Mágica', locale: 'es_ES', title: TITLE, description: DESCRIPTION, url: '/guia' },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+};
 
 const PASOS: { n: string; t: string; d: string; extra?: string; imgs?: { src: string; alt: string; cap: string }[] }[] = [
   {
@@ -76,6 +86,11 @@ export default async function GuiaPage() {
   );
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
+      <JsonLd data={graphLd(
+        { '@type': 'HowTo', '@id': `${absUrl('/guia')}#howto`, name: 'Cómo funciona Línea Mágica', description: DESCRIPTION, inLanguage: 'es-ES', step: PASOS.map((p, i) => ({ '@type': 'HowToStep', position: i + 1, name: p.t, text: `${p.d}${p.extra ? ` ${p.extra}` : ''}` })) },
+        faqLd('/guia', preguntas(billing.enabled).map(([q, a]) => ({ q: q ?? '', a: a ?? '' }))),
+        breadcrumbLd('/guia', [{ name: SITE_NAME, path: '/' }, { name: 'Cómo funciona', path: '/guia' }]),
+      )} />
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-5 lg:max-w-3xl lg:pt-10">
         <nav className="mb-6 flex items-center justify-between">
