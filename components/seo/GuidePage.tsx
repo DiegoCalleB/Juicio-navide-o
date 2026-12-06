@@ -24,7 +24,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         data={graphLd(
           {
             '@type': 'Article', '@id': `${url}#article`, mainEntityOfPage: url, url, inLanguage: 'es-ES',
-            headline: guide.h1, description: guide.description, datePublished: CONTENT_UPDATED, dateModified: CONTENT_UPDATED,
+            headline: guide.h1, description: guide.description, image: absUrl(`${guide.path}/opengraph-image`), datePublished: CONTENT_UPDATED, dateModified: CONTENT_UPDATED,
             author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') }, publisher: { '@id': `${absUrl('/')}#org` },
           },
           faqLd(guide.path, faqs),

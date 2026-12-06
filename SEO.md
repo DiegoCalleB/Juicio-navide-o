@@ -169,4 +169,7 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - **hreflang entre equivalentes** (`HREFLANG_GROUPS` y `landingAlternates()` en `lib/seo.ts`): Papá Noel (es/en/it/fr), elfo (es/en/it/fr) y Ratoncito/Tooth Fairy (es/en), recíprocos y con `x-default` en español. Si se crea otra landing equivalente en otro idioma, añadirla al grupo.
 - **Caché de imágenes estáticas** (`next.config.ts`): 7 días + `stale-while-revalidate` en `/elfo`, `/video`, `/brand`, `/og`, `/icons` y `/guia/*.webp` (solo ficheros: `/guia` es también una página y sigue sin caché).
 - **Auditor:** ahora comprueba también la reciprocidad de `hreflang` (error si no es recíproco). Pruebas: `seo` 267/267.
+- **Última ronda (6-dic):** sin contenido mixto (`http://`) en 12 páginas clave; `robots.txt` no bloquea CSS/JS; el `Article` de las guías lleva `image` (su imagen de vista previa, comprobada). `seo` 268/268.
+- **10 borradores de correo** de enlaces en el Gmail del dueño (ver `docs/seo/correos-enlaces.md`).
+- **Pendiente solo del dueño:** enviar los correos, reenvío del dominio sin `www` en el registrador y Search Console (solicitar indexación y CSV del 12-dic).
 
