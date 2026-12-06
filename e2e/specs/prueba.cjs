@@ -1,5 +1,5 @@
-// «Pruébalo gratis»: explica qué recibe el peque y por qué es privado. Vive detrás de la puerta (REGLA DE ORO).
-const { BASE, launch } = require('../_lib.cjs');
+// «Pruébalo gratis»: explica qué recibe el peque y por qué es privado. Es zona de mayores: con la puerta encendida exige pasarla; apagada (ADR-008) se abre directa.
+const { BASE, launch, gateEnabled } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
   const b = await launch();
@@ -16,13 +16,18 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const txt = await p.locator('body').innerText();
   check('no pide tarjeta para la prueba', /sin tarjeta/i.test(txt));
   check('dice, detrás de la puerta, que los mensajes los escribe el adulto (lo que hace único al servicio)', /los mensajes los escribes tú/i.test(txt) && /100 % personalizado/i.test(txt));
-  // Un peque (sin puerta pasada) no la ve: lo mandan a la pregunta de Chispa; el vídeo tampoco se sirve
+  // Sin sesión de mayores: con la puerta encendida lo mandan a /mayores y el vídeo no se sirve; apagada, se abre directa.
   const kb = await launch([], { adult: false });
   const k = await (await kb.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await k.goto(BASE + '/prueba', { waitUntil: 'networkidle' });
-  check('sin la puerta, /prueba lleva a la puerta de mayores', /\/mayores/.test(k.url()), k.url());
   const v = await fetch(BASE + '/prueba/carta-lucia.mp4', { redirect: 'manual' });
-  check('sin la puerta, el vídeo no se sirve', v.status >= 300 && v.status < 400, String(v.status));
+  if (await gateEnabled()) {
+    check('sin la puerta, /prueba lleva a la puerta de mayores', /\/mayores/.test(k.url()), k.url());
+    check('sin la puerta, el vídeo no se sirve', v.status >= 300 && v.status < 400, String(v.status));
+  } else {
+    check('con la puerta apagada, /prueba se abre sin pasarla', !/\/mayores/.test(k.url()) && await k.getByRole('heading', { name: /le escribe a tu peque/ }).isVisible(), k.url());
+    check('con la puerta apagada, el vídeo se sirve', v.status === 200, String(v.status));
+  }
   check('sin errores de página', errs.length === 0, errs.slice(0, 2).join(' | '));
   console.log(`\nRESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
   await b.close(); await kb.close(); process.exit(results.every(Boolean) ? 0 : 1);

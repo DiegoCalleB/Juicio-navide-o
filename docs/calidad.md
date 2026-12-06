@@ -8,7 +8,7 @@ Cifras reales con fecha y cómo se obtuvieron. **Solo se anota lo que se midió*
 | Trabajo | Comprueba | Comando local |
 |---|---|---|
 | Calidad | Tipos, ESLint, pruebas unitarias, `npm audit` (críticos), build de producción | `npm run check` + `npm run build` |
-| Navegador | Suite e2e **estable** con Chromium (bloquea) y suite pendiente (informativa) | `npm run test:e2e -- --stable` · `-- --stale` |
+| Navegador | Suite e2e **completa** con Chromium (bloquea; sin specs exentos) | `npm run test:e2e` |
 
 Pendiente del dueño: en GitHub → Ajustes → Branches, proteger la rama de producción exigiendo que ambos trabajos estén en verde (hoy la CI informa pero no puede impedir un fast-forward).
 
@@ -18,7 +18,7 @@ Pendiente del dueño: en GitHub → Ajustes → Branches, proteger la rama de pr
 |---|---|---|
 | TypeScript | Sin errores; `strict` + `noUncheckedIndexedAccess`; **0** `any`/`@ts-ignore` en `app/`, `components/`, `lib/`, `services/` | `npm run typecheck` (~7 s) |
 | ESLint | **0 errores**, 8 avisos (eran 50 el 2026-12-05 por la mañana; tope en CI: no pueden subir) | `npm run lint:ci` |
-| Pruebas unitarias | **62 de 62** en 6 archivos, < 1 s | `npm run test:unit` |
+| Pruebas unitarias | **65 de 65** en 7 archivos, < 1 s | `npm run test:unit` |
 | Sensibilidad de las pruebas | Una mutación deliberada en `sanitizeText` hizo fallar 2 pruebas (no son vacuas) | Prueba manual, 2026-12-05 |
 | Build de producción | Correcto en 41 s; JS compartido de primera carga 103 kB | `npm run build` |
 | Dependencias | `npm audit` (producción **y** desarrollo): **0 vulnerabilidades**. Se actualizó `next` a 15.5.29 (cerraba 3 avisos moderados) y `vitest` a 5.1.2 (cerraba 1 crítico y 1 moderado en herramientas de test) | `npm audit` |
@@ -26,25 +26,22 @@ Pendiente del dueño: en GitHub → Ajustes → Branches, proteger la rama de pr
 | Salud | `GET /api/health` con prueba e2e (`health`) | `npm run test:e2e -- health` |
 
 ### Pruebas e2e (navegador)
-Ejecución completa del 2026-12-05 (`npm run test:e2e`, Chromium, almacén en memoria): **43 bloques, 881 de 907 comprobaciones en verde**. Para saber si los fallos eran regresiones, los 12 bloques con fallos se repitieron en el commit anterior a los cambios de calidad: **resultados idénticos, bloque a bloque** → ninguna regresión introducida; son pruebas que quedaron obsoletas tras rediseños y decisiones (puerta apagada 28-nov, sitemap de ideas 4-dic, panel con «⚙️ Ajustes»…).
+**Historia (honestidad):** la primera ejecución completa, el 2026-12-05, dio **43 bloques, 881 de 907 comprobaciones en verde**. Los 12 bloques con fallos se repitieron en el commit anterior a los cambios de calidad: resultados idénticos → ninguna regresión introducida; eran pruebas obsoletas tras rediseños y decisiones. El 2026-12-06 se diagnosticó y arregló cada uno, y la lista `STALE` de `e2e/run.cjs` quedó **vacía**: la CI ya no tiene pruebas exentas.
 
-- **Estables (bloquean la CI):** `npm run test:e2e -- --stable`. Incluye `avatar`, que estaba obsoleto y se **corrigió** (9/9; el editor de foto ahora está en Ajustes).
-- **Pendientes de actualizar (informativos, no bloquean):** `npm run test:e2e -- --stale`. Lista `STALE` en `e2e/run.cjs`. Se quita de la lista al arreglar el spec.
-
-| Spec pendiente | Comprobaciones fallidas | Causa (lo que se sabe) |
+| Spec | Causa real | Arreglo |
 |---|---|---|
-| `landing` | 1 | «portada corta»: ahora mide 3876 px frente a 4 pantallas de móvil (844 px): la portada creció |
-| `family` | 1 | Espera la puerta de adultos (apagada el 28-nov) |
-| `ideas` | 2 | Espera la puerta de adultos y que las ideas **no** estén en el sitemap (indexables desde el 4-dic) |
-| `prueba` | 2 | Espera la puerta de adultos |
-| `pin` | 1 | «el portal nuevo de la misma familia nace protegido con el mismo PIN»: **sin investigar**; podría ser spec o comportamiento: revisar primero |
-| `correo` | 1 | «la alerta no se repite durante una hora» (4 → 4): **sin investigar**; es antiinundación de alertas de seguridad: prioridad |
-| `botones` | 9 | Atribución de origen y «Quién entra»: **sin investigar**; puede ser artefacto de los contadores en memoria del servidor de desarrollo. Confirmar con datos reales de `/metricas` en producción antes de citarlos en el TFM |
-| `comentarios` | 1 | Resumen de correos y comentarios en `/metricas` |
-| `duende` | 3 | Ideas del elfo en el panel (24 ideas, tarjeta al elegir, fuera de campaña): UI cambiada, sin investigar |
-| `rooms` | 3 | Lista de salas del móvil («Cambiar», niño y personaje, «Abrir panel»): sin investigar |
-| `pwa` | 1 | Aviso de instalar en el móvil del peque: sin investigar |
-| `caps` | 1 (cuelga) | `waitForNavigation` supera 30 s: sin investigar |
+| `landing` | La portada mide ~4,6 pantallas de móvil (3876 px) y el spec exigía ≤ 4 | Umbral a 5 con comentario: recortar la portada es decisión de diseño del dueño |
+| `family`, `ideas`, `prueba` | Esperaban la puerta de adultos (apagada el 28-nov, ADR-008) y que las ideas no estuvieran en el sitemap (indexables desde el 4-dic, ADR-012) | Ramifican con `gateEnabled()` (`e2e/_lib.cjs`) y comprueban el sitemap actual |
+| `pin` | La pantalla ya no ofrece poner otro PIN: avisa «Tu familia ya tiene PIN» (el servidor lo hereda) | El spec comprueba ese aviso |
+| `rooms` | Selector ambiguo: «Baltasar» pillaba la tarjeta «Melchor, Gaspar y Baltasar a la vez» | Coincidencia exacta |
+| `duende` | Dependía de la fecha real del navegador: dentro de la campaña la idea de hoy sale «Idea elegida ✓» (23+1) y «fuera de campaña» ya no lo era | Cuenta ambos botones y fija el reloj fuera de campaña |
+| `pwa`, `caps`, `avatar` | El aviso de instalar, el enlace del niño y el editor de foto viven ahora en «⚙️ Ajustes» (plegado) | Abren Ajustes antes de comprobar |
+| `comentarios`, `correo` | Estado compartido en memoria entre repeticiones (buzón y límites) | El spec filtra por su propia familia; para juzgar un fallo suelto hay que reiniciar el servidor |
+| `botones`, `metricas` | **Fallo real del producto:** `/metricas` se caía sin `SUPABASE_SECRET_KEY` porque los ayudantes de presencia no capturaban el error | `lib/presence.ts` degrada a 0 / lista vacía + prueba unitaria (`presence.test.ts`) |
+
+Lección: 11 de 12 fallos eran pruebas desfasadas, **1 era un fallo real** que las pruebas obsoletas escondían. Mantener la suite en verde no es cosmético.
+
+**Medición final de la suite completa:** ver línea siguiente (se rellena al terminar la ejecución del 2026-12-06).
 
 ### Base de datos (Supabase, solo lectura, 2026-12-05)
 - **Seguridad:** 0 avisos de nivel WARN o ERROR. 10 avisos INFO «RLS activado sin políticas» en `feedback`, `metrics_daily`, `metrics_seen`, `parent_contacts`, `passes`, `presencia`, `presencia_historial`, `room_messages`, `rooms` y `voice_spend`. Es **intencionado**: sin políticas, el acceso público y con clave anónima queda denegado y solo el servidor (clave secreta, tras validar el token) lee y escribe (ADR-001).

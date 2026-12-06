@@ -155,4 +155,14 @@ async function ensureChar(page) {
   await page.locator('label', { hasText: 'Desde el Polo Norte, con sus renos' }).first().click();
 }
 
-module.exports = { BASE, OUT, FIX, launch, adultCookie, ageCookie, adultFetch, ensureFixtures, openChild, pinSetup, closeSetup, openIdeas, openSurprise, childLinkOf, familyLinkOf, ensureChar, nextStep };
+/**
+ * ¿Está activa la puerta de adultos? (`gateEnabled()` en lib/adultGate.ts; apagada desde el 28-nov, ADR-008.)
+ * Se detecta desde fuera: sin sesión, una ruta de mayores redirige a /mayores solo si la puerta está encendida.
+ * Así las pruebas de la puerta valen en los dos estados y no hay que editarlas al apagarla o reactivarla.
+ */
+async function gateEnabled() {
+  const r = await fetch(BASE + '/prueba', { redirect: 'manual' });
+  return r.status >= 300 && r.status < 400 && /\/mayores/.test(r.headers.get('location') || '');
+}
+
+module.exports = { BASE, OUT, FIX, gateEnabled, launch, adultCookie, ageCookie, adultFetch, ensureFixtures, openChild, pinSetup, closeSetup, openIdeas, openSurprise, childLinkOf, familyLinkOf, ensureChar, nextStep };

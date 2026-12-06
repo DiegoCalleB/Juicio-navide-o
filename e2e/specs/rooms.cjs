@@ -19,7 +19,7 @@ const check = (name, ok, extra = '') => { results.push(!!ok); console.log((ok ? 
 
   // Al elegir un personaje, el selector se pliega y se ve lo siguiente ("¿ya lee?")
   check('selector de personajes abierto al principio', await page.getByText('Melchor').first().isVisible());
-  await page.getByText('Baltasar', { exact: false }).first().click();
+  await page.getByText('Baltasar', { exact: true }).first().click();
   check('al elegir uno, el resto desaparece y queda el elegido con "Cambiar"', (await page.getByText('Melchor').count()) === 0 && await page.getByRole('button', { name: 'Cambiar de personaje' }).isVisible());
   check('tras elegir, se ve «Abrir el portal» sin bajar', await page.getByRole('button', { name: /Abrir el portal/ }).isVisible() && (await page.getByRole('button', { name: /Abrir el portal/ }).boundingBox()).y < 800);
   await page.getByRole('button', { name: 'Cambiar de personaje' }).click();
@@ -36,7 +36,7 @@ const check = (name, ok, extra = '') => { results.push(!!ok); console.log((ok ? 
     if (character) {
       const change = page.getByRole('button', { name: 'Cambiar de personaje' });
       if (await change.isVisible()) await change.click();
-      await page.getByText(character, { exact: false }).first().click();
+      await page.getByText(character, { exact: true }).first().click();
     }
     await ensureChar(page); await page.getByRole('button', { name: /Abrir el portal/ }).click();
     await page.waitForSelector('text=El portal está abierto', { timeout: 30000 });

@@ -45,7 +45,7 @@ jobs:
       - run: npm run build
 
   e2e:
-    name: Pruebas de navegador (estables, bloquean)
+    name: Pruebas de navegador (suite completa, bloquea)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -56,7 +56,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --stable
+      - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -64,19 +64,3 @@ jobs:
           path: e2e/out
           if-no-files-found: ignore
           retention-days: 7
-
-  e2e-pendientes:
-    # Specs obsoletos tras rediseños (lista STALE en e2e/run.cjs). Se ejecutan para ver cómo evolucionan, pero no bloquean.
-    name: Pruebas de navegador (pendientes de actualizar, informativas)
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --stale

@@ -163,7 +163,8 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   await ensureChar(A.p); await A.p.getByRole('button', { name: /Abrir el portal/ }).click();
   await A.p.waitForSelector('text=El portal está abierto', { timeout: 30000 });
   const mateoPanel = (await A.p.getByRole('link', { name: /Abrir mi panel/ }).getAttribute('href')).replace(/^https?:\/\/[^/]+/, '');
-  check('el portal nueva de la misma familia ya nace protegida con el mismo PIN', (await A.p.getByText('Protege el panel con un PIN').count()) === 1); // (la tarjeta se ofrece, pero el PIN ya existe en el servidor)
+  // La pantalla ya no ofrece poner un PIN otra vez: avisa de que la familia ya tiene el suyo (y el servidor lo hereda: ver la comprobación siguiente).
+  check('el portal nueva de la misma familia ya nace protegida con el mismo PIN', (await A.p.getByText(/Tu familia ya tiene PIN/).count()) === 1 && (await A.p.getByText('Protege el panel con un PIN').count()) === 0);
   const D = await mk(); await D.p.goto(BASE + mateoPanel, { waitUntil: 'networkidle' });
   check('un navegador sin PIN ve el bloqueo en el portal nueva', await D.p.getByRole('heading', { name: 'Zona de los padres' }).isVisible());
 

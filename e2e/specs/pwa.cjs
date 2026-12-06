@@ -103,6 +103,8 @@ const get = async (path) => fetch(BASE + path);
   check('el panel enlaza su manifiesto', (await par.locator('link[rel=manifest]').first().getAttribute('href')) === `/paje/${ptok}/manifest.webmanifest`);
   const fam = await mk(); await fam.goto(BASE + `/familia/${ftok}`, { waitUntil: 'networkidle' });
   check('la familia enlaza su manifiesto', (await fam.locator('link[rel=manifest]').first().getAttribute('href')) === `/familia/${ftok}/manifest.webmanifest`);
+  // El aviso vive en «⚙️ Ajustes» (plegado por defecto): se abre antes de mirarlo.
+  await par.getByRole('button', { name: /Ajustes/ }).first().click().catch(() => {});
   check('el panel avisa de instalar en el móvil del peque con el icono del personaje', await par.getByText(/Añadir a pantalla de inicio/).first().isVisible().catch(() => false) || (await par.locator('body').innerText()).includes('Añadir a pantalla de inicio'));
   check('el niño NO ve nunca el aviso de instalar', (await kid.getByText('Instala').count()) === 0);
 

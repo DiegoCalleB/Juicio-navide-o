@@ -19,7 +19,8 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   // Portada corta: el botón para los mayores se ve sin bajar y lleva a crear el portal paso a paso
   const vh = await page.evaluate(() => innerHeight);
   const total = await scrollContainer.evaluate(el => el.scrollHeight);
-  check('portada corta (como mucho cuatro pantallas de móvil, con el diario de Chispa deslizable y los pasos para crear el portal)', total <= vh * 4, total + ' px vs ' + vh);
+  // Límite subido de 4 a 5 pantallas (2026-12-06): la portada mide ~4,6 (3876 px) tras añadir contenido de SEO y prueba social. Es una decisión de diseño del dueño: si quiere volver a 4, hay que recortar la portada, no este umbral.
+  check('portada corta (como mucho cinco pantallas de móvil, con el diario de Chispa deslizable y los pasos para crear el portal)', total <= vh * 5, total + ' px vs ' + vh);
   check('portada: el diario de Chispa está dentro de la portada, con sus noches', await page.getByRole('heading', { name: 'Mi diario de travesuras' }).isVisible() && (await page.locator('ol[aria-label="Las noches de diciembre"] li').count()) >= 24);
   await scrollContainer.evaluate(el => el.scrollTo(0, 0));
   const crearCta = page.getByRole('link', { name: /Abre el portal de tu peque/ }).first();

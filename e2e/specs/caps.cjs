@@ -15,12 +15,14 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const childLink = (await childLinkOf(parent));
   await parent.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
 
-  // Panel: el enlace del niño puede pedir mayúsculas
+  // Panel: el enlace del niño puede pedir mayúsculas (vive en «⚙️ Ajustes», primer desplegable abierto)
+  await parent.getByRole('button', { name: /Ajustes/ }).first().click();
   const wa = parent.getByRole('link', { name: 'Enviármelo' });
   check('por defecto, el enlace del niño no pide mayúsculas', !decodeURIComponent(await wa.getAttribute('href')).includes('letras=mayus'));
   await parent.locator('label[for=caps-link]').click();
   check('al marcar "Primeros lectores", el enlace lleva ?letras=mayus', decodeURIComponent(await wa.getAttribute('href')).includes('?letras=mayus'));
   await parent.screenshot({ path: S + '/ca1-parent.png' });
+  await parent.getByRole('button', { name: 'Volver al chat' }).click();
 
   // Niño: botón Aa y mayúsculas
   await openChild(child, childLink, {});

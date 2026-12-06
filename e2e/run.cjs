@@ -25,9 +25,8 @@ const PORT = Number(process.env.E2E_PORT || 3800);
 const BASE = `http://localhost:${PORT}`;
 
 const SPECS = ['health', 'seo', 'magia', 'gratis', 'videochat', 'avatar', 'compartir', 'english', 'hada', 'donar', 'videoportada', 'borrar', 'olentzero', 'apalpador', 'reyes', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', ...(withVoice ? ['voice'] : [])];
-// Specs que fallan igual desde antes (rediseños y decisiones del 28-nov al 4-dic: puerta apagada, sitemap, panel con «Ajustes»…).
-// Medido el 2026-12-05: idénticos en el commit anterior a los cambios de calidad. Se arreglan quitándolos de esta lista (docs/calidad.md).
-const STALE = ['landing', 'caps', 'duende', 'rooms', 'family', 'ideas', 'pwa', 'pin', 'correo', 'comentarios', 'botones', 'prueba'];
+// Specs obsoletos que no bloquean la CI. Vacía desde 2026-12-06: los 12 antiguos se actualizaron. Si un spec queda obsoleto tras un rediseño, apúntalo aquí con su causa en docs/calidad.md y quítalo al arreglarlo.
+const STALE = [];
 const bySet = (s) => (onlyStale ? STALE.includes(s) : onlyStable ? !STALE.includes(s) : true);
 const selected = nowArg ? ['blackfriday'] : withBilling ? ['billing'] : SPECS.filter((s) => (filters.length === 0 || filters.some((f) => s.includes(f))) && bySet(s));
 

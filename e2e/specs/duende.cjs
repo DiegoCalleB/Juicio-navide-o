@@ -52,9 +52,10 @@ const pad = (n) => String(n).padStart(2, '0');
   await openIdeas(parent);
   await parent.getByRole('button', { name: /Ideas de travesuras/ }).click();
   const ideas = parent.getByRole('dialog', { name: 'Ideas de travesuras' });
-  check('hay 24 ideas de travesuras', (await ideas.getByRole('button', { name: /Usar esta idea/ }).count()) === 24);
+  // Dentro de la campaña (desde el 1-dic) la idea de hoy sale como «Idea elegida ✓»: cuentan las 24, sea cual sea la fecha del navegador.
+  check('hay 24 ideas de travesuras', (await ideas.getByRole('button', { name: /Usar esta idea|Idea elegida/ }).count()) === 24);
   check('la app no escribe los mensajes por los padres (solo propone la escena)', await ideas.getByText('Tú decides qué escribir').isVisible());
-  await ideas.getByRole('button', { name: 'Usar esta idea' }).nth(4).click();
+  await ideas.getByRole('button', { name: /Usar esta idea|Idea elegida/ }).nth(4).click();
   check('al elegir una idea, aparece su tarjeta en el panel', await parent.getByText('Idea de travesura · día 5').isVisible());
   await parent.getByRole('button', { name: 'Ver una sugerencia de mensaje' }).click();
   const sug = await parent.inputValue('#reply');
@@ -114,7 +115,7 @@ const pad = (n) => String(n).padStart(2, '0');
   await p2.clock.setFixedTime(new Date('2026-12-05T10:00:00'));
   await p2.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' });
   check('en campaña, el panel propone la idea del día', await p2.getByText('Idea de travesura · día 5').waitFor({ timeout: 10000 }).then(() => true, () => false));
-  check('fuera de campaña no aparece sola', (await (await mk()).newPage().then(async (pg) => { await pg.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' }); return pg.getByText('Idea de travesura').count(); })) === 0);
+  check('fuera de campaña no aparece sola', (await (await mk()).newPage().then(async (pg) => { await pg.clock.setFixedTime(new Date('2026-11-10T10:00:00')); await pg.goto(BASE + pajeHref.replace(/^https?:\/\/[^/]+/, ''), { waitUntil: 'networkidle' }); return pg.getByText('Idea de travesura').count(); })) === 0);
 
   check('sin errores de página', errs.length === 0, errs.slice(0, 2).join(' | '));
   console.log(`\nRESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);

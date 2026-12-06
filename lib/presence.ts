@@ -22,14 +22,18 @@ export async function latido(id: string, pais: string): Promise<void> {
   if (Math.random() < 0.05) await db.from('presencia').delete().lt('visto', new Date(ahora - LIMPIEZA_MS).toISOString());
 }
 
-/** Personas conectadas ahora mismo. Si falla la base de datos, devuelve 0 (no se enseña nada). */
+/** Personas conectadas ahora mismo. Si falla la base de datos (o falta la clave), devuelve 0: no se enseña nada. */
 export async function conectadosAhora(): Promise<number> {
-  const { count, error } = await getAdminClient()
-    .from('presencia')
-    .select('id', { count: 'exact', head: true })
-    .gte('visto', new Date(Date.now() - VENTANA_MS).toISOString());
-  if (error) return 0;
-  return count ?? 0;
+  try {
+    const { count, error } = await getAdminClient()
+      .from('presencia')
+      .select('id', { count: 'exact', head: true })
+      .gte('visto', new Date(Date.now() - VENTANA_MS).toISOString());
+    if (error) return 0;
+    return count ?? 0;
+  } catch {
+    return 0;
+  }
 }
 
 const FRANJA_MS = 300_000;
@@ -51,14 +55,18 @@ export async function guardarFranja(): Promise<number> {
   return n;
 }
 
-/** Franjas de 5 minutos por país desde una fecha (para /metricas). Si falla, lista vacía. */
+/** Franjas de 5 minutos por país desde una fecha (para /metricas). Si falla (base de datos caída o sin clave), lista vacía: el panel no se cae. */
 export async function historialDesde(desde: string): Promise<{ franja: string; pais: string; personas: number }[]> {
-  const { data, error } = await getAdminClient()
-    .from('presencia_historial')
-    .select('franja,pais,personas')
-    .gte('franja', desde)
-    .order('franja', { ascending: true })
-    .limit(10000);
-  if (error) return [];
-  return data ?? [];
+  try {
+    const { data, error } = await getAdminClient()
+      .from('presencia_historial')
+      .select('franja,pais,personas')
+      .gte('franja', desde)
+      .order('franja', { ascending: true })
+      .limit(10000);
+    if (error) return [];
+    return data ?? [];
+  } catch {
+    return [];
+  }
 }

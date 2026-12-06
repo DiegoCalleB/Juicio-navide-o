@@ -1,5 +1,5 @@
 // Ideas de trastadas (zona de mayores): contenido, SEO, compartir, páginas por noche y enlace directo al formulario.
-const { BASE, launch, nextStep, adultFetch } = require('../_lib.cjs');
+const { BASE, launch, nextStep, adultFetch, gateEnabled } = require('../_lib.cjs');
 const results = [];
 const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
@@ -55,7 +55,9 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   check('imagen vertical para Pinterest/Instagram: PNG 1000x1500', vert.status === 200 && /image\/png/.test(vert.headers.get('content-type') ?? '') && vbuf.readUInt32BE(16) === 1000 && vbuf.readUInt32BE(20) === 1500);
   const dl = await adultFetch(BASE + '/ideas-elfo/3/imagen?descargar=1');
   check('la imagen se puede descargar como archivo (solo con sesión de mayores)', /attachment; filename="trastada-elfo-3\.png"/.test(dl.headers.get('content-disposition') ?? ''));
-  check('sin sesión de mayores, la imagen no se sirve', [301, 302, 307, 308].includes((await fetch(BASE + '/ideas-elfo/3/imagen', { redirect: 'manual' })).status));
+  const imgNoSession = await fetch(BASE + '/ideas-elfo/3/imagen', { redirect: 'manual' });
+  if (await gateEnabled()) check('sin sesión de mayores, la imagen no se sirve', [301, 302, 307, 308].includes(imgNoSession.status));
+  else check('con la puerta apagada, la imagen de la noche se sirve', imgNoSession.status === 200 && /image\//.test(imgNoSession.headers.get('content-type') ?? ''), `${imgNoSession.status} ${imgNoSession.headers.get('content-type')}`);
   check('imagen de una trastada que no existe → 404', (await adultFetch(BASE + '/ideas-elfo/25/imagen')).status === 404);
   check('la primera noche no tiene "anterior" y la última no tiene "siguiente"', await (async () => {
     await page.goto(BASE + '/ideas-elfo/1', { waitUntil: 'networkidle' });
@@ -88,7 +90,8 @@ const local = (u) => u.replace(/^https?:\/\/[^/]+/, BASE);
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
   check('la portada no enlaza a las instrucciones, sí al diario de Chispa', (await page.locator('a[href^="/ideas-elfo"]').count()) === 0 && await page.getByRole('link', { name: 'diario del elfo' }).isVisible());
   const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-  check('mapa del sitio: sin las ideas (zona de mayores)', !/ideas-elfo/.test(sm));
+  // Decisión del 4-dic (ADR-012): solo /ideas-elfo y /ideas-elfo/sin-tiempo son indexables; las 24 noches sueltas no salen en el mapa.
+  check('mapa del sitio: solo las dos páginas de ideas indexables, no las noches sueltas', /ideas-elfo<\/loc>/.test(sm) && /ideas-elfo\/sin-tiempo<\/loc>/.test(sm) && !/ideas-elfo\/\d/.test(sm));
   await page.goto(BASE + '/mayores', { waitUntil: 'networkidle' });
   check('la zona de mayores enlaza a las ideas', await page.getByRole('link', { name: /Ideas de trastadas/ }).isVisible());
 

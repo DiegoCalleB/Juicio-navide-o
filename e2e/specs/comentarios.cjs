@@ -31,7 +31,8 @@ const TOKEN = process.env.METRICS_TOKEN || 'clave-de-pruebas-1234';
   await form.getByRole('button', { name: 'Enviármelo' }).click();
   await p.waitForSelector('text=¡Enviado!', { timeout: 15000 });
   let d = await box();
-  const link = d.outbox.find((m) => m.to === 'familia.prueba@ejemplo.com');
+  // El buzón de pruebas vive en memoria y lo comparten otras pruebas: se busca el correo de ESTA familia, no el primero a esa dirección.
+  const link = d.outbox.find((m) => m.to === 'familia.prueba@ejemplo.com' && m.text.includes(`/familia/${ftok}`));
   check('portal abierto: llega el correo con el enlace de la familia', !!link && link.text.includes(`/familia/${ftok}`));
   check('portal abierto: queda guardado con el «sí» a novedades', d.contacts.some((x) => x.email === 'familia.prueba@ejemplo.com' && x.marketingOptIn === true));
   check('portal abierto: no se guarda nada del niño junto al correo', !JSON.stringify(d.contacts).includes('Valentina'));
