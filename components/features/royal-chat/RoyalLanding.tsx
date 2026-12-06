@@ -112,6 +112,8 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario del elfo</Link>
             <Link href="/ideas-elfo" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Ideas de elfo travieso</Link>
             <Link href="/carta-elfo-travieso" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cartas del elfo</Link>
+            <Link href="/carta-papa-noel" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cartas de Papá Noel</Link>
+            <Link href="/carta-reyes-magos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cartas de los Reyes</Link>
             <Link href="/carta-ratoncito-perez" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cartas del Ratoncito Pérez</Link>
             <Link href="/polo-norte" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rincones del Polo Norte</Link>
             <Link href="/terminos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>

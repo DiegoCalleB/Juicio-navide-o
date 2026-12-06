@@ -143,4 +143,6 @@ Estado actual del repo (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):
 - **Bloques por tipo en `/ideas-elfo`:** «fáciles y rápidas», «con papel higiénico», «con peluches», «con harina o azúcar», «en el baño» y «con comida», con enlaces a cada noche.
 - **Plan de enlaces:** `docs/seo/enlaces.md` con objetivos reales (medios que ya listan ideas del elfo y apps de Papá Noel), plantilla de correo, Pinterest y calendario. **Es lo que más mueve ahora.**
 - Pruebas: `seo` 226/226; `landing` 16/16; `ideas` 45/46 (el fallo restante es el de la puerta apagada).
+- **Cartas de Papá Noel y de los Reyes** (`/carta-papa-noel`, `/carta-reyes-magos`): misma plantilla que las del elfo y el Ratoncito (6 cartas copiables con `[Nombre]`, FAQPage, sitemap, llms.txt, enlaces desde sus landings y el pie de la portada). Intención: «carta de Papá Noel para niños / personalizada», «respuesta de los Reyes a la carta», «cuando no llega un regalo». Mismo ciclo que las anteriores: medir en Search Console a las 2-4 semanas.
+- Tras publicar: `node scripts/seo-check.mjs --strict` (producción: 0 errores y 0 avisos en las URLs del sitemap) y `node scripts/indexnow.mjs`.
 

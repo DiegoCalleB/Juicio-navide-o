@@ -29,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/chat-elfo-navidad`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/carta-elfo-travieso`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/carta-ratoncito-perez`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/carta-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/carta-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-melchor`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-gaspar`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/chat-rey-baltasar`, lastModified: edited, changeFrequency: 'weekly', priority: 0.8 },

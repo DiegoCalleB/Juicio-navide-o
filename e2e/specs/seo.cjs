@@ -32,7 +32,7 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   // Páginas de cartas (colas largas): textos para copiar, en el HTML inicial y en el sitemap
   const smAll = (await get('/sitemap.xml')).html;
   const llmsAll = (await get('/llms.txt')).html;
-  for (const p of ['/carta-ratoncito-perez', '/carta-elfo-travieso']) {
+  for (const p of ['/carta-ratoncito-perez', '/carta-elfo-travieso', '/carta-papa-noel', '/carta-reyes-magos']) {
     const { r, html } = await get(p);
     check(`${p}: 200, un único <h1>, canonical, indexable`, r.status === 200 && (html.match(/<h1[ >]/g) ?? []).length === 1 && html.includes(`rel="canonical" href="`) && html.includes(p + '"') && !ROBOTS_NOINDEX.test(html));
     check(`${p}: JSON-LD FAQPage + BreadcrumbList`, ['FAQPage', 'BreadcrumbList'].every((x) => types(html).includes(x)));
@@ -57,7 +57,9 @@ const ROBOTS_NOINDEX = /<meta name="robots" content="[^"]*noindex/;
   check('/ideas-elfo/4: bloque «Más ideas de elfo travieso» con enlaces internos', n4.html.includes('Más ideas de elfo travieso') && n4.html.includes('href="/carta-elfo-travieso"') && n4.html.includes('href="/ideas-elfo"'));
   const homeP = await get('/');
   check('portada y diario enlazan a /ideas-elfo y a noches concretas', homeP.html.includes('href="/ideas-elfo"') && homeP.html.includes('href="/carta-elfo-travieso"') && (await get('/diario-de-chispa')).html.includes('href="/ideas-elfo/4"'));
-  check('/chat-ratoncito-perez y /chat-elfo-navidad enlazan a sus cartas', (await get('/chat-ratoncito-perez')).html.includes('href="/carta-ratoncito-perez"') && (await get('/chat-elfo-navidad')).html.includes('href="/carta-elfo-travieso"'));
+  const pares = [['/chat-ratoncito-perez', '/carta-ratoncito-perez'], ['/chat-elfo-navidad', '/carta-elfo-travieso'], ['/chat-papa-noel', '/carta-papa-noel'], ['/chat-reyes-magos', '/carta-reyes-magos']];
+  const enlaces = await Promise.all(pares.map(async ([a, b]) => (await get(a)).html.includes(`href="${b}"`)));
+  check('las landings de chat enlazan a sus cartas (ratoncito, elfo, Papá Noel, Reyes)', enlaces.every(Boolean), enlaces.join());
   for (const [p, lang, ctaStart] of [['/it/befana', 'it', '/it/start'], ['/fr/saint-nicolas', 'fr', '/fr/start'], ['/ca/xat-tio-de-nadal', 'ca', '/crear?personaje=tio_nadal'], ['/eu/olentzero-txata', 'eu', '/crear?personaje=olentzero']]) {
     const { html } = await get(p);
     const t = types(html);

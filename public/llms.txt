@@ -15,6 +15,8 @@ Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servi
 - [Chat con el elfo de Navidad](/chat-elfo-navidad): mensajes y travesuras del elfo Chispa cada mañana.
 - [Cartas del elfo travieso para copiar](/carta-elfo-travieso): carta de llegada, de bienvenida y de despedida del elfo, y notas para cada mañana.
 - [Cartas del Ratoncito Pérez para copiar](/carta-ratoncito-perez): carta del primer diente, de los siguientes, del último y para imprevistos.
+- [Cartas de Papá Noel para copiar](/carta-papa-noel): respuesta a la carta del niño, si se ha portado regular, si pide algo imposible y Nochebuena.
+- [Cartas de los Reyes Magos para copiar](/carta-reyes-magos): respuesta a su carta, si pide mucho, víspera de Reyes y mañana del 6 de enero.
 - [Las 24 trastadas del elfo travieso](/ideas-elfo): una idea por noche del 1 al 24 de diciembre, con material y mensaje del elfo, y la versión [sin tiempo](/ideas-elfo/sin-tiempo).
 - [Chat con el Rey Melchor](/chat-rey-melchor), [con el Rey Gaspar](/chat-rey-gaspar) y [con el Rey Baltasar](/chat-rey-baltasar): cada Rey Mago por separado, con su historia.
 - [Chat con Olentzero](/chat-olentzero): el carbonero vasco que baja del monte en Nochebuena, en castellano o euskera.

@@ -4,7 +4,7 @@ import { CAEU_LANDINGS } from '@/lib/seoLandingsCaEu';
 import { MORE_LANDINGS, type MoreLandingId } from '@/lib/seoLandingsMore';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas' | 'tio-de-nadal-ca' | 'olentzero-eu' | 'carta-ratoncito' | 'carta-elfo' | MoreLandingId;
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas' | 'tio-de-nadal-ca' | 'olentzero-eu' | 'carta-ratoncito' | 'carta-elfo' | 'carta-papa-noel' | 'carta-reyes' | MoreLandingId;
 
 export interface Idea { situation: string; text: string }
 export type LandingLang = 'es' | 'it' | 'fr' | 'en' | 'ca' | 'eu';
@@ -160,6 +160,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Hoy es Papá Noel: un abuelo risueño al que cada familia imagina a su manera, y que siempre tiene tiempo para leer las cartas de los niños.',
       ],
     },
+    links: [{ href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Cuándo escribe Papá Noel',
       text: 'Puedes abrir el portal en cuanto empiece diciembre y dejar que Papá Noel acompañe a tu peque hasta Nochebuena: un primer saludo, noticias del taller, preguntas sobre cómo se ha portado y, si quieres, una pantalla sorpresa para la mañana de Navidad.',
@@ -208,6 +209,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
       ],
     },
+    links: [{ href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
       text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
@@ -678,6 +680,97 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { q: '¿Cuándo se deja la carta de despedida del elfo?', a: 'La noche del 23 al 24 de diciembre, para que la encuentren en Nochebuena, cuando el elfo vuelve al Polo Norte.' },
       { q: '¿Hay cartas del elfo travieso para imprimir o editables?', a: 'Puedes copiar cualquier carta de esta página y pegarla en tu editor (Word, Google Docs, Canva) para imprimirla o cambiarla a tu gusto.' },
       { q: '¿Puede el elfo escribirle por chat cada mañana?', a: 'Sí. Creas su portal, eliges al elfo y le das su enlace privado: el elfo le escribe por su nombre y tú contestas desde tu panel. Es gratis por ahora y funciona sin descargar nada.' },
+    ],
+  },
+  'carta-papa-noel': {
+    id: 'carta-papa-noel',
+    path: '/carta-papa-noel',
+    characterId: 'papa_noel',
+    short: 'Cartas de Papá Noel',
+    related: ['papa-noel', 'reyes-magos', 'elfo-navidad'],
+    title: 'Cartas de Papá Noel para niños (para copiar)',
+    description: 'Cartas de Papá Noel para niños, listas para copiar con su nombre: respuesta a su carta, si se ha portado regular, si pide algo imposible y Nochebuena.',
+    h1: 'Cartas de Papá Noel para niños: respuesta a su carta y más (para copiar)',
+    lead: 'Aquí tienes cartas de Papá Noel listas para copiar: cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y déjala en un sobre junto al árbol. Hay una respuesta a su carta, otra de bienvenida, una para cuando se ha portado regular, otra si pide algo imposible y la de Nochebuena. Si prefieres que Papá Noel le escriba por chat, también puedes abrir su portal.',
+    who: 'Papá Noel',
+    steps: [
+      ['Elige la carta', 'Respuesta a su carta, bienvenida, buen comportamiento, si se ha portado regular, si pide algo imposible o Nochebuena.'],
+      ['Copia el texto', 'Pulsa «Copiar mensaje», pégala donde quieras y cambia [Nombre] por el de tu peque. Puedes imprimirla o escribirla a mano.'],
+      ['Déjala en un sobre', 'Colócala junto al árbol o con las galletas. Si quieres más magia, abre su portal y Papá Noel le escribe por chat.'],
+    ],
+    chat: [
+      { from: 'personaje', text: '¡Jo, jo, jo! Hola, Martina. He recibido tu carta en el Polo Norte y los duendes ya están buscando lo que me pides.' },
+      { from: 'ninio', text: '¿Y me lo vas a traer?' },
+      { from: 'personaje', text: 'Eso depende de lo bien que te portes hasta Nochebuena. ¡Pero tengo muy buenos informes tuyos!' },
+    ],
+    ideasTitle: 'Cartas de Papá Noel para copiar',
+    ideasHint: 'Cambia [Nombre] por el de tu peque. Cada carta se deja en un sobre, junto al árbol o con las galletas de Nochebuena.',
+    ideas: [
+      { situation: 'Respuesta a su carta', text: 'Querido/a [Nombre]: He recibido tu carta en el Polo Norte y la he leído con muchísima atención. Mis duendes ya han apuntado lo que me pides y están mirando en el taller qué podemos preparar. Sigue portándote bien, que yo me entero de todo. Con cariño, Papá Noel.' },
+      { situation: 'Primera carta de bienvenida', text: 'Querido/a [Nombre]: Soy Papá Noel y hoy te escribo por primera vez desde el Polo Norte. Mis duendes me han contado lo bien que lo haces. Estoy preparando el trineo y repasando mi lista: ¡ya falta poco! Un abrazo muy grande, Papá Noel.' },
+      { situation: 'Para un niño que se ha portado muy bien', text: 'Querido/a [Nombre]: Mis duendes me han contado todo lo que has hecho este año: ayudar en casa, compartir tus juguetes y ser cariñoso/a. Estoy muy orgulloso de ti. Sigue así hasta Nochebuena. Papá Noel.' },
+      { situation: 'Si se ha portado regular', text: 'Querido/a [Nombre]: Mis duendes me han contado que últimamente ha habido algún día complicado. A todos nos pasa. Sé que puedes hacerlo mejor y que en el fondo eres un niño/a muy bueno/a. Aún queda tiempo hasta Nochebuena para demostrarlo. ¡Confío en ti! Papá Noel.' },
+      { situation: 'Si pide algo imposible', text: 'Querido/a [Nombre]: He leído con mucho cariño lo que me pides. Algunas cosas no caben en mi trineo ni en mi taller, pero te prometo que elegiré con muchísimo cuidado algo que te haga mucha ilusión. Papá Noel.' },
+      { situation: 'Carta de Nochebuena', text: 'Querido/a [Nombre]: Esta noche salgo con el trineo y tengo muchísimo trabajo. Deja unas galletas para mí y una zanahoria para mis renos, y acuéstate pronto: ¡paso mientras duermes! Feliz Navidad. Papá Noel.' },
+    ],
+    extra: {
+      title: 'Cómo hacer que la carta parezca de Papá Noel',
+      text: 'Usa un sobre rojo o con un sello de lacre y escríbela con letra distinta a la tuya, con un boli de otro color. Si puedes, déjala junto a las galletas con un poco de «nieve» (azúcar o harina) alrededor. La carta de respuesta se deja pocos días antes de Nochebuena, y la última, esa misma noche.',
+    },
+    links: [{ href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' }],
+    faq: [
+      { q: '¿Cómo respondo a la carta que mi hijo escribió a Papá Noel?', a: 'Copia la carta de respuesta de esta página, cambia [Nombre] por el de tu peque, comenta algo concreto de lo que pidió y déjala en un sobre junto al árbol o con las galletas. Mejor escrita con una letra distinta a la tuya.' },
+      { q: '¿Qué le escribo a un niño que se ha portado mal?', a: 'Una carta cariñosa que reconozca lo ocurrido, diga que Papá Noel confía en él y le proponga un pequeño reto hasta Nochebuena. Tienes un modelo listo en «Cartas de Papá Noel para copiar».' },
+      { q: '¿Y si pide algo que no puedo regalarle?', a: 'Es muy habitual. Papá Noel puede contestar que no todo cabe en su trineo y que elegirá con cariño algo especial. Hay una carta preparada para ese caso.' },
+      { q: '¿Hay carta de Papá Noel para imprimir o editable?', a: 'Puedes copiar cualquier carta de esta página y pegarla en tu editor (Word, Google Docs, Canva) para imprimirla o cambiarla a tu gusto.' },
+      { q: '¿Cuándo se entrega la carta de Papá Noel?', a: 'No hay fecha oficial. La respuesta a su carta suele dejarse unos días antes de Nochebuena, y la de Nochebuena, esa misma noche junto a las galletas.' },
+      { q: '¿Puede Papá Noel escribirle por chat en vez de con una carta?', a: 'Sí. Creas su portal, eliges a Papá Noel y le das su enlace privado: Papá Noel le escribe por su nombre y los mensajes los escribes tú desde tu panel. Es gratis por ahora y funciona sin descargar nada.' },
+    ],
+  },
+  'carta-reyes': {
+    id: 'carta-reyes',
+    path: '/carta-reyes-magos',
+    characterId: 'melchor',
+    short: 'Cartas de los Reyes Magos',
+    related: ['reyes-magos', 'papa-noel', 'elfo-navidad'],
+    title: 'Cartas de los Reyes Magos para copiar',
+    description: 'Cartas de los Reyes Magos para niños, listas para copiar: respuesta a su carta, si pide mucho, la víspera de Reyes y la mañana del 6 de enero.',
+    h1: 'Cartas de los Reyes Magos: respuesta a su carta y más (para copiar)',
+    lead: 'Aquí tienes cartas de los Reyes Magos listas para copiar: cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y déjala junto a sus zapatos. Hay una respuesta a su carta, otra si ha pedido mucho, una para cuando se ha portado regular, la de la víspera y la de la mañana de Reyes. Si prefieres que Melchor, Gaspar y Baltasar le escriban por chat, también puedes abrir su portal.',
+    who: 'los Reyes Magos',
+    steps: [
+      ['Elige la carta', 'Respuesta a su carta, si pide mucho, si se ha portado regular, víspera de Reyes o mañana del 6 de enero.'],
+      ['Copia el texto', 'Pulsa «Copiar mensaje», pégala donde quieras y cambia [Nombre] por el de tu peque. Puedes imprimirla o escribirla a mano.'],
+      ['Déjala junto a sus zapatos', 'Colócala con el agua y el turrón de los Reyes. Si quieres más magia, abre su portal y los Reyes le escriben por chat.'],
+    ],
+    chat: [
+      { from: 'personaje', text: 'Querido Mateo, soy Melchor. Hemos recibido tu carta en Oriente y la hemos leído los tres Reyes. ¡Qué ilusión!' },
+      { from: 'ninio', text: '¿Vais a traerme todo lo que he pedido?' },
+      { from: 'personaje', text: 'Los camellos van muy cargados, pero elegiremos con mucho cariño lo que más te va a gustar.' },
+    ],
+    ideasTitle: 'Cartas de los Reyes Magos para copiar',
+    ideasHint: 'Cambia [Nombre] por el de tu peque. Cada carta se deja junto a sus zapatos, con el agua y el turrón.',
+    ideas: [
+      { situation: 'Respuesta a su carta', text: 'Querido/a [Nombre]: Tu carta ha llegado a Oriente y los tres Reyes Magos la hemos leído con mucha atención. Hemos apuntado todo lo que nos pides. Seguimos tu estrella hasta tu casa: ¡pórtate muy bien estos días! Melchor, Gaspar y Baltasar.' },
+      { situation: 'Si ha pedido muchas cosas', text: 'Querido/a [Nombre]: Hemos leído tu larga lista con muchísimo cariño. Los camellos no pueden con todo, así que hemos elegido lo que más ilusión te va a hacer. Lo importante es que estés muy contento/a. Los Reyes Magos.' },
+      { situation: 'Si se ha portado regular', text: 'Querido/a [Nombre]: Nos han llegado noticias de que algunos días no has estado tan atento/a como te gustaría. Aún estás a tiempo: unos días de buen comportamiento y los camellos dejarán sus regalos en tu casa. Confiamos en ti. Los Reyes Magos.' },
+      { situation: 'Si algún regalo no puede llegar', text: 'Querido/a [Nombre]: Hay regalos que son muy difíciles de llevar en camello, pero te hemos preparado otros pensados con mucho cariño. Esperamos que te gusten. Los Reyes Magos.' },
+      { situation: 'Víspera de Reyes (5 de enero)', text: 'Querido/a [Nombre]: Esta noche pasamos por tu casa con los camellos. Deja tus zapatos preparados, un poco de agua para ellos y algo de turrón para nosotros, y acuéstate pronto. ¡Hasta mañana! Melchor, Gaspar y Baltasar.' },
+      { situation: 'Mañana de Reyes (6 de enero)', text: 'Querido/a [Nombre]: Hemos pasado por tu casa mientras dormías. Gracias por el agua para los camellos y por el turrón: estaban deliciosos. ¡Mira junto a tus zapatos! Feliz Día de Reyes. Melchor, Gaspar y Baltasar.' },
+    ],
+    countdown: { title: 'Llegan los Reyes Magos en…', dateText: 'Noche de Reyes · 5 de enero', month: 1, day: 5 },
+    extra: {
+      title: 'Cuándo dejar cada carta',
+      text: 'La carta de respuesta se deja unos días antes de la noche del 5 de enero, para que tu peque sepa que los Reyes han leído la suya. La de la víspera, esa misma noche, junto a los zapatos. Y la de la mañana de Reyes, junto a los regalos, para que la encuentre al despertar. Si prefieres no escribir a mano, copia el texto y pégalo en tu editor.',
+    },
+    links: [{ href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque por su nombre' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' }],
+    faq: [
+      { q: '¿Cómo respondo a la carta a los Reyes Magos de mi hijo?', a: 'Copia la carta de respuesta de esta página, cambia [Nombre] por el de tu peque, comenta algo concreto de lo que pidió y déjala junto a sus zapatos unos días antes del 5 de enero.' },
+      { q: '¿Qué hago si pide muchas cosas?', a: 'Es normal. Los Reyes pueden contestar que no todo cabe en los camellos y que han elegido con cariño lo que más ilusión le va a hacer. Hay una carta preparada para ese caso.' },
+      { q: '¿Qué escribo si no puedo traerle un regalo que pidió?', a: 'Una carta que explique que ese regalo es muy difícil de llevar, y que celebre los que sí llegan. Tienes un modelo en «Si algún regalo no puede llegar».' },
+      { q: '¿Hay carta de los Reyes Magos para imprimir o editable?', a: 'Puedes copiar cualquier carta de esta página y pegarla en tu editor (Word, Google Docs, Canva) para imprimirla o cambiarla a tu gusto.' },
+      { q: '¿Cuándo se entrega la carta de los Reyes Magos?', a: 'No hay fecha oficial. La respuesta a su carta suele dejarse unos días antes de la noche del 5 de enero; la de la víspera, esa misma noche, y la de la mañana de Reyes, junto a los regalos.' },
+      { q: '¿Pueden los Reyes escribirle por chat en vez de con una carta?', a: 'Sí. Creas su portal, eliges a los Reyes Magos (o a uno solo) y le das su enlace privado: le escriben por su nombre y los mensajes los escribes tú desde tu panel. Es gratis por ahora y funciona sin descargar nada.' },
     ],
   },
   ...ITFR_LANDINGS,
