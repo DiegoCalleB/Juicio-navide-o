@@ -121,3 +121,11 @@ Direcciones leídas de la página de contacto de cada medio. Resend los aceptó 
 ADSLZone, Hipertextual, Xataka, Xataka Android, Applesfera, OKDiario, WWWhatsnew, Androidphoria, Núvol, Praza Pública y Bebés y más.
 
 Pekepeke no es un medio (empresa de campamentos infantiles): no escribirle. Siguen sin email unos 29 medios, que hay que contactar por su formulario o buscando su página de contacto en el navegador. Las direcciones encontradas no se han guardado todavía en BandManager.
+
+### Tercera tanda del 2026-12-07 (9 correos, con `?src=prensa` en los enlaces y copia oculta a hola@)
+
+Direcciones leídas de la página de contacto de cada medio. Resend los aceptó todos (HTTP 200). Claves de idempotencia `lm-prensa-20261207c-<n>`. **No volver a enviarlos.**
+
+Educación 3.0, CrecerFeliz.es (dirección general de sugerencias; la página es antigua), Hogarmania, Educapeques, La Maleta Inquieta, Menorca.info, Gasteiz Hoy, Compradicción y Andro4all.
+
+Total del día: 36 correos (16 + 11 + 9). Los enlaces de esta tanda llevan `?src=prensa`: en `/metricas` se verá cuántas visitas vienen de prensa (las dos tandas anteriores no llevan etiqueta).
