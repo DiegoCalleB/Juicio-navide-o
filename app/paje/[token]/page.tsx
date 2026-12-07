@@ -30,6 +30,14 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   if (found.locked) return <PinGate token={token} lang={found.room.locale === 'en' ? 'en' : 'es'} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;
   const character = { ...resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale }), photoUrl: avatarSrc(found.room, token) };
+  // Interruptor de pruebas: PANEL_EN_FULL=1 lleva el inglés al panel completo (el mismo que el español). Sin él, sigue PanelEn.
+  if (found.room.locale === 'en' && process.env.PANEL_EN_FULL === '1') {
+    return (
+      <LocaleProvider locale="en">
+        <PajePanel token={token} childLink={childLink} character={character} childName={found.room.childName} characterAlias={found.room.characterAlias} characterGender={found.room.characterGender} readingLevel={found.room.readingLevel} hasPin={found.room.hasPin} billing={billingInfo()} assistant={assistantEnabled()} />
+      </LocaleProvider>
+    );
+  }
   if (found.room.locale === 'en') {
     return (
       <LocaleProvider locale="en">

@@ -34,7 +34,7 @@ import { useReactionRecorder } from './useReactionRecorder';
 import { useRoomEvents } from './useRoomEvents';
 import { VoiceNote } from './VoiceNote';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
-import { R, useLocale, useRegional } from '@/components/LocaleProvider';
+import { R, useChoose, useLocale, useRegional } from '@/components/LocaleProvider';
 
 const MAX_CHARS = 300;
 const COUNTDOWN_SECONDS = 5;
@@ -65,9 +65,15 @@ interface Access {
 }
 
 /** "quedan 2 días" / "quedan 5 horas" */
-function timeLeft(iso: string): string {
+/** Tiempo que queda de prueba, en el idioma del panel. */
+function timeLeft(iso: string, en = false): string {
   const ms = Date.parse(iso) - Date.now();
   const h = Math.max(1, Math.ceil(ms / 3_600_000));
+  if (en) {
+    if (h < 24) return h === 1 ? 'less than 1 hour left' : `${h} hours left`;
+    const d = Math.ceil(h / 24);
+    return d === 1 ? '1 day left' : `${d} days left`;
+  }
   if (h < 24) return h === 1 ? 'queda menos de 1 hora' : `quedan ${h} horas`;
   const d = Math.ceil(h / 24);
   return d === 1 ? 'queda 1 día' : `quedan ${d} días`;
@@ -78,6 +84,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const locale = useLocale();
   useAutoLock(hasPin, token);
   const r = useRegional();
+  const L = useChoose();
   const [access, setAccess] = useState<Access>({ plan: 'free', trialEndsAt: null, locked: false });
   const [roomCreatedAt, setRoomCreatedAt] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
@@ -584,14 +591,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <RoyalAvatar character={character} size={40} />
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-[#5eead4]">
-              <IconSeal className="size-3.5" /> Panel de los padres · {childName} no lo ve
+              <IconSeal className="size-3.5" /> {L('Panel de los padres', 'Parents' panel')} · {childName} {L('no lo ve', 'cannot see this')}
             </p>
-            <p className="truncate text-[15px] font-semibold">Contestas como {character.name} a {childName}</p>
+            <p className="truncate text-[15px] font-semibold">{L('Contestas como', 'You reply as')} {character.name} {L('a', 'to')} {childName}</p>
           </div>
           <button
             type="button"
-            aria-label="Compartir y ayudarnos"
-            title="Compartir y ayudarnos"
+            aria-label={L('Compartir y ayudarnos', 'Share and support us')}
+            title={L('Compartir y ayudarnos', 'Share and support us')}
             onClick={() => {
               setSettingsOpen(true);
               setHelpOpen(true);
@@ -603,10 +610,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </button>
           <button
             type="button"
-            aria-label="Ajustes"
+            aria-label={L('Ajustes', 'Settings')}
             aria-expanded={settingsOpen}
             aria-controls="panel-setup"
-            title="Ajustes"
+            title={L('Ajustes', 'Settings')}
             onClick={() => setSettingsOpen((v) => !v)}
             className={`relative grid size-9 shrink-0 place-items-center rounded-full text-[16px] active:scale-90 ${settingsOpen ? 'bg-[#5eead4] text-[#04302b]' : 'bg-white/10'}`}
           >
@@ -616,8 +623,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           {hasPin && (
             <button
               type="button"
-              aria-label="Bloquear la pantalla de los padres"
-              title="Bloquear ahora"
+              aria-label={L('Bloquear la pantalla de los padres', 'Lock the parents' screen')}
+              title={L('Bloquear ahora', 'Lock now')}
               onClick={async () => {
                 await fetch(`/api/rooms/${token}/pin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'lock' }) });
                 window.location.reload();
@@ -627,12 +634,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               🔒
             </button>
           )}
-          {!connected && <span className="text-[11px] font-semibold text-[#5eead4]">Reconectando…</span>}
+          {!connected && <span className="text-[11px] font-semibold text-[#5eead4]">{L('Reconectando…', 'Reconnecting…')}</span>}
           <span
-            title={connected ? 'Conectado en tiempo real' : 'Reconectando…'}
+            title={connected ? L('Conectado en tiempo real', 'Connected in real time') : L('Reconectando…', 'Reconnecting…')}
             className={`size-2.5 shrink-0 rounded-full ${connected ? 'bg-[#7ee2a8]' : 'animate-pulse bg-[#5eead4]'}`}
             role="status"
-            aria-label={connected ? 'Conectado en tiempo real' : 'Reconectando'}
+            aria-label={connected ? L('Conectado en tiempo real', 'Connected in real time') : L('Reconectando', 'Reconnecting')}
           />
         </header>
 
@@ -644,10 +651,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         {access.plan === 'trial' && !access.locked && access.trialEndsAt && billing?.enabled && (
           <div className="flex items-center gap-2 border-b border-white/10 bg-[#f6d77a]/[.07] px-4 py-1.5 text-[12.5px]">
             <p className="min-w-0 flex-1 text-[#e8f1ff]/80">
-              Prueba gratis · {timeLeft(access.trialEndsAt)}
+              {L('Prueba gratis', 'Free trial')} · {timeLeft(access.trialEndsAt, locale === 'en')}
             </p>
             <button type="button" onClick={() => setOfferOpen((v) => !v)} className="shrink-0 rounded-full border border-[#f6d77a]/60 px-3 py-0.5 text-[12px] font-bold text-[#f6d77a]">
-              {offerOpen ? 'Cerrar' : `Pase ${billing.price}`}
+              {offerOpen ? L('Cerrar', 'Close') : `${L('Pase', 'Pass')} ${billing.price}`}
             </button>
           </div>
         )}
