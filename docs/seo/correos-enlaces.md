@@ -129,3 +129,13 @@ Direcciones leídas de la página de contacto de cada medio. Resend los aceptó 
 Educación 3.0, CrecerFeliz.es (dirección general de sugerencias; la página es antigua), Hogarmania, Educapeques, La Maleta Inquieta, Menorca.info, Gasteiz Hoy, Compradicción y Andro4all.
 
 Total del día: 36 correos (16 + 11 + 9). Los enlaces de esta tanda llevan `?src=prensa`: en `/metricas` se verá cuántas visitas vienen de prensa (las dos tandas anteriores no llevan etiqueta).
+
+### Cuarta tanda del 2026-12-07 (10 correos a medios de España, con `?src=prensa` y copia oculta a hola@)
+
+Direcciones leídas de la página de contacto de cada medio (varias páginas son antiguas: puede haber rebotes). Resend los aceptó todos (HTTP 200). Claves `lm-prensa-20261207d-<n>`. **No volver a enviarlos.**
+
+Trendencias, El Español (lector@), Diez Minutos, Madrid Secreto, Guía del Ocio, Time Out Madrid, Time Out Barcelona (con el Tió de Nadal), Noticias de Navarra (con Olentzero), Última Hora y Diario de Avisos.
+
+Total del día: **46 correos** (16 + 11 + 9 + 10). Parado aquí a propósito: más volumen el mismo día aumenta el riesgo de spam para el dominio. Los medios de fuera de España no se han tocado (pendiente de decidir límites legales y voces: ver `mercados-internacionales.md`).
+
+Direcciones con duda que pueden rebotar: Guía del Ocio (hay dos de redacción en su web), Time Out Barcelona (hay otra con dominio .com), Última Hora (se ofrecen diario@ y digital@), El Español (es la dirección de lectores).
