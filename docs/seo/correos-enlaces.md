@@ -105,3 +105,11 @@ Para complementar vuestro artículo sobre la carta personalizada del Ratoncito P
 
 ## Aviso técnico (revisa tu registrador)
 El reenvío del dominio sin `www` **no conserva la ruta**: `https://lineamagica.es/ideas-elfo/4` acaba en `https://www.lineamagica.es/` (la portada). Cualquier enlace que alguien ponga sin `www` perderá su destino. En el panel de tu registrador (donde compraste `lineamagica.es`), cambia el reenvío a «con ruta / path forwarding», permanente (301). Mientras tanto, en todos los correos y perfiles usa siempre `https://www.lineamagica.es/...`.
+
+## Envío de prensa del 2026-12-07 (Resend, desde hola@lineamagica.es)
+
+Enviados 16 correos personalizados, uno por medio, con la firma de Diego, las redes como iconos y una línea de baja. Resend los aceptó todos (HTTP 200); entrega y rebotes se ven en el panel de Resend. **No volver a enviarlos** (cada envío llevó clave de idempotencia `lm-prensa-20261207-<n>`).
+
+Berria, Canarias7, Consumer.es, COPE, Deia, El Grupo Informático, Genbeta, La Vanguardia, La Voz de Galicia, Nós Diario, Noticias de Gipuzkoa, Onda Madrid, Revista ¡Hola!, RTVE (La mañana de La 1), Tuexperto y VilaWeb.
+
+Pendientes: Androidsis, Xataka y Pekepeke (email dudoso), 43 medios sin email y 16 Toneladas (no es un medio, no enviar). Las respuestas llegan a hola@lineamagica.es. Regla: como mucho un recordatorio por medio, sin insistir.
