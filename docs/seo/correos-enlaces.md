@@ -113,3 +113,11 @@ Enviados 16 correos personalizados, uno por medio, con la firma de Diego, las re
 Berria, Canarias7, Consumer.es, COPE, Deia, El Grupo Informático, Genbeta, La Vanguardia, La Voz de Galicia, Nós Diario, Noticias de Gipuzkoa, Onda Madrid, Revista ¡Hola!, RTVE (La mañana de La 1), Tuexperto y VilaWeb.
 
 Pendientes: Androidsis, Xataka y Pekepeke (email dudoso), 43 medios sin email y 16 Toneladas (no es un medio, no enviar). Las respuestas llegan a hola@lineamagica.es. Regla: como mucho un recordatorio por medio, sin insistir.
+
+### Segunda tanda del 2026-12-07 (11 correos, mismos sistema y firma)
+
+Direcciones leídas de la página de contacto de cada medio. Resend los aceptó todos (HTTP 200). Claves de idempotencia `lm-prensa-20261207b-<n>`. **No volver a enviarlos.**
+
+ADSLZone, Hipertextual, Xataka, Xataka Android, Applesfera, OKDiario, WWWhatsnew, Androidphoria, Núvol, Praza Pública y Bebés y más.
+
+Pekepeke no es un medio (empresa de campamentos infantiles): no escribirle. Siguen sin email unos 29 medios, que hay que contactar por su formulario o buscando su página de contacto en el navegador. Las direcciones encontradas no se han guardado todavía en BandManager.
