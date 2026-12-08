@@ -702,12 +702,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <label htmlFor="caps-link" className="mt-2.5 flex cursor-pointer items-start gap-2.5 rounded-xl bg-black/20 p-2.5 text-[#e8f1ff]/85">
               <input id="caps-link" type="checkbox" checked={capsLink} onChange={(e) => setCapsLink(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#5eead4]" />
               <span>
-                <strong className="font-semibold">Primeros lectores: letra MAYÚSCULA.</strong> El enlace abre con todo el texto en mayúsculas (el niño también puede cambiarlo con el botón «Aa» de la cabecera).
+                <strong className="font-semibold">{L('Primeros lectores: letra MAYÚSCULA.', 'First readers: CAPITAL letters.')}</strong> {L('El enlace abre con todo el texto en mayúsculas (el niño también puede cambiarlo con el botón «Aa» de la cabecera).', 'The link opens with all the text in capitals (your child can also change it with the «Aa» button in the header).')}
               </span>
             </label>
             <div className="mt-2.5 flex gap-2">
               <button type="button" onClick={copyLink} className="min-h-10 flex-1 rounded-xl bg-[#5eead4] px-3 font-bold text-[#04302b] active:scale-[0.98]">
-                {copied ? '¡Copiado!' : 'Copiar enlace'}
+                {copied ? L('¡Copiado!', 'Copied!') : L('Copiar enlace', 'Copy link')}
               </button>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(shareLink)}`}
@@ -715,15 +715,15 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 rel="noopener noreferrer"
                 className="grid min-h-10 flex-1 place-items-center rounded-xl border border-[#5eead4]/40 px-3 font-bold text-[#5eead4] active:scale-[0.98]"
               >
-                Enviármelo
+                {L('Enviármelo', 'Send it to me')}
               </a>
             </div>
             {askRotate ? (
               <div role="alertdialog" aria-label="Confirmar cambio de enlace" className="mt-3 space-y-2 rounded-xl bg-[#ff8a8c]/10 p-2.5">
-                <p className="font-semibold text-[#ff8a8c]"><R>El enlace actual dejará de funcionar. Tendrás que abrir el nuevo en el móvil de {childName}.</R></p>
+                <p className="font-semibold text-[#ff8a8c]">{L('El enlace actual dejará de funcionar. Tendrás que abrir el nuevo en el móvil de', 'The current link will stop working. You will need to open the new one on the phone of')} {childName}.</p>
                 <div className="flex gap-2">
                   <button type="button" onClick={rotateLink} disabled={rotating} className="flex-1 rounded-lg bg-[#ff8a8c] py-1.5 font-bold text-[#2a0a0c] disabled:opacity-50">
-                    {rotating ? 'Cambiando…' : 'Sí, cambiar'}
+                    {rotating ? L('Cambiando…', 'Changing…') : L('Sí, cambiar', 'Yes, change it')}
                   </button>
                   <button type="button" onClick={() => setAskRotate(false)} disabled={rotating} className="rounded-lg border border-white/20 px-3 py-1.5 font-semibold">
                     No
@@ -732,7 +732,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               </div>
             ) : (
               <button type="button" onClick={() => setAskRotate(true)} className="mt-2.5 text-[12px] text-[#e8f1ff]/55 underline underline-offset-2">
-                ¿Se ha compartido por error? Cambiar el enlace
+                {L('¿Se ha compartido por error? Cambiar el enlace', 'Shared by mistake? Change the link')}
               </button>
             )}
           </section>
@@ -938,19 +938,19 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <div role="dialog" aria-label="Modo sorpresa" className="max-h-[50%] shrink-0 space-y-3 overflow-y-auto border-t border-white/15 bg-[#0d1628] px-4 py-3">
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
-                <p className="font-serif text-[20px] leading-tight">🎁 Modo sorpresa</p>
-                <p className="mt-0.5 text-[12.5px] text-[#e8f1ff]/65">Escribe el mensaje abajo y pulsa «Empezar la sorpresa»: le llega a pantalla completa y puedes grabar su cara al abrirlo.</p>
+                <p className="font-serif text-[20px] leading-tight">🎁 {L('Modo sorpresa', 'Surprise mode')}</p>
+                <p className="mt-0.5 text-[12.5px] text-[#e8f1ff]/65">{L('Escribe el mensaje abajo y pulsa «Empezar la sorpresa»: le llega a pantalla completa y puedes grabar su cara al abrirlo.', 'Write the message below and tap «Start the surprise»: it arrives full screen and you can record their face as they open it.')}</p>
               </div>
-              <button type="button" aria-label="Cerrar" onClick={() => setSurpriseOpen(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
+              <button type="button" aria-label={L('Cerrar', 'Close')} onClick={() => setSurpriseOpen(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
             </div>
           <section className="rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13px] leading-relaxed">
             <p className="flex items-center gap-2 font-semibold text-[#5eead4]">
-              <IconFilm className="size-5" /> Graba su reacción
+              <IconFilm className="size-5" /> {L('Graba su reacción', 'Record their reaction')}
             </p>
-            <div role="radiogroup" aria-label="Cómo grabar" className="mt-2 flex gap-1 rounded-xl bg-white/5 p-1">
+            <div role="radiogroup" aria-label={L('Cómo grabar', 'How to record')} className="mt-2 flex gap-1 rounded-xl bg-white/5 p-1">
               {[
-                { v: false, label: r('Con otro móvil') },
-                { v: true, label: r('Con este móvil') },
+                { v: false, label: L('Con otro móvil', 'With another phone') },
+                { v: true, label: L('Con este móvil', 'With this phone') },
               ].map((o) => (
                 <button
                   key={o.label}
@@ -967,16 +967,16 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
             <p className="mt-2 text-[#e8f1ff]/75">
               {recordHere ? (
-                <R>Se graba con la <strong>cámara trasera de este móvil</strong>. Apúntalo al niño y verás la imagen mientras contestas. El vídeo se queda en tu móvil: no se sube a ningún sitio.</R>
+                <>{L('Se graba con la', 'It is recorded with the')} <strong>{L('cámara trasera de este móvil', 'rear camera of this phone')}</strong>. {L('Apúntalo al niño y verás la imagen mientras contestas. El vídeo se queda en tu móvil: no se sube a ningún sitio.', 'Point it at the child and you will see the picture while you reply. The video stays on your phone: it is not uploaded anywhere.')}</>
               ) : (
-                <R>Lo mejor para la calidad: que otra persona grabe con <strong>otro móvil</strong>. Así tú no tocas nada y sale buena imagen.</R>
+                <>{L('Lo mejor para la calidad: que otra persona grabe con', 'Best quality: have someone else record with')} <strong>{L('otro móvil', 'another phone')}</strong>. {L('Así tú no tocas nada y sale buena imagen.', 'That way you do not touch anything and the picture comes out well.')}</>
               )}
             </p>
             {rec.error && <p role="alert" className="mt-2 text-[12.5px] text-[#ff8a8c]">{rec.error}</p>}
             <ol className="mt-2 list-decimal space-y-0.5 pl-5 text-[#e8f1ff]/70">
-              <li>Escribe abajo el mensaje de la sorpresa.</li>
-              <li>Pulsa “Empezar la sorpresa”.</li>
-              <li>{recordHere ? `Tienes ${COUNTDOWN_SECONDS} segundos para apuntar la cámara al niño.` : `Quien graba tiene ${COUNTDOWN_SECONDS} segundos para enfocar al niño.`}</li>
+              <li>{L('Escribe abajo el mensaje de la sorpresa.', 'Write the surprise message below.')}</li>
+              <li>{L('Pulsa «Empezar la sorpresa».', 'Tap «Start the surprise».')}</li>
+              <li>{recordHere ? L(`Tienes ${COUNTDOWN_SECONDS} segundos para apuntar la cámara al niño.`, `You have ${COUNTDOWN_SECONDS} seconds to point the camera at the child.`) : L(`Quien graba tiene ${COUNTDOWN_SECONDS} segundos para enfocar al niño.`, `Whoever records has ${COUNTDOWN_SECONDS} seconds to focus on the child.`)}</li>
             </ol>
             <button
               type="button"
@@ -984,15 +984,15 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               disabled={!text.trim() || photo !== null || countdown !== null || rec.phase === 'preparing' || rec.phase === 'recording'}
               className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#5eead4]/50 font-bold text-[#5eead4] disabled:opacity-40 active:scale-[0.98]"
             >
-              <IconFilm className="size-5" /> {rec.phase === 'preparing' ? 'Abriendo la cámara…' : 'Empezar la sorpresa'}
+              <IconFilm className="size-5" /> {rec.phase === 'preparing' ? L('Abriendo la cámara…', 'Opening the camera…') : L('Empezar la sorpresa', 'Start the surprise')}
             </button>
-            {!text.trim() && <p className="mt-1.5 text-center text-[11.5px] text-[#e8f1ff]/45">Primero escribe el mensaje de abajo.</p>}
+            {!text.trim() && <p className="mt-1.5 text-center text-[11.5px] text-[#e8f1ff]/45">{L('Primero escribe el mensaje de abajo.', 'First write the message below.')}</p>}
             {surpriseSent && (
               <div role="status" className="mt-3 animate-pop rounded-xl bg-[#7ee2a8]/10 p-3 text-center">
-                <p className="font-semibold text-[#7ee2a8]">¡Sorpresa enviada! Sigue grabando.</p>
-                <p className="mt-1 text-[12.5px] text-[#e8f1ff]/70">Si te ha salido bien, súbelo y enseña la app a otros padres:</p>
+                <p className="font-semibold text-[#7ee2a8]">{L('¡Sorpresa enviada! Sigue grabando.', 'Surprise sent! Keep recording.')}</p>
+                <p className="mt-1 text-[12.5px] text-[#e8f1ff]/70">{L('Si te ha salido bien, súbelo y enseña la app a otros padres:', 'If it turned out well, upload it and show the app to other parents:')}</p>
                 <button type="button" onClick={shareApp} className="mt-2 min-h-10 rounded-xl bg-[#5eead4] px-4 font-bold text-[#04302b] active:scale-[0.98]">
-                  {shared ? '¡Listo!' : 'Compartir la app'}
+                  {shared ? L('¡Listo!', 'Done!') : L('Compartir la app', 'Share the app')}
                 </button>
               </div>
             )}
@@ -1006,13 +1006,13 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             billing={billing}
             roomToken={token}
             childName={childName}
-            title="La prueba gratis ha terminado"
+            title={L('La prueba gratis ha terminado', 'The free trial has ended')}
             onUnlocked={() => {
               versionRef.current = '';
               void refresh();
             }}
           />
-          <p className="text-center text-[11.5px] text-[#e8f1ff]/55"><R>{childName} puede seguir leyendo todo lo que ya le habéis escrito. Ve que {short} «ha ido a preparar la magia».</R></p>
+          <p className="text-center text-[11.5px] text-[#e8f1ff]/55">{childName} {L('puede seguir leyendo todo lo que ya le habéis escrito. Ve que', 'can keep reading everything you have already written. They see that')} {short} {L('«ha ido a preparar la magia».', '«has gone to prepare the magic».')}</p>
         </footer>
         ) : (
         <footer className="space-y-2.5 border-t border-white/10 bg-[#121d33] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
