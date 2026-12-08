@@ -25,7 +25,8 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   const { token } = await params;
   const found = await findRoomByToken(token, { allowLocked: true });
   if (!found || found.role !== 'parent') notFound();
-  await track('paje_vista', { src: 'web' });
+  // El origen de estos accesos es el idioma del portal (es, es_419, en, it, fr…): así se ve qué idioma usan de verdad.
+  await track('paje_vista', { src: found.room.locale.replace('-', '_') });
   // Con PIN: sin desbloquear no se envía NINGÚN dato del portal (ni el nombre del peque).
   if (found.locked) return <PinGate token={token} lang={found.room.locale === 'en' ? 'en' : 'es'} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;

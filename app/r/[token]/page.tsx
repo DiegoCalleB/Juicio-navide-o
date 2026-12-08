@@ -21,6 +21,7 @@ export default async function ChildRoomPage({ params, searchParams }: { params: 
   const { letras } = await searchParams;
   const found = await findRoomByToken(token);
   if (!found || found.role !== 'child') notFound();
-  await track('portal_nino', { src: 'web' });
+  // Igual que en los padres: el origen es el idioma del portal.
+  await track('portal_nino', { src: found.room.locale.replace('-', '_') });
   return <LocaleProvider locale={found.room.locale}><LiveChildChat token={token} character={{ ...resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale }), photoUrl: avatarSrc(found.room, token) }} childName={found.room.childName} initialCaps={letras === 'mayus' || found.room.readingLevel !== 'yes'} /></LocaleProvider>;
 }

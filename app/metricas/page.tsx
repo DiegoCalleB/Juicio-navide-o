@@ -111,6 +111,11 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
   const dailyCap = voiceLimits().dailyChars;
   const fmt = (n: number) => Math.round(n).toLocaleString('es-ES');
 
+  // Accesos de padres y peques por idioma del portal (src = es, es_419, en, it, fr…). «web» y el resto de antes van a «Sin idioma».
+  const LANG_ROWS: [string, string][] = [['es', 'Español (España)'], ['es_419', 'Español (Latinoamérica)'], ['en', 'English'], ['it', 'Italiano'], ['fr', 'Français'], ['sin', 'Sin idioma (antes del cambio)']];
+  const sumSrc = (event: string, code: string) => rows
+    .filter((r) => r.event === event && (code === 'sin' ? !['es', 'es_419', 'en', 'it', 'fr'].includes(r.src) : r.src === code))
+    .reduce((n, r) => n + r.uniq, 0);
   const sum = (event: string, f: 'total' | 'uniq', day?: string) =>
     rows.filter((r) => r.event === event && (!day || r.day === day)).reduce((n, r) => n + r[f], 0);
   const sumBiz = (m: Record<string, number>, day?: string) => (day ? m[day] ?? 0 : Object.values(m).reduce((a, b) => a + b, 0));
@@ -283,6 +288,24 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
             <Card t="Mensajes de los padres" v={usageTotals.king} s={`${usageTotals.child} de los peques`} />
             <Card t="Portales con actividad" v={usageTotals.rooms.size} s={totalRoomsNow ? `de ${totalRoomsNow} que existen` : `${sumBiz(biz.portales)} creados en el periodo`} />
           </div>
+          <h3 className="mb-1.5 mt-5 text-[14px] font-semibold text-white/80">Por idioma del portal (personas, sumadas día a día)</h3>
+          <div className="overflow-x-auto rounded-xl border border-white/10">
+            <table className="w-full min-w-[28rem] text-left text-[13.5px]">
+              <thead className="bg-white/[.04] text-[11.5px] uppercase tracking-wider text-white/50">
+                <tr><th className="px-3 py-2">Idioma</th><th className="px-3 py-2 text-right">Padres abren el panel</th><th className="px-3 py-2 text-right">Peques abren su portal</th></tr>
+              </thead>
+              <tbody>
+                {LANG_ROWS.map(([code, name]) => (
+                  <tr key={code} className="border-t border-white/10 tabular-nums">
+                    <td className="px-3 py-1.5">{name}</td>
+                    <td className="px-3 py-1.5 text-right">{sumSrc('paje_vista', code)}</td>
+                    <td className="px-3 py-1.5 text-right">{sumSrc('portal_nino', code)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-1.5 text-[12px] text-white/45">Antes de este cambio no se guardaba el idioma; esos accesos salen como «Sin idioma».</p>
           <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
             <table className="w-full min-w-[40rem] text-left text-[13.5px]">
               <thead className="bg-white/[.04] text-[11.5px] uppercase tracking-wider text-white/50">
