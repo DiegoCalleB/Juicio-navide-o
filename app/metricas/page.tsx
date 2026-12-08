@@ -285,6 +285,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
             <Card t="Peques abren su portal" v={sum('portal_nino', 'uniq')} s={`${sum('portal_nino', 'total')} aperturas`} />
             <Card t="Padres abren el panel" v={sum('paje_vista', 'uniq')} s={`${sum('paje_vista', 'total')} aperturas · ${sum('familia_vista', 'uniq')} a «Tu familia»`} />
             <Card t="Aviso «espera tu primer mensaje»" v={sum('aviso_primero_vista', 'uniq')} s={`${sum('aviso_primero_clic', 'uniq')} pulsan «Escribirle»`} />
+            <Card t="Aviso de apoyo" v={sum('apoyo_aviso_vista', 'uniq')} s={`${sum('apoyo_aviso_cerrar', 'uniq')} lo cierran`} />
             <Card t="Mensajes de los padres" v={usageTotals.king} s={`${usageTotals.child} de los peques`} />
             <Card t="Portales con actividad" v={usageTotals.rooms.size} s={totalRoomsNow ? `de ${totalRoomsNow} que existen` : `${sumBiz(biz.portales)} creados en el periodo`} />
           </div>

@@ -33,6 +33,8 @@ export const EVENTS = [
   'portal_nino', // un peque abre su portal (con sus etiquetas pa_*: con qué y desde dónde)
   'aviso_primero_vista', // ve el aviso «espera tu primer mensaje» (portal de más de 24 h sin mensajes de los padres)
   'aviso_primero_clic', // pulsa «Escribirle» en ese aviso
+  'apoyo_aviso_vista', // ve el aviso de apoyo (padres con 5 o más mensajes; como mucho cada 30 días)
+  'apoyo_aviso_cerrar', // lo cierra con «Ahora no» o la ✕
   'paje_vista', // unos padres abren el panel de un portal
   'familia_vista', // unos padres abren la página de su familia
   'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)

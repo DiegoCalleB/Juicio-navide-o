@@ -16,6 +16,7 @@ import { PhotoPicker } from './PhotoPicker';
 import { DeletePortal } from './DeletePortal';
 import { RoomAdmin } from './RoomAdmin';
 import { DonateCard } from './DonateCard';
+import { ApoyoAviso } from './ApoyoAviso';
 import { InviteFamilies } from './InviteFamilies';
 import { SocialInvite } from './SocialInvite';
 import { PassOffer, type BillingInfo } from './PassOffer';
@@ -102,6 +103,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     return () => clearTimeout(t);
   }, [access]);
   const [messages, setMessages] = useState<RoomMessageDTO[]>([]);
+  const [apoyoAviso, setApoyoAviso] = useState(false);
   const [text, setText] = useState('');
   const [delay, setDelay] = useState<ReplyDelay>(0);
   const [mode, setMode] = useState<'voice' | 'text'>('text'); // por defecto sin voz (decisión del dueño, 2-dic: ahorra ElevenLabs); la voz se elige a mano
@@ -136,6 +138,21 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const shareLink = capsLink ? `${childLink}?letras=mayus` : childLink;
   /** Ajustes: enlace, seguridad, acceso, compartir y editar el portal. El chat se queda limpio. */
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Padres que más usan el portal (5 o más mensajes suyos): un aviso para apoyar, como mucho cada 30 días y una vez por sesión.
+  const misMensajes = messages.filter((m) => m.from === 'king').length;
+  useEffect(() => {
+    if (!billing?.donations || misMensajes < 5 || settingsOpen) return;
+    const ultimo = Number(localStorage.getItem('lm_apoyo_aviso') ?? 0);
+    if (Date.now() - ultimo < 30 * 86_400_000 || sessionStorage.getItem('lm_apoyo_sesion')) return;
+    sessionStorage.setItem('lm_apoyo_sesion', '1');
+    setApoyoAviso(true);
+    void fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev: 'apoyo_aviso_vista' }) }).catch(() => undefined);
+  }, [billing?.donations, misMensajes, settingsOpen]);
+  const cerrarApoyoAviso = () => {
+    localStorage.setItem('lm_apoyo_aviso', String(Date.now()));
+    setApoyoAviso(false);
+    void fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev: 'apoyo_aviso_cerrar' }) }).catch(() => undefined);
+  };
   const [helpOpen, setHelpOpen] = useState(false);
   /** Modo sorpresa: grabar la reacción de {childName} cuando abre el mensaje. Hoja aparte, a un toque del chat. */
   const [surpriseOpen, setSurpriseOpen] = useState(false);
@@ -645,6 +662,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         </header>
 
         <EmailNudge token={token} />
+        {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
         {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
           <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />
         )}
