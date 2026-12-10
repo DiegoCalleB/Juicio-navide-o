@@ -47,6 +47,11 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
               <li>✓ Enlace privado, sin cuentas</li>
               <li>✓ Lo borras cuando quieras</li>
             </ul>
+            {billing.extraPortals && (
+              <p className="mx-auto mt-4 max-w-xs text-[12.5px] leading-snug text-[#fff6dc]/60">
+                Hasta {billing.extraPortals.free} portales por familia. A partir del {billing.extraPortals.free + 1}.º hace falta el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) para poder mantener la web.
+              </p>
+            )}
             <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
           </section>
         )}

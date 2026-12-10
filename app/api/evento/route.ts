@@ -21,6 +21,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
+  extra_pase_clic: { ev: 'extra_pase_clic' },
   apoyo_aviso_vista: { ev: 'apoyo_aviso_vista' },
   apoyo_aviso_cerrar: { ev: 'apoyo_aviso_cerrar' },
 };

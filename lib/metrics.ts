@@ -35,6 +35,9 @@ export const EVENTS = [
   'aviso_primero_clic', // pulsa «Escribirle» en ese aviso
   'apoyo_aviso_vista', // ve el aviso de apoyo (padres con 5 o más mensajes; como mucho cada 30 días)
   'apoyo_aviso_cerrar', // lo cierra con «Ahora no» o la ✕
+  'extra_pase_bloqueo', // intenta abrir un portal por encima de los gratis de su familia y se le ofrece el Pase (EXTRA_PORTALS_PAID=1)
+  'extra_pase_clic', // pulsa «Conseguir el Pase» en esa oferta
+  'extra_pase_pagado', // paga ese Pase (una vez por pago)
   'paje_vista', // unos padres abren el panel de un portal
   'familia_vista', // unos padres abren la página de su familia
   'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)

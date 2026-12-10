@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ContactLine, LegalPage, LegalSection } from '@/components/features/LegalPage';
+import { extraPortalsPaid, FREE_PORTALS_PER_FAMILY } from '@/lib/billing';
 import { regionalize } from '@/lib/i18n';
 import { getRequestLocale } from '@/lib/i18n.server';
 
@@ -31,6 +32,9 @@ export default async function TerminosPage() {
         <p>Cada familia puede probar gratis un portal por cada peque (hasta cinco) durante 3 días, con mensajes escritos, fotos, el saludo hablado con su nombre y 3 mensajes con la voz del personaje. Después, para seguir escribiendo, hace falta el Pase de Navidad. Durante la prueba y después, el niño puede seguir leyendo lo que ya se ha escrito.</p>
         <p>El Pase de Navidad es un <strong>pago único</strong> (no es una suscripción), con el IVA incluido en el precio que se muestra antes de pagar. Incluye portales sin límite de tiempo hasta el 20 de enero con todos los personajes navideños, mensajes con la voz del personaje (con un límite diario razonable por sala), para los hermanos de la familia (hasta 10 portales). El pago lo gestiona Stripe; no vemos ni guardamos los datos de tu tarjeta.</p>
         <p>Como es contenido digital que se activa en el momento, al comprarlo pides expresamente que se active ya y aceptas que pierdes el derecho de desistimiento de 14 días. Si algo no funciona por un fallo nuestro, escríbenos y lo solucionamos o te devolvemos el dinero.</p>
+        {extraPortalsPaid() && (
+          <p>Mientras el servicio sea gratis, cada familia puede abrir hasta {FREE_PORTALS_PER_FAMILY} portales sin pagar. Para abrir más hace falta el Pase de Navidad, que ayuda a mantener la web. Los portales que ya estén abiertos siguen funcionando igual.</p>
+        )}
         <p>El pase y sus enlaces son personales: no se pueden revender. Los enlaces de pase son secretos y quien los tenga puede usarlos, así que guárdalos bien.</p>
       </LegalSection>
 

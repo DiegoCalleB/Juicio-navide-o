@@ -49,6 +49,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
   const roomLocale: Locale = effectiveSpeech === 'es' ? locale : effectiveSpeech;
   const [consent, setConsent] = useState(false);
   const [trialUsed, setTrialUsed] = useState(false);
+  const [passRequired, setPassRequired] = useState(false);
   const [plan, setPlan] = useState<'free' | 'trial' | 'pass'>('free');
   const [familyPin, setFamilyPin] = useState<'none' | 'open' | 'locked'>('none');
   const [hasPass, setHasPass] = useState(false);
@@ -152,6 +153,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         const res = await createRoomAction({ ...k.payload, ...(familyToken ? { familyToken } : {}), ...(i === 0 && !familyToken && familyName.trim() ? { familyName: familyName.trim() } : {}) });
         if (!res.ok) {
           if (res.error.code === 'TRIAL_USED') setTrialUsed(true);
+          if (res.error.code === 'PASS_REQUIRED') setPassRequired(true);
           setError(done.length > 0 ? `${res.error.message} (Se han abierto ${done.length} de ${kids.length} portales.)` : res.error.message);
           break;
         }
@@ -546,6 +548,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       <Honeypot value={trap} onChange={setTrap} />
       {error && <p role="alert" className="text-sm text-[#ff8a8c]">{error}</p>}
       {trialUsed && billing.enabled && <PassOffer billing={billing} title="Pase de Navidad" tone="landing" />}
+      {passRequired && billing.extraPortals && <PassOffer billing={billing} title="Pase de Navidad para tu familia" tone="landing" extra />}
 
       <button type="submit" disabled={pending}
         className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] shadow-lg disabled:opacity-60">
@@ -553,6 +556,11 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       </button>
       {billing.enabled && !hasPass && (
         <p className="text-center text-xs text-[#fff6dc]/50">Gratis 3 días · después, Pase de Navidad {billing.price} (pago único)</p>
+      )}
+      {!billing.enabled && billing.extraPortals && !hasPass && (
+        <p data-extra-note className="text-center text-xs text-[#fff6dc]/50">
+          Gratis por ahora: hasta {billing.extraPortals.free} portales por familia. A partir del {billing.extraPortals.free + 1}.º hay que pagar el Pase de Navidad ({billing.price}, pago único) para poder mantener la web.
+        </p>
       )}
       <button type="button" onClick={() => goStep(1)} className="mx-auto block text-[13px] text-[#fff6dc]/60 underline underline-offset-2">
         ← Volver

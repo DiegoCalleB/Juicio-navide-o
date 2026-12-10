@@ -7,6 +7,7 @@ export type ErrorCode =
   | 'NOT_FOUND'
   | 'SPAM'
   | 'TRIAL_USED'
+  | 'PASS_REQUIRED'
   | 'UNKNOWN';
 
 export interface AppError {

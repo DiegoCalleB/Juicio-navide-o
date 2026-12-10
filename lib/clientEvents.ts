@@ -12,7 +12,7 @@ export function trackClient(ev: 'correo_ver' | 'comentarios_abrir'): void {
   }
 }
 
-export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'video_reel' | 'contacto_clic';
+export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'video_reel' | 'contacto_clic' | 'extra_pase_clic';
 
 /** Pulsaciones de botones: cada pulsación cuenta. `detail` dice cuál (posición, red, canal…); el servidor solo acepta valores de su lista. */
 export function trackClick(ev: ClickEvent, detail?: string): void {

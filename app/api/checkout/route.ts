@@ -1,7 +1,7 @@
 import { headers } from 'next/headers';
 import type { NextRequest } from 'next/server';
 import { z } from 'zod';
-import { currentPrice, paymentsEnabled } from '@/lib/billing';
+import { checkoutEnabled, currentPrice } from '@/lib/billing';
 import { fail, guarded, json } from '@/lib/http';
 import { getRequestLocale } from '@/lib/i18n.server';
 import { originFromHeaders } from '@/lib/site';
@@ -15,6 +15,8 @@ const bodySchema = z.object({
   roomToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
   /** Renuncia expresa al desistimiento (contenido digital que se activa al momento). */
   waiver: z.literal(true),
+  /** El pase se compra porque la familia llegó al tope de portales gratis (para medirlo). */
+  extra: z.boolean().optional(),
 });
 
 /**
@@ -23,7 +25,7 @@ const bodySchema = z.object({
  */
 export async function POST(req: NextRequest) {
   return guarded('checkout', { key: 'checkout', max: 10, windowMs: 60_000 }, async () => {
-    if (!paymentsEnabled()) return fail('NOT_FOUND', 'Los pagos no están activos.', 404);
+    if (!checkoutEnabled()) return fail('NOT_FOUND', 'Los pagos no están activos.', 404);
     const parsed = bodySchema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return fail('VALIDATION', 'Marca la casilla para continuar.', 400);
 
@@ -43,7 +45,7 @@ export async function POST(req: NextRequest) {
       cancelUrl: parsed.data.roomToken ? `${origin}/paje/${parsed.data.roomToken}` : `${origin}/precios`,
       locale,
       blackFriday: price.blackFriday,
-      metadata: { ...(roomId ? { room_id: roomId } : {}), waiver: 'accepted', price_cents: String(price.cents) },
+      metadata: { ...(roomId ? { room_id: roomId } : {}), ...(parsed.data.extra ? { extra: '1' } : {}), waiver: 'accepted', price_cents: String(price.cents) },
     });
     if (!session.url) return fail('UNKNOWN', 'No se pudo abrir el pago.', 502);
     return json({ ok: true, data: { url: session.url } });

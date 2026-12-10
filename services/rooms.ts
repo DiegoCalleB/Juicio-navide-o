@@ -11,7 +11,7 @@ import { RoomError } from '@/services/room-errors';
 import { getRoomStore } from '@/services/room-store';
 import { noteRoomVisit } from '@/lib/roomVisit';
 import type { MessageRecord, NewRoom } from '@/services/room-store/types';
-import { paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
+import { extraPortalsPaid, FREE_PORTALS_PER_FAMILY, paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
 import { isUnlocked, scopeOf } from '@/services/pin';
 
@@ -78,8 +78,10 @@ export async function createRoom(
   let familyName: string | null = input.familyName?.trim() || null;
   let familyPassId: string | null = null;
   let familyPin: { parentPin: string; pinRecovery: string | null } | null = null;
+  let familyRooms = 0;
   if (input.familyToken && TOKEN_REGEX.test(input.familyToken)) {
     const existing = await store.listRoomsByFamilyHash(hashToken(input.familyToken));
+    familyRooms = existing.length;
     if (existing.length > 0) {
       familyToken = input.familyToken;
       familyName = familyName ?? existing.find((x) => x.familyName)?.familyName ?? null;
@@ -100,6 +102,12 @@ export async function createRoom(
       if ((await store.countTrialRoomsByCreatorSince(creatorHash, since)) >= TRIALS_PER_CREATOR) throw new RoomError('TRIAL_USED');
       trialEndsAt = new Date(Date.now() + trialMs()).toISOString();
     }
+  } else if (extraPortalsPaid() && familyRooms >= FREE_PORTALS_PER_FAMILY) {
+    // Uso gratis, con límite por familia: a partir del portal siguiente a los gratis hace falta el Pase (el de la familia o el de este móvil).
+    const pass = input.passToken ? await checkPass(input.passToken) : null;
+    if (pass?.state === 'ok' && pass.pass) passId = pass.pass.id;
+    else if (familyPassId && (await checkPassById(familyPassId))) passId = familyPassId;
+    else throw new RoomError('PASS_REQUIRED');
   }
   const familySeed = newFamilySeed();
   const parentToken = deriveParentToken(familyToken, familySeed);
