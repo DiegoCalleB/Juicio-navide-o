@@ -69,17 +69,19 @@ Para vídeos de elfos animados (con IA o no) que publican otras cuentas. Lo que 
 
 Revisar antes de publicar: `/prueba` y `/guia` dicen «Sin vídeos» (se refieren a las videollamadas), y eso contradice este anuncio.
 
+**Dispositivo:** los peques no suelen tener móvil propio: decir «el móvil o la tablet de casa», nunca «su móvil».
+
 **Fórmula (v2, 10-dic):** gancho que une lo que están viendo con su peque → escena concreta (se despierta, antes del cole) → cómo, en pocas palabras (tú eliges el vídeo y la hora) → marca y perfil al final. Lo importante cabe en las dos primeras líneas, que es lo único que se ve sin pulsar «más».
 
 ## Español
-1. (escena) Imagina que tu peque se despierta y tiene un vídeo del elfo esperándole en el móvil 😍 Con Línea Mágica tú eliges el vídeo y la hora, y le llega como mensaje del elfo. Gratis por ahora, en nuestro perfil
+1. (escena) Imagina que tu peque se despierta y tiene un vídeo del elfo esperándole en el móvil o la tablet de casa 😍 Con Línea Mágica tú eliges el vídeo y la hora, y le llega como mensaje del elfo. Gratis por ahora, en nuestro perfil
 2. (pregunta) ¿Y si un vídeo así le llegara a tu peque como mensaje del elfo? 🎬 En Línea Mágica lo programas para la hora que quieras, con una nota con su nombre. Gratis por ahora, mira nuestro perfil
-3. (antes del cole) Mañana a las 8, antes del cole, un vídeo del elfo en su móvil 🧝 Eso hace Línea Mágica: tú eliges el vídeo y la hora, y tu peque lo ve en su chat privado. Gratis por ahora, en nuestro perfil
-4. (humor) Este elfo tiene más carisma que muchos influencers 😂 Lo mejor: con Línea Mágica el elfo puede mandarle vídeos a tu peque al móvil, en un chat privado y a la hora que elijas. Gratis por ahora, en nuestro perfil
-5. (complicidad) Truco para esta Navidad 🤫 Con Línea Mágica el elfo le manda un vídeo a tu peque al móvil, con una nota con su nombre y a la hora que tú digas. Sin descargar nada y gratis por ahora. Está en nuestro perfil
-6. (contraste) Verlo en Instagram mola. Que le llegue a tu peque al móvil como mensaje del elfo, mola más 😍 Línea Mágica: tú eliges el vídeo y la hora. Gratis por ahora, en nuestro perfil
-7. (corto) Un vídeo así, en el móvil de tu peque y como mensaje del elfo 😍 Línea Mágica, en nuestro perfil
-8. (corto) El elfo ya puede mandar vídeos al móvil de tu peque 🎬 Gratis por ahora, mira nuestro perfil
+3. (antes del cole) Mañana a las 8, antes del cole, un vídeo del elfo esperándole en la tablet 🧝 Eso hace Línea Mágica: tú eliges el vídeo y la hora, y tu peque lo ve en su chat privado. Gratis por ahora, en nuestro perfil
+4. (humor) Este elfo tiene más carisma que muchos influencers 😂 Lo mejor: con Línea Mágica el elfo puede mandarle vídeos a tu peque, en el móvil o la tablet de casa, en un chat privado y a la hora que elijas. Gratis por ahora, en nuestro perfil
+5. (complicidad) Truco para esta Navidad 🤫 Con Línea Mágica el elfo le manda un vídeo a tu peque, en el móvil o la tablet que uséis en casa, con una nota con su nombre y a la hora que tú digas. Sin descargar nada y gratis por ahora. Está en nuestro perfil
+6. (contraste) Verlo en Instagram mola. Que le llegue a tu peque como mensaje del elfo, en vuestro móvil o la tablet, mola más 😍 Línea Mágica: tú eliges el vídeo y la hora. Gratis por ahora, en nuestro perfil
+7. (corto) Un vídeo así, para tu peque y como mensaje del elfo, en el móvil o la tablet de casa 😍 Línea Mágica, en nuestro perfil
+8. (corto) El elfo ya puede mandarle vídeos a tu peque, en el móvil o la tablet 🎬 Gratis por ahora, mira nuestro perfil
 
 **Respuesta fija** a «¿cómo funciona?»:
 > Muy fácil: 1) abres el portal de tu peque con su nombre de pila, 2) en tu panel adjuntas el vídeo (mejor de menos de un minuto) y le pones una nota, 3) eliges cuándo llega. Tu peque lo ve en su chat privado, como mensaje del elfo. Sin descargas y gratis por ahora 🎄
@@ -88,18 +90,18 @@ Revisar antes de publicar: `/prueba` y `/guia` dicen «Sin vídeos» (se refiere
 > No: el vídeo lo eliges tú, uno que grabes o que hayas creado. Nosotros hacemos que le llegue a tu peque como mensaje del elfo, en su chat privado y a la hora que digas 🎄
 
 ## English
-1. Imagine your little one waking up to a video from the elf on their phone 😍 With Línea Mágica you pick the video and the time, and it arrives as a message from the elf. Free for now, on our profile
+1. Imagine your little one waking up to a video from the elf on the family phone or tablet 😍 With Línea Mágica you pick the video and the time, and it arrives as a message from the elf. Free for now, on our profile
 2. What if a video like this reached your kid as a message from the elf? 🎬 Línea Mágica lets you schedule it, with a note using their name. Free for now, check our profile
-3. (short) A video like this, on your kid's phone, from the elf 😍 Línea Mágica, on our profile
+3. (short) A video like this, from the elf, waiting for your kid on the family tablet 😍 Línea Mágica, on our profile
 
 ## Italiano
-1. Immagina il tuo piccolo che si sveglia e trova un video dell'elfo sul telefono 😍 Con Línea Mágica scegli tu il video e l'ora, e arriva come messaggio dell'elfo. Gratis per ora, sul nostro profilo
+1. Immagina il tuo piccolo che si sveglia e trova un video dell'elfo sul telefono o sul tablet di casa 😍 Con Línea Mágica scegli tu il video e l'ora, e arriva come messaggio dell'elfo. Gratis per ora, sul nostro profilo
 2. E se un video così arrivasse al tuo bambino come messaggio dell'elfo? 🎬 Con Línea Mágica lo programmi quando vuoi, con un biglietto col suo nome. Gratis per ora, guarda il nostro profilo
-3. (corto) Un video così, sul telefono del tuo piccolo, dall'elfo 😍 Línea Mágica, nel nostro profilo
+3. (corto) Un video così, dall'elfo, per il tuo piccolo sul tablet di casa 😍 Línea Mágica, nel nostro profilo
 
 ## Français (revisar con un nativo)
-1. Imaginez votre petit qui se réveille avec une vidéo du lutin sur son téléphone 😍 Avec Línea Mágica, vous choisissez la vidéo et l'heure, et elle arrive comme un message du lutin. Gratuit pour l'instant, sur notre profil
+1. Imaginez votre petit qui se réveille avec une vidéo du lutin sur le téléphone ou la tablette de la maison 😍 Avec Línea Mágica, vous choisissez la vidéo et l'heure, et elle arrive comme un message du lutin. Gratuit pour l'instant, sur notre profil
 2. Et si une vidéo comme celle-ci arrivait à votre enfant comme un message du lutin ? 🎬 Avec Línea Mágica, vous la programmez quand vous voulez, avec un petit mot à son prénom. Gratuit pour l'instant, voyez notre profil
-3. (court) Une vidéo comme ça, sur le téléphone de votre petit, de la part du lutin 😍 Línea Mágica, sur notre profil
+3. (court) Une vidéo comme ça, de la part du lutin, pour votre petit sur la tablette de la maison 😍 Línea Mágica, sur notre profil
 
 Alemán: en pausa hasta que exista `/de`.
