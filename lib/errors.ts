@@ -7,7 +7,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   NOT_FOUND: 'No lo encontramos.',
   SPAM: 'Solicitud rechazada.',
   TRIAL_USED: 'Ya has creado todos los portales de prueba gratis de este móvil. Con el Pase de Navidad puedes abrir los que quieras.',
-  PASS_REQUIRED: 'Tu familia ya tiene sus portales gratis. Para abrir más hace falta el Pase de Navidad: es un pago único y ayuda a mantener la web.',
+  PASS_REQUIRED: 'Tu familia ya tiene sus peques gratis. Para añadir otro hace falta el Pase de Navidad: es un pago único y ayuda a mantener la web.',
   UNKNOWN: 'Ha habido un problema. Inténtalo de nuevo.',
 };
 

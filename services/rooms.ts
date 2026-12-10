@@ -11,7 +11,7 @@ import { RoomError } from '@/services/room-errors';
 import { getRoomStore } from '@/services/room-store';
 import { noteRoomVisit } from '@/lib/roomVisit';
 import type { MessageRecord, NewRoom } from '@/services/room-store/types';
-import { extraPortalsPaid, FREE_PORTALS_PER_FAMILY, paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
+import { extraPortalsPaid, FREE_KIDS_PER_FAMILY, MAX_PORTALS_PER_KID, paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
 import { isUnlocked, scopeOf } from '@/services/pin';
 
@@ -78,10 +78,18 @@ export async function createRoom(
   let familyName: string | null = input.familyName?.trim() || null;
   let familyPassId: string | null = null;
   let familyPin: { parentPin: string; pinRecovery: string | null } | null = null;
-  let familyRooms = 0;
+  // Peques que la familia ya tiene (por nombre de pila) y portales del mismo peque: para el tope del modo «gratis con límite».
+  const kidKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const familyKids = new Set<string>();
+  let sameKidRooms = 0;
+  const thisKid = kidKey(input.childName);
   if (input.familyToken && TOKEN_REGEX.test(input.familyToken)) {
     const existing = await store.listRoomsByFamilyHash(hashToken(input.familyToken));
-    familyRooms = existing.length;
+    for (const x of existing) {
+      const k = kidKey(x.childName);
+      familyKids.add(k);
+      if (k === thisKid) sameKidRooms++;
+    }
     if (existing.length > 0) {
       familyToken = input.familyToken;
       familyName = familyName ?? existing.find((x) => x.familyName)?.familyName ?? null;
@@ -102,8 +110,8 @@ export async function createRoom(
       if ((await store.countTrialRoomsByCreatorSince(creatorHash, since)) >= TRIALS_PER_CREATOR) throw new RoomError('TRIAL_USED');
       trialEndsAt = new Date(Date.now() + trialMs()).toISOString();
     }
-  } else if (extraPortalsPaid() && familyRooms >= FREE_PORTALS_PER_FAMILY) {
-    // Uso gratis, con límite por familia: a partir del portal siguiente a los gratis hace falta el Pase (el de la familia o el de este móvil).
+  } else if (extraPortalsPaid() && (familyKids.has(thisKid) ? sameKidRooms >= MAX_PORTALS_PER_KID : familyKids.size >= FREE_KIDS_PER_FAMILY)) {
+    // Uso gratis, con límite por familia: un peque nuevo por encima de los gratis (o demasiados portales del mismo peque) pide el Pase (el de la familia o el de este móvil).
     const pass = input.passToken ? await checkPass(input.passToken) : null;
     if (pass?.state === 'ok' && pass.pass) passId = pass.pass.id;
     else if (familyPassId && (await checkPassById(familyPassId))) passId = familyPassId;

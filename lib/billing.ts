@@ -45,12 +45,14 @@ export function paymentsEnabled(): boolean {
   return stripeConfigured();
 }
 
-/** Portales gratis por familia cuando solo se cobra por los extra (EXTRA_PORTALS_PAID=1). Entre 1 y 10; 2 por defecto. */
-export const FREE_PORTALS_PER_FAMILY = Math.max(1, Math.min(10, Math.round(Number(process.env.FREE_PORTALS_PER_FAMILY)) || 2));
+/** Peques gratis por familia cuando solo se cobra por los extra (EXTRA_PORTALS_PAID=1). Entre 1 y 10; 2 por defecto. */
+export const FREE_KIDS_PER_FAMILY = Math.max(1, Math.min(10, Math.round(Number(process.env.FREE_KIDS_PER_FAMILY)) || 2));
+/** Portales gratis por peque (un personaje cada uno: Papá Noel, Reyes, elfo, Ratoncito…). Entre 1 y 10; 5 por defecto. */
+export const MAX_PORTALS_PER_KID = Math.max(1, Math.min(10, Math.round(Number(process.env.MAX_PORTALS_PER_KID)) || 5));
 
 /**
- * Modo «gratis, con límite por familia» (decisión del dueño, 10-dic): el uso sigue siendo gratis, pero a partir del portal
- * número FREE_PORTALS_PER_FAMILY + 1 hace falta el Pase para abrir más. Funciona con PAYMENTS_OFF=1 (los textos siguen en
+ * Modo «gratis, con límite por familia» (decisión del dueño, 10-dic): el uso sigue siendo gratis, pero a partir del
+ * peque número FREE_KIDS_PER_FAMILY + 1 (por nombre de pila) hace falta el Pase; el mismo peque con otros personajes es gratis hasta MAX_PORTALS_PER_KID. Funciona con PAYMENTS_OFF=1 (los textos siguen en
  * «Gratis por ahora»). Si los cobros normales están activos, ya hay prueba de 3 días en cada portal y esta regla no se aplica.
  */
 export function extraPortalsPaid(): boolean {
@@ -147,5 +149,5 @@ export function billingInfo(now: Date = billingNow()): { enabled: boolean; price
     const last = new Date(Date.parse(`${p.launchUntil}T12:00:00Z`) - 86_400_000);
     launchNote = `hasta el ${last.getUTCDate()} de ${MONTHS[last.getUTCMonth()]}`;
   }
-  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid() ? { free: FREE_PORTALS_PER_FAMILY } : null };
+  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid() ? { free: FREE_KIDS_PER_FAMILY } : null };
 }

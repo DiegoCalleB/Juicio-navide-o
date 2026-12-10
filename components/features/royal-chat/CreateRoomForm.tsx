@@ -559,7 +559,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       )}
       {!billing.enabled && billing.extraPortals && !hasPass && (
         <p data-extra-note className="text-center text-xs text-[#fff6dc]/50">
-          Gratis por ahora: hasta {billing.extraPortals.free} portales por familia. A partir del {billing.extraPortals.free + 1}.º hay que pagar el Pase de Navidad ({billing.price}, pago único) para poder mantener la web.
+          Gratis por ahora: hasta {billing.extraPortals.free} peques por familia, cada uno con los personajes que quiera. Para el {billing.extraPortals.free + 1}.º peque hay que pagar el Pase de Navidad ({billing.price}, pago único) para poder mantener la web.
         </p>
       )}
       <button type="button" onClick={() => goStep(1)} className="mx-auto block text-[13px] text-[#fff6dc]/60 underline underline-offset-2">
