@@ -13,7 +13,7 @@ process.stdin.on('end', () => {
     [/git\s+push\b.*(\s--force\b|\s-f\b|--force-with-lease)/, 'Push forzado bloqueado: puede reescribir historial compartido.'],
     [/git\s+push\b[^\n]*\b(main|master|ccr-2a8d97cf-nbzebl)\b/, 'Push a main o a la rama de producción bloqueado: publicar lo decide el usuario (ver AGENTS.md).'],
     [/git\s+reset\s+--hard/, 'git reset --hard bloqueado: descarta cambios sin posibilidad de recuperarlos.'],
-    [/rm\s+-[a-zA-Z]*r[a-zA-Z]*f?\s+(\/|~|\$HOME|\.git\b|\.\s*$)/, 'rm recursivo sobre raíz, home o .git bloqueado.'],
+    [/rm\s+-[a-zA-Z]*r[a-zA-Z]*f?\s+(\/|~|\$HOME|\.git|\.)(\s|$|\/\*|;)/, 'rm recursivo sobre raíz, home o .git bloqueado.'],
     [/\b(DROP\s+(TABLE|SCHEMA|DATABASE)|TRUNCATE\s+TABLE)\b/i, 'Sentencia destructiva de base de datos bloqueada: necesita confirmación explícita (ver AGENTS.md).'],
   ];
   const hit = reglas.find(([re]) => re.test(cmd));
