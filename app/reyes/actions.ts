@@ -6,14 +6,18 @@ import { getClientFingerprint, rateLimit } from '@/lib/security';
 import { headers } from 'next/headers';
 import { entrySource, track } from '@/lib/metrics';
 import { visitInfo } from '@/lib/visitorInfo';
+import { isTestName } from '@/lib/testNames';
 import { familyHasPin, familyLockState } from '@/services/pin';
 import { createRoom, RoomError } from '@/services/rooms';
 import type { ActionResult } from '@/types';
 
 export async function createRoomAction(raw: unknown): Promise<ActionResult<{ childToken: string; parentToken: string; familyToken: string; plan: 'free' | 'trial' | 'pass'; familyPin?: 'none' | 'open' | 'locked' }>> {
+  // Portales de pruebas (nombre del peque o del personaje con «test», «prueba»…): se crean pero no entran en las métricas.
+  let esPrueba = false;
   try {
     const parsed = createRoomSchema.safeParse(raw);
     if (!parsed.success) return { ok: false, error: appError('VALIDATION', parsed.error.flatten().fieldErrors) };
+    esPrueba = isTestName(parsed.data.childName) || isTestName(parsed.data.characterAlias);
     if (parsed.data.website) return { ok: false, error: appError('SPAM') };
 
     const fp = await getClientFingerprint();
@@ -30,9 +34,9 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
       { childName: parsed.data.childName, characterId: parsed.data.characterId, characterAlias: parsed.data.characterAlias, characterGender: parsed.data.characterGender, readingLevel: parsed.data.readingLevel, passToken: parsed.data.passToken, locale: parsed.data.locale, familyToken: parsed.data.familyToken, familyName: parsed.data.familyName, visit },
       fp,
     );
-    await track('portal_creado', { src: parsed.data.src ?? 'sin_origen' });
+    if (!esPrueba) await track('portal_creado', { src: parsed.data.src ?? 'sin_origen' });
     // Sin enlace de familia guardado = familia nueva (el primer portal de un grupo de hermanos).
-    if (!parsed.data.familyToken) await track('familia_nueva', { src: parsed.data.src ?? 'sin_origen' });
+    if (!esPrueba && !parsed.data.familyToken) await track('familia_nueva', { src: parsed.data.src ?? 'sin_origen' });
     // ¿La familia ya tenía PIN (de su primer portal)? Así la pantalla no pide «elegir» uno que ya existe.
     let familyPin: 'none' | 'open' | 'locked' = 'none';
     try {
@@ -46,7 +50,7 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
       return { ok: false, error: appError('TRIAL_USED') };
     }
     if (err instanceof RoomError && err.code === 'PASS_REQUIRED') {
-      await track('extra_pase_bloqueo', { src: 'web' }).catch(() => {});
+      if (!esPrueba) await track('extra_pase_bloqueo', { src: 'web' }).catch(() => {});
       return { ok: false, error: appError('PASS_REQUIRED') };
     }
     console.error('[createRoomAction]', err);
