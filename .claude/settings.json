@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if [ -d node_modules ]; then npm run -s typecheck 2>&1 | tail -30; fi; exit 0"
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if [ -d node_modules ]; then out=$(npm run -s typecheck 2>&1) || echo \"$out\" | tail -10; fi; exit 0"
           }
         ]
       }
