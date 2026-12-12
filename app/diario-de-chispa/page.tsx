@@ -25,20 +25,30 @@ export default async function DiarioPage({ searchParams }: { searchParams: Promi
   const now = siteNow();
   const siteUrl = getSiteUrl();
   // Una BlogPosting por noche contada (ancla #noche-N de cada entrada). Sin fechas futuras.
+  // Módulos 29/31 del máster: entidad editora con @id estable (la misma Organization de la
+  // home), imagen y mainEntityOfPage por entrada para que cada noche sea una entidad completa.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     '@id': `${siteUrl}/diario-de-chispa#blog`,
     name: 'Mi diario de travesuras',
+    description: 'Lo que ha hecho el elfo travieso cada noche de diciembre, contado por él mismo.',
     url: `${siteUrl}/diario-de-chispa`,
     inLanguage: 'es-ES',
+    publisher: { '@id': `${siteUrl}/#org` },
     blogPost: past.map((e) => ({
       '@type': 'BlogPosting',
+      '@id': `${siteUrl}/diario-de-chispa#noche-${e.day}`,
       headline: e.title,
+      description: e.text,
       articleBody: e.text,
+      image: `${siteUrl}/elfo/trastadas/${e.day}.jpg`,
       url: `${siteUrl}/diario-de-chispa#noche-${e.day}`,
+      mainEntityOfPage: `${siteUrl}/diario-de-chispa#noche-${e.day}`,
+      isPartOf: { '@id': `${siteUrl}/diario-de-chispa#blog` },
       datePublished: `${now.getFullYear()}-12-${String(e.day).padStart(2, '0')}`,
       author: { '@type': 'Person', name: 'El elfo travieso' },
+      publisher: { '@id': `${siteUrl}/#org` },
       inLanguage: 'es-ES',
     })),
   };

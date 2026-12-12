@@ -44,8 +44,26 @@ async function audit(url) {
   if (!canon) errors.push('sin canonical'); else if (canon.replace(/\/$/, '') !== want) errors.push(`canonical distinto: ${canon}`);
   const h1s = (html.match(/<h1[ >]/g) ?? []).length;
   if (h1s !== 1) errors.push(`${h1s} <h1>`);
+  // Módulo 29 (datos estructurados/entidades): además de parsear, cada bloque debe declarar
+  // @type y los @id de entidad no deben repetirse con tipos distintos en la misma página.
+  const idTypes = new Map();
+  const walkLd = (node) => {
+    if (Array.isArray(node)) return node.forEach(walkLd);
+    if (!node || typeof node !== 'object') return;
+    if (node['@id'] && node['@type']) {
+      const prev = idTypes.get(node['@id']);
+      if (prev && prev !== node['@type']) errors.push(`@id repetido con tipos distintos: ${node['@id']} (${prev} / ${node['@type']})`);
+      idTypes.set(node['@id'], node['@type']);
+    }
+    Object.values(node).forEach(walkLd);
+  };
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    try { JSON.parse(m[1].replace(/\\u003c/g, '<')); } catch { errors.push('JSON-LD no válido'); }
+    try {
+      const ld = JSON.parse(m[1].replace(/\\u003c/g, '<'));
+      const roots = Array.isArray(ld) ? ld : [ld];
+      if (roots.some((r) => !r?.['@type'] && !r?.['@graph'])) warns.push('bloque JSON-LD sin @type');
+      walkLd(ld);
+    } catch { errors.push('JSON-LD no válido'); }
   }
   const noAlt = (html.match(/<img(?![^>]*\balt=)[^>]*>/gi) ?? []).length;
   if (noAlt) warns.push(`${noAlt} imagen(es) sin alt`);
