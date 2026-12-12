@@ -23,6 +23,7 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/carta-elfo-travieso', 'Cartas del elfo travieso: llegada, bienvenida y despedida'],
       ['/nombres-elfo-travieso', 'Nombres para el elfo travieso: 60 ideas'],
       ['/diario-de-chispa', 'Diario de Chispa: lo que hizo el elfo cada noche'],
+      ['/mensajes-elfo-travieso', 'Mensajes del elfo travieso para dejar cada mañana'],
       ['/chat-elfo-navidad', 'Chat con el elfo travieso'],
     ],
   },
@@ -33,6 +34,8 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/carta-papa-noel', 'Cartas de Papá Noel para copiar (respuesta a su carta y más)'],
       ['/renos-de-papa-noel', 'Los renos de Papá Noel: nombres y dónde vive'],
       ['/polo-norte', 'Rincones del Polo Norte: chistes, adivinanzas y el mapa'],
+      ['/audio-papa-noel-personalizado', 'Audio de Papá Noel personalizado con su nombre'],
+      ['/alternativa-videollamada-papa-noel', '¿Videollamada con Papá Noel o chat controlado por la familia?'],
       ['/chat-papa-noel', 'Chat con Papá Noel'],
     ],
   },
@@ -42,6 +45,7 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/como-escribir-carta-reyes-magos', 'Cómo escribir la carta a los Reyes Magos, con ejemplos por edad'],
       ['/carta-reyes-magos', 'Cartas de los Reyes Magos para copiar'],
       ['/historia-reyes-magos', 'La historia de los Reyes Magos contada para niños'],
+      ['/mensaje-reyes-magos-personalizado', 'Mensaje de los Reyes Magos personalizado con su nombre'],
       ['/chat-reyes-magos', 'Chat con los Reyes Magos'],
       ['/chat-rey-melchor', 'Chat con el Rey Melchor'],
       ['/chat-rey-gaspar', 'Chat con el Rey Gaspar'],
@@ -69,7 +73,10 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
   },
   {
     h: 'Cómo funciona Línea Mágica',
-    items: [['/guia', 'Guía para padres: cómo funciona, qué ve tu peque y qué datos se guardan']],
+    items: [
+      ['/sobre-linea-magica', 'Qué es Línea Mágica y qué no es'],
+      ['/guia', 'Guía para padres: cómo funciona, qué ve tu peque y qué datos se guardan'],
+    ],
   },
 ];
 

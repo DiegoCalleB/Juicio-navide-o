@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const edited = new Date('2026-12-05T00:00:00Z');
   // Páginas publicadas el 6-dic (cartas, guías, recursos): su fecha real de creación.
   const nuevo = new Date('2026-12-06T00:00:00Z');
+  // Páginas de intención y entidad publicadas el 12-dic (audio, alternativa videollamada, sobre, mensaje Reyes, mensajes elfo).
+  const dic12 = new Date('2026-12-12T00:00:00Z');
   // Solo el mundo mágico (REGLA DE ORO): la zona de mayores no se indexa.
   return [
     { url: `${base}/`, lastModified: edited, changeFrequency: 'weekly', priority: 1 },
@@ -26,7 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Las 24 noches del elfo: páginas con una idea cada una (Google ya las indexa por los enlaces; así también Bing y con fecha real).
     // Con la ilustración de cada noche: ayuda a aparecer en Google Imágenes («ideas elfo travieso»).
     ...elfNights().map((n) => { const art = elfArt(n.day); return { url: `${base}/ideas-elfo/${n.day}`, lastModified: edited, changeFrequency: 'monthly' as const, priority: 0.6, ...(art ? { images: [`${base}${art.src}`] } : {}) }; }),
-    { url: `${base}/recursos`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/recursos`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/audio-papa-noel-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/alternativa-videollamada-papa-noel`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/sobre-linea-magica`, lastModified: dic12, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/mensaje-reyes-magos-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/mensajes-elfo-travieso`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/guia`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/chat-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
