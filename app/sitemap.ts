@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/ca/xat-tio-de-nadal`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/eu/olentzero-txata`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/fr/lutin`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/seres-magicos`, lastModified: hoy, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/en`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/it`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/fr`, changeFrequency: 'weekly', priority: 0.7 },

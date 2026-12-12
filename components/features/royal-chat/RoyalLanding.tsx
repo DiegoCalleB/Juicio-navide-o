@@ -110,6 +110,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <nav aria-label="Chat con personajes mágicos" className="flex flex-wrap justify-center gap-x-1">
             <Link href="/cuanto-deja-el-ratoncito-perez" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cuánto deja el Ratoncito</Link>
             <Link href="/cuenta-atras-reyes-magos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cuenta atrás de Reyes</Link>
+            <Link href="/seres-magicos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Todos los seres mágicos</Link>
             <Link href="/chat-rey-melchor" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Melchor</Link>
             <Link href="/chat-rey-gaspar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Gaspar</Link>
             <Link href="/chat-rey-baltasar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Baltasar</Link>
