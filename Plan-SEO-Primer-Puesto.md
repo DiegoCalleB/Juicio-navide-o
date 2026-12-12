@@ -92,8 +92,12 @@ Semana del __/__/____
 
 ### Registro · revisión del 2026-12-12 (automática desde el entorno, sin Search Console ni Bing Webmaster)
 - Sitemap: 68 URLs. Todas responden 200, ninguna con `noindex` (cabecera ni meta). Las cartas `/carta-elfo-travieso` y `/carta-ratoncito-perez` están en el sitemap.
-- Bing, desde el entorno (`site:` y dos consultas de cartas): ningún resultado propio. Ojo: en el registro del 6-dic ya se vio que las búsquedas desde el entorno dan falsos negativos (ver SEO.md §15). No es una medida válida: hace falta la captura de Bing Webmaster.
-- Impresiones, clics, CTR y posición de la semana (GSC): **pendiente de Diego** (ni el CSV ni la captura han llegado todavía).
+- Bing, desde el entorno (`site:` y dos consultas de cartas): ningún resultado propio. Las búsquedas desde el entorno dan falsos negativos (SEO.md §15): no es una medida válida.
+- Search Console (vía HYPD, permiso de propietario), 3–9 dic, datos finales: portada 9 clics, 32 impresiones, CTR 28 %, posición media 13,2. Páginas del elfo con impresiones y posiciones 2–6 (por ejemplo `/ideas-elfo/4` pos. 2, `/ideas-elfo/24` pos. 4, `/ideas-elfo/17` pos. 3), pero sin clics casi. `/polo-norte` 11 impresiones, `/terminos` 9.
+- Consulta «línea magica» en 28 días: 4 impresiones, posición media 17,75 y 2 clics. Muestra muy pequeña: el puesto 11 que se comentó es de otro momento, no de esta media.
+- Sitemap: 68 enviadas, 0 errores; Search Console indica «0 indexadas», cifra que contradice los clics de la portada. Puede ser retraso de informe; no sacar conclusiones de ese número.
+- Inspección de URL: `/carta-elfo-travieso` → «URL desconocida para Google» (todavía no la ha visto). `/carta-ratoncito-perez` → «Detectada, actualmente sin indexar».
+- Bing Webmaster: no está conectado; sin datos.
 - Nota: el recordatorio hablaba de 31 URLs en el sitemap; el sitemap real tiene 68. Revisar qué se consideraba «nuevo» antes de contar.
 
 ## 10. Skills y herramientas
