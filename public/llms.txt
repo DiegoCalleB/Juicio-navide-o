@@ -15,6 +15,8 @@ Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servi
 - [Cuánto deja el Ratoncito Pérez](/cuanto-deja-el-ratoncito-perez): cuánto dinero deja por diente y cómo preparar la noche.
 - [Cuenta atrás para los Reyes Magos](/cuenta-atras-reyes-magos): cuántos días faltan para el 5 y el 6 de enero.
 
+Texto completo para asistentes de IA: [llms-full.txt](/llms-full.txt)
+
 ## Índice de recursos
 - [Cartas, ideas y guías de Navidad](/recursos): todas las cartas para copiar, ideas del elfo y guías, por tema.
 
@@ -51,6 +53,11 @@ Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servi
 
 ## Otros idiomas
 - [English](/en): Santa Claus and a mischievous elf write to your little one this Christmas, in a private chat.
+- [Personalized Santa message](/en/personalized-santa-message): Santa writes by name; the family writes every message. Free for now.
+- [Personalized Santa audio](/en/personalized-santa-audio): scripts to copy and length by age.
+- [Elf messages](/en/elf-messages): ready-to-copy elf notes for every morning of December.
+- [Tooth Fairy message](/en/tooth-fairy-message): for the night a tooth falls out.
+- [Santa video call alternative](/en/santa-video-call-alternative): AI Santa calls versus a family-controlled chat, compared honestly.
 - [Italiano](/it): la Befana, Babbo Natale e un elfo birichino scrivono al tuo piccolo, in una chat privata.
 - [La Befana in chat](/it/befana): chat privata con la Befana, in italiano.
 - [Saint Nicolas en discussion](/fr/saint-nicolas): discussion privée avec Saint Nicolas, en français.
