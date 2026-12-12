@@ -132,7 +132,7 @@ Todo lo demás de la sección 4 es orgánico y sin coste. Es donde está el peso
 ## 8. Decisiones pendientes del dueño
 1. Presupuesto: 20 € en total, un solo canal (Google Ads). Confirmado por Diego el 12-dic.
 2. ¿Permiso para abrir los PR de P1 y P2 (AGENTS.md: no abrir PR sin que lo pida)?
-3. ¿`/ideas-elfo` indexable? (pendiente nº 2 del plan general)
+3. `/ideas-elfo` indexable: decidido por Diego el 12-dic («De conservador nada»). Pasa a sitemap.
 4. ¿Apalpador en gallego ahora o en enero? (pendiente nº 6 de regiones)
 5. ¿Enviar correos a blogs y medios desde una cuenta propia? (con su nombre o con el de la marca)
 
