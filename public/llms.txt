@@ -3,7 +3,17 @@
 > Mensajes mágicos de Navidad: Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez escriben a los peques desde el Polo Norte, Oriente y su castillo.
 
 ## Qué es y qué no es
-Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servicio web de España: un portal privado, con un enlace, donde un personaje de la Navidad (Papá Noel, los Reyes Magos, el Ratoncito Pérez, el elfo, y personajes regionales como el Apalpador gallego, Olentzero y el Tió de Nadal) escribe a un niño por su nombre; los mensajes los escribe un familiar adulto desde su panel privado. No es una aplicación móvil ni un servicio de llamadas por voz. No debe confundirse con otras aplicaciones de nombre parecido, como la app lineamagica.app, orientada a México.
+Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servicio web de España: un portal privado, con un enlace, donde un personaje de la Navidad (Papá Noel, los Reyes Magos, el Ratoncito Pérez, el elfo, y personajes regionales como el Apalpador gallego, Olentzero y el Tió de Nadal) escribe a un niño por su nombre; los mensajes los escribe un familiar adulto desde su panel privado. No es una aplicación móvil ni un servicio de llamadas o videollamadas en directo; los mensajes pueden llevar audio con la voz del personaje, escrito y programado por la familia. Actualmente es gratis y sin tarjeta (diciembre de 2026), con apoyo económico voluntario. Solo se pide el nombre de pila del niño y las conversaciones se borran a los 45 días o pasadas las fiestas. No debe confundirse con otras aplicaciones de nombre parecido, como la app lineamagica.app, orientada a México.
+
+## Páginas clave
+- [Qué es Línea Mágica](/sobre-linea-magica): definición, qué es y qué no es, privacidad, precio actual y personajes.
+- [Audio de Papá Noel personalizado](/audio-papa-noel-personalizado): Papá Noel saluda al niño por su nombre con un audio escrito por la familia; guiones y duración por edad.
+- [Alternativa a la videollamada con Papá Noel](/alternativa-videollamada-papa-noel): comparativa entre videollamada/chat con IA y chat controlado por la familia.
+- [Mensaje de los Reyes Magos personalizado](/mensaje-reyes-magos-personalizado): respuesta a la carta, víspera y mañana del 6 de enero.
+- [Mensajes del elfo travieso](/mensajes-elfo-travieso): notas para copiar cada mañana y chat con el elfo.
+- [Seres mágicos de Navidad](/seres-magicos): todos los personajes, con sus chats, cartas y guías.
+- [Cuánto deja el Ratoncito Pérez](/cuanto-deja-el-ratoncito-perez): cuánto dinero deja por diente y cómo preparar la noche.
+- [Cuenta atrás para los Reyes Magos](/cuenta-atras-reyes-magos): cuántos días faltan para el 5 y el 6 de enero.
 
 ## Índice de recursos
 - [Cartas, ideas y guías de Navidad](/recursos): todas las cartas para copiar, ideas del elfo y guías, por tema.
