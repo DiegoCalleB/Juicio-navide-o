@@ -11,7 +11,11 @@ import { ShareBar } from '@/components/features/ShareBar';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
-export const metadata: Metadata = { title: 'Precios · Prueba gratis y Pase de Navidad' };
+export const metadata: Metadata = {
+  title: 'Precios · Prueba gratis y Pase de Navidad',
+  description:
+    'Línea Mágica es gratis por ahora, sin tarjeta: Papá Noel, los Reyes Magos y el elfo travieso escriben a tu peque por su nombre en un chat privado.',
+};
 
 export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string }> }) {
   await track('precios_vista', { src: 'web' });
