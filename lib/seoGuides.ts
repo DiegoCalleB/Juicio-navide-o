@@ -154,6 +154,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     ],
     links: [
       { href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar: primer diente, último diente y más' },
+      { href: '/cuanto-deja-el-ratoncito-perez', label: 'Cuánto deja el Ratoncito Pérez por un diente' },
       { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez: que le escriba a tu peque' },
       { href: 'https://www.gutenberg.org/ebooks/36558', label: 'El cuento original completo, gratis, en el Proyecto Gutenberg (enlace externo)' },
     ],

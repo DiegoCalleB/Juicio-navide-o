@@ -1,6 +1,6 @@
 # Brief 05 · Santa letter / Santa message for kids (EN)
 
-- **Estado:** **BLOQUEADO.** Depende de la decisión pendiente del dueño sobre si `/en` se mantiene indexable o `noindex` (`Plan-SEO-Primer-Puesto.md` §3.5). No se trabaja la página hasta tener la respuesta.
+- **Estado:** **DESBLOQUEADO (2026-12-12).** El dueño decidió que `/en` es indexable. Hecho como sección «A letter from Santa for your child» en `app/en/page.tsx`, con hreflang es/en/it/fr y canonical por idioma.
 - **Keyword principal:** santa claus message for kids (variantes: letter from santa for kids; santa letter template)
 - **Intención:** transaccional y de plantilla.
 - **Destino (cuando se desbloquee):** `/en`, bajo `hreflang` es-ES/en (`SEO.md` §3).

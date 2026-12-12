@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { HomeFaq } from '@/components/seo/HomeFaq';
 import Link from 'next/link';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 import { Retrato } from '@/components/features/royal-chat/RetratoTarjeta';
@@ -98,6 +99,18 @@ export default async function EnglishHome() {
         )}
 
         <MasPersonajes lang="en" />
+
+        <section aria-labelledby="santa-letter" className="mt-10">
+          <h2 id="santa-letter" className="mb-2 text-center font-serif text-[24px] text-[#f6d77a]">A letter from Santa for your child</h2>
+          <p className="mx-auto max-w-2xl text-center text-[15px] leading-relaxed text-[#fff6dc]/85">
+            Santa can write to your child by name, in a private chat that only your family opens. Start with a short letter, then let him keep the conversation going.
+          </p>
+          <blockquote className="mx-auto mt-4 max-w-2xl rounded-2xl border border-white/10 bg-white/[.05] p-4 text-[14.5px] leading-relaxed text-[#fff6dc]/90">
+            Dear [Name], this year I have been watching you very carefully from the North Pole. Keep being kind, and keep your sleigh bells ready. Love, Santa Claus.
+          </blockquote>
+        </section>
+
+        <HomeFaq lang="en" path="/en" />
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href="/en/privacy" className="underline underline-offset-2">Privacy</Link>

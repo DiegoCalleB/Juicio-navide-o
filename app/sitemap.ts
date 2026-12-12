@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const edited = new Date('2026-12-05T00:00:00Z');
   // Páginas publicadas el 6-dic (cartas, guías, recursos): su fecha real de creación.
   const nuevo = new Date('2026-12-06T00:00:00Z');
+  // Páginas creadas el 12-dic (briefs 02 y 03).
+  const hoy = new Date('2026-12-12T00:00:00Z');
   // Solo el mundo mágico (REGLA DE ORO): la zona de mayores no se indexa.
   return [
     { url: `${base}/`, lastModified: edited, changeFrequency: 'weekly', priority: 1 },
@@ -34,6 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/chat-elfo-navidad`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/carta-elfo-travieso`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/carta-ratoncito-perez`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/cuanto-deja-el-ratoncito-perez`, lastModified: hoy, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/cuenta-atras-reyes-magos`, lastModified: hoy, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/carta-papa-noel`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/carta-reyes-magos`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/nombres-elfo-travieso`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.7 },
