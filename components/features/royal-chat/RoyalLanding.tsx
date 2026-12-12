@@ -95,6 +95,31 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           </section>
         )}
 
+        {(locale === 'es' || locale === 'es-419') && (
+          <section aria-labelledby="que-es-title" className="mx-auto mb-10 max-w-md text-center lg:max-w-3xl">
+            <h2 id="que-es-title" className={SECTION_TITLE}>¿Qué es Línea Mágica?</h2>
+            <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/80">
+              Línea Mágica es un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso Chispa o el Ratoncito Pérez
+              escriben a tu peque por su nombre. Los mensajes los escribes tú desde tu panel y pueden llevar la voz del personaje:
+              ningún desconocido ni ninguna IA habla con tu hijo. Funciona en el navegador, sin app ni cuentas, con un enlace privado.
+            </p>
+            <nav aria-label="Páginas destacadas" className="mt-4 flex flex-wrap justify-center gap-2">
+              {([
+                ['/chat-papa-noel', 'Chat con Papá Noel'],
+                ['/audio-papa-noel-personalizado', 'Audio de Papá Noel'],
+                ['/chat-reyes-magos', 'Chat con los Reyes Magos'],
+                ['/mensaje-reyes-magos-personalizado', 'Mensaje de los Reyes'],
+                ['/chat-elfo-navidad', 'Chat con el elfo'],
+                ['/mensajes-elfo-travieso', 'Mensajes del elfo'],
+                ['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'],
+                ['/sobre-linea-magica', 'Qué es Línea Mágica'],
+              ] as const).map(([href, label]) => (
+                <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-3.5 text-[13.5px] font-semibold text-[#fff6dc] active:scale-95">{label}</Link>
+              ))}
+            </nav>
+          </section>
+        )}
+
         <PersonajesOtrosPaises />
 
         <ApoyoPortada donations={!!billing?.donations} variante={donarV} />
