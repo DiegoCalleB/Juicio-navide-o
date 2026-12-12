@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CopyMessage } from '@/components/features/CopyMessage';
@@ -88,8 +89,7 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
             <h1 className="mt-2 font-serif text-[32px] leading-[1.1] lg:text-[44px]">{night.title}</h1>
             {art && (
               <figure className="mt-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={art.src} width={art.width} height={art.height} alt={`Idea de elfo travieso: ${night.title} (ilustración)`} className="w-full rounded-2xl border border-white/10 shadow-xl" />
+                <Image src={art.src} width={art.width} height={art.height} alt={`Idea de elfo travieso: ${night.title} (ilustración)`} sizes="(max-width: 1024px) calc(100vw - 2rem), 580px" priority className="w-full rounded-2xl border border-white/10 shadow-xl" />
               </figure>
             )}
             <p className="mt-3 text-[16.5px] leading-relaxed text-[#fff6dc]/85">{night.idea}</p>
@@ -113,6 +113,17 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
               <p className="mt-2 text-[12.5px] text-[#fff6dc]/50">[nombre] es el nombre de tu peque. Cambia “Chispa” por el nombre de vuestro elfo.</p>
               <div className="mt-3"><CopyMessage text={night.message} /></div>
             </section>
+
+            <section aria-labelledby="checklist" className="mt-5 rounded-2xl border border-white/10 bg-white/[.04] p-4">
+              <h2 id="checklist" className="font-serif text-[20px] text-[#f6d77a]">Antes de acostarte: checklist de la noche {night.day}</h2>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-[#fff6dc]/85">
+                <li>Ten a mano el material: <strong>{night.need}</strong>. Montarla lleva unos {night.minutes} minutos.</li>
+                <li>Revisa que la escena sea segura en tu casa: sin velas, cosas calientes ni alturas que tu peque pueda querer imitar.</li>
+                <li>Haz una foto de la trastada terminada, para guardarla y para adjuntarla al mensaje si quieres.</li>
+                <li>Deja escrito el mensaje de la mañana: en una nota junto a la escena o escrito por ti en el chat privado del elfo travieso, programado para cuando se despierte. Es gratis por ahora y sin tarjeta.</li>
+                <li>Por la mañana, {lio[night.mess].charAt(0).toLowerCase() + lio[night.mess].slice(1)}</li>
+              </ul>
+            </section>
           </div>
 
           <aside className="mt-6 lg:mt-0">
@@ -120,7 +131,7 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
               <h2 id="comparte" className="font-serif text-xl text-[#f6d77a]">Compártela</h2>
               <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Con la imagen lista para Pinterest, Instagram o TikTok.</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} alt={`Ficha de la trastada ${night.day}: ${night.title}`} width={1000} height={1500} loading="lazy" className="mt-3 w-full rounded-xl border border-white/10" />
+              <img src={image} alt={`Ficha de la trastada ${night.day}: ${night.title}`} width={1000} height={1500} loading="lazy" decoding="async" className="mt-3 w-full rounded-xl border border-white/10" />
               <div className="mt-3"></div>
               <p className="mt-3 text-[12px] leading-snug text-[#fff6dc]/55">¿Has montado la tuya? Súbela con <strong>#TrastadasDelElfo</strong>. Mejor sin la cara de tu peque.</p>
             </section>
@@ -137,14 +148,14 @@ export default async function NightPage({ params }: { params: Promise<{ noche: s
 
         <section aria-labelledby="faq-noche" className="mt-7">
           <h2 id="faq-noche" className="font-serif text-[22px] text-[#f6d77a]">Preguntas sobre esta trastada</h2>
-          <div className="mt-2 space-y-2.5">
+          <dl className="mt-2 space-y-2.5">
             {faqs.map((f) => (
-              <details key={f.q} className="rounded-2xl border border-white/10 bg-white/[.05] p-4">
-                <summary className="cursor-pointer text-[15.5px] font-bold">{f.q}</summary>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[#fff6dc]/80">{f.a}</p>
-              </details>
+              <div key={f.q} className="rounded-2xl border border-white/10 bg-white/[.05] p-4">
+                <dt className="text-[15.5px] font-bold">{f.q}</dt>
+                <dd className="mt-2 text-[14.5px] leading-relaxed text-[#fff6dc]/80">{f.a}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         <section aria-labelledby="mas-ideas" className="mt-7 rounded-2xl border border-white/10 bg-white/[.05] p-4">
