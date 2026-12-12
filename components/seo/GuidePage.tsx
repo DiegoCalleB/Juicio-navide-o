@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { paymentsEnabled } from '@/lib/billing';
-import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
+import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, organizationLd, SITE_NAME, webSiteLd } from '@/lib/seo';
 import { UI, freeAnswerLang } from '@/lib/seoLandings';
 import type { Guide } from '@/lib/seoGuides';
 
@@ -25,8 +25,10 @@ export function GuidePage({ guide }: { guide: Guide }) {
           {
             '@type': 'Article', '@id': `${url}#article`, mainEntityOfPage: url, url, inLanguage: 'es-ES',
             headline: guide.h1, description: guide.description, image: absUrl(`${guide.path}/opengraph-image`), datePublished: guide.published ?? CONTENT_UPDATED, dateModified: guide.published ?? CONTENT_UPDATED,
-            author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') }, publisher: { '@id': `${absUrl('/')}#org` },
+            author: { '@id': `${absUrl('/')}#org` }, publisher: { '@id': `${absUrl('/')}#org` },
           },
+          organizationLd(),
+          webSiteLd(),
           faqLd(guide.path, faqs),
           breadcrumbLd(guide.path, [{ name: SITE_NAME, path: '/' }, { name: guide.short, path: guide.path }]),
         )}

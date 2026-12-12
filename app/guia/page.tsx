@@ -3,13 +3,13 @@ import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
 import { billingInfo } from '@/lib/billing';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { absUrl, breadcrumbLd, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
+import { absUrl, breadcrumbLd, faqLd, graphLd, organizationLd, SITE_NAME, webSiteLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
 // Página pública de «cómo funciona» (indexable desde el 6-dic, con la REGLA DE ORO derogada): es la que buscan los padres y los asistentes de IA para saber qué es Línea Mágica.
-const TITLE = 'Cómo funciona Línea Mágica: guía para padres';
-const DESCRIPTION = 'Cómo funciona Línea Mágica en 5 pasos: abres el portal de tu peque, le das su enlace privado y escribes los mensajes del personaje. Privado y sin descargas.';
+const TITLE = 'Cómo funciona Línea Mágica España: guía para padres';
+const DESCRIPTION = 'Cómo funciona Línea Mágica España (lineamagica.es) en 5 pasos: abres el portal de tu peque, le das su enlace privado y escribes los mensajes del personaje. Privado y sin descargas.';
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -74,6 +74,7 @@ const preguntas = (pagos: boolean) => [
   ['¿Qué pasa si mi peque me pregunta algo difícil?', 'Tú lo ves antes de contestar. Tienes todo el tiempo que necesites para pensar la respuesta.'],
   ['¿Hace falta tarjeta para probarlo?', pagos ? 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.' : 'No. Es gratis por ahora y no hace falta tarjeta.'],
   ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : 'No. No hay nada que pagar ni que cancelar.'],
+  ['¿Línea Mágica es una app?', 'No. Línea Mágica España (lineamagica.es) funciona en el navegador, sin descargas ni cuentas: tu peque entra con su enlace privado y tú escribes los mensajes desde tu panel. No es una llamada con IA.'],
   ['¿Para qué edades?', 'Pensado para peques que aún creen en la magia de la Navidad y de los Reyes. Tú conoces mejor que nadie qué le va a hacer ilusión a tu peque.'],
 ];
 
@@ -88,6 +89,8 @@ export default async function GuiaPage() {
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <JsonLd data={graphLd(
         { '@type': 'HowTo', '@id': `${absUrl('/guia')}#howto`, name: 'Cómo funciona Línea Mágica', description: DESCRIPTION, inLanguage: 'es-ES', step: PASOS.map((p, i) => ({ '@type': 'HowToStep', position: i + 1, name: p.t, text: `${p.d}${p.extra ? ` ${p.extra}` : ''}` })) },
+        organizationLd(),
+        webSiteLd(),
         faqLd('/guia', preguntas(billing.enabled).map(([q, a]) => ({ q: q ?? '', a: a ?? '' }))),
         breadcrumbLd('/guia', [{ name: SITE_NAME, path: '/' }, { name: 'Cómo funciona', path: '/guia' }]),
       )} />
