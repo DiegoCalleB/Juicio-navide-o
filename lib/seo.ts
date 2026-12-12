@@ -1,7 +1,13 @@
 import { paymentsEnabled } from '@/lib/billing';
+import { SOCIAL } from '@/lib/social';
 import { getSiteUrl } from '@/lib/site';
 
 export const SITE_NAME = 'Línea Mágica';
+/** Nombre desambiguado de la entidad: hay servicios de nombre parecido en otros países; este es el español, en lineamagica.es. */
+export const SITE_ALTERNATE_NAME = 'Línea Mágica España';
+/** Descripción canónica de la entidad. Usar esta misma frase en schema, llms.txt y perfiles externos. */
+export const BRAND_DESCRIPTION = 'Línea Mágica (lineamagica.es) es un servicio web de España: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso Chispa o el Ratoncito Pérez escriben a un niño por su nombre; los mensajes los escribe y controla su familia, sin descargas ni cuentas.';
+export const BRAND_DISAMBIGUATION = 'Línea Mágica España (lineamagica.es) no es una aplicación móvil ni un servicio de llamadas con IA: es un chat privado en el navegador donde un familiar adulto escribe los mensajes del personaje. No debe confundirse con servicios de nombre parecido de otros países, como lineamagica.app o lineamagica.mx.';
 
 /** Última revisión de fondo de los contenidos informativos (guías, noches del elfo). Subir solo cuando cambie de verdad el texto. */
 export const CONTENT_UPDATED = '2026-12-06';
@@ -30,6 +36,30 @@ export function landingAlternates(path: string) {
 export interface Faq { q: string; a: string }
 export interface Crumb { name: string; path: string }
 
+
+/** Organization canónica (#org). La misma en home, guías y /sobre-linea-magica para que buscadores e IA resuelvan una sola entidad. */
+export function organizationLd() {
+  const url = getSiteUrl();
+  return {
+    '@type': 'Organization', '@id': `${url}/#org`, name: SITE_NAME, alternateName: [SITE_ALTERNATE_NAME, 'lineamagica.es', 'Linea Magica', 'lineamagica'], url,
+    logo: { '@type': 'ImageObject', url: `${url}/icon.png` }, image: `${url}/icon.png`,
+    description: BRAND_DESCRIPTION, disambiguatingDescription: BRAND_DISAMBIGUATION,
+    areaServed: { '@type': 'Country', name: 'España', identifier: 'ES' },
+    knowsAbout: ['Papá Noel', 'Reyes Magos', 'elfo travieso', 'Ratoncito Pérez', 'Olentzero', 'Tió de Nadal', 'Apalpador', 'Navidad en España'],
+    sameAs: SOCIAL.map((x) => x.url),
+    ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: process.env.NEXT_PUBLIC_CONTACT_EMAIL, availableLanguage: ['es'] } } : {}),
+  };
+}
+
+/** WebSite canónico (#web), con el nombre desambiguado para la búsqueda de marca. */
+export function webSiteLd() {
+  const url = getSiteUrl();
+  return {
+    '@type': 'WebSite', '@id': `${url}/#web`, url, name: SITE_NAME, alternateName: [SITE_ALTERNATE_NAME, 'lineamagica.es', 'Linea Magica', 'lineamagica'],
+    inLanguage: 'es-ES', publisher: { '@id': `${url}/#org` }, description: BRAND_DESCRIPTION,
+  };
+}
+
 /** WebApplication de la portada. El precio solo se declara como 0 mientras los cobros estén apagados (honestidad con Google y con los padres). */
 export function webApplicationLd() {
   const url = getSiteUrl();
@@ -39,13 +69,13 @@ export function webApplicationLd() {
     name: SITE_NAME,
     url,
     inLanguage: 'es-ES',
-    alternateName: 'Línea Mágica España',
+    alternateName: [SITE_ALTERNATE_NAME, 'lineamagica.es', 'Linea Magica', 'lineamagica'],
     countriesSupported: 'ES',
     areaServed: 'ES',
     applicationCategory: 'EntertainmentApplication',
     operatingSystem: 'Web (cualquier navegador)',
     browserRequirements: 'Requiere un navegador moderno. No hay que instalar nada.',
-    description: 'Chat mágico y privado para niños: Papá Noel, los Reyes Magos, el Ratoncito Pérez y el elfo de Navidad escriben a tu peque por su nombre, en tiempo real, desde un enlace.',
+    description: BRAND_DESCRIPTION,
     publisher: { '@id': `${url}/#org` },
     ...(paymentsEnabled() ? {} : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' } }),
   };
