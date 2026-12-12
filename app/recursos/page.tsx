@@ -16,6 +16,17 @@ export const metadata: Metadata = {
 /** Índice de todas las páginas de recursos, por tema. Enlazado desde el pie de la portada y de las landings. */
 const GRUPOS: { h: string; items: [string, string][] }[] = [
   {
+    // La marca primero: quien llega buscando «Línea Mágica» encuentra la portada, qué es y cómo funciona
+    // antes que el catálogo, y el enlazado interno refuerza la entidad frente a homónimos.
+    h: 'Línea Mágica',
+    items: [
+      ['/', 'Línea Mágica: Papá Noel, los Reyes, el elfo travieso y el Ratoncito Pérez escriben a tu peque'],
+      ['/sobre-linea-magica', 'Qué es Línea Mágica y qué no es'],
+      ['/guia', 'Guía para padres: cómo funciona, qué ve tu peque y qué datos se guardan'],
+      ['/seres-magicos', 'Todos los seres mágicos que escriben en Línea Mágica'],
+    ],
+  },
+  {
     h: 'Elfo travieso',
     items: [
       ['/ideas-elfo', 'Las 24 trastadas del elfo travieso, una por noche'],
@@ -61,16 +72,14 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/chat-rey-melchor', 'Chat con el Rey Melchor'],
       ['/chat-rey-gaspar', 'Chat con el Rey Gaspar'],
       ['/chat-rey-baltasar', 'Chat con el Rey Baltasar'],
+      ['/cuenta-atras-reyes-magos', 'Cuántos días faltan para los Reyes Magos'],
     ],
   },
   {
     h: 'Ratoncito Pérez',
     items: [
-      ['/seres-magicos', 'Todos los seres mágicos de Navidad'],
       ['/carta-ratoncito-perez', 'Cartas del Ratoncito Pérez: primer diente, último diente y más'],
-      ['/seres-magicos', 'Todos los seres mágicos de Navidad'],
       ['/cuanto-deja-el-ratoncito-perez', 'Cuánto deja el Ratoncito Pérez por un diente'],
-      ['/cuenta-atras-reyes-magos', 'Cuántos días faltan para los Reyes Magos'],
       ['/cuento-ratoncito-perez', 'El cuento del Ratoncito Pérez, resumido'],
       ['/mensaje-ratoncito-perez-personalizado', 'Mensaje del Ratoncito Pérez personalizado'],
       ['/cuando-viene-el-ratoncito-perez', 'Cuándo viene el Ratoncito Pérez y qué pasa si se olvida'],
@@ -95,13 +104,6 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/mensaje-apalpador-personalizado', 'Mensaje del Apalpador personalizado'],
       ['/quien-es-la-befana', 'Quién es la Befana, la bruja buena de Italia'],
       ['/quien-es-san-nicolas', 'Quién es San Nicolás y cuándo viene'],
-    ],
-  },
-  {
-    h: 'Cómo funciona Línea Mágica',
-    items: [
-      ['/sobre-linea-magica', 'Qué es Línea Mágica y qué no es'],
-      ['/guia', 'Guía para padres: cómo funciona, qué ve tu peque y qué datos se guardan'],
     ],
   },
 ];
