@@ -27,7 +27,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     ideasHint: 'Cambia [Nombre] por el de tu peque y cópialos tal cual.', copy: 'Copiar mensaje', copied: '¡Copiado!',
     cdUnits: ['días', 'horas', 'min', 'seg'], cdToday: '¡Es hoy!',
     faqTitle: 'Preguntas frecuentes', moreTitle: 'Más personajes mágicos',
-    footer: [['/', 'Inicio'], ['/recursos', 'Cartas, ideas y guías'], ['/guia', 'Cómo funciona'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
+    footer: [['/', 'Inicio'], ['/recursos', 'Cartas, ideas y guías'], ['/guia', 'Cómo funciona'], ['/sobre-linea-magica', 'Qué es Línea Mágica'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
     moreLinks: ['/privacidad', '/prueba'],
   },
   en: {
@@ -163,7 +163,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Hoy es Papá Noel: un abuelo risueño al que cada familia imagina a su manera, y que siempre tiene tiempo para leer las cartas de los niños.',
       ],
     },
-    links: [{ href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel: guía y ejemplos' }, { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres, cuántos son y dónde vive' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/audio-papa-noel-personalizado', label: 'Audio de Papá Noel personalizado con su nombre' }, { href: '/alternativa-videollamada-papa-noel', label: '¿Videollamada con Papá Noel o chat controlado por la familia?' }, { href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel: guía y ejemplos' }, { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres, cuántos son y dónde vive' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Cuándo escribe Papá Noel',
       text: 'Puedes abrir el portal en cuanto empiece diciembre y dejar que Papá Noel acompañe a tu peque hasta Nochebuena: un primer saludo, noticias del taller, preguntas sobre cómo se ha portado y, si quieres, una pantalla sorpresa para la mañana de Navidad.',
@@ -223,7 +223,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
       ],
     },
-    links: [{ href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado con su nombre' }, { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
       text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
@@ -438,7 +438,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
-    links: [{ href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso: más de 60 ideas' }, { href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso para copiar: llegada, bienvenida y despedida' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
+    links: [{ href: '/mensajes-elfo-travieso', label: 'Mensajes del elfo travieso para dejar cada mañana' }, { href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso: más de 60 ideas' }, { href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso para copiar: llegada, bienvenida y despedida' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
     countdown: { title: 'El elfo travieso se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de los elfos y del elfo travieso',
