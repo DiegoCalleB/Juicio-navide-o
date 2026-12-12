@@ -16,6 +16,17 @@ export const metadata: Metadata = {
 /** Índice de todas las páginas de recursos, por tema. Enlazado desde el pie de la portada y de las landings. */
 const GRUPOS: { h: string; items: [string, string][] }[] = [
   {
+    // La marca primero: quien llega buscando «Línea Mágica» encuentra la portada, qué es y cómo funciona
+    // antes que el catálogo, y el enlazado interno refuerza la entidad frente a homónimos.
+    h: 'Línea Mágica',
+    items: [
+      ['/', 'Línea Mágica: Papá Noel, los Reyes, el elfo travieso y el Ratoncito Pérez escriben a tu peque'],
+      ['/sobre-linea-magica', 'Qué es Línea Mágica y qué no es'],
+      ['/guia', 'Guía para padres: cómo funciona, qué ve tu peque y qué datos se guardan'],
+      ['/seres-magicos', 'Todos los seres mágicos que escriben en Línea Mágica'],
+    ],
+  },
+  {
     h: 'Elfo travieso',
     items: [
       ['/ideas-elfo', 'Las 24 trastadas del elfo travieso, una por noche'],
@@ -50,16 +61,14 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/chat-rey-melchor', 'Chat con el Rey Melchor'],
       ['/chat-rey-gaspar', 'Chat con el Rey Gaspar'],
       ['/chat-rey-baltasar', 'Chat con el Rey Baltasar'],
+      ['/cuenta-atras-reyes-magos', 'Cuántos días faltan para los Reyes Magos'],
     ],
   },
   {
     h: 'Ratoncito Pérez',
     items: [
-      ['/seres-magicos', 'Todos los seres mágicos de Navidad'],
       ['/carta-ratoncito-perez', 'Cartas del Ratoncito Pérez: primer diente, último diente y más'],
-      ['/seres-magicos', 'Todos los seres mágicos de Navidad'],
       ['/cuanto-deja-el-ratoncito-perez', 'Cuánto deja el Ratoncito Pérez por un diente'],
-      ['/cuenta-atras-reyes-magos', 'Cuántos días faltan para los Reyes Magos'],
       ['/cuento-ratoncito-perez', 'El cuento del Ratoncito Pérez, resumido'],
       ['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'],
     ],
@@ -73,13 +82,6 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/carta-tio-de-nadal', 'Cartas del Tió de Nadal para copiar'],
       ['/chat-apalpador', 'Apalpador (Galicia): chat'],
       ['/carta-apalpador', 'Cartas del Apalpador para copiar'],
-    ],
-  },
-  {
-    h: 'Cómo funciona Línea Mágica',
-    items: [
-      ['/sobre-linea-magica', 'Qué es Línea Mágica y qué no es'],
-      ['/guia', 'Guía para padres: cómo funciona, qué ve tu peque y qué datos se guardan'],
     ],
   },
 ];
