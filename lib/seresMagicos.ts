@@ -5,12 +5,12 @@ export const SERES: SerMagico[] = [
   { name: 'Papá Noel', region: 'Navidad (España y resto del mundo)', pages: [
     { href: '/chat-papa-noel', label: 'Chat con Papá Noel' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' }, { href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel' }, { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel' }] },
   { name: 'Los Reyes Magos', region: 'España, 5 y 6 de enero', pages: [
-    { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' }, { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes' }, { href: '/historia-reyes-magos', label: 'Historia de los Reyes Magos' }] },
+    { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' }, { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes' }, { href: '/cuenta-atras-reyes-magos', label: 'Cuántos días faltan para los Reyes Magos' }, { href: '/historia-reyes-magos', label: 'Historia de los Reyes Magos' }] },
   { name: 'Rey Melchor', region: 'Reyes Magos', pages: [{ href: '/chat-rey-melchor', label: 'Chat con el Rey Melchor' }] },
   { name: 'Rey Gaspar', region: 'Reyes Magos', pages: [{ href: '/chat-rey-gaspar', label: 'Chat con el Rey Gaspar' }] },
   { name: 'Rey Baltasar', region: 'Reyes Magos', pages: [{ href: '/chat-rey-baltasar', label: 'Chat con el Rey Baltasar' }] },
   { name: 'Ratoncito Pérez', region: 'España, dientes de leche', pages: [
-    { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez' }, { href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar' }, { href: '/cuento-ratoncito-perez', label: 'El cuento del Ratoncito Pérez' }] },
+    { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez' }, { href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar' }, { href: '/cuanto-deja-el-ratoncito-perez', label: 'Cuánto deja el Ratoncito Pérez' }, { href: '/cuento-ratoncito-perez', label: 'El cuento del Ratoncito Pérez' }] },
   { name: 'Elfo travieso (Chispa)', region: 'Navidad, desde el 1 de diciembre', pages: [
     { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso' }, { href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso' }, { href: '/ideas-elfo', label: 'Ideas de travesuras del elfo' }, { href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso' }, { href: '/diario-de-chispa', label: 'Diario del elfo Chispa' }] },
   { name: 'Olentzero', region: 'País Vasco y Navarra, Nochebuena', pages: [{ href: '/chat-olentzero', label: 'Chat con Olentzero' }, { href: '/carta-olentzero', label: 'Cartas de Olentzero' }, { href: '/eu/olentzero-txata', label: 'Olentzero (euskera)' }] },

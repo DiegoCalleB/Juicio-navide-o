@@ -23,13 +23,6 @@ const CONFIANZA = [
   ['Tú mandas', 'Puedes cambiar su enlace cuando quieras y pedir que se borre una conversación en cualquier momento.'],
 ];
 
-const preguntas = (pagos: boolean) => [
-  ['¿Quién escribe los mensajes?', 'Tú. Los mensajes los escribes tú desde tu panel, con tu estilo, y los dice el personaje. Solo entra al chat quien tenga su enlace privado: no hay cuentas ni forma de buscar a nadie.'],
-  ['¿Qué datos guardáis?', 'El nombre de pila, el personaje elegido y los mensajes de la conversación. Nada más. Todo se borra solo a los 45 días o pasadas las fiestas.'],
-  ['¿Hace falta tarjeta para probarlo?', pagos ? 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.' : 'No. Es gratis por ahora y no hace falta tarjeta.'],
-  ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : 'No. No hay nada que pagar ni que cancelar.'],
-];
-
 export default async function PruebaPage({ searchParams }: { searchParams: Promise<{ src?: string }> }) {
   const { src } = await searchParams;
   await trackEntry('prueba_vista', src);
@@ -129,18 +122,6 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
             <div className="mx-auto mt-4 max-w-sm">{cta}</div>
           </section>
         )}
-
-        <section aria-labelledby="faq" className="mt-10">
-          <h2 id="faq" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">Preguntas rápidas</h2>
-          <div className="space-y-2">
-            {preguntas(billing.enabled).map(([q, a]) => (
-              <details key={q} className="group rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3">
-                <summary className="cursor-pointer list-none text-[15px] font-semibold marker:content-none">{q}</summary>
-                <p className="mt-2 text-[13.5px] leading-snug text-[#fff6dc]/75">{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
 
         <p className="mt-8 text-center">
           <Link href="/guia" className="text-[14px] font-semibold text-[#f6d77a] underline underline-offset-2">Ver la guía paso a paso</Link>

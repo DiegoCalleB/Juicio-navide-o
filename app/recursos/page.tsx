@@ -53,6 +53,9 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
     items: [
       ['/seres-magicos', 'Todos los seres mágicos de Navidad'],
       ['/carta-ratoncito-perez', 'Cartas del Ratoncito Pérez: primer diente, último diente y más'],
+      ['/seres-magicos', 'Todos los seres mágicos de Navidad'],
+      ['/cuanto-deja-el-ratoncito-perez', 'Cuánto deja el Ratoncito Pérez por un diente'],
+      ['/cuenta-atras-reyes-magos', 'Cuántos días faltan para los Reyes Magos'],
       ['/cuento-ratoncito-perez', 'El cuento del Ratoncito Pérez, resumido'],
       ['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'],
     ],
