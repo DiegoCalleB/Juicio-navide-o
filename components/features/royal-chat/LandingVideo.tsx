@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
 
@@ -35,10 +36,9 @@ export function LandingVideo() {
             <li key={r.id} className="w-[15.5rem] shrink-0 snap-center">
               <div className="overflow-hidden rounded-3xl border-2 border-[#f6d77a]/60 bg-black shadow-[0_10px_40px_rgba(0,0,0,.5)]">
                 {!modo && (
-                  <button type="button" onClick={() => abrir(r.id)} aria-label={`Ver el vídeo ${i + 1}`} className="relative block aspect-[9/16] w-full bg-gradient-to-b from-[#3b1466] to-[#120822]">
+                  <button type="button" onClick={() => abrir(r.id)} aria-label={`Ver el vídeo: ${r.label}`} className="relative block aspect-[9/16] w-full bg-gradient-to-b from-[#3b1466] to-[#120822]">
                     {r.poster && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={r.poster} alt="" width={480} height={853} decoding="async" className="size-full object-cover" />
+                      <Image src={r.poster} alt="" aria-hidden width={480} height={853} sizes="248px" className="size-full object-cover" />
                     )}
                     <span className="absolute inset-0 flex items-center justify-center">
                       <span className="flex size-16 items-center justify-center rounded-full bg-[#f6d77a] text-[26px] text-[#2a0f4a] shadow-lg">▶</span>
