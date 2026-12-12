@@ -74,11 +74,8 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
               <p className="mt-3 text-[13px] text-[#fff6dc]/70">{secundario[0]} · <Link href={secundario[1]} className="font-semibold text-[#f6d77a] underline underline-offset-2">{secundario[2]}</Link></p>
             )}
             <PresenciaEnVivo />
-            {familias >= 100 && (
-              <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Más de {Math.floor(familias / 10) * 10} familias ya han abierto su portal mágico</p>
-            )}
             {portales >= 100 && (
-              <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13px] font-semibold text-[#f6d77a]'}>Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
+              <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
             )}
           </div>
         </header>
@@ -115,9 +112,9 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
 
         {(locale === 'es' || locale === 'es-419') && (
           <section aria-labelledby="que-es-title" className="mx-auto mb-10 max-w-md text-center lg:max-w-3xl">
-            <h2 id="que-es-title" className={SECTION_TITLE}>¿Qué es Línea Mágica España?</h2>
+            <h2 id="que-es-title" className={SECTION_TITLE}>¿Qué es Línea Mágica?</h2>
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/80">
-              Línea Mágica España (lineamagica.es) es un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso Chispa o el Ratoncito Pérez
+              Línea Mágica es un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso Chispa o el Ratoncito Pérez
               escriben a tu peque por su nombre. Los mensajes los escribes tú desde tu panel y pueden llevar la voz del personaje:
               ningún desconocido ni ninguna IA habla con tu hijo. Funciona en el navegador, sin app ni cuentas, con un enlace privado.
             </p>
@@ -151,7 +148,6 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <nav aria-label="Más" className="flex flex-wrap justify-center gap-x-1">
             <Link href="/recursos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cartas, ideas y guías</Link>
             <Link href="/guia" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cómo funciona</Link>
-            <Link href="/sobre-linea-magica" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Qué es Línea Mágica España</Link>
             <Link href="/diario-de-chispa" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Lee el diario del elfo</Link>
             <Link href="/ideas-elfo" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Ideas de elfo travieso</Link>
             <Link href="/carta-elfo-travieso" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cartas del elfo</Link>
