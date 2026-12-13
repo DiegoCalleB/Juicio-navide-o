@@ -11,11 +11,13 @@
     "test:load": "node e2e/load.cjs"
   },
   "dependencies": {
+    "@ip-location-db/dbip-country-mmdb": "^2.3.2026060120",
     "@supabase/supabase-js": "^2.118.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.6.2",
+    "mmdb-lib": "^3.0.5",
     "next": "^15.5.28",
     "postcss": "^8.5.32",
     "react": "^19.3.1",
