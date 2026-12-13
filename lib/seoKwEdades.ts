@@ -286,7 +286,7 @@ export const KW_EDADES: Record<string, Guide> = {
         list: [
           {
             label: 'Ejemplo para copiar',
-            text: '«¡Hola, [nombre]! Jo, jo, jo. Soy Papá Noel. Rudolph me ha dicho que te gusta mucho [cantar]. Pronto iré a tu casa con una sorpresa. ¡Un beso de nieve!»',
+            text: '«¡Hola, [nombre]! Jo, jo, jo. Soy Papá Noel. Rodolfo me ha dicho que te gusta mucho [cantar]. Pronto iré a tu casa con una sorpresa. ¡Un beso de nieve!»',
           },
           {
             label: 'Qué evitar',
