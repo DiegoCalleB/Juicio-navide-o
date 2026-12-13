@@ -619,7 +619,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     title: 'Cartas del Ratoncito Pérez para copiar',
     description: 'Cartas del Ratoncito Pérez para el primer diente, el segundo y el último, listas para copiar con el nombre de tu peque. O deja que le escriba en un chat privado.',
     h1: 'Cartas del Ratoncito Pérez: primer diente, último diente y más (para copiar)',
-    lead: 'Aquí tienes cartas del Ratoncito Pérez listas para copiar: cambia [Nombre] por el de tu peque, escríbela en un papel pequeño y déjala bajo la almohada junto al diente. Hay una para el primer diente, otra para los siguientes, una para el último y otras para cuando surgen imprevistos. Si prefieres que el Ratoncito le escriba por chat, también puedes abrir su portal.',
+    lead: 'Una carta del Ratoncito Pérez para copiar es la nota que deja bajo la almohada cuando se cae un diente. Aquí tienes cartas listas para copiar: cambia [Nombre] por el de tu peque, escríbela en un papel pequeño y déjala bajo la almohada junto al diente. Hay una para el primer diente, otra para los siguientes, una para el último y otras para cuando surgen imprevistos. Si prefieres que el Ratoncito le escriba por chat, también puedes abrir su portal.',
     who: 'el Ratoncito Pérez',
     steps: [
       ['Elige la carta', 'Busca la que encaje: primer diente, siguientes, último diente, diente perdido o regalo olvidado.'],
@@ -663,7 +663,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     title: 'Cartas del elfo travieso para copiar',
     description: 'Carta de llegada, de bienvenida y de despedida del elfo travieso, y notas para cada mañana: textos para copiar con el nombre de tu peque.',
     h1: 'Cartas del elfo travieso: llegada, bienvenida y despedida (para copiar)',
-    lead: 'Aquí tienes cartas del elfo travieso listas para copiar: la de llegada, la de bienvenida, notas para cada mañana y la de despedida de Nochebuena. Cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y colócala junto al elfo. Si quieres que el elfo le escriba cada mañana por chat, abre su portal.',
+    lead: 'Una carta del elfo travieso es la nota con la que llega a casa, le da la bienvenida al niño y se despide en Nochebuena. Aquí tienes cartas listas para copiar: la de llegada, la de bienvenida, notas para cada mañana y la de despedida de Nochebuena. Cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y colócala junto al elfo. Si quieres que el elfo le escriba cada mañana por chat, abre su portal.',
     who: 'el elfo',
     steps: [
       ['Elige la carta', 'Llegada, bienvenida, buenos días, si lo han tocado o despedida: usa la que toque cada día.'],
@@ -708,7 +708,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     title: 'Carta a Papá Noel para imprimir y copiar',
     description: 'Carta a Papá Noel para imprimir o copiar, para niños, con su nombre: respuesta a su carta, si se ha portado regular, si pide algo imposible y Nochebuena.',
     h1: 'Cartas de Papá Noel para niños: respuesta a su carta y más (para copiar)',
-    lead: 'Aquí tienes cartas de Papá Noel listas para copiar: cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y déjala en un sobre junto al árbol. Hay una respuesta a su carta, otra de bienvenida, una para cuando se ha portado regular, otra si pide algo imposible y la de Nochebuena. Si prefieres que Papá Noel le escriba por chat, también puedes abrir su portal.',
+    lead: 'Una carta de Papá Noel para copiar es la respuesta que el niño encuentra junto al árbol, con su nombre. Aquí tienes cartas listas para copiar: cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y déjala en un sobre junto al árbol. Hay una respuesta a su carta, otra de bienvenida, una para cuando se ha portado regular, otra si pide algo imposible y la de Nochebuena. Si prefieres que Papá Noel le escriba por chat, también puedes abrir su portal.',
     who: 'Papá Noel',
     steps: [
       ['Elige la carta', 'Respuesta a su carta, bienvenida, buen comportamiento, si se ha portado regular, si pide algo imposible o Nochebuena.'],
@@ -753,7 +753,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     title: 'Cartas a los Reyes Magos para copiar',
     description: 'Cartas a los Reyes Magos para imprimir o copiar, para niños: respuesta a su carta, si pide mucho, la víspera de Reyes y la mañana del 6 de enero.',
     h1: 'Cartas de los Reyes Magos: respuesta a su carta y más (para copiar)',
-    lead: 'Aquí tienes cartas de los Reyes Magos listas para copiar: cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y déjala junto a sus zapatos. Hay una respuesta a su carta, otra si ha pedido mucho, una para cuando se ha portado regular, la de la víspera y la de la mañana de Reyes. Si prefieres que Melchor, Gaspar y Baltasar le escriban por chat, también puedes abrir su portal.',
+    lead: 'Una carta de los Reyes Magos para copiar es la respuesta que el niño encuentra junto a sus zapatos, con su nombre. Aquí tienes cartas listas para copiar: cambia [Nombre] por el de tu peque, escríbela a mano o imprímela y déjala junto a sus zapatos. Hay una respuesta a su carta, otra si ha pedido mucho, una para cuando se ha portado regular, la de la víspera y la de la mañana de Reyes. Si prefieres que Melchor, Gaspar y Baltasar le escriban por chat, también puedes abrir su portal.',
     who: 'los Reyes Magos',
     steps: [
       ['Elige la carta', 'Respuesta a su carta, si pide mucho, si se ha portado regular, víspera de Reyes o mañana del 6 de enero.'],
