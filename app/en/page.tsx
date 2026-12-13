@@ -74,6 +74,14 @@ export default async function EnglishHome() {
           </Link>
         </section>
 
+        <nav aria-label="Guides" className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[14px]">
+          <Link href="/en/personalized-santa-message" className="underline underline-offset-2">Personalized Santa message</Link>
+          <Link href="/en/personalized-santa-audio" className="underline underline-offset-2">Personalized Santa audio</Link>
+          <Link href="/en/elf-messages" className="underline underline-offset-2">Elf messages</Link>
+          <Link href="/en/tooth-fairy-message" className="underline underline-offset-2">Tooth Fairy message</Link>
+          <Link href="/en/santa-video-call-alternative" className="underline underline-offset-2">Santa video call alternative</Link>
+        </nav>
+
         <section aria-labelledby="steps" className="mt-9">
           <h2 id="steps" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">It's that easy</h2>
           <ol className="grid gap-2.5 lg:grid-cols-3">
