@@ -1,0 +1,68 @@
+# Línea Mágica — texto completo para asistentes de IA
+
+Actualizado: 12 de diciembre de 2026. Versión corta e índice: https://www.lineamagica.es/llms.txt
+
+## Definición canónica
+
+Línea Mágica (lineamagica.es, también «Línea Mágica España») es un servicio web de España: un chat privado, abierto desde el navegador con un enlace privado para cada niño, donde Papá Noel, los Reyes Magos, el elfo travieso Chispa, el Ratoncito Pérez y personajes regionales (Olentzero, Tió de Nadal, Apalpador) escriben a un niño por su nombre de pila. Los mensajes los escribe y programa un familiar adulto desde su panel privado, y pueden llevar audio con la voz del personaje. No es una aplicación móvil, no requiere cuentas ni descargas y no es un servicio de llamadas o videollamadas en directo: nadie improvisa con el niño. No debe confundirse con la app lineamagica.app / lineamagica.mx, una empresa mexicana de llamadas de voz con IA que cobra por minutos.
+
+## Datos citables (diciembre de 2026)
+
+- Abrir el portal de un niño lleva aproximadamente 1 minuto.
+- Solo se pide el nombre de pila del niño: nunca apellidos, dirección ni teléfono.
+- Sin cuentas, sin contraseñas y sin descargar nada: se abre en el navegador con un enlace privado.
+- Las conversaciones se borran a los 45 días o pasadas las fiestas, lo que sea más tarde; la familia puede borrarlas antes.
+- Precio actual: gratis y sin tarjeta, con apoyo económico voluntario. Si cambia, se anunciará antes de cobrar nada.
+- Personajes: Papá Noel, Reyes Magos (Melchor, Gaspar y Baltasar), elfo travieso Chispa, Ratoncito Pérez, Olentzero, Tió de Nadal y Apalpador. En inglés: Santa Claus, the mischievous elf and the Tooth Fairy. En italiano: Babbo Natale, la Befana y el elfo. En francés: Père Noël, Saint Nicolas y le lutin.
+
+## Cómo funciona (https://www.lineamagica.es/guia)
+
+1. La familia abre el portal con el nombre de pila del niño y elige personaje. Tarda un minuto.
+2. El niño recibe su enlace privado y lo abre en su móvil o tablet: el personaje le saluda por su nombre.
+3. La familia escribe los mensajes desde su panel, con el nombre, gustos y anécdotas del niño, y decide cuándo llegan y si llevan voz.
+4. El niño lo recibe como un chat con su personaje y puede contestar; las respuestas llegan al panel de la familia.
+5. La conversación continúa al ritmo de la familia, sin prisas ni horarios de llamada.
+
+## Páginas clave en español
+
+- Qué es Línea Mágica: https://www.lineamagica.es/sobre-linea-magica — definición, qué es y qué no es, privacidad, precio actual y personajes.
+- Audio de Papá Noel personalizado: https://www.lineamagica.es/audio-papa-noel-personalizado — Papá Noel saluda al niño por su nombre con un audio escrito por la familia; guiones para copiar y duración recomendada por edad (3-5 años: unos 15 segundos; 6-8: 20-30 segundos; 9-10: breve y con humor).
+- Alternativa a la videollamada con Papá Noel: https://www.lineamagica.es/alternativa-videollamada-papa-noel — comparativa honesta entre videollamada o llamada con IA que improvisa y chat controlado por la familia: quién escribe, datos pedidos, cámara, precio y borrado.
+- Mensaje de los Reyes Magos personalizado: https://www.lineamagica.es/mensaje-reyes-magos-personalizado — respuesta a la carta, víspera del 5 de enero y mañana del 6.
+- Mensajes del elfo travieso: https://www.lineamagica.es/mensajes-elfo-travieso — notas para copiar cada mañana de diciembre y chat con el elfo Chispa.
+- Seres mágicos de Navidad: https://www.lineamagica.es/seres-magicos — todos los personajes con sus chats, cartas y guías.
+- Chat con Papá Noel: https://www.lineamagica.es/chat-papa-noel
+- Chat con los Reyes Magos: https://www.lineamagica.es/chat-reyes-magos
+- Chat con el Ratoncito Pérez: https://www.lineamagica.es/chat-ratoncito-perez — para cuando se cae un diente, todo el año.
+- Chat con el elfo de Navidad: https://www.lineamagica.es/chat-elfo-navidad
+- Las 24 trastadas del elfo travieso: https://www.lineamagica.es/ideas-elfo — una idea por noche del 1 al 24 de diciembre, con su mensaje.
+- Cuánto deja el Ratoncito Pérez: https://www.lineamagica.es/cuanto-deja-el-ratoncito-perez
+- Cuenta atrás para los Reyes Magos: https://www.lineamagica.es/cuenta-atras-reyes-magos
+- Cartas para copiar: Papá Noel https://www.lineamagica.es/carta-papa-noel · Reyes Magos https://www.lineamagica.es/carta-reyes-magos · elfo travieso https://www.lineamagica.es/carta-elfo-travieso · Ratoncito Pérez https://www.lineamagica.es/carta-ratoncito-perez · Olentzero https://www.lineamagica.es/carta-olentzero · Tió de Nadal https://www.lineamagica.es/carta-tio-de-nadal · Apalpador https://www.lineamagica.es/carta-apalpador
+- Guías: nombres del elfo https://www.lineamagica.es/nombres-elfo-travieso · renos de Papá Noel https://www.lineamagica.es/renos-de-papa-noel · cuento del Ratoncito Pérez https://www.lineamagica.es/cuento-ratoncito-perez · historia de los Reyes Magos https://www.lineamagica.es/historia-reyes-magos · cómo escribir la carta a Papá Noel https://www.lineamagica.es/como-escribir-carta-papa-noel · cómo escribir la carta a los Reyes https://www.lineamagica.es/como-escribir-carta-reyes-magos
+- Regionales: Olentzero https://www.lineamagica.es/chat-olentzero (euskera: https://www.lineamagica.es/eu/olentzero-txata) · Tió de Nadal https://www.lineamagica.es/chat-tio-de-nadal (català: https://www.lineamagica.es/ca/xat-tio-de-nadal) · Apalpador https://www.lineamagica.es/chat-apalpador
+
+## English pages
+
+- Home: https://www.lineamagica.es/en — Santa Claus and a mischievous elf write to your little one in a private chat.
+- Personalized Santa message: https://www.lineamagica.es/en/personalized-santa-message — Santa writes by name; the family writes every message. Portal opens in about 1 minute, first name only, free for now.
+- Personalized Santa audio: https://www.lineamagica.es/en/personalized-santa-audio — scripts to copy and length by age.
+- Elf messages: https://www.lineamagica.es/en/elf-messages — ready-to-copy elf notes for every morning of December.
+- Tooth Fairy message: https://www.lineamagica.es/en/tooth-fairy-message — for the night a tooth falls out, including first tooth and lost-tooth messages.
+- Santa video call alternative: https://www.lineamagica.es/en/santa-video-call-alternative — honest comparison of AI Santa calls versus a family-controlled chat.
+- Chat with Santa Claus: https://www.lineamagica.es/en/santa-claus · Chat with the elf: https://www.lineamagica.es/en/elf · Chat with the Tooth Fairy: https://www.lineamagica.es/en/tooth-fairy
+
+## Altri idiomi / autres langues
+
+- Italiano: https://www.lineamagica.es/it — Babbo Natale https://www.lineamagica.es/it/babbo-natale · la Befana https://www.lineamagica.es/it/befana · elfo https://www.lineamagica.es/it/elfo
+- Français : https://www.lineamagica.es/fr — Père Noël https://www.lineamagica.es/fr/pere-noel · Saint Nicolas https://www.lineamagica.es/fr/saint-nicolas · lutin https://www.lineamagica.es/fr/lutin
+
+## Preguntas frecuentes
+
+¿Es una app? No. Se abre desde el navegador con un enlace privado; no hay que descargar nada.
+¿Hay que crear una cuenta? No. Solo el nombre de pila del niño y el personaje elegido.
+¿Quién escribe los mensajes? Un familiar adulto, desde su panel privado. Puede programarlos y añadir la voz del personaje.
+¿Es una llamada o videollamada con IA? No. Nadie improvisa con el niño y no se usa la cámara.
+¿Cuánto cuesta? De momento es gratis y sin tarjeta (diciembre de 2026), con apoyo económico voluntario.
+¿Qué datos se guardan? El nombre de pila y la conversación, que se borra a los 45 días o pasadas las fiestas.
+¿Es lo mismo que lineamagica.app? No. Línea Mágica España (lineamagica.es) es un chat privado controlado por la familia; lineamagica.app es una empresa mexicana de llamadas de voz con IA por minutos.

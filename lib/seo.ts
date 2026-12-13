@@ -24,6 +24,11 @@ export const HREFLANG_GROUPS: Record<string, string>[] = [
   { es: '/chat-papa-noel', en: '/en/santa-claus', it: '/it/babbo-natale', fr: '/fr/pere-noel' },
   { es: '/chat-elfo-navidad', en: '/en/elf', it: '/it/elfo', fr: '/fr/lutin' },
   { es: '/chat-ratoncito-perez', en: '/en/tooth-fairy' },
+  { es: '/chat-tio-de-nadal', ca: '/ca/xat-tio-de-nadal' },
+  { es: '/chat-olentzero', eu: '/eu/olentzero-txata' },
+  { es: '/audio-papa-noel-personalizado', en: '/en/personalized-santa-audio' },
+  { es: '/mensajes-elfo-travieso', en: '/en/elf-messages' },
+  { es: '/alternativa-videollamada-papa-noel', en: '/en/santa-video-call-alternative' },
 ];
 
 /** `alternates` de una landing: canonical propio y, si tiene equivalentes en otros idiomas, sus hreflang (rutas relativas, como el resto del sitio). */
