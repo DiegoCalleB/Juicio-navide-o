@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { elfArt } from '@/lib/elfArt';
 import type { DiaryEntry } from '@/lib/elfDiary';
 
@@ -8,8 +9,7 @@ export function DiarioNoche({ e, etiqueta, ratio = '4/3', eager = false, proxima
     <article id={`noche-${e.day}`} className={`flex scroll-mt-6 flex-col overflow-hidden rounded-3xl border bg-[#081d27]/85 shadow-[0_10px_30px_rgba(0,0,0,.25)] ${proxima ? 'border-white/15' : 'border-[#f6d77a]/30'} ${className}`}>
       {art && (
         <div className="relative">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={art.src} width={art.width} height={art.height} alt={e.title} loading={eager ? 'eager' : 'lazy'} className={`w-full object-cover ${ratio === '16/9' ? 'aspect-[16/9]' : 'aspect-[4/3]'} ${proxima ? 'opacity-90' : ''}`} />
+          <Image src={art.src} width={art.width} height={art.height} alt={`Ilustración del diario del elfo travieso: ${e.title}`} sizes="(max-width: 640px) 82vw, (max-width: 1024px) 352px, 480px" loading={eager ? 'eager' : 'lazy'} className={`w-full object-cover ${ratio === '16/9' ? 'aspect-[16/9]' : 'aspect-[4/3]'} ${proxima ? 'opacity-90' : ''}`} />
           <span className={`absolute left-3 top-3 grid size-10 place-items-center rounded-full border font-serif text-[17px] font-bold shadow-md ${proxima ? 'border-white/30 bg-[#0d2b3a]/85 text-[#fff6dc]' : 'border-[#f6d77a] bg-[#f6d77a] text-[#3a2a00]'}`} aria-hidden>{e.day}</span>
         </div>
       )}

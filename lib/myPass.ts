@@ -50,13 +50,13 @@ export function getCheckoutReturn(): string | null {
 }
 
 /** Abre el pago de Stripe. Devuelve un mensaje de error o nada (si redirige). */
-export async function startCheckout(roomToken?: string): Promise<string | null> {
+export async function startCheckout(roomToken?: string, extra = false): Promise<string | null> {
   setCheckoutReturn(roomToken ? `/paje/${roomToken}` : null);
   try {
     const res = await fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ waiver: true, ...(roomToken ? { roomToken } : {}) }),
+      body: JSON.stringify({ waiver: true, ...(roomToken ? { roomToken } : {}), ...(extra ? { extra: true } : {}) }),
     });
     const json = (await res.json()) as { ok: boolean; data?: { url: string }; error?: { message: string } };
     if (!json.ok || !json.data) return json.error?.message ?? 'No se pudo abrir el pago.';

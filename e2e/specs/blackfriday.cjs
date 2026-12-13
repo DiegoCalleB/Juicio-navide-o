@@ -12,8 +12,8 @@ const price = inBF ? '2,99 €' : '3,99 €';
 // Fase de la portada (misma regla que lib/brand.ts, en hora de España)
 const today = Math.floor((now.getTime() + 3_600_000) / DAY);
 const day = (md) => Math.floor((t(md) + 3_600_000) / DAY);
-const phase = today >= day('11-01') && today < day('12-01') ? 'elf-pre' : today >= day('12-01') && today < day('12-15') ? 'elf'
-  : today >= day('12-15') && today < day('12-26') ? 'noel' : (today >= day('12-26') || now.getTime() < t('01-07')) ? 'reyes' : now.getTime() >= t('10-15') && now.getTime() < t('11-01') ? 'noel' : 'raton';
+const phase = today >= day('11-01') && today < day('12-01') ? 'elf-pre' : today >= day('12-01') && today < day('12-12') ? 'elf'
+  : today >= day('12-12') && today < day('12-26') ? 'noel' : (today >= day('12-26') || now.getTime() < t('01-07')) ? 'reyes' : now.getTime() >= t('10-15') && now.getTime() < t('11-01') ? 'noel' : 'raton';
 const daysLeft = day('12-01') - today;
 const EXPECT = {
   'elf-pre': { h1: /Un elfo travieso va a colarse en tu casa/, demo: /Soy Chispa/, char: 'duende_chispa', tag: 'Un elfo muy travieso' },
@@ -46,6 +46,8 @@ const EXPECT = {
   if (phase === 'elf-pre') {
     const txt = daysLeft <= 1 ? '¡Llega mañana!' : `faltan ${daysLeft} días`;
     check(`cuenta atrás hasta la llegada del elfo (${txt})`, await page.getByText(txt, { exact: false }).first().isVisible());
+  } else if (phase === 'noel' || phase === 'reyes') {
+    check(`cuenta atrás de temporada (${phase}) visible`, (await page.getByText(/Faltan \d+ días para (Navidad|Reyes)|¡Mañana|¡Feliz/).count()) > 0);
   } else {
     check('fuera de la cuenta atrás no se muestra', (await page.getByText(/faltan \d+ días|Llega mañana/).count()) === 0);
   }

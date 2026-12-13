@@ -8,7 +8,7 @@ export interface Hero {
   tagline: string;
   title: string;
   subtitle: string;
-  /** Solo antes de la llegada del elfo: "Faltan 17 días" / "¡Llega mañana!". */
+  /** Cuenta atrás de la fase: llegada del elfo, Navidad o Reyes. */
   countdown: string | null;
   /** Personaje que sale preseleccionado en el formulario. */
   defaultCharacter: 'duende_chispa' | 'papa_noel' | 'melchor' | 'raton_perez';
@@ -35,11 +35,14 @@ export function seasonPhase(now: Date = new Date()): SeasonPhase {
   const today = dayNumber(t);
   const arrive = dayNumber(arrival);
   const nov1 = dayNumber({ y: arrival.y, m: 11, d: 1 });
-  const dec15 = dayNumber({ y: arrival.y, m: 12, d: 15 });
+  // Escaparate de temporada (decisión del dueño, 12-dic): Papá Noel protagonista del 12 al 25 de
+  // diciembre (el elfo sigue visible como secundario), Reyes del 26 de diciembre al 6 de enero y
+  // Ratoncito Pérez como enfoque por defecto el resto del año.
+  const dec12 = dayNumber({ y: arrival.y, m: 12, d: 12 });
   const dec26 = dayNumber({ y: arrival.y, m: 12, d: 26 });
   if (today >= nov1 && today < arrive) return 'elf-pre';
-  if (today >= arrive && today < dec15) return 'elf';
-  if (today >= dec15 && today < dec26) return 'noel';
+  if (today >= arrive && today < dec12) return 'elf';
+  if (today >= dec12 && today < dec26) return 'noel';
   if (today >= dec26 || (t.m === 1 && t.d <= 6)) return 'reyes';
   if (t.m === 10 && t.d >= 15) return 'noel';
   return 'raton';
@@ -69,24 +72,27 @@ export function heroFor(now: Date = new Date()): Hero {
         countdown: null,
         defaultCharacter: 'duende_chispa',
       };
-    case 'noel':
+    case 'noel': {
+      const days = dayNumber({ y: t.y, m: 12, d: 25 }) - dayNumber(t);
       return {
         phase,
         tagline: 'Línea directa con el Polo Norte',
         title: 'Que antes de abrir los regalos, hable con Papá Noel',
         subtitle: 'Papá Noel tiene una línea mágica para escribirse con los peques. Sus mensajes llegan en directo al móvil de casa.',
-        countdown: null,
+        countdown: t.m !== 12 ? null : days > 1 ? `Faltan ${days} días para Navidad` : days === 1 ? '¡Mañana es Navidad!' : '¡Feliz Navidad!',
         defaultCharacter: 'papa_noel',
       };
-    case 'reyes':
+    }
+    case 'reyes': {
       return {
         phase,
         tagline: 'Línea directa con Oriente',
         title: 'Que los Reyes Magos le contesten en directo',
         subtitle: 'Melchor, Gaspar y Baltasar leen cada mensaje desde Oriente y contestan en directo al móvil de casa.',
-        countdown: null,
+        countdown: (() => { const jan6 = dayNumber({ y: t.m === 1 ? t.y : t.y + 1, m: 1, d: 6 }); const days = jan6 - dayNumber(t); return days > 1 ? `Faltan ${days} días para Reyes` : days === 1 ? '¡Mañana vienen los Reyes!' : '¡Feliz día de Reyes!'; })(),
         defaultCharacter: 'melchor',
       };
+    }
     default:
       return {
         phase,

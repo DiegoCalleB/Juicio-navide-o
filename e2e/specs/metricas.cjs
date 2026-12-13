@@ -88,6 +88,18 @@ const TOKEN = process.env.METRICS_TOKEN || 'clave-de-pruebas-1234';
   await sp.goto(BASE + '/crear', { waitUntil: 'networkidle' });
   check('sesión: navegar dentro de la web no pisa el origen', (await srcOf()) === 'wa', String(await srcOf()));
 
+  // 8. Accesos y uso: secciones nuevas y país aproximado por el idioma del navegador (sin IP ni geolocalización del hosting)
+  const mx = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'es-MX', extraHTTPHeaders: { 'x-forwarded-for': `10.7.${Math.floor(Math.random() * 200)}.${Math.floor(Math.random() * 200)}`, 'accept-language': 'es-MX,es;q=0.9' } });
+  const mp = await mx.newPage();
+  await mp.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await mp.waitForTimeout(1500);
+  await p.goto(BASE + '/metricas?dias=7', { waitUntil: 'networkidle' });
+  const panel = (await p.locator('body').innerText()).replace(/\n+/g, ' ');
+  check('el panel enseña «Accesos y uso»', /Accesos y uso/.test(panel));
+  check('el panel enseña «Portales creados: con qué y desde dónde»', /Portales creados: con qué y desde dónde/.test(panel));
+  check('el panel enseña los accesos de los peques', /Accesos de los peques: con qué y desde dónde/.test(panel));
+  check('una visita con idioma es-MX aparece como México (país aproximado)', /México\s+\d+/.test(panel), panel.match(/País aproximado.{0,120}/)?.[0] ?? '');
+
   await b.close();
   const ok = results.every(Boolean);
   console.log(ok ? '\nMÉTRICAS OK' : '\nMÉTRICAS FALLÓ');

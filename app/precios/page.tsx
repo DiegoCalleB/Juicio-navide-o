@@ -11,7 +11,11 @@ import { ShareBar } from '@/components/features/ShareBar';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
-export const metadata: Metadata = { title: 'Precios · Prueba gratis y Pase de Navidad' };
+export const metadata: Metadata = {
+  title: 'Precios · Prueba gratis y Pase de Navidad',
+  description:
+    'Línea Mágica es gratis por ahora, sin tarjeta: Papá Noel, los Reyes Magos y el elfo travieso escriben a tu peque por su nombre en un chat privado.',
+};
 
 export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string }> }) {
   await track('precios_vista', { src: 'web' });
@@ -47,6 +51,11 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
               <li>✓ Enlace privado, sin cuentas</li>
               <li>✓ Lo borras cuando quieras</li>
             </ul>
+            {billing.extraPortals && (
+              <p className="mx-auto mt-4 max-w-xs text-[12.5px] leading-snug text-[#fff6dc]/60">
+                Hasta {billing.extraPortals.free} peques por familia, cada uno con los personajes que quiera. Para el {billing.extraPortals.free + 1}.º peque hace falta el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) para poder mantener la web.
+              </p>
+            )}
             <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
           </section>
         )}

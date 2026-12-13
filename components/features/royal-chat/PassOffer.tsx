@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { trackClick } from '@/lib/clientEvents';
 import { forgetPass, loadPass, startCheckout } from '@/lib/myPass';
 import { R } from '@/components/LocaleProvider';
 
@@ -15,6 +16,8 @@ export interface BillingInfo {
   campaign: { label: string; until: string } | null;
   /** Donativos voluntarios activos (DONATIONS_ON=1). */
   donations?: boolean;
+  /** Uso gratis con tope por familia (EXTRA_PORTALS_PAID=1): cuántos portales gratis tiene cada familia. */
+  extraPortals?: { free: number } | null;
 }
 
 /**
@@ -28,6 +31,7 @@ export function PassOffer({
   childName,
   tone = 'panel',
   onUnlocked,
+  extra = false,
 }: {
   billing: BillingInfo;
   roomToken?: string;
@@ -35,6 +39,8 @@ export function PassOffer({
   childName?: string;
   tone?: 'panel' | 'landing';
   onUnlocked?: () => void;
+  /** La oferta sale porque la familia llegó al tope de portales gratis (para medirlo y cambiar los textos). */
+  extra?: boolean;
 }) {
   const [waiver, setWaiver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -50,7 +56,8 @@ export function PassOffer({
     if (!waiver) return setError('Marca la casilla para continuar.');
     setBusy(true);
     setError(null);
-    const err = await startCheckout(roomToken);
+    if (extra) trackClick('extra_pase_clic');
+    const err = await startCheckout(roomToken, extra);
     if (err) {
       setError(err);
       setBusy(false);
@@ -96,7 +103,7 @@ export function PassOffer({
       ) : (
         <>
           <ul className="space-y-1 opacity-85">
-            <li><R>✓ {childName ? `${childName} sigue` : 'Seguís'} escribiéndose hasta el 20 de enero</R></li>
+            {extra ? <li>✓ Todos los peques de tu familia, hasta el 20 de enero</li> : <li><R>✓ {childName ? `${childName} sigue` : 'Seguís'} escribiéndose hasta el 20 de enero</R></li>}
             <li>✓ Papá Noel, el elfo y los Reyes, para todos los hermanos</li>
             <li>✓ Pago único, sin suscripción</li>
           </ul>

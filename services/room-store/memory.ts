@@ -2,7 +2,7 @@ import 'server-only';
 import { randomUUID } from 'node:crypto';
 import type { Bucket, MessageRecord, NewMessage, NewPass, NewRoom, PassRecord, RoomRecord, RoomStore } from './types';
 
-type RoomRow = RoomRecord & { creatorHash: string; createdAt: number };
+type RoomRow = Omit<RoomRecord, 'createdAt'> & { creatorHash: string; createdAt: number };
 type PassRow = PassRecord & { tokenHash: string; stripePaymentIntent?: string | null };
 
 /** Con índices: las pruebas de carga miden la aplicación, no un barrido lineal del almacén. */
@@ -61,7 +61,7 @@ export class MemoryRoomStore implements RoomStore {
 
   async findRoomByTokenHash(hash: string): Promise<RoomRecord | null> {
     const r = state().byHash.get(hash);
-    return r && Date.parse(r.expiresAt) > Date.now() ? r : null;
+    return r && Date.parse(r.expiresAt) > Date.now() ? { ...r, createdAt: new Date(r.createdAt).toISOString() } : null;
   }
 
   async insertMessage(m: NewMessage): Promise<MessageRecord> {
@@ -207,7 +207,8 @@ export class MemoryRoomStore implements RoomStore {
   async listRoomsByFamilyHash(hash: string): Promise<RoomRecord[]> {
     return [...state().rooms.values()]
       .filter((r) => r.familyHash === hash && Date.parse(r.expiresAt) > Date.now())
-      .sort((a, b) => a.createdAt - b.createdAt);
+      .sort((a, b) => a.createdAt - b.createdAt)
+      .map((r) => ({ ...r, createdAt: new Date(r.createdAt).toISOString() }));
   }
 
   async upsertContact(c: { scope: string; email: string; marketing: boolean; consentVersion: string }): Promise<void> {

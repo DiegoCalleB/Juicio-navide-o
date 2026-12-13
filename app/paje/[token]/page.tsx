@@ -11,6 +11,7 @@ import { originFromHeaders } from '@/lib/site';
 import { deriveChildToken } from '@/lib/tokens';
 import { billingInfo, donationsEnabled } from '@/lib/billing';
 import { assistantEnabled } from '@/lib/assistant';
+import { track } from '@/lib/metrics';
 import { avatarSrc, findRoomByToken } from '@/services/rooms';
 
 export const dynamic = 'force-dynamic';
@@ -24,10 +25,20 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   const { token } = await params;
   const found = await findRoomByToken(token, { allowLocked: true });
   if (!found || found.role !== 'parent') notFound();
+  // El origen de estos accesos es el idioma del portal (es, es_419, en, it, fr…): así se ve qué idioma usan de verdad.
+  await track('paje_vista', { src: found.room.locale.replace('-', '_') });
   // Con PIN: sin desbloquear no se envía NINGÚN dato del portal (ni el nombre del peque).
   if (found.locked) return <PinGate token={token} lang={found.room.locale === 'en' ? 'en' : 'es'} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;
   const character = { ...resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale }), photoUrl: avatarSrc(found.room, token) };
+  // Interruptor de pruebas: PANEL_EN_FULL=1 lleva el inglés al panel completo (el mismo que el español). Sin él, sigue PanelEn.
+  if (found.room.locale === 'en' && process.env.PANEL_EN_FULL === '1') {
+    return (
+      <LocaleProvider locale="en">
+        <PajePanel token={token} childLink={childLink} character={character} childName={found.room.childName} characterAlias={found.room.characterAlias} characterGender={found.room.characterGender} readingLevel={found.room.readingLevel} hasPin={found.room.hasPin} billing={billingInfo()} assistant={assistantEnabled()} />
+      </LocaleProvider>
+    );
+  }
   if (found.room.locale === 'en') {
     return (
       <LocaleProvider locale="en">

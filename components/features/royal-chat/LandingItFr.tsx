@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HomeFaq } from '@/components/seo/HomeFaq';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { Retrato } from './RetratoTarjeta';
 
@@ -14,11 +15,14 @@ const PAGINA: Record<string, string> = {
 import { Countdown } from '@/components/seo/Countdown';
 import { MasPersonajes } from '@/components/seo/MasPersonajes';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
+import { billingInfo } from '@/lib/billing';
+import { DonateCard } from './DonateCard';
 
 type Lang = 'it' | 'fr';
 
 const COPY = {
   it: {
+    support: 'Sostieni',
     brand: 'Línea Mágica',
     h1: 'La Befana, Babbo Natale e un elfo birichino sono pronti a scrivere al tuo piccolo',
     sub: 'Una chat privata, solo per lui o per lei, con la vera magia del Natale. Gratis per ora.',
@@ -46,6 +50,7 @@ const COPY = {
     termsHref: '/it/termini',
   },
   fr: {
+    support: 'Soutenir',
     brand: 'Línea Mágica',
     h1: 'Saint Nicolas, le Père Noël et un lutin espiègle sont prêts à écrire à votre petit',
     sub: 'Une discussion privée, rien que pour lui ou pour elle, avec la vraie magie de Noël. Gratuit pour le moment.',
@@ -81,12 +86,14 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
   const T = COPY[lang];
   await track('landing', { src: lang });
   const [portales, familias] = await Promise.all([portalesAbiertos(), familiasAbiertas()]);
+  const donations = billingInfo().donations;
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 lg:max-w-3xl lg:pt-14">
-        <div className="mb-4 flex justify-start">
+        <div className="mb-4 flex items-center justify-between gap-2">
           <LocaleSwitch />
+          {donations && <a href="#donar" className="inline-flex min-h-10 items-center px-1.5 text-[12.5px] font-semibold text-[#f6d77a] underline-offset-2 hover:underline">{T.support}</a>}
         </div>
         <header className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[.25em] text-[#f6d77a]">{T.brand}</p>
@@ -134,7 +141,15 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
           <Link href={T.start} className={BTN}>{T.cta}</Link>
         </section>
 
+        {donations && (
+          <section id="donar" aria-label={T.support} className="mt-10 scroll-mt-4">
+            <DonateCard publico />
+          </section>
+        )}
+
         <MasPersonajes lang={lang === 'it' ? 'it' : 'fr'} />
+
+        <HomeFaq lang={lang} path={`/${lang}`} />
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href={T.landing[0]} className="underline underline-offset-2">{T.landing[1]}</Link>

@@ -1,6 +1,7 @@
 import 'server-only';
 import { derivePassTokens, passExpiresAt, paymentsEnabled } from '@/lib/billing';
 import { mailEnabled, sendMail } from '@/lib/mail';
+import { track } from '@/lib/metrics';
 import { passMail } from '@/lib/mailTemplates';
 import { secEvent } from '@/lib/securityLog';
 import { getSiteUrl } from '@/lib/site';
@@ -58,6 +59,7 @@ export async function fulfillCheckout(session: CheckoutSession): Promise<{ passT
     const mail = passMail(`${origin}/?pase=${tokens.pass}`);
     void sendMail({ to: session.email, ...mail, idempotencyKey: `pase-${session.id}` }).catch(() => {});
   }
+  if (!alreadyDone && session.metadata.extra === '1') await track('extra_pase_pagado', { src: 'web' }).catch(() => {});
   const roomId = session.metadata.room_id;
   if (roomId && /^[0-9a-f-]{36}$/.test(roomId)) {
     if (await store.attachPass(roomId, pass.id)) publishRefresh(roomId);

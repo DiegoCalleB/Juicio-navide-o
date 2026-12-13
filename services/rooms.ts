@@ -11,7 +11,7 @@ import { RoomError } from '@/services/room-errors';
 import { getRoomStore } from '@/services/room-store';
 import { noteRoomVisit } from '@/lib/roomVisit';
 import type { MessageRecord, NewRoom } from '@/services/room-store/types';
-import { paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
+import { extraPortalsPaid, FREE_KIDS_PER_FAMILY, MAX_PORTALS_PER_KID, paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
 import { isUnlocked, scopeOf } from '@/services/pin';
 
@@ -39,6 +39,8 @@ export interface Room {
   hasPin: boolean;
   /** Foto de perfil propia del personaje (ruta en 'media'), si la familia la ha puesto. */
   avatarPath: string | null;
+  /** Cuándo se creó el portal (ISO), si se sabe. */
+  createdAt?: string | null;
 }
 
 export type ReadingLevel = 'yes' | 'learning' | 'no';
@@ -76,8 +78,18 @@ export async function createRoom(
   let familyName: string | null = input.familyName?.trim() || null;
   let familyPassId: string | null = null;
   let familyPin: { parentPin: string; pinRecovery: string | null } | null = null;
+  // Peques que la familia ya tiene (por nombre de pila) y portales del mismo peque: para el tope del modo «gratis con límite».
+  const kidKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const familyKids = new Set<string>();
+  let sameKidRooms = 0;
+  const thisKid = kidKey(input.childName);
   if (input.familyToken && TOKEN_REGEX.test(input.familyToken)) {
     const existing = await store.listRoomsByFamilyHash(hashToken(input.familyToken));
+    for (const x of existing) {
+      const k = kidKey(x.childName);
+      familyKids.add(k);
+      if (k === thisKid) sameKidRooms++;
+    }
     if (existing.length > 0) {
       familyToken = input.familyToken;
       familyName = familyName ?? existing.find((x) => x.familyName)?.familyName ?? null;
@@ -98,6 +110,12 @@ export async function createRoom(
       if ((await store.countTrialRoomsByCreatorSince(creatorHash, since)) >= TRIALS_PER_CREATOR) throw new RoomError('TRIAL_USED');
       trialEndsAt = new Date(Date.now() + trialMs()).toISOString();
     }
+  } else if (extraPortalsPaid() && (familyKids.has(thisKid) ? sameKidRooms >= MAX_PORTALS_PER_KID : familyKids.size >= FREE_KIDS_PER_FAMILY)) {
+    // Uso gratis, con límite por familia: un peque nuevo por encima de los gratis (o demasiados portales del mismo peque) pide el Pase (el de la familia o el de este móvil).
+    const pass = input.passToken ? await checkPass(input.passToken) : null;
+    if (pass?.state === 'ok' && pass.pass) passId = pass.pass.id;
+    else if (familyPassId && (await checkPassById(familyPassId))) passId = familyPassId;
+    else throw new RoomError('PASS_REQUIRED');
   }
   const familySeed = newFamilySeed();
   const parentToken = deriveParentToken(familyToken, familySeed);
@@ -137,7 +155,7 @@ export async function findRoomByToken(token: string, opts: { allowLocked?: boole
   const locked = role === 'parent' && !!rec.parentPin && !(await isUnlocked(scopeOf(rec)));
   if (locked && !opts.allowLocked) return null;
   return {
-    room: { id: rec.id, childName: rec.childName, character: rec.characterId, characterAlias: rec.characterAlias, characterGender: rec.characterGender, childLinkVersion: rec.childLinkVersion, readingLevel: asReading(rec.readingLevel), trialEndsAt: rec.trialEndsAt, passId: rec.passId, locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin, avatarPath: rec.avatarPath },
+    room: { id: rec.id, childName: rec.childName, character: rec.characterId, characterAlias: rec.characterAlias, characterGender: rec.characterGender, childLinkVersion: rec.childLinkVersion, readingLevel: asReading(rec.readingLevel), trialEndsAt: rec.trialEndsAt, passId: rec.passId, locale: parseLocale(rec.locale) ?? 'es', familyHash: rec.familyHash, hasPin: !!rec.parentPin, avatarPath: rec.avatarPath, createdAt: rec.createdAt ?? null },
     role,
     locked,
   };

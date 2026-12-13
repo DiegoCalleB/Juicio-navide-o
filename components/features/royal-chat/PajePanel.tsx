@@ -16,12 +16,14 @@ import { PhotoPicker } from './PhotoPicker';
 import { DeletePortal } from './DeletePortal';
 import { RoomAdmin } from './RoomAdmin';
 import { DonateCard } from './DonateCard';
+import { ApoyoAviso } from './ApoyoAviso';
 import { InviteFamilies } from './InviteFamilies';
 import { SocialInvite } from './SocialInvite';
 import { PassOffer, type BillingInfo } from './PassOffer';
 import { InstallApp } from '@/components/features/InstallApp';
 import { EmailLink } from './EmailLink';
 import { EmailNudge } from './EmailNudge';
+import { FirstMessageNudge } from './FirstMessageNudge';
 import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
@@ -33,7 +35,7 @@ import { useReactionRecorder } from './useReactionRecorder';
 import { useRoomEvents } from './useRoomEvents';
 import { VoiceNote } from './VoiceNote';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
-import { R, useLocale, useRegional } from '@/components/LocaleProvider';
+import { R, useChoose, useLocale, useRegional } from '@/components/LocaleProvider';
 
 const MAX_CHARS = 300;
 const COUNTDOWN_SECONDS = 5;
@@ -64,9 +66,15 @@ interface Access {
 }
 
 /** "quedan 2 días" / "quedan 5 horas" */
-function timeLeft(iso: string): string {
+/** Tiempo que queda de prueba, en el idioma del panel. */
+function timeLeft(iso: string, en = false): string {
   const ms = Date.parse(iso) - Date.now();
   const h = Math.max(1, Math.ceil(ms / 3_600_000));
+  if (en) {
+    if (h < 24) return h === 1 ? 'less than 1 hour left' : `${h} hours left`;
+    const d = Math.ceil(h / 24);
+    return d === 1 ? '1 day left' : `${d} days left`;
+  }
   if (h < 24) return h === 1 ? 'queda menos de 1 hora' : `quedan ${h} horas`;
   const d = Math.ceil(h / 24);
   return d === 1 ? 'queda 1 día' : `quedan ${d} días`;
@@ -77,7 +85,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const locale = useLocale();
   useAutoLock(hasPin, token);
   const r = useRegional();
+  const L = useChoose();
   const [access, setAccess] = useState<Access>({ plan: 'free', trialEndsAt: null, locked: false });
+  const [roomCreatedAt, setRoomCreatedAt] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
   const [familyHref, setFamilyHref] = useState<string | null>(null);
   useEffect(() => {
@@ -93,6 +103,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     return () => clearTimeout(t);
   }, [access]);
   const [messages, setMessages] = useState<RoomMessageDTO[]>([]);
+  const [apoyoAviso, setApoyoAviso] = useState(false);
   const [text, setText] = useState('');
   const [delay, setDelay] = useState<ReplyDelay>(0);
   const [mode, setMode] = useState<'voice' | 'text'>('text'); // por defecto sin voz (decisión del dueño, 2-dic: ahorra ElevenLabs); la voz se elige a mano
@@ -117,6 +128,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [pickedDay, setPickedDay] = useState<number | null>(null);
   /** Programar para otro momento (fecha y hora a elegir). */
   const [whenCustom, setWhenCustom] = useState(false);
+  const delayText = whenCustom ? L('Otro día', 'Another day') : delay === 0 ? L('Ahora', 'Now') : DELAY_LABEL[delay];
   const [optsOpen, setOptsOpen] = useState(false);
   const [whenValue, setWhenValue] = useState('');
   /** Primeros lectores: el enlace del niño abre con todo en MAYÚSCULAS. */
@@ -126,6 +138,21 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const shareLink = capsLink ? `${childLink}?letras=mayus` : childLink;
   /** Ajustes: enlace, seguridad, acceso, compartir y editar el portal. El chat se queda limpio. */
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Padres que más usan el portal (5 o más mensajes suyos): un aviso para apoyar, como mucho cada 30 días y una vez por sesión.
+  const misMensajes = messages.filter((m) => m.from === 'king').length;
+  useEffect(() => {
+    if (!billing?.donations || misMensajes < 5 || settingsOpen) return;
+    const ultimo = Number(localStorage.getItem('lm_apoyo_aviso') ?? 0);
+    if (Date.now() - ultimo < 30 * 86_400_000 || sessionStorage.getItem('lm_apoyo_sesion')) return;
+    sessionStorage.setItem('lm_apoyo_sesion', '1');
+    setApoyoAviso(true);
+    void fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev: 'apoyo_aviso_vista' }) }).catch(() => undefined);
+  }, [billing?.donations, misMensajes, settingsOpen]);
+  const cerrarApoyoAviso = () => {
+    localStorage.setItem('lm_apoyo_aviso', String(Date.now()));
+    setApoyoAviso(false);
+    void fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev: 'apoyo_aviso_cerrar' }) }).catch(() => undefined);
+  };
   const [helpOpen, setHelpOpen] = useState(false);
   /** Modo sorpresa: grabar la reacción de {childName} cuando abre el mensaje. Hoja aparte, a un toque del chat. */
   const [surpriseOpen, setSurpriseOpen] = useState(false);
@@ -148,8 +175,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
       window.location.reload();
       return;
     }
-    const body = (await res.json()) as ApiResult<{ version: string; unchanged?: boolean; messages?: RoomMessageDTO[]; access?: Access }>;
+    const body = (await res.json()) as ApiResult<{ version: string; unchanged?: boolean; messages?: RoomMessageDTO[]; access?: Access; roomCreatedAt?: string | null }>;
     if (!body.ok || !body.data) return;
+    if (body.data.roomCreatedAt !== undefined) setRoomCreatedAt(body.data.roomCreatedAt);
     if (body.data.access) {
       const a = body.data.access;
       setAccess((prev) => (prev.plan === a.plan && prev.locked === a.locked && prev.trialEndsAt === a.trialEndsAt ? prev : a));
@@ -581,14 +609,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <RoyalAvatar character={character} size={40} />
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-[#5eead4]">
-              <IconSeal className="size-3.5" /> Panel de los padres · {childName} no lo ve
+              <IconSeal className="size-3.5" /> {L('Panel de los padres', "Parents' panel")} · {childName} {L('no lo ve', 'cannot see this')}
             </p>
-            <p className="truncate text-[15px] font-semibold">Contestas como {character.name} a {childName}</p>
+            <p className="truncate text-[15px] font-semibold">{L('Contestas como', 'You reply as')} {character.name} {L('a', 'to')} {childName}</p>
           </div>
           <button
             type="button"
-            aria-label="Compartir y ayudarnos"
-            title="Compartir y ayudarnos"
+            aria-label={L('Compartir y ayudarnos', 'Share and support us')}
+            title={L('Compartir y ayudarnos', 'Share and support us')}
             onClick={() => {
               setSettingsOpen(true);
               setHelpOpen(true);
@@ -600,10 +628,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </button>
           <button
             type="button"
-            aria-label="Ajustes"
+            aria-label={L('Ajustes', 'Settings')}
             aria-expanded={settingsOpen}
             aria-controls="panel-setup"
-            title="Ajustes"
+            title={L('Ajustes', 'Settings')}
             onClick={() => setSettingsOpen((v) => !v)}
             className={`relative grid size-9 shrink-0 place-items-center rounded-full text-[16px] active:scale-90 ${settingsOpen ? 'bg-[#5eead4] text-[#04302b]' : 'bg-white/10'}`}
           >
@@ -613,8 +641,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           {hasPin && (
             <button
               type="button"
-              aria-label="Bloquear la pantalla de los padres"
-              title="Bloquear ahora"
+              aria-label={L('Bloquear la pantalla de los padres', "Lock the parents' screen")}
+              title={L('Bloquear ahora', 'Lock now')}
               onClick={async () => {
                 await fetch(`/api/rooms/${token}/pin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'lock' }) });
                 window.location.reload();
@@ -624,24 +652,28 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               🔒
             </button>
           )}
-          {!connected && <span className="text-[11px] font-semibold text-[#5eead4]">Reconectando…</span>}
+          {!connected && <span className="text-[11px] font-semibold text-[#5eead4]">{L('Reconectando…', 'Reconnecting…')}</span>}
           <span
-            title={connected ? 'Conectado en tiempo real' : 'Reconectando…'}
+            title={connected ? L('Conectado en tiempo real', 'Connected in real time') : L('Reconectando…', 'Reconnecting…')}
             className={`size-2.5 shrink-0 rounded-full ${connected ? 'bg-[#7ee2a8]' : 'animate-pulse bg-[#5eead4]'}`}
             role="status"
-            aria-label={connected ? 'Conectado en tiempo real' : 'Reconectando'}
+            aria-label={connected ? L('Conectado en tiempo real', 'Connected in real time') : L('Reconectando', 'Reconnecting')}
           />
         </header>
 
         <EmailNudge token={token} />
+        {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
+        {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
+          <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />
+        )}
 
         {access.plan === 'trial' && !access.locked && access.trialEndsAt && billing?.enabled && (
           <div className="flex items-center gap-2 border-b border-white/10 bg-[#f6d77a]/[.07] px-4 py-1.5 text-[12.5px]">
             <p className="min-w-0 flex-1 text-[#e8f1ff]/80">
-              Prueba gratis · {timeLeft(access.trialEndsAt)}
+              {L('Prueba gratis', 'Free trial')} · {timeLeft(access.trialEndsAt, locale === 'en')}
             </p>
             <button type="button" onClick={() => setOfferOpen((v) => !v)} className="shrink-0 rounded-full border border-[#f6d77a]/60 px-3 py-0.5 text-[12px] font-bold text-[#f6d77a]">
-              {offerOpen ? 'Cerrar' : `Pase ${billing.price}`}
+              {offerOpen ? L('Cerrar', 'Close') : `${L('Pase', 'Pass')} ${billing.price}`}
             </button>
           </div>
         )}
@@ -688,12 +720,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <label htmlFor="caps-link" className="mt-2.5 flex cursor-pointer items-start gap-2.5 rounded-xl bg-black/20 p-2.5 text-[#e8f1ff]/85">
               <input id="caps-link" type="checkbox" checked={capsLink} onChange={(e) => setCapsLink(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#5eead4]" />
               <span>
-                <strong className="font-semibold">Primeros lectores: letra MAYÚSCULA.</strong> El enlace abre con todo el texto en mayúsculas (el niño también puede cambiarlo con el botón «Aa» de la cabecera).
+                <strong className="font-semibold">{L('Primeros lectores: letra MAYÚSCULA.', 'First readers: CAPITAL letters.')}</strong> {L('El enlace abre con todo el texto en mayúsculas (el niño también puede cambiarlo con el botón «Aa» de la cabecera).', 'The link opens with all the text in capitals (your child can also change it with the «Aa» button in the header).')}
               </span>
             </label>
             <div className="mt-2.5 flex gap-2">
               <button type="button" onClick={copyLink} className="min-h-10 flex-1 rounded-xl bg-[#5eead4] px-3 font-bold text-[#04302b] active:scale-[0.98]">
-                {copied ? '¡Copiado!' : 'Copiar enlace'}
+                {copied ? L('¡Copiado!', 'Copied!') : L('Copiar enlace', 'Copy link')}
               </button>
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(shareLink)}`}
@@ -701,15 +733,15 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 rel="noopener noreferrer"
                 className="grid min-h-10 flex-1 place-items-center rounded-xl border border-[#5eead4]/40 px-3 font-bold text-[#5eead4] active:scale-[0.98]"
               >
-                Enviármelo
+                {L('Enviármelo', 'Send it to me')}
               </a>
             </div>
             {askRotate ? (
               <div role="alertdialog" aria-label="Confirmar cambio de enlace" className="mt-3 space-y-2 rounded-xl bg-[#ff8a8c]/10 p-2.5">
-                <p className="font-semibold text-[#ff8a8c]"><R>El enlace actual dejará de funcionar. Tendrás que abrir el nuevo en el móvil de {childName}.</R></p>
+                <p className="font-semibold text-[#ff8a8c]">{L('El enlace actual dejará de funcionar. Tendrás que abrir el nuevo en el móvil de', 'The current link will stop working. You will need to open the new one on the phone of')} {childName}.</p>
                 <div className="flex gap-2">
                   <button type="button" onClick={rotateLink} disabled={rotating} className="flex-1 rounded-lg bg-[#ff8a8c] py-1.5 font-bold text-[#2a0a0c] disabled:opacity-50">
-                    {rotating ? 'Cambiando…' : 'Sí, cambiar'}
+                    {rotating ? L('Cambiando…', 'Changing…') : L('Sí, cambiar', 'Yes, change it')}
                   </button>
                   <button type="button" onClick={() => setAskRotate(false)} disabled={rotating} className="rounded-lg border border-white/20 px-3 py-1.5 font-semibold">
                     No
@@ -718,7 +750,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               </div>
             ) : (
               <button type="button" onClick={() => setAskRotate(true)} className="mt-2.5 text-[12px] text-[#e8f1ff]/55 underline underline-offset-2">
-                ¿Se ha compartido por error? Cambiar el enlace
+                {L('¿Se ha compartido por error? Cambiar el enlace', 'Shared by mistake? Change the link')}
               </button>
             )}
           </section>
@@ -806,32 +838,32 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         <div role="log" aria-label="Conversación" className="flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
           {messages.length === 0 && !presence?.openedAt && (
             <section aria-label="Para empezar" className="space-y-2.5 rounded-2xl border border-[#5eead4]/30 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
-              <p className="text-[15px] font-bold text-[#5eead4]">👋 Para empezar</p>
+              <p className="text-[15px] font-bold text-[#5eead4]">👋 {L('Para empezar', 'To start')}</p>
               <ol className="list-decimal space-y-0.5 pl-5 text-[#e8f1ff]/80">
-                <li>Dale a {childName} su enlace, en su móvil o tablet.</li>
-                <li>Cuando lo abra, escribe aquí abajo el primer saludo como {short}.</li>
+                <li>{L('Dale a', 'Give')} {childName} {L('su enlace, en su móvil o tablet.', 'their link, on their phone or tablet.')}</li>
+                <li>{L('Cuando lo abra, escribe aquí abajo el primer saludo como', 'When they open it, write the first greeting below as')} {short}.</li>
               </ol>
               <div className="flex gap-2">
-                <button type="button" onClick={copyLink} className="min-h-10 flex-1 rounded-xl bg-[#5eead4] px-3 font-bold text-[#04302b] active:scale-[0.98]">{copied ? '¡Copiado!' : 'Copiar su enlace'}</button>
-                <button type="button" onClick={() => setSettingsOpen(true)} className="min-h-10 rounded-xl border border-white/25 px-3 font-semibold active:scale-[0.98]">⚙️ Ajustes</button>
+                <button type="button" onClick={copyLink} className="min-h-10 flex-1 rounded-xl bg-[#5eead4] px-3 font-bold text-[#04302b] active:scale-[0.98]">{copied ? L('¡Copiado!', 'Copied!') : L('Copiar su enlace', 'Copy their link')}</button>
+                <button type="button" onClick={() => setSettingsOpen(true)} className="min-h-10 rounded-xl border border-white/25 px-3 font-semibold active:scale-[0.98]">⚙️ {L('Ajustes', 'Settings')}</button>
               </div>
             </section>
           )}
           {todayMischief && (
             <section aria-label="Idea de travesura" className="rounded-2xl border border-[#5eead4]/35 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
-              <p className="font-semibold text-[#5eead4]">🧝 Idea de travesura · día {todayMischief.day}</p>
-              <p className="mt-1 text-[#e8f1ff]/80"><strong className="font-semibold">Monta esta noche:</strong> {todayMischief.idea}</p>
-              <p className="mt-1 text-[12px] text-[#e8f1ff]/55">Después haz una foto, escribe lo que quieras y prográmalo para la mañana.</p>
+              <p className="font-semibold text-[#5eead4]">🧝 {L('Idea de travesura', 'Mischief idea')} · {L('día', 'day')} {todayMischief.day}</p>
+              <p className="mt-1 text-[#e8f1ff]/80"><strong className="font-semibold">{L('Monta esta noche:', 'Set up tonight:')}</strong> {todayMischief.idea}</p>
+              <p className="mt-1 text-[12px] text-[#e8f1ff]/55">{L('Después haz una foto, escribe lo que quieras y prográmalo para la mañana.', 'Then take a photo, write whatever you like and schedule it for the morning.')}</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setText(fillChild(todayMischief.suggestion, childName).slice(0, MAX_CHARS))}
                   className="min-h-10 rounded-xl border border-[#5eead4]/50 font-bold text-[#5eead4] active:scale-[0.98]"
                 >
-                  Ver una sugerencia de mensaje
+                  {L('Ver una sugerencia de mensaje', 'See a message suggestion')}
                 </button>
                 <button type="button" onClick={() => setIdeasOpen(true)} className="min-h-10 rounded-xl border border-white/20 font-semibold text-[#e8f1ff]/85 active:scale-[0.98]">
-                  Más ideas
+                  {L('Más ideas', 'More ideas')}
                 </button>
               </div>
             </section>
@@ -839,7 +871,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
 
           {messages.length === 0 && (
             <p className="py-8 text-center text-[14px] text-[#e8f1ff]/60">
-              Aún no hay mensajes. Cuando {childName} escriba, lo verás aquí al instante.
+              {L('Aún no hay mensajes. Cuando', 'No messages yet. When')} {childName} {L('escriba, lo verás aquí al instante.', 'writes, you will see it here straight away.')}
             </p>
           )}
 
@@ -849,7 +881,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
 
           {childTyping && (
             <p role="status" className="animate-pop text-[13px] italic text-[#5eead4]">
-              {childName} está escribiendo…
+              {childName} {L('está escribiendo…', 'is typing…')}
             </p>
           )}
           <div ref={endRef} />
@@ -859,16 +891,16 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         {ideasSheet && !settingsOpen && (
           <div role="dialog" aria-label="Ideas para escribir" className="absolute inset-x-0 bottom-0 z-30 max-h-[80%] space-y-2.5 overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#121d33] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 shadow-2xl">
             <div className="flex items-start gap-3">
-              <p className="min-w-0 flex-1 font-serif text-[20px] leading-tight">💡 Ideas para escribir</p>
-              <button type="button" aria-label="Cerrar" onClick={() => setIdeasSheet(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
+              <p className="min-w-0 flex-1 font-serif text-[20px] leading-tight">💡 {L('Ideas para escribir', 'Ideas for writing')}</p>
+              <button type="button" aria-label={L('Cerrar', 'Close')} onClick={() => setIdeasSheet(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
             </div>
           {readingLevel === 'learning' && (
-            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">✏️ Aprende a leer: frases cortas. Lo verá en MAYÚSCULAS.</p>
+            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">✏️ {L('Aprende a leer: frases cortas. Lo verá en MAYÚSCULAS.', 'Learning to read: short sentences. Shown in CAPITALS.')}</p>
           )}
           {readingLevel === 'no' && (
-            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">📖 Aún no lee: que se lo lean en voz alta.</p>
+            <p className="truncate text-[11.5px] leading-snug text-[#f6d77a]/85">📖 {L('Aún no lee: que se lo lean en voz alta.', 'Not reading yet: read it aloud to them.')}</p>
           )}
-          <div role="tablist" aria-label="Momento" className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
+          <div role="tablist" aria-label={L('Momento', 'Moment')} className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none]">
             {character.moments.map((mo) => (
               <button
                 key={mo.id}
@@ -883,7 +915,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             ))}
           </div>
           {activeMoment?.tip && <p className="text-[12px] leading-snug text-[#5eead4]/85">💡 {activeMoment.tip}</p>}
-          <ul className="space-y-1.5" aria-label="Mensajes para elegir">
+          <ul className="space-y-1.5" aria-label={L('Mensajes para elegir', 'Messages to choose from')}>
             {(activeMoment?.replies ?? []).map((tpl) => fillChild(tpl, childName)).map((q) => (
               <li key={q}>
                 <button
@@ -924,19 +956,19 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <div role="dialog" aria-label="Modo sorpresa" className="max-h-[50%] shrink-0 space-y-3 overflow-y-auto border-t border-white/15 bg-[#0d1628] px-4 py-3">
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
-                <p className="font-serif text-[20px] leading-tight">🎁 Modo sorpresa</p>
-                <p className="mt-0.5 text-[12.5px] text-[#e8f1ff]/65">Escribe el mensaje abajo y pulsa «Empezar la sorpresa»: le llega a pantalla completa y puedes grabar su cara al abrirlo.</p>
+                <p className="font-serif text-[20px] leading-tight">🎁 {L('Modo sorpresa', 'Surprise mode')}</p>
+                <p className="mt-0.5 text-[12.5px] text-[#e8f1ff]/65">{L('Escribe el mensaje abajo y pulsa «Empezar la sorpresa»: le llega a pantalla completa y puedes grabar su cara al abrirlo.', 'Write the message below and tap «Start the surprise»: it arrives full screen and you can record their face as they open it.')}</p>
               </div>
-              <button type="button" aria-label="Cerrar" onClick={() => setSurpriseOpen(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
+              <button type="button" aria-label={L('Cerrar', 'Close')} onClick={() => setSurpriseOpen(false)} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
             </div>
           <section className="rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13px] leading-relaxed">
             <p className="flex items-center gap-2 font-semibold text-[#5eead4]">
-              <IconFilm className="size-5" /> Graba su reacción
+              <IconFilm className="size-5" /> {L('Graba su reacción', 'Record their reaction')}
             </p>
-            <div role="radiogroup" aria-label="Cómo grabar" className="mt-2 flex gap-1 rounded-xl bg-white/5 p-1">
+            <div role="radiogroup" aria-label={L('Cómo grabar', 'How to record')} className="mt-2 flex gap-1 rounded-xl bg-white/5 p-1">
               {[
-                { v: false, label: r('Con otro móvil') },
-                { v: true, label: r('Con este móvil') },
+                { v: false, label: L('Con otro móvil', 'With another phone') },
+                { v: true, label: L('Con este móvil', 'With this phone') },
               ].map((o) => (
                 <button
                   key={o.label}
@@ -953,16 +985,16 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
             <p className="mt-2 text-[#e8f1ff]/75">
               {recordHere ? (
-                <R>Se graba con la <strong>cámara trasera de este móvil</strong>. Apúntalo al niño y verás la imagen mientras contestas. El vídeo se queda en tu móvil: no se sube a ningún sitio.</R>
+                <>{L('Se graba con la', 'It is recorded with the')} <strong>{L('cámara trasera de este móvil', 'rear camera of this phone')}</strong>. {L('Apúntalo al niño y verás la imagen mientras contestas. El vídeo se queda en tu móvil: no se sube a ningún sitio.', 'Point it at the child and you will see the picture while you reply. The video stays on your phone: it is not uploaded anywhere.')}</>
               ) : (
-                <R>Lo mejor para la calidad: que otra persona grabe con <strong>otro móvil</strong>. Así tú no tocas nada y sale buena imagen.</R>
+                <>{L('Lo mejor para la calidad: que otra persona grabe con', 'Best quality: have someone else record with')} <strong>{L('otro móvil', 'another phone')}</strong>. {L('Así tú no tocas nada y sale buena imagen.', 'That way you do not touch anything and the picture comes out well.')}</>
               )}
             </p>
             {rec.error && <p role="alert" className="mt-2 text-[12.5px] text-[#ff8a8c]">{rec.error}</p>}
             <ol className="mt-2 list-decimal space-y-0.5 pl-5 text-[#e8f1ff]/70">
-              <li>Escribe abajo el mensaje de la sorpresa.</li>
-              <li>Pulsa “Empezar la sorpresa”.</li>
-              <li>{recordHere ? `Tienes ${COUNTDOWN_SECONDS} segundos para apuntar la cámara al niño.` : `Quien graba tiene ${COUNTDOWN_SECONDS} segundos para enfocar al niño.`}</li>
+              <li>{L('Escribe abajo el mensaje de la sorpresa.', 'Write the surprise message below.')}</li>
+              <li>{L('Pulsa «Empezar la sorpresa».', 'Tap «Start the surprise».')}</li>
+              <li>{recordHere ? L(`Tienes ${COUNTDOWN_SECONDS} segundos para apuntar la cámara al niño.`, `You have ${COUNTDOWN_SECONDS} seconds to point the camera at the child.`) : L(`Quien graba tiene ${COUNTDOWN_SECONDS} segundos para enfocar al niño.`, `Whoever records has ${COUNTDOWN_SECONDS} seconds to focus on the child.`)}</li>
             </ol>
             <button
               type="button"
@@ -970,15 +1002,15 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               disabled={!text.trim() || photo !== null || countdown !== null || rec.phase === 'preparing' || rec.phase === 'recording'}
               className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#5eead4]/50 font-bold text-[#5eead4] disabled:opacity-40 active:scale-[0.98]"
             >
-              <IconFilm className="size-5" /> {rec.phase === 'preparing' ? 'Abriendo la cámara…' : 'Empezar la sorpresa'}
+              <IconFilm className="size-5" /> {rec.phase === 'preparing' ? L('Abriendo la cámara…', 'Opening the camera…') : L('Empezar la sorpresa', 'Start the surprise')}
             </button>
-            {!text.trim() && <p className="mt-1.5 text-center text-[11.5px] text-[#e8f1ff]/45">Primero escribe el mensaje de abajo.</p>}
+            {!text.trim() && <p className="mt-1.5 text-center text-[11.5px] text-[#e8f1ff]/45">{L('Primero escribe el mensaje de abajo.', 'First write the message below.')}</p>}
             {surpriseSent && (
               <div role="status" className="mt-3 animate-pop rounded-xl bg-[#7ee2a8]/10 p-3 text-center">
-                <p className="font-semibold text-[#7ee2a8]">¡Sorpresa enviada! Sigue grabando.</p>
-                <p className="mt-1 text-[12.5px] text-[#e8f1ff]/70">Si te ha salido bien, súbelo y enseña la app a otros padres:</p>
+                <p className="font-semibold text-[#7ee2a8]">{L('¡Sorpresa enviada! Sigue grabando.', 'Surprise sent! Keep recording.')}</p>
+                <p className="mt-1 text-[12.5px] text-[#e8f1ff]/70">{L('Si te ha salido bien, súbelo y enseña la app a otros padres:', 'If it turned out well, upload it and show the app to other parents:')}</p>
                 <button type="button" onClick={shareApp} className="mt-2 min-h-10 rounded-xl bg-[#5eead4] px-4 font-bold text-[#04302b] active:scale-[0.98]">
-                  {shared ? '¡Listo!' : 'Compartir la app'}
+                  {shared ? L('¡Listo!', 'Done!') : L('Compartir la app', 'Share the app')}
                 </button>
               </div>
             )}
@@ -992,13 +1024,13 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             billing={billing}
             roomToken={token}
             childName={childName}
-            title="La prueba gratis ha terminado"
+            title={L('La prueba gratis ha terminado', 'The free trial has ended')}
             onUnlocked={() => {
               versionRef.current = '';
               void refresh();
             }}
           />
-          <p className="text-center text-[11.5px] text-[#e8f1ff]/55"><R>{childName} puede seguir leyendo todo lo que ya le habéis escrito. Ve que {short} «ha ido a preparar la magia».</R></p>
+          <p className="text-center text-[11.5px] text-[#e8f1ff]/55">{childName} {L('puede seguir leyendo todo lo que ya le habéis escrito. Ve que', 'can keep reading everything you have already written. They see that')} {short} {L('«ha ido a preparar la magia».', '«has gone to prepare the magic».')}</p>
         </footer>
         ) : (
         <footer className="space-y-2.5 border-t border-white/10 bg-[#121d33] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
@@ -1052,14 +1084,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 setText(e.target.value);
                 signalTyping();
               }}
-              placeholder={video ? 'Pie del vídeo (opcional)…' : photo ? 'Pie de foto (opcional)…' : `Escribe el mensaje de ${short}…`}
+              placeholder={video ? L('Pie del vídeo (opcional)…', 'Video caption (optional)…') : photo ? L('Pie de foto (opcional)…', 'Photo caption (optional)…') : L(`Escribe el mensaje de ${short}…`, `Write ${short}'s message…`)}
               className="w-full resize-none rounded-2xl border border-white/15 bg-[#0a1220] px-3.5 py-3 pr-12 text-[15px] text-[#e8f1ff] placeholder:text-[#e8f1ff]/35 focus:border-[#5eead4] focus:outline-none"
             />
             <div className="absolute right-2 top-2">
               <PhotoPicker
                 onPick={pickPhotoFile}
                 onPickVideo={pickVideoFile}
-                label="Adjuntar una foto o un vídeo"
+                label={L('Adjuntar una foto o un vídeo', 'Attach a photo or video')}
                 className="grid size-9 place-items-center rounded-full text-[#5eead4] active:bg-white/10"
               />
             </div>
@@ -1070,26 +1102,26 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <div className="flex flex-wrap items-center gap-2">
               {text.trim().length >= 5 && (
                 <button type="button" onClick={polish} disabled={polishing} className="rounded-full border border-[#f6d77a]/60 px-3 py-1 text-[12.5px] font-bold text-[#f6d77a] disabled:opacity-50 active:bg-white/5">
-                  {polishing ? 'Poniendo magia…' : 'Mejorar con magia'}
+                  {polishing ? L('Poniendo magia…', 'Adding magic…') : L('Mejorar con magia', 'Improve with magic')}
                 </button>
               )}
               {beforePolish !== null && (
                 <button type="button" onClick={() => { setText(beforePolish); setBeforePolish(null); }} className="text-[12px] text-[#e8f1ff]/60 underline underline-offset-2">
-                  Deshacer
+                  {L('Deshacer', 'Undo')}
                 </button>
               )}
-              <span className="text-[11px] text-[#e8f1ff]/40">Corrige faltas y lo dice como {short}</span>
+              <span className="text-[11px] text-[#e8f1ff]/40">{L('Corrige faltas y lo dice como', 'Fixes mistakes and says it as')} {short}</span>
             </div>
           )}
 
           {KING_VOICE_ENABLED && !photo && !access.locked && trialVoiceLeft !== null && (
               <p className="text-[11.5px] leading-snug text-[#f6d77a]/85">
                 {trialVoiceLeft > 0
-                  ? `🎙️ Prueba gratis: ${trialVoiceLeft === 1 ? 'te queda 1 mensaje' : `te quedan ${trialVoiceLeft} mensajes`} con la voz de ${short}.`
-                  : `🎙️ Ya has usado los ${TRIAL_VOICE_MESSAGES} mensajes con voz de la prueba.`}{' '}
+                  ? `🎙️ ${L('Prueba gratis:', 'Free trial:')} ${trialVoiceLeft === 1 ? L('te queda 1 mensaje', 'you have 1 message left') : L(`te quedan ${trialVoiceLeft} mensajes`, `you have ${trialVoiceLeft} messages left`)} ${L('con la voz de', 'with the voice of')} ${short}.`
+                  : `🎙️ ${L(`Ya has usado los ${TRIAL_VOICE_MESSAGES} mensajes con voz de la prueba.`, `You have used the ${TRIAL_VOICE_MESSAGES} voice messages of the trial.`)}`}{' '}
                 {billing?.enabled && (
                   <button type="button" onClick={() => setOfferOpen(true)} className="font-bold underline underline-offset-2">
-                    Con el Pase, todos con voz
+                    {L('Con el Pase, todos con voz', 'With the Pass, every message has voice')}
                   </button>
                 )}
               </p>
@@ -1098,8 +1130,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <div className="space-y-1.5">
               {trialVoiceLeft !== 0 ? (
                 <div className="flex items-center gap-2">
-                  <span className="w-14 text-[12px] text-[#e8f1ff]/60">Como</span>
-                  <div role="radiogroup" aria-label="Formato de la respuesta" className="flex flex-1 gap-1 rounded-xl bg-white/5 p-1">
+                  <span className="w-14 text-[12px] text-[#e8f1ff]/60">{L('Como', 'As')}</span>
+                  <div role="radiogroup" aria-label={L('Formato de la respuesta', 'Reply format')} className="flex flex-1 gap-1 rounded-xl bg-white/5 p-1">
                     {(['voice', 'text'] as const).map((m) => (
                       <button
                         key={m}
@@ -1109,7 +1141,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                         onClick={() => setMode(m)}
                         className={`flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold transition-colors ${mode === m ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
                       >
-                        {m === 'voice' ? '🎙️ Con voz' : '✏️ Solo texto'}
+                        {m === 'voice' ? L('🎙️ Con voz', '🎙️ With voice') : L('✏️ Solo texto', '✏️ Text only')}
                       </button>
                     ))}
                   </div>
@@ -1120,7 +1152,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                       disabled={!text.trim() || previewing}
                       className="shrink-0 rounded-xl border border-[#5eead4]/50 px-2.5 py-1.5 text-[12px] font-bold text-[#5eead4] disabled:opacity-40"
                     >
-                      {previewing ? 'Preparando…' : '▶ Escuchar'}
+                      {previewing ? L('Preparando…', 'Preparing…') : L('▶ Escuchar', '▶ Listen')}
                     </button>
                   )}
                 </div>
@@ -1131,14 +1163,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <div className="flex gap-2">
           <button
             type="button"
-            aria-label={`Opciones de envío: cuándo llega (${whenCustom ? 'otro día' : DELAY_LABEL[delay]})`}
+            aria-label={`${L('Opciones de envío: cuándo llega', 'Sending options: when it arrives')} (${delayText})`}
             aria-expanded={optsOpen}
             aria-controls="send-opts"
             onClick={() => setOptsOpen((v) => !v)}
             className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white/5 px-3 text-left text-[12.5px] font-semibold text-[#e8f1ff]/80"
           >
             <span className="flex-1 truncate">
-              🕐 Cuándo llega · {whenCustom ? 'Otro día' : DELAY_LABEL[delay]}
+              🕐 {L('Cuándo llega', 'Arrives')} · {delayText}
             </span>
             <span aria-hidden className={`transition-transform ${optsOpen ? 'rotate-180' : ''}`}>▾</span>
           </button>
@@ -1153,7 +1185,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </div>
           <div id="send-opts" hidden={!optsOpen} className="space-y-2.5">
           <div className="flex items-center gap-2">
-            <span className="w-14 text-[12px] text-[#e8f1ff]/60">Llega en</span>
+            <span className="w-14 text-[12px] text-[#e8f1ff]/60">{L('Llega en', 'Arrives in')}</span>
             <div role="radiogroup" aria-label="Cuándo llega la respuesta" className="flex flex-1 gap-1 rounded-xl bg-white/5 p-1">
               {REPLY_DELAYS.map((d) => (
                 <button
@@ -1183,7 +1215,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </div>
           {whenCustom && (
             <div className="space-y-1.5 rounded-xl bg-white/5 p-2.5">
-              <label htmlFor="when-custom" className="block text-[12px] text-[#e8f1ff]/70">Cuándo le llega (fecha y hora)</label>
+              <label htmlFor="when-custom" className="block text-[12px] text-[#e8f1ff]/70">{L('Cuándo le llega (fecha y hora)', 'When it arrives (date and time)')}</label>
               <input
                 id="when-custom"
                 type="datetime-local"
@@ -1217,8 +1249,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#5eead4] to-[#14b8a6] font-bold text-[#04302b] shadow-lg disabled:opacity-50 active:scale-[0.99]"
           >
             {sending
-              ? voiceNow ? `Grabando la voz de ${short}…` : 'Enviando…'
-              : video ? `Enviar vídeo como ${short}` : photo ? `Enviar foto como ${short}` : voiceNow ? `Enviar con la voz de ${short}` : `Enviar como ${short}`}
+              ? voiceNow ? `${L('Grabando la voz de', 'Recording the voice of')} ${short}…` : L('Enviando…', 'Sending…')
+              : video ? `${L('Enviar vídeo como', 'Send video as')} ${short}` : photo ? `${L('Enviar foto como', 'Send photo as')} ${short}` : voiceNow ? `${L('Enviar con la voz de', 'Send with the voice of')} ${short}` : `${L('Enviar como', 'Send as')} ${short}`}
           </button>
         </footer>
         ))}

@@ -85,12 +85,13 @@ interface RoomRow {
   pin_recovery: string | null;
   avatar_path: string | null;
   visit_device: string | null;
+  created_at?: string | null;
   expires_at: string;
   child_token_hash: string;
   parent_token_hash: string;
 }
 const ROOM_COLUMNS =
-  'id, child_name, character_id, character_alias, character_gender, child_link_version, reading_level, trial_ends_at, pass_id, locale, family_hash, family_seed, family_name, parent_pin, pin_recovery, avatar_path, visit_device, expires_at, child_token_hash, parent_token_hash';
+  'id, child_name, character_id, character_alias, character_gender, child_link_version, reading_level, trial_ends_at, pass_id, locale, family_hash, family_seed, family_name, parent_pin, pin_recovery, avatar_path, visit_device, created_at, expires_at, child_token_hash, parent_token_hash';
 const toRoom = (d: RoomRow): RoomRecord => ({
   id: d.id,
   childName: d.child_name,
@@ -109,6 +110,7 @@ const toRoom = (d: RoomRow): RoomRecord => ({
   pinRecovery: d.pin_recovery ?? null,
   avatarPath: d.avatar_path ?? null,
   visitSet: !!d.visit_device,
+  createdAt: d.created_at ?? null,
   expiresAt: d.expires_at,
   childTokenHash: d.child_token_hash,
   parentTokenHash: d.parent_token_hash,

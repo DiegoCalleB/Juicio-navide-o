@@ -33,11 +33,35 @@ export function trialMs(): number {
   return TRIAL_DAYS * 86_400_000;
 }
 
+/** Hay clave de Stripe (o el simulador de pruebas), con independencia de los interruptores de cobro. */
+function stripeConfigured(): boolean {
+  return isStripeFake() || /^(sk|rk)_/.test(process.env.STRIPE_SECRET_KEY ?? '');
+}
+
 /** Cobros activos: hay clave de Stripe (o el simulador de pruebas). */
 export function paymentsEnabled(): boolean {
   // Interruptor para ir gratis «de momento» sin tocar las claves de Stripe: PAYMENTS_OFF=1 apaga los cobros y los límites de la prueba.
   if (process.env.PAYMENTS_OFF === '1') return false;
-  return isStripeFake() || /^(sk|rk)_/.test(process.env.STRIPE_SECRET_KEY ?? '');
+  return stripeConfigured();
+}
+
+/** Peques gratis por familia cuando solo se cobra por los extra (EXTRA_PORTALS_PAID=1). Entre 1 y 10; 2 por defecto. */
+export const FREE_KIDS_PER_FAMILY = Math.max(1, Math.min(10, Math.round(Number(process.env.FREE_KIDS_PER_FAMILY)) || 2));
+/** Portales gratis por peque (un personaje cada uno: Papá Noel, Reyes, elfo, Ratoncito…). Entre 1 y 10; 5 por defecto. */
+export const MAX_PORTALS_PER_KID = Math.max(1, Math.min(10, Math.round(Number(process.env.MAX_PORTALS_PER_KID)) || 5));
+
+/**
+ * Modo «gratis, con límite por familia» (decisión del dueño, 10-dic): el uso sigue siendo gratis, pero a partir del
+ * peque número FREE_KIDS_PER_FAMILY + 1 (por nombre de pila) hace falta el Pase; el mismo peque con otros personajes es gratis hasta MAX_PORTALS_PER_KID. Funciona con PAYMENTS_OFF=1 (los textos siguen en
+ * «Gratis por ahora»). Si los cobros normales están activos, ya hay prueba de 3 días en cada portal y esta regla no se aplica.
+ */
+export function extraPortalsPaid(): boolean {
+  return process.env.EXTRA_PORTALS_PAID === '1' && !paymentsEnabled() && stripeConfigured();
+}
+
+/** ¿Se puede abrir el pago del Pase? Con los cobros normales o con el límite por familia. */
+export function checkoutEnabled(): boolean {
+  return paymentsEnabled() || extraPortalsPaid();
 }
 
 /**
@@ -110,7 +134,7 @@ export function derivePassTokens(stripeSessionId: string): { pass: string } {
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** Lo que necesitan las pantallas de los padres para mostrar la oferta. */
-export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean } {
+export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean; extraPortals: { free: number } | null } {
   const p = currentPrice(now);
   let launchNote: string | null = null;
   let campaign: { label: string; until: string } | null = null;
@@ -125,5 +149,5 @@ export function billingInfo(now: Date = billingNow()): { enabled: boolean; price
     const last = new Date(Date.parse(`${p.launchUntil}T12:00:00Z`) - 86_400_000);
     launchNote = `hasta el ${last.getUTCDate()} de ${MONTHS[last.getUTCMonth()]}`;
   }
-  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled() };
+  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid() ? { free: FREE_KIDS_PER_FAMILY } : null };
 }

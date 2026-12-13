@@ -16,6 +16,9 @@ export interface Guide {
   /** Personaje con el que se abre /crear al pulsar el botón. */
   characterId: string;
   ctaLabel: string;
+  /** Fecha real de publicación/actualización si difiere de CONTENT_UPDATED. */
+  published?: string;
+  publishedLabel?: string;
   sections: GuideSection[];
   faq: Faq[];
   links: { href: string; label: string }[];
@@ -23,7 +26,7 @@ export interface Guide {
 
 const FREE = '__FREE__';
 
-export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes' | 'escribir-reyes' | 'escribir-papa-noel';
+export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes' | 'escribir-reyes' | 'escribir-papa-noel' | 'audio-papa-noel' | 'alternativa-videollamada' | 'sobre-linea-magica' | 'mensaje-reyes' | 'mensajes-elfo';
 
 export const GUIDES: Record<GuideId, Guide> = {
   'nombres-elfo': {
@@ -154,6 +157,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     ],
     links: [
       { href: '/carta-ratoncito-perez', label: 'Cartas del Ratoncito Pérez para copiar: primer diente, último diente y más' },
+      { href: '/cuanto-deja-el-ratoncito-perez', label: 'Cuánto deja el Ratoncito Pérez por un diente' },
       { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez: que le escriba a tu peque' },
       { href: 'https://www.gutenberg.org/ebooks/36558', label: 'El cuento original completo, gratis, en el Proyecto Gutenberg (enlace externo)' },
     ],
@@ -308,6 +312,241 @@ export const GUIDES: Record<GuideId, Guide> = {
       { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' },
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque' },
       { href: '/chat-rey-melchor', label: 'Chat con el Rey Melchor' },
+    ],
+  },
+
+  'audio-papa-noel': {
+    id: 'audio-papa-noel',
+    path: '/audio-papa-noel-personalizado',
+    short: 'Audio de Papá Noel personalizado',
+    title: 'Audio de Papá Noel personalizado con su nombre',
+    description: 'Papá Noel saluda a tu peque por su nombre con un audio que escribes tú: guiones para copiar, duración por edad y chat privado sin app. Gratis por ahora.',
+    h1: 'Un audio de Papá Noel que dice el nombre de tu peque',
+    lead: 'En Línea Mágica, Papá Noel puede enviarle a tu peque un audio corto llamándole por su nombre, dentro de su chat privado. El texto lo escribes tú desde tu panel —con su nombre, sus gustos y lo que ha hecho esta semana— y llega con la voz de Papá Noel cuando tú decidas. No es una llamada en directo ni un vídeo: es un mensaje más de su conversación.',
+    characterId: 'papa_noel',
+    ctaLabel: 'Crear el portal de mi peque',
+    published: '2026-12-12',
+    publishedLabel: '12 de diciembre de 2026',
+    sections: [
+      {
+        h2: 'Cómo funciona en 3 pasos',
+        list: [
+          { label: '1. Crea su portal', text: 'Solo el nombre de pila de tu peque y elegir a Papá Noel. Tarda un minuto y no hace falta descargar nada.' },
+          { label: '2. Dale su enlace privado', text: 'Se abre en el navegador del móvil o la tablet de casa. Papá Noel le saluda por su nombre en su chat.' },
+          { label: '3. Escribe el audio', text: 'Desde tu panel escribes el texto y eliges si va como mensaje escrito o con la voz de Papá Noel, ahora o programado para Nochebuena.' },
+        ],
+      },
+      {
+        h2: 'Guiones de audio de Papá Noel para copiar',
+        list: [
+          { label: 'Primer saludo', text: '«¡Jo, jo, jo! Hola, [Nombre]. Soy Papá Noel y te escribo desde el Polo Norte. Los elfos me han hablado muy bien de ti. ¿Qué tal te has portado este año?»' },
+          { label: 'Respuesta a su carta', text: '«[Nombre], he leído tu carta en el taller. Me ha encantado tu dibujo. He apuntado tus deseos en mi libreta dorada, sin prometer nada: los elfos están trabajando mucho.»' },
+          { label: 'Ánimo si se ha portado regular', text: '«He oído que hoy ha sido un día difícil, [Nombre]. A todos nos pasa. Mañana es un día nuevo y confío en que lo vas a intentar con todas tus fuerzas.»' },
+          { label: 'Nochebuena', text: '«Esta noche paso por tu casa, [Nombre]. Deja un poquito de leche y una galleta, y a dormir pronto: solo puedo entrar cuando los niños duermen.»' },
+          { label: 'Mañana de Navidad', text: '«¡Feliz Navidad, [Nombre]! Anoche pasé por tu casa mientras dormías. Gracias por las galletas y por cuidar tan bien de tu familia.»' },
+        ],
+      },
+      {
+        h2: 'Cuánto debe durar el audio, según la edad',
+        list: [
+          { label: 'De 3 a 5 años', text: 'Frases muy cortas y cálidas: su nombre, una cosa buena concreta y una despedida. Unos 15 segundos bastan.' },
+          { label: 'De 6 a 8 años', text: 'Pueden con 20-30 segundos: nombre, un detalle de su año, una pregunta y el cierre. Es la edad que más lo repite.' },
+          { label: 'De 9 a 10 años', text: 'Un audio breve y con humor funciona mejor que uno largo. El detalle personal es lo que convence, no la duración.' },
+        ],
+      },
+      { h2: 'Qué hace que el audio parezca de verdad', paras: ['Que Papá Noel sepa cosas que solo sabe quien conoce a tu peque: su nombre dicho dos veces, una buena acción concreta de esta semana, el nombre de su mascota o de su hermano, y una pista de su carta sin prometer ningún regalo. Como el texto lo escribes tú, cada audio es único y nunca dice nada que no quieras.'] },
+    ],
+    faq: [
+      { q: '¿Cómo hago un audio de Papá Noel con el nombre de mi hijo?', a: 'Crea su portal en Línea Mágica con solo su nombre de pila, elige a Papá Noel y escribe el texto del audio desde tu panel. Llega a su chat privado con la voz del personaje, cuando tú decidas. ' + FREE },
+      { q: '¿Es una llamada en directo con Papá Noel?', a: 'No. Es un audio dentro de un chat privado: el texto lo escribes tú y nadie improvisa con tu hijo. Puedes programarlo para Nochebuena o enviarlo al momento.' },
+      { q: '¿Qué datos hay que dar?', a: 'Solo el nombre de pila. Nunca apellidos, dirección ni teléfono, y sin cuentas ni contraseñas: el portal se abre con un enlace privado.' },
+      { q: '¿Cuánto cuesta el audio de Papá Noel?', a: FREE },
+      { q: '¿Hace falta descargar una app?', a: 'No. Todo funciona desde el navegador del móvil, la tablet o el ordenador, con un enlace privado.' },
+    ],
+    links: [
+      { href: '/chat-papa-noel', label: 'Chat con Papá Noel: que le escriba a tu peque por su nombre' },
+      { href: '/alternativa-videollamada-papa-noel', label: '¿Videollamada con Papá Noel o chat controlado por la familia?' },
+      { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' },
+      { href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel' },
+    ],
+  },
+  'alternativa-videollamada': {
+    id: 'alternativa-videollamada',
+    path: '/alternativa-videollamada-papa-noel',
+    short: 'Alternativa a la videollamada con Papá Noel',
+    title: '¿Videollamada con Papá Noel o chat familiar?',
+    description: 'Comparativa honesta: videollamada o chat con IA frente a un chat privado donde la familia escribe los mensajes de Papá Noel. Sin cámara y sin desconocidos.',
+    h1: '¿Videollamada con Papá Noel o chat controlado por la familia?',
+    lead: 'Hay dos formas de que Papá Noel «hable» con tu peque en Navidad: una videollamada o un chat donde un personaje de IA improvisa en directo, o un chat privado donde los mensajes los escribe la familia. Línea Mágica es lo segundo: ningún desconocido ni ninguna IA habla con tu hijo; Papá Noel dice exactamente lo que tú escribes, con su nombre y, si quieres, con su voz.',
+    characterId: 'papa_noel',
+    ctaLabel: 'Crear el portal de mi peque',
+    published: '2026-12-12',
+    publishedLabel: '12 de diciembre de 2026',
+    sections: [
+      {
+        h2: 'Comparativa de formatos',
+        list: [
+          { label: 'Quién habla con tu peque', text: 'Videollamada/IA: un actor o un personaje de IA en directo. Línea Mágica: la familia, desde un panel privado.' },
+          { label: 'Cámara y micrófono', text: 'Videollamada: sí, tu peque se ve y se oye. Línea Mágica: no se usa la cámara ni se graba vídeo suyo.' },
+          { label: 'Datos que se piden', text: 'Según el servicio: correo, cuenta y datos del niño. Línea Mágica: solo el nombre de pila, sin cuentas ni contraseñas.' },
+          { label: 'Control del contenido', text: 'En directo no puedes revisar lo que se dirá. Aquí cada mensaje lo escribes o lo apruebas tú antes de que llegue.' },
+          { label: 'Momento de envío', text: 'La llamada es a una hora fija. El chat permite programar mensajes para la mañana, la víspera o la mañana de Navidad.' },
+          { label: 'Precio', text: 'Las llamadas suelen cobrarse por minutos o por vídeo. Línea Mágica, de momento, es gratis y sin tarjeta.' },
+        ],
+      },
+      { h2: 'Cuándo puede encajar una videollamada', paras: ['Si tu peque es mayor, le hace ilusión ver a Papá Noel en pantalla y la familia está presente durante toda la llamada, una videollamada puede ser un momento bonito. Revisa antes qué datos piden, si graban la conversación y cuánto cuesta en total.'] },
+      { h2: 'Cuándo encaja mejor el chat de la familia', paras: ['Si tu peque es pequeño, si prefieres que ningún desconocido ni ninguna IA improvise con él, o si quieres que Papá Noel sepa cosas concretas de su semana —su mascota, su cole, lo que ha hecho bien—, el chat controlado por la familia es más seguro y más personal. Además dura todo diciembre, no dos minutos.'] },
+    ],
+    faq: [
+      { q: '¿Es seguro que mi hijo haga una videollamada con una IA de Papá Noel?', a: 'Depende del servicio: revisa qué datos pide, si usa cámara y micrófono, si graba la conversación y si un adulto puede estar presente. La alternativa sin esos riesgos es un chat privado donde la familia escribe los mensajes.' },
+      { q: '¿Línea Mágica es una videollamada?', a: 'No. Es un chat privado con enlace: los mensajes de Papá Noel los escribe la familia y pueden llevar su voz en audio. No hay cámara ni nadie improvisando con tu hijo.' },
+      { q: '¿Papá Noel puede hablarle por audio sin llamada?', a: 'Sí: escribes el texto y llega como audio con la voz de Papá Noel a su chat, ahora o programado. Tienes guiones listos en la página del audio personalizado.' },
+      { q: '¿Cuánto cuesta Línea Mágica?', a: FREE },
+    ],
+    links: [
+      { href: '/audio-papa-noel-personalizado', label: 'Audio de Papá Noel personalizado con su nombre' },
+      { href: '/chat-papa-noel', label: 'Chat con Papá Noel' },
+      { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
+      { href: '/guia', label: 'Guía para padres: cómo funciona y qué datos se guardan' },
+    ],
+  },
+  'sobre-linea-magica': {
+    id: 'sobre-linea-magica',
+    path: '/sobre-linea-magica',
+    short: 'Qué es Línea Mágica',
+    title: 'Qué es Línea Mágica España y cómo funciona',
+    description: 'Línea Mágica España (lineamagica.es) es un chat privado donde Papá Noel, los Reyes Magos, el elfo Chispa y el Ratoncito Pérez escriben a tu peque por su nombre. Lo escribe tu familia, sin app. Gratis por ahora.',
+    h1: 'Qué es Línea Mágica España',
+    lead: 'Línea Mágica España (lineamagica.es; también buscado como «linea magica», sin tilde) es un servicio web español que crea un chat privado entre un niño y un personaje mágico: Papá Noel, los Reyes Magos, el elfo travieso Chispa, el Ratoncito Pérez y personajes regionales como Olentzero, el Tió de Nadal y el Apalpador. Los mensajes los escribe la familia desde un panel privado y pueden llevar la voz del personaje. Funciona en el navegador, sin app ni cuentas, con un enlace privado. Actualmente es gratis y sin tarjeta (diciembre de 2026).',
+    characterId: 'papa_noel',
+    ctaLabel: 'Crear el portal de mi peque',
+    published: '2026-12-12',
+    publishedLabel: '12 de diciembre de 2026',
+    sections: [
+      {
+        h2: 'Qué es y qué no es',
+        list: [
+          { label: 'Es un chat privado', text: 'Cada peque tiene su enlace privado, largo y aleatorio. Sin buscador, sin perfiles y sin cuentas: nadie puede encontrarle.' },
+          { label: 'Lo escribe la familia', text: 'Los mensajes los escribe un familiar adulto desde su panel, con el nombre, los gustos y las anécdotas de su peque. Ningún desconocido ni ninguna IA improvisa con el niño.' },
+          { label: 'No es una app', text: 'No hay que descargar nada: se abre desde el navegador del móvil, la tablet o el ordenador.' },
+          { label: 'No es una llamada', text: 'No hay videollamada ni llamadas en directo. Los mensajes pueden llevar audio con la voz del personaje, programado por la familia.' },
+          { label: 'No confundir', text: 'Es el servicio español de lineamagica.es, no otras aplicaciones de nombre parecido orientadas a otros países.' },
+        ],
+      },
+      {
+        h2: 'Línea Mágica (España) no es una app de llamadas con IA',
+        paras: ['Hay servicios de nombre parecido en otros países. Este es el de España, en lineamagica.es, y su modelo es distinto: no hay llamadas en directo ni una IA improvisando con tu peque.'],
+        list: [
+          { label: 'La familia escribe', text: 'Cada mensaje lo escribe y lo controla un familiar adulto desde su panel: qué dice el personaje, cuándo llega y si lleva voz. Nada se improvisa.' },
+          { label: 'Sin descargas ni cuentas', text: 'No es una app que haya que instalar: se abre en el navegador con un enlace privado, solo con el nombre de pila de tu peque.' },
+          { label: 'Personajes de aquí', text: 'Papá Noel, los Reyes Magos, el elfo travieso Chispa y el Ratoncito Pérez, además de Olentzero, el Tió de Nadal y el Apalpador.' },
+          { label: 'Gratis por ahora', text: 'Actualmente es gratis y sin tarjeta (diciembre de 2026), con apoyo económico voluntario. Si el modelo cambia, se dirá claramente antes de cobrar nada.' },
+        ],
+      },
+      {
+        h2: 'Privacidad y datos',
+        list: [
+          { label: 'Solo el nombre de pila', text: 'Nunca apellidos, dirección, teléfono ni ubicación. Sin cámara.' },
+          { label: 'Borrado automático', text: 'Las conversaciones se eliminan a los 45 días o pasadas las fiestas, y la familia puede borrar el portal cuando quiera.' },
+          { label: 'Precio', text: 'De momento es gratis y no pide tarjeta. Existe un apoyo económico voluntario para mantenerlo; con o sin apoyo, todo funciona igual. Si el modelo cambia, se dirá claramente antes de cobrar nada.' },
+        ],
+      },
+      { h2: 'Personajes', paras: ['Papá Noel y el elfo travieso Chispa en Navidad; Melchor, Gaspar y Baltasar, juntos o por separado, para Reyes; el Ratoncito Pérez todo el año, cuando se cae un diente; y Olentzero (País Vasco y Navarra), el Tió de Nadal (Cataluña) y el Apalpador (Galicia) para las tradiciones de cada región. También hay versiones en inglés, italiano y francés.'] },
+    ],
+    faq: [
+      { q: '¿Qué es Línea Mágica?', a: 'Un servicio web español de chat privado: Papá Noel, los Reyes Magos, el elfo Chispa o el Ratoncito Pérez escriben a tu peque por su nombre y los mensajes los escribe la familia desde un panel privado.' },
+      { q: '¿Es gratis Línea Mágica?', a: FREE },
+      { q: '¿Hace falta descargar una app o crear una cuenta?', a: 'No. Se abre desde el navegador con un enlace privado, sin cuentas ni contraseñas.' },
+      { q: '¿Quién escribe los mensajes?', a: 'La familia. Ningún desconocido ni ninguna IA habla con tu hijo; tú decides qué dice el personaje, cuándo llega y si lleva voz.' },
+      { q: '¿Qué datos se guardan?', a: 'El nombre de pila, el personaje elegido y los mensajes de la conversación. Se borra solo a los 45 días o pasadas las fiestas, o antes si borras el portal.' },
+      { q: '¿Línea Mágica es de España?', a: 'Sí. Línea Mágica España es el servicio de lineamagica.es, pensado para familias de España y sus tradiciones: Papá Noel, Reyes Magos, elfo travieso, Ratoncito Pérez y personajes regionales como Olentzero, el Tió de Nadal y el Apalpador.' },
+      { q: '¿Es lo mismo que lineamagica.app?', a: 'No, no es el mismo servicio. Aquí, en lineamagica.es, no hay app que descargar ni llamadas con IA: es un chat privado en el navegador y los mensajes los escribe tu familia.' },
+    ],
+    links: [
+      { href: '/guia', label: 'Guía para padres: cómo funciona paso a paso' },
+      { href: '/chat-papa-noel', label: 'Chat con Papá Noel' },
+      { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
+      { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso Chispa' },
+      { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez' },
+      { href: '/recursos', label: 'Cartas, ideas y guías de Navidad' },
+      { href: '/privacidad', label: 'Política de privacidad' },
+      { href: '/contacto', label: 'Contacto' },
+    ],
+  },
+  'mensaje-reyes': {
+    id: 'mensaje-reyes',
+    path: '/mensaje-reyes-magos-personalizado',
+    short: 'Mensaje de los Reyes Magos personalizado',
+    title: 'Mensaje de los Reyes Magos personalizado',
+    description: 'Los Reyes Magos le escriben a tu peque por su nombre: respuesta a su carta, víspera y mañana del 6 de enero, en un chat privado. Gratis por ahora.',
+    h1: 'Un mensaje de los Reyes Magos con el nombre de tu peque',
+    lead: 'Con Línea Mágica, Melchor, Gaspar y Baltasar —juntos o el Rey favorito de tu peque— le escriben por su nombre en un chat privado: acusan recibo de su carta, le preguntan cómo se ha portado y le hablan la víspera de Reyes. Los mensajes los escribes tú desde tu panel y pueden llevar la voz del Rey.',
+    characterId: 'reyes_magos',
+    ctaLabel: 'Crear el portal de mi peque',
+    published: '2026-12-12',
+    publishedLabel: '12 de diciembre de 2026',
+    sections: [
+      {
+        h2: 'Mensajes de los Reyes para copiar',
+        list: [
+          { label: 'Respuesta a su carta', text: '«[Nombre], tu carta ha llegado a Oriente y la he leído con mucha atención. Cuéntame cuál es el regalo que más ilusión te haría y por qué.»' },
+          { label: 'Si pide demasiado', text: '«He apuntado todos tus deseos, [Nombre]. Los camellos no pueden con todo, así que elegiré con cariño lo que más te va a gustar.»' },
+          { label: 'Víspera de Reyes (5 de enero)', text: '«Estamos preparando los camellos, [Nombre]. Esta noche deja los zapatos listos, un poco de agua para ellos y a dormir pronto.»' },
+          { label: 'Mañana del 6 de enero', text: '«¡Buenos días, [Nombre]! Hemos pasado por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?»' },
+          { label: 'Carbón con cariño', text: '«Este año te ha costado un poco portarte bien, [Nombre]. Te dejo un poco de carbón dulce y mucha confianza para el año que viene.»' },
+        ],
+      },
+      { h2: 'Un Rey o los tres', paras: ['Puedes abrir un portal con los tres Reyes a la vez, que hablan en plural, o elegir al favorito de tu peque: Melchor, Gaspar o Baltasar tienen su propio chat. El portal funciona durante toda la época de Reyes y los mensajes se pueden programar para la víspera y la mañana del 6.'] },
+    ],
+    faq: [
+      { q: '¿Cómo hago un mensaje personalizado de los Reyes Magos?', a: 'Crea el portal de tu peque con solo su nombre de pila, elige a los Reyes o a uno de ellos y escribe los mensajes desde tu panel. Le llegan a su chat privado, con texto o con la voz del Rey. ' + FREE },
+      { q: '¿Puede escribir solo Melchor, Gaspar o Baltasar?', a: 'Sí. Cada Rey tiene su propio portal y su propia página; también puedes abrir uno con los tres juntos.' },
+      { q: '¿Hasta cuándo puedo abrir el portal de Reyes?', a: 'Durante toda la época de Reyes, hasta pasadas las fiestas. Lo ideal es abrirlo cuando escriba su carta y programar el mensaje de la víspera.' },
+      { q: '¿Es gratis?', a: FREE },
+    ],
+    links: [
+      { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
+      { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' },
+      { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos' },
+      { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' },
+    ],
+  },
+  'mensajes-elfo': {
+    id: 'mensajes-elfo',
+    path: '/mensajes-elfo-travieso',
+    short: 'Mensajes del elfo travieso',
+    title: 'Mensajes del elfo travieso para cada mañana',
+    description: 'Notas y mensajes del elfo travieso para copiar cada mañana de diciembre, y cómo hacer que le escriba a tu peque por su nombre en un chat privado.',
+    h1: 'Mensajes del elfo travieso para dejar cada mañana',
+    lead: 'El elfo travieso vive de sus notas: una al llegar, una tras cada trastada y una al despedirse. Aquí tienes mensajes cortos para copiar cada mañana de diciembre y, si quieres ir un paso más allá, la forma de que el elfo le escriba a tu peque por su nombre en un chat privado, con la foto de la trastada.',
+    characterId: 'duende_chispa',
+    ctaLabel: 'Que el elfo le escriba por su nombre',
+    published: '2026-12-12',
+    publishedLabel: '12 de diciembre de 2026',
+    sections: [
+      {
+        h2: 'Mensajes del elfo para copiar',
+        list: [
+          { label: 'Llegada', text: '«¡Hola, [Nombre]! Anoche aterricé desde el Polo Norte y he pasado la aduana con mi pasaporte. Me llamo Chispa y cada mañana estaré en un sitio distinto. ¿Me buscas?»' },
+          { label: 'Tras una trastada', text: '«¡Anoche me divertí muchísimo, [Nombre]! He hecho una trastada en la cocina. Pista: huele a galletas. ¿La has visto?»' },
+          { label: 'Escondite', text: '«Hoy me he escondido muy bien, [Nombre]. Si me encuentras antes del desayuno, te cuento un secreto del Polo Norte.»' },
+          { label: 'Para que se porte bien', text: '«Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!»' },
+          { label: 'Despedida', text: '«Me vuelvo al Polo Norte, [Nombre]. Ha sido el mejor diciembre de mi vida. Pórtate bien y nos vemos el año que viene.»' },
+        ],
+      },
+      { h2: 'Nota en papel o mensaje en su chat', paras: ['La nota en papel junto a la trastada es el clásico. La versión en chat añade algo que el papel no puede: el elfo le saluda por su nombre, le manda la foto de la trastada y tu peque puede contestarle. Tú respondes como el elfo desde tu panel, cuando puedas, y puedes programar el mensaje para primera hora de la mañana.'] },
+    ],
+    faq: [
+      { q: '¿Qué mensaje deja el elfo travieso el primer día?', a: 'Una carta de llegada: quién es, cómo se llama, que viene del Polo Norte y que cada mañana estará en un sitio distinto. Arriba tienes un modelo para copiar y en la página de cartas del elfo, más versiones.' },
+      { q: '¿Puede el elfo escribirle a mi peque por su nombre?', a: 'Sí: creas su portal, eliges al elfo y le pones el nombre que hayáis escogido. Le escribe en un chat privado y tú contestas desde tu panel. ' + FREE },
+      { q: '¿Cuándo se despide el elfo travieso?', a: 'Lo habitual es en Nochebuena, el 24 de diciembre, para volver al Polo Norte. Una nota de despedida cierra el mes con mucha ilusión.' },
+      { q: '¿Es gratis?', a: FREE },
+    ],
+    links: [
+      { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' },
+      { href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso: llegada, bienvenida y despedida' },
+      { href: '/chat-elfo-navidad', label: 'Chat con el elfo travieso' },
+      { href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso: 60 ideas' },
     ],
   },
 };

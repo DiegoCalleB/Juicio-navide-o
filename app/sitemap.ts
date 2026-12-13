@@ -16,6 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const edited = new Date('2026-12-05T00:00:00Z');
   // Páginas publicadas el 6-dic (cartas, guías, recursos): su fecha real de creación.
   const nuevo = new Date('2026-12-06T00:00:00Z');
+  // Páginas creadas el 12-dic (briefs 02 y 03).
+  const hoy = new Date('2026-12-12T00:00:00Z');
+  // Páginas de intención y entidad publicadas el 12-dic (audio, alternativa videollamada, sobre, mensaje Reyes, mensajes elfo).
+  const dic12 = new Date('2026-12-12T00:00:00Z');
   // Solo el mundo mágico (REGLA DE ORO): la zona de mayores no se indexa.
   return [
     { url: `${base}/`, lastModified: edited, changeFrequency: 'weekly', priority: 1 },
@@ -26,7 +30,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Las 24 noches del elfo: páginas con una idea cada una (Google ya las indexa por los enlaces; así también Bing y con fecha real).
     // Con la ilustración de cada noche: ayuda a aparecer en Google Imágenes («ideas elfo travieso»).
     ...elfNights().map((n) => { const art = elfArt(n.day); return { url: `${base}/ideas-elfo/${n.day}`, lastModified: edited, changeFrequency: 'monthly' as const, priority: 0.6, ...(art ? { images: [`${base}${art.src}`] } : {}) }; }),
-    { url: `${base}/recursos`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/recursos`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/audio-papa-noel-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/alternativa-videollamada-papa-noel`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/sobre-linea-magica`, lastModified: dic12, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/mensaje-reyes-magos-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/mensajes-elfo-travieso`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/llamada-papa-noel`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/papa-noel-personalizado-con-nombre`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/mensaje-papa-noel-por-edades`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/mensaje-reyes-magos-por-edades`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/ideas-elfo-travieso-por-edades`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/guia`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/chat-papa-noel`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/chat-reyes-magos`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
@@ -34,6 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/chat-elfo-navidad`, lastModified: edited, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/carta-elfo-travieso`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/carta-ratoncito-perez`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/cuanto-deja-el-ratoncito-perez`, lastModified: hoy, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/cuenta-atras-reyes-magos`, lastModified: hoy, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/carta-papa-noel`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/carta-reyes-magos`, lastModified: nuevo, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/nombres-elfo-travieso`, lastModified: nuevo, changeFrequency: 'monthly', priority: 0.7 },
@@ -62,6 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/ca/xat-tio-de-nadal`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/eu/olentzero-txata`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/fr/lutin`, lastModified: edited, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/seres-magicos`, lastModified: hoy, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/en`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/it`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/fr`, changeFrequency: 'weekly', priority: 0.7 },

@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from 'next';
+import { HomeFaq } from '@/components/seo/HomeFaq';
 import Link from 'next/link';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 import { Retrato } from '@/components/features/royal-chat/RetratoTarjeta';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
+import { DonateCard } from '@/components/features/royal-chat/DonateCard';
+import { billingInfo } from '@/lib/billing';
 import { Countdown } from '@/components/seo/Countdown';
 import { MasPersonajes } from '@/components/seo/MasPersonajes';
 
@@ -26,12 +29,14 @@ export default async function EnglishHome() {
   await track('landing', { src: 'en' });
   const portales = await portalesAbiertos();
   const familias = await familiasAbiertas();
+  const donations = billingInfo().donations;
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 lg:max-w-3xl lg:pt-14">
-        <div className="mb-4 flex justify-start">
+        <div className="mb-4 flex items-center justify-between gap-2">
           <LocaleSwitch />
+          {donations && <a href="#donar" className="inline-flex min-h-10 items-center px-1.5 text-[12.5px] font-semibold text-[#f6d77a] underline-offset-2 hover:underline">Support</a>}
         </div>
         <header className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[.25em] text-[#f6d77a]">Línea Mágica</p>
@@ -87,7 +92,25 @@ export default async function EnglishHome() {
           </Link>
         </section>
 
+        {donations && (
+          <section id="donar" aria-label="Support" className="mt-10 scroll-mt-4">
+            <DonateCard publico />
+          </section>
+        )}
+
         <MasPersonajes lang="en" />
+
+        <section aria-labelledby="santa-letter" className="mt-10">
+          <h2 id="santa-letter" className="mb-2 text-center font-serif text-[24px] text-[#f6d77a]">A letter from Santa for your child</h2>
+          <p className="mx-auto max-w-2xl text-center text-[15px] leading-relaxed text-[#fff6dc]/85">
+            Santa can write to your child by name, in a private chat that only your family opens. Start with a short letter, then let him keep the conversation going.
+          </p>
+          <blockquote className="mx-auto mt-4 max-w-2xl rounded-2xl border border-white/10 bg-white/[.05] p-4 text-[14.5px] leading-relaxed text-[#fff6dc]/90">
+            Dear [Name], this year I have been watching you very carefully from the North Pole. Keep being kind, and keep your sleigh bells ready. Love, Santa Claus.
+          </blockquote>
+        </section>
+
+        <HomeFaq lang="en" path="/en" />
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href="/en/privacy" className="underline underline-offset-2">Privacy</Link>

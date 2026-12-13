@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { paymentsEnabled } from '@/lib/billing';
-import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
+import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, organizationLd, SITE_NAME, webSiteLd } from '@/lib/seo';
 import { UI, freeAnswerLang } from '@/lib/seoLandings';
 import type { Guide } from '@/lib/seoGuides';
 
@@ -24,9 +24,11 @@ export function GuidePage({ guide }: { guide: Guide }) {
         data={graphLd(
           {
             '@type': 'Article', '@id': `${url}#article`, mainEntityOfPage: url, url, inLanguage: 'es-ES',
-            headline: guide.h1, description: guide.description, image: absUrl(`${guide.path}/opengraph-image`), datePublished: CONTENT_UPDATED, dateModified: CONTENT_UPDATED,
-            author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') }, publisher: { '@id': `${absUrl('/')}#org` },
+            headline: guide.h1, description: guide.description, image: absUrl(`${guide.path}/opengraph-image`), datePublished: guide.published ?? CONTENT_UPDATED, dateModified: guide.published ?? CONTENT_UPDATED,
+            author: { '@id': `${absUrl('/')}#org` }, publisher: { '@id': `${absUrl('/')}#org` },
           },
+          organizationLd(),
+          webSiteLd(),
           faqLd(guide.path, faqs),
           breadcrumbLd(guide.path, [{ name: SITE_NAME, path: '/' }, { name: guide.short, path: guide.path }]),
         )}
@@ -40,7 +42,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <header className="text-center">
           <h1 className="font-serif text-[31px] leading-tight lg:text-[42px]">{guide.h1}</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{guide.lead}</p>
-          <p className="mt-2 text-[12.5px] text-[#fff6dc]/50">Actualizado el <time dateTime={CONTENT_UPDATED}>{CONTENT_UPDATED_LABEL}</time></p>
+          <p className="mt-2 text-[12.5px] text-[#fff6dc]/50">Actualizado el <time dateTime={guide.published ?? CONTENT_UPDATED}>{guide.publishedLabel ?? CONTENT_UPDATED_LABEL}</time></p>
           <Link href={cta} className={BTN}>{guide.ctaLabel}</Link>
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
         </header>
@@ -96,6 +98,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
             <Link href="/" className="underline-offset-2 hover:underline">Inicio</Link>
             <Link href="/recursos" className="underline-offset-2 hover:underline">Todos los recursos</Link>
             <Link href="/guia" className="underline-offset-2 hover:underline">Cómo funciona</Link>
+            <Link href="/sobre-linea-magica" className="underline-offset-2 hover:underline">Qué es Línea Mágica</Link>
             <Link href="/terminos" className="underline-offset-2 hover:underline">Condiciones de uso</Link>
           </nav>
         </footer>

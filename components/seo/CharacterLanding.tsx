@@ -86,6 +86,23 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           </ul>
         </section>
 
+        {landing.sections?.map((sec) => (
+          <section key={sec.id} aria-labelledby={sec.id} className="mt-9">
+            <h2 id={sec.id} className="mb-2 font-serif text-[24px] text-[#f6d77a]">{sec.title}</h2>
+            <p className="text-[15px] leading-relaxed text-[#fff6dc]/90">{sec.answer}</p>
+            {sec.paragraphs?.map((x) => (
+              <p key={x} className="mt-3 text-[15px] leading-relaxed text-[#fff6dc]/80">{x}</p>
+            ))}
+            {sec.items && (
+              <ul className="mt-3 grid gap-2.5">
+                {sec.items.map((x) => (
+                  <li key={x} className={`text-[14.5px] leading-snug text-[#fff6dc]/85 ${CARD}`}>{x}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
         <section aria-labelledby="extra" className="mt-9">
           <h2 id="extra" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.extra.title}</h2>
           <p className="text-[15px] leading-relaxed text-[#fff6dc]/80">{landing.extra.text}</p>

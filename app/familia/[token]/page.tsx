@@ -7,6 +7,7 @@ import { LocaleProvider } from '@/components/LocaleProvider';
 import { billingInfo } from '@/lib/billing';
 import { originFromHeaders } from '@/lib/site';
 import { familyHasPin, familyLockState } from '@/services/pin';
+import { track } from '@/lib/metrics';
 import { getFamily } from '@/services/rooms';
 
 export const dynamic = 'force-dynamic';
@@ -20,6 +21,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ token: 
   const { token } = await params;
   const state = await familyLockState(token);
   if (state === 'missing') notFound();
+  await track('familia_vista', { src: 'web' });
   // Con PIN: sin desbloquear no se envía ningún nombre ni enlace.
   if (state === 'locked') return <PinGate token={token} />;
   const family = await getFamily(token);

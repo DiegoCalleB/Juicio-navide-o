@@ -5,14 +5,20 @@ import 'server-only';
  * y, si el hosting la da, país y ciudad (aproximados). Nunca se guarda la IP ni el texto del navegador; solo una etiqueta corta
  * que se suma a un contador por día (`metrics_daily`, eventos `vis_*`). Sin cookies, sin terceros.
  */
-export const VISIT_EVENTS = ['vis_disp', 'vis_so', 'vis_nav', 'vis_idioma', 'vis_pais', 'vis_ciudad'] as const;
-export type VisitEvent = (typeof VISIT_EVENTS)[number];
+export const VISIT_KEYS = ['disp', 'so', 'nav', 'idioma', 'region', 'pais', 'ciudad'] as const;
+/** vis = visita a la portada · pc = portal creado · pa = el peque abre su portal. Mismas etiquetas, distinto momento. */
+export const VISIT_PREFIXES = ['vis', 'pc', 'pa'] as const;
+export type VisitPrefix = (typeof VISIT_PREFIXES)[number];
+export type VisitEvent = `${VisitPrefix}_${(typeof VISIT_KEYS)[number]}`;
+export const VISIT_EVENTS: VisitEvent[] = VISIT_PREFIXES.flatMap((p) => VISIT_KEYS.map((k) => `${p}_${k}` as VisitEvent));
 
 export interface VisitInfo {
   vis_disp: string;
   vis_so: string;
   vis_nav: string;
   vis_idioma: string;
+  /** Región del idioma del navegador (es-ES → «es», es-MX → «mx»): aproxima el país cuando el hosting no manda geolocalización. */
+  vis_region?: string;
   vis_pais?: string;
   vis_ciudad?: string;
 }
@@ -65,6 +71,12 @@ export function languageOf(acceptLanguage: string | null): string {
   return /^[a-z]{2,3}$/i.test(first) ? first.toLowerCase() : 'desconocido';
 }
 
+/** Región del idioma preferido (es-ES → «es», es-MX → «mx», en-GB → «gb»). Sin región en la cabecera, nada. */
+export function regionOf(acceptLanguage: string | null): string | undefined {
+  const m = (acceptLanguage ?? '').split(',')[0]?.trim().match(/^[a-z]{2,3}-([a-z]{2})(?:[;-]|$)/i);
+  return m ? m[1]!.toLowerCase() : undefined;
+}
+
 /** País (ISO) y ciudad, solo si el hosting o la CDN los añaden como cabecera. Si no hay cabecera, no se inventa nada. */
 export function placeOf(h: Hdr): { pais?: string; ciudad?: string } {
   const pais = (h.get('cf-ipcountry') ?? h.get('x-vercel-ip-country') ?? h.get('x-country-code') ?? h.get('cloudfront-viewer-country') ?? '').trim();
@@ -86,6 +98,8 @@ export function visitInfo(h: Hdr, ua: string): VisitInfo {
     vis_nav: browserOf(ua),
     vis_idioma: languageOf(h.get('accept-language')),
   };
+  const region = regionOf(h.get('accept-language'));
+  if (region) info.vis_region = region;
   if (pais) info.vis_pais = pais;
   if (ciudad) info.vis_ciudad = ciudad;
   return info;

@@ -2,9 +2,10 @@ import { TRIAL_DAYS } from '@/lib/billing';
 import { ITFR_LANDINGS } from '@/lib/seoLandingsItFr';
 import { CAEU_LANDINGS } from '@/lib/seoLandingsCaEu';
 import { MORE_LANDINGS, type MoreLandingId } from '@/lib/seoLandingsMore';
+import { DIC12_LANDINGS, type DicLandingId } from '@/lib/seoLandingsDic12';
 import type { Faq } from '@/lib/seo';
 
-export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas' | 'tio-de-nadal-ca' | 'olentzero-eu' | 'carta-ratoncito' | 'carta-elfo' | 'carta-papa-noel' | 'carta-reyes' | 'carta-olentzero' | 'carta-tio' | 'carta-apalpador' | MoreLandingId;
+export type LandingId = 'papa-noel' | 'reyes-magos' | 'rey-melchor' | 'rey-gaspar' | 'rey-baltasar' | 'ratoncito-perez' | 'elfo-navidad' | 'olentzero' | 'tio-de-nadal' | 'apalpador' | 'befana' | 'saint-nicolas' | 'tio-de-nadal-ca' | 'olentzero-eu' | 'carta-ratoncito' | 'carta-elfo' | 'carta-papa-noel' | 'carta-reyes' | 'carta-olentzero' | 'carta-tio' | 'carta-apalpador' | MoreLandingId | DicLandingId;
 
 export interface Idea { situation: string; text: string }
 export type LandingLang = 'es' | 'it' | 'fr' | 'en' | 'ca' | 'eu';
@@ -26,7 +27,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     ideasHint: 'Cambia [Nombre] por el de tu peque y cópialos tal cual.', copy: 'Copiar mensaje', copied: '¡Copiado!',
     cdUnits: ['días', 'horas', 'min', 'seg'], cdToday: '¡Es hoy!',
     faqTitle: 'Preguntas frecuentes', moreTitle: 'Más personajes mágicos',
-    footer: [['/', 'Inicio'], ['/recursos', 'Cartas, ideas y guías'], ['/guia', 'Cómo funciona'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
+    footer: [['/', 'Inicio'], ['/recursos', 'Cartas, ideas y guías'], ['/guia', 'Cómo funciona'], ['/sobre-linea-magica', 'Qué es Línea Mágica'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
     moreLinks: ['/privacidad', '/prueba'],
   },
   en: {
@@ -109,6 +110,8 @@ export interface Landing {
   countdown?: { title: string; dateText: string; month: number; day: number };
   /** La historia que hay detrás del personaje (origen de la tradición). Opcional. */
   story?: { title: string; paragraphs: string[] };
+  /** Secciones extra con su propia pregunta (H2), respuesta directa y, si hace falta, una lista. Van tras las ideas. */
+  sections?: { id: string; title: string; answer: string; paragraphs?: string[]; items?: string[] }[];
 }
 
 /** Respuestas comunes. Los cobros están apagados de momento: el texto lo dice con honestidad y cambia solo si se encienden. */
@@ -160,11 +163,22 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Hoy es Papá Noel: un abuelo risueño al que cada familia imagina a su manera, y que siempre tiene tiempo para leer las cartas de los niños.',
       ],
     },
-    links: [{ href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel: guía y ejemplos' }, { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres, cuántos son y dónde vive' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/audio-papa-noel-personalizado', label: 'Audio de Papá Noel personalizado con su nombre' }, { href: '/alternativa-videollamada-papa-noel', label: '¿Videollamada con Papá Noel o chat controlado por la familia?' }, { href: '/como-escribir-carta-papa-noel', label: 'Cómo escribir la carta a Papá Noel: guía y ejemplos' }, { href: '/renos-de-papa-noel', label: 'Los renos de Papá Noel: nombres, cuántos son y dónde vive' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Cuándo escribe Papá Noel',
       text: 'Puedes abrir el portal en cuanto empiece diciembre y dejar que Papá Noel acompañe a tu peque hasta Nochebuena: un primer saludo, noticias del taller, preguntas sobre cómo se ha portado y, si quieres, una pantalla sorpresa para la mañana de Navidad.',
     },
+    sections: [
+      {
+        id: 'audio-papa-noel',
+        title: '¿Papá Noel puede hablarle a mi peque por audio?',
+        answer: 'Sí. Además del chat escrito, Papá Noel puede enviarle un audio corto con su nombre, para escucharlo desde el móvil o la tablet con su enlace privado.',
+        paragraphs: [
+          'Escribes tú el texto y el audio sale con la voz de Papá Noel. No es una llamada en directo ni un vídeo: es un mensaje más de su chat, y decides cuándo llega.',
+          'Solo se usa el nombre de pila de tu peque. No hace falta instalar nada.',
+        ],
+      },
+    ],
     faq: [
       { q: '¿Cómo puedo hablar con Papá Noel por chat?', a: 'Crea el portal de tu peque en un minuto, elige a Papá Noel y dale su enlace privado. Papá Noel le saluda por su nombre y mantenéis la conversación en tiempo real, desde cada móvil.' },
       { q: '¿Cómo hago un mensaje de Papá Noel personalizado para mi hijo?', a: 'Crea su portal con solo su nombre de pila y escribe tú los mensajes como Papá Noel desde tu panel: con su nombre, con texto, foto o vídeo, ahora o programados para Nochebuena. No es un vídeo genérico: cada mensaje lo decides tú, y si quieres puede llevar la voz del personaje.' },
@@ -209,7 +223,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
       ],
     },
-    links: [{ href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado con su nombre' }, { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
       text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
@@ -424,7 +438,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       { situation: 'Para que se porte bien', text: 'Esta noche tengo que contarle a Papá Noel cómo te has portado, [Nombre]. ¡Voy a decirle cosas buenísimas!' },
       { situation: 'Despedida del día', text: 'Me voy a dormir un ratito, [Nombre]. Mañana seguro que me escondo en un sitio nuevo. ¡Hasta mañana!' },
     ],
-    links: [{ href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso: más de 60 ideas' }, { href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso para copiar: llegada, bienvenida y despedida' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
+    links: [{ href: '/mensajes-elfo-travieso', label: 'Mensajes del elfo travieso para dejar cada mañana' }, { href: '/nombres-elfo-travieso', label: 'Nombres para el elfo travieso: más de 60 ideas' }, { href: '/carta-elfo-travieso', label: 'Cartas del elfo travieso para copiar: llegada, bienvenida y despedida' }, { href: '/ideas-elfo', label: 'Las 24 trastadas del elfo travieso, una por noche' }, { href: '/ideas-elfo/sin-tiempo', label: 'Trastadas del elfo para cuando no tienes tiempo' }],
     countdown: { title: 'El elfo travieso se despide en…', dateText: 'Nochebuena · 24 de diciembre', month: 12, day: 24 },
     story: {
       title: 'La historia de los elfos y del elfo travieso',
@@ -767,6 +781,21 @@ export const LANDINGS: Record<LandingId, Landing> = {
       text: 'La carta de respuesta se deja unos días antes de la noche del 5 de enero, para que tu peque sepa que los Reyes han leído la suya. La de la víspera, esa misma noche, junto a los zapatos. Y la de la mañana de Reyes, junto a los regalos, para que la encuentre al despertar. Si prefieres no escribir a mano, copia el texto y pégalo en tu editor.',
     },
     links: [{ href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque por su nombre' }, { href: '/carta-papa-noel', label: 'Cartas de Papá Noel para copiar' }],
+    sections: [
+      {
+        id: 'carta-bebe',
+        title: '¿Se puede escribir una carta a los Reyes para un bebé?',
+        answer: 'Sí. Los Reyes la leen aunque el peque todavía no sepa leer, y la carta queda como recuerdo para guardar.',
+        paragraphs: [
+          'Escríbela en letra grande y clara, en tres o cuatro líneas, y guárdala junto a su primer libro de cuentos o su juguete favorito.',
+        ],
+        items: [
+          'Modelo corto: «Queridísimo/a [Nombre]: los Reyes te hemos visto crecer. Este año te traemos algo para jugar y descubrir. Con cariño, los Reyes Magos.»',
+          'Qué pedir a esa edad: juguetes por tipo (sonido, encajar piezas, cuentos de tela), no por marca.',
+          'Elige juguetes para su edad: mira siempre la indicación del fabricante.',
+        ],
+      },
+    ],
     faq: [
       { q: '¿Cómo respondo a la carta a los Reyes Magos de mi hijo?', a: 'Copia la carta de respuesta de esta página, cambia [Nombre] por el de tu peque, comenta algo concreto de lo que pidió y déjala junto a sus zapatos unos días antes del 5 de enero.' },
       { q: '¿Qué hago si pide muchas cosas?', a: 'Es normal. Los Reyes pueden contestar que no todo cabe en los camellos y que han elegido con cariño lo que más ilusión le va a hacer. Hay una carta preparada para ese caso.' },
@@ -903,6 +932,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
   ...ITFR_LANDINGS,
   ...CAEU_LANDINGS,
   ...MORE_LANDINGS,
+  ...DIC12_LANDINGS,
 };
 
 /** Landings en español, en el orden en que se enlazan entre sí. */
