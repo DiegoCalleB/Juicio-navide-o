@@ -404,6 +404,7 @@ export const GUIDES: Record<GuideId, Guide> = {
       { q: '¿Cuánto cuesta Línea Mágica?', a: FREE },
     ],
     links: [
+      { href: '/llamada-papa-noel', label: 'Llamada de Papá Noel: qué hay y qué no hay' },
       { href: '/audio-papa-noel-personalizado', label: 'Audio de Papá Noel personalizado con su nombre' },
       { href: '/chat-papa-noel', label: 'Chat con Papá Noel' },
       { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
