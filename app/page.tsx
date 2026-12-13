@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const social = `${BRAND} · ${hero.tagline}`;
   return {
     title: { absolute: title },
-    description: 'Línea Mágica España: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez escriben a tu peque por su nombre. Lo escribe tu familia, sin descargas. Gratis por ahora.',
+    description: 'Línea Mágica España: chat privado con Papá Noel, los Reyes o el elfo, que escriben a tu peque por su nombre. No es una llamada en directo. Gratis por ahora.',
     alternates: { canonical: '/', languages: { es: '/', 'es-ES': '/', en: '/en', it: '/it', fr: '/fr', 'x-default': '/' } },
     openGraph: { type: 'website', siteName: BRAND, locale: 'es_ES', url: '/', title: social, description: hero.subtitle },
     twitter: { card: 'summary_large_image', title: social, description: hero.subtitle },
