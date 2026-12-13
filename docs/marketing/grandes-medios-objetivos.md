@@ -44,3 +44,27 @@
 - Uno por medio. Si no contestan en dos semanas, no se insiste más.
 - Sin datos de uso que no tengamos. Lo que digamos debe estar en la web.
 - Ninguna cifra inventada.
+
+## Mensajes cortos para Instagram (un mensaje directo por cuenta oficial, a mano)
+
+> Antes de enviar: busca la cuenta oficial del medio (no inventar el @), comprueba que es la de la sección adecuada y no envíes a la vez el correo y el mensaje.
+
+1. **El País (Sociedad o Tecnología):**
+   «Hola, somos Línea Mágica: un chat privado en el que Papá Noel o los Reyes escriben al niño por su nombre, con mensajes escritos por la familia. Si os interesa para la sección de sociedad, os envío los datos. Gracias.»
+
+2. **El Mundo (Sociedad):**
+   «Hola, somos Línea Mágica: un chat privado con Olentzero, el Tió de Nadal o el Apalpador para los niños, en su lengua regional. ¿Os interesaría contarlo? Os paso más datos si me decís.»
+
+3. **ABC (Sociedad o Familia):**
+   «Hola, somos Línea Mágica: cartas de los Reyes y de Papá Noel para copiar, gratis, con la historia de cada tradición. Si os sirve para una pieza de Navidad, escribo lo que necesitéis.»
+
+4. **RTVE (La mañana de La 1):**
+   «Hola, somos Línea Mágica: un chat privado con los Reyes para los niños, que escribe la familia y no es una llamada en directo. Si os encaja en el programa, os enviamos una demostración sin niños en pantalla.»
+
+5. **Telemadrid (Informativos o Sociedad):**
+   «Hola, somos Línea Mágica, un servicio hecho en Madrid: Papá Noel y los Reyes escriben a los niños con su nombre. Si os interesa contarlo desde la comunidad, os paso lo que necesitéis.»
+
+6. **Espejo Público (Antena 3):**
+   «Hola, somos Línea Mágica: un chat privado con Papá Noel, gratis de momento, sin llamadas en directo. Si os interesa hablar de regalos digitales de Navidad, os escribo los datos.»
+
+Enlace para todos (si lo incluyes): https://www.lineamagica.es/?src=prensa-grande-ig
