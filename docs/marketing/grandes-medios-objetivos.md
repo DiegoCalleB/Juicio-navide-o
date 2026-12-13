@@ -68,3 +68,6 @@
    «Hola, somos Línea Mágica: un chat privado con Papá Noel, gratis de momento, sin llamadas en directo. Si os interesa hablar de regalos digitales de Navidad, os escribo los datos.»
 
 Enlace para todos (si lo incluyes): https://www.lineamagica.es/?src=prensa-grande-ig
+
+
+> Ficha de prensa con datos verificados (fuente de cada dato): `docs/marketing/ficha-prensa.md`. Adjuntar esta ficha en cualquier respuesta a medios.
