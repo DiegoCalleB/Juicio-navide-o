@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HomeFaq } from '@/components/seo/HomeFaq';
 import { LocaleSwitch } from '@/components/features/royal-chat/LocaleSwitch';
 import { Retrato } from './RetratoTarjeta';
 
@@ -147,6 +148,8 @@ export async function LandingItFr({ lang }: { lang: Lang }) {
         )}
 
         <MasPersonajes lang={lang === 'it' ? 'it' : 'fr'} />
+
+        <HomeFaq lang={lang} path={`/${lang}`} />
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href={T.landing[0]} className="underline underline-offset-2">{T.landing[1]}</Link>

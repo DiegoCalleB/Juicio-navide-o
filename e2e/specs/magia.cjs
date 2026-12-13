@@ -92,7 +92,8 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
   check('sitemap: solo el mundo mágico y las landings de SEO (sin crear, precios…)', !/crear|precios|mayores|privacidad|terminos/.test(sm));
 
   // ── Sin puerta (decisión del dueño): la zona de mayores se abre, pero nunca se indexa
-  const adultPaths = ['/crear', '/precios', '/prueba', '/guia', '/ideas-elfo', '/privacidad', '/terminos', '/mayores', panelLink];
+  // /guia e /ideas-elfo son indexables desde el 6-dic y el 4-dic (app/guia/page.tsx, AGENTS.md): se comprueba aparte.
+  const adultPaths = ['/crear', '/precios', '/prueba', '/privacidad', '/terminos', '/mayores', panelLink];
   let openOk = true; const bad2 = [];
   for (const p of adultPaths) {
     const r = await fetch(BASE + p, { headers: HDR, redirect: 'manual' });
@@ -100,6 +101,13 @@ const delata = (txt) => DELATAN.filter((r) => r.test(txt)).map(String);
     if (r.status !== 200 || !/noindex/.test(robots + (await r.text()).slice(0, 4000))) { openOk = false; bad2.push(`${p}:${r.status}`); }
   }
   check('la zona de mayores se abre sin puerta y no se indexa (noindex)', openOk, bad2.join(', '));
+  const indexable = ['/guia', '/ideas-elfo'];
+  let idxOk = true; const bad3 = [];
+  for (const p of indexable) {
+    const r = await fetch(BASE + p, { headers: HDR, redirect: 'manual' });
+    if (r.status !== 200 || /noindex/.test(r.headers.get('x-robots-tag') ?? '')) { idxOk = false; bad3.push(`${p}:${r.status}`); }
+  }
+  check('/guia e /ideas-elfo se abren y se indexan (decisión del dueño)', idxOk, bad3.join(', '));
   const age = await fetch(BASE + '/mayores', { headers: HDR });
   check('/mayores no pregunta la edad', !/Cuántos años tienes/.test(await age.text()));
 

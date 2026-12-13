@@ -25,7 +25,7 @@ export default async function PoloNortePage({ searchParams }: { searchParams: Pr
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#0d2b3a] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
-      <main className="relative mx-auto w-full max-w-md px-4 pb-12 pt-6 lg:max-w-3xl lg:pt-10">
+      <div className="relative mx-auto w-full max-w-md px-4 pb-12 pt-6 lg:max-w-3xl lg:pt-10">
         <nav className="mb-6 flex items-center justify-between text-[13px]">
           <Link href="/" className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</Link>
           <Link href="/diario-de-chispa" className="font-semibold text-[#7ee2a8] underline underline-offset-2">Diario del elfo travieso</Link>
@@ -99,7 +99,7 @@ export default async function PoloNortePage({ searchParams }: { searchParams: Pr
           </nav>
           <p className="mt-3">Con cariño, desde el Polo Norte.</p>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

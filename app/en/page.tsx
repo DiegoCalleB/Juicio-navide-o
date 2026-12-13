@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { HomeFaq } from '@/components/seo/HomeFaq';
 import Link from 'next/link';
 import { familiasAbiertas, portalesAbiertos, track } from '@/lib/metrics';
 import { Retrato } from '@/components/features/royal-chat/RetratoTarjeta';
@@ -73,6 +74,14 @@ export default async function EnglishHome() {
           </Link>
         </section>
 
+        <nav aria-label="Guides" className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[14px]">
+          <Link href="/en/personalized-santa-message" className="underline underline-offset-2">Personalized Santa message</Link>
+          <Link href="/en/personalized-santa-audio" className="underline underline-offset-2">Personalized Santa audio</Link>
+          <Link href="/en/elf-messages" className="underline underline-offset-2">Elf messages</Link>
+          <Link href="/en/tooth-fairy-message" className="underline underline-offset-2">Tooth Fairy message</Link>
+          <Link href="/en/santa-video-call-alternative" className="underline underline-offset-2">Santa video call alternative</Link>
+        </nav>
+
         <section aria-labelledby="steps" className="mt-9">
           <h2 id="steps" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">It's that easy</h2>
           <ol className="grid gap-2.5 lg:grid-cols-3">
@@ -98,6 +107,18 @@ export default async function EnglishHome() {
         )}
 
         <MasPersonajes lang="en" />
+
+        <section aria-labelledby="santa-letter" className="mt-10">
+          <h2 id="santa-letter" className="mb-2 text-center font-serif text-[24px] text-[#f6d77a]">A letter from Santa for your child</h2>
+          <p className="mx-auto max-w-2xl text-center text-[15px] leading-relaxed text-[#fff6dc]/85">
+            Santa can write to your child by name, in a private chat that only your family opens. Start with a short letter, then let him keep the conversation going.
+          </p>
+          <blockquote className="mx-auto mt-4 max-w-2xl rounded-2xl border border-white/10 bg-white/[.05] p-4 text-[14.5px] leading-relaxed text-[#fff6dc]/90">
+            Dear [Name], this year I have been watching you very carefully from the North Pole. Keep being kind, and keep your sleigh bells ready. Love, Santa Claus.
+          </blockquote>
+        </section>
+
+        <HomeFaq lang="en" path="/en" />
 
         <footer className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[13px] text-[#fff6dc]/55">
           <Link href="/en/privacy" className="underline underline-offset-2">Privacy</Link>

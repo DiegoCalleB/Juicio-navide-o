@@ -105,3 +105,37 @@ Para complementar vuestro artículo sobre la carta personalizada del Ratoncito P
 
 ## Aviso técnico (revisa tu registrador)
 El reenvío del dominio sin `www` **no conserva la ruta**: `https://lineamagica.es/ideas-elfo/4` acaba en `https://www.lineamagica.es/` (la portada). Cualquier enlace que alguien ponga sin `www` perderá su destino. En el panel de tu registrador (donde compraste `lineamagica.es`), cambia el reenvío a «con ruta / path forwarding», permanente (301). Mientras tanto, en todos los correos y perfiles usa siempre `https://www.lineamagica.es/...`.
+
+## Envío de prensa del 2026-12-07 (Resend, desde hola@lineamagica.es)
+
+Enviados 16 correos personalizados, uno por medio, con la firma de Diego, las redes como iconos y una línea de baja. Resend los aceptó todos (HTTP 200); entrega y rebotes se ven en el panel de Resend. **No volver a enviarlos** (cada envío llevó clave de idempotencia `lm-prensa-20261207-<n>`).
+
+Berria, Canarias7, Consumer.es, COPE, Deia, El Grupo Informático, Genbeta, La Vanguardia, La Voz de Galicia, Nós Diario, Noticias de Gipuzkoa, Onda Madrid, Revista ¡Hola!, RTVE (La mañana de La 1), Tuexperto y VilaWeb.
+
+Pendientes: Androidsis, Xataka y Pekepeke (email dudoso), 43 medios sin email y 16 Toneladas (no es un medio, no enviar). Las respuestas llegan a hola@lineamagica.es. Regla: como mucho un recordatorio por medio, sin insistir.
+
+### Segunda tanda del 2026-12-07 (11 correos, mismos sistema y firma)
+
+Direcciones leídas de la página de contacto de cada medio. Resend los aceptó todos (HTTP 200). Claves de idempotencia `lm-prensa-20261207b-<n>`. **No volver a enviarlos.**
+
+ADSLZone, Hipertextual, Xataka, Xataka Android, Applesfera, OKDiario, WWWhatsnew, Androidphoria, Núvol, Praza Pública y Bebés y más.
+
+Pekepeke no es un medio (empresa de campamentos infantiles): no escribirle. Siguen sin email unos 29 medios, que hay que contactar por su formulario o buscando su página de contacto en el navegador. Las direcciones encontradas no se han guardado todavía en BandManager.
+
+### Tercera tanda del 2026-12-07 (9 correos, con `?src=prensa` en los enlaces y copia oculta a hola@)
+
+Direcciones leídas de la página de contacto de cada medio. Resend los aceptó todos (HTTP 200). Claves de idempotencia `lm-prensa-20261207c-<n>`. **No volver a enviarlos.**
+
+Educación 3.0, CrecerFeliz.es (dirección general de sugerencias; la página es antigua), Hogarmania, Educapeques, La Maleta Inquieta, Menorca.info, Gasteiz Hoy, Compradicción y Andro4all.
+
+Total del día: 36 correos (16 + 11 + 9). Los enlaces de esta tanda llevan `?src=prensa`: en `/metricas` se verá cuántas visitas vienen de prensa (las dos tandas anteriores no llevan etiqueta).
+
+### Cuarta tanda del 2026-12-07 (10 correos a medios de España, con `?src=prensa` y copia oculta a hola@)
+
+Direcciones leídas de la página de contacto de cada medio (varias páginas son antiguas: puede haber rebotes). Resend los aceptó todos (HTTP 200). Claves `lm-prensa-20261207d-<n>`. **No volver a enviarlos.**
+
+Trendencias, El Español (lector@), Diez Minutos, Madrid Secreto, Guía del Ocio, Time Out Madrid, Time Out Barcelona (con el Tió de Nadal), Noticias de Navarra (con Olentzero), Última Hora y Diario de Avisos.
+
+Total del día: **46 correos** (16 + 11 + 9 + 10). Parado aquí a propósito: más volumen el mismo día aumenta el riesgo de spam para el dominio. Los medios de fuera de España no se han tocado (pendiente de decidir límites legales y voces: ver `mercados-internacionales.md`).
+
+Direcciones con duda que pueden rebotar: Guía del Ocio (hay dos de redacción en su web), Time Out Barcelona (hay otra con dominio .com), Última Hora (se ofrecen diario@ y digital@), El Español (es la dirección de lectores).

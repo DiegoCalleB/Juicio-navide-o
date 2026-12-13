@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { CopyMessage } from '@/components/features/CopyMessage';
 import { elfArt } from '@/lib/elfArt';
@@ -137,8 +138,7 @@ export default function IdeasElfoPage() {
                       const art = elfArt(d.day);
                       return art ? (
                         <Link href={`/ideas-elfo/${d.day}`} className="-mx-4 -mt-4 mb-3 block">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={art.src} width={art.width} height={art.height} alt={`Ilustración: ${d.title}`} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                          <Image src={art.src} width={art.width} height={art.height} alt={`Ilustración de la trastada del elfo travieso «${d.title}» (noche ${d.day})`} sizes="(max-width: 640px) calc(100vw - 2rem), 353px" className="aspect-[4/3] w-full object-cover" />
                         </Link>
                       ) : null;
                     })()}

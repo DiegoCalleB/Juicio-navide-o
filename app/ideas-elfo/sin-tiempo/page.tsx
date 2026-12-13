@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { CopyMessage } from '@/components/features/CopyMessage';
 import { ELF_HASHTAGS, elfQuick } from '@/lib/elfIdeas';
@@ -49,8 +50,7 @@ export default function SinTiempoPage() {
                 const art = quickArt(q.id);
                 return art ? (
                   <figure className="-mx-4 -mt-4 mb-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={art.src} width={art.width} height={art.height} alt={`El elfo: ${q.title.toLowerCase()}`} loading={i < 2 ? 'eager' : 'lazy'} className="aspect-[4/3] w-full rounded-t-2xl object-cover" />
+                    <Image src={art.src} width={art.width} height={art.height} alt={`Ilustración de la trastada exprés del elfo travieso: ${q.title}`} sizes="(max-width: 640px) calc(100vw - 2rem), 353px" loading={i < 2 ? 'eager' : 'lazy'} className="aspect-[4/3] w-full rounded-t-2xl object-cover" />
                   </figure>
                 ) : null;
               })()}
