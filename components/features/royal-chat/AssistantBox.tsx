@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { Signer } from '@/lib/kings';
 import type { ApiResult } from './mapping';
 
 const NAME_MARK = '[nombre]';
@@ -9,7 +10,7 @@ const NAME_MARK = '[nombre]';
  * «✨ Ayúdame a escribirlo»: los padres cuentan la idea y se proponen 3 mensajes con la voz del personaje.
  * El nombre del niño no sale del navegador: llega «[nombre]» y se sustituye aquí.
  */
-export function AssistantBox({ token, childName, characterShort, onPick }: { token: string; childName: string; characterShort: string; onPick: (text: string) => void }) {
+export function AssistantBox({ token, childName, characterShort, signer, onPick }: { token: string; childName: string; characterShort: string; /** Portal de los tres: quién firma, para que el ayudante escriba con su tono. */ signer?: Signer; onPick: (text: string) => void }) {
   const [open, setOpen] = useState(false);
   const [idea, setIdea] = useState('');
   const [busy, setBusy] = useState(false);
@@ -22,7 +23,7 @@ export function AssistantBox({ token, childName, characterShort, onPick }: { tok
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/rooms/${token}/suggest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idea: idea.trim() }) });
+      const res = await fetch(`/api/rooms/${token}/suggest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idea: idea.trim(), ...(signer ? { signer } : {}) }) });
       const j = (await res.json().catch(() => null)) as ApiResult<{ suggestions: string[] }> | null;
       if (!j?.ok || !j.data) throw new Error(j?.error?.message ?? 'No he podido proponer mensajes ahora.');
       setList(j.data.suggestions.map((s) => s.split(NAME_MARK).join(childName)));

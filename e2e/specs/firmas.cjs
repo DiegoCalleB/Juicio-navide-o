@@ -4,7 +4,7 @@
 // Voz: con `node e2e/run.cjs firmas` el runner activa la voz simulada (VOICE_FAKE, sin red ni créditos);
 // en la tanda completa la voz va apagada y esas comprobaciones se saltan con un aviso.
 // La restricción en BD y la migración se prueban aparte: supabase/tests/message_signer.sh
-const { OUT, BASE, launch, openChild, ensureChar, childLinkOf } = require('../_lib.cjs');
+const { OUT, BASE, launch, openChild, openIdeas, ensureChar, childLinkOf } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 const skip = (n, why) => console.log('SKIP ' + n + '  → ' + why);
 
@@ -47,6 +47,9 @@ const TRIO = 'Melchor, Gaspar y Baltasar';
   const solo = (await list()).filter((m) => m.from === 'king' && /Melchor|firma/.test(m.text || ''));
   check('Melchor: los mensajes quedan firmados por Melchor', solo.length === 2 && solo.every((m) => m.signer === 'melchor'), JSON.stringify(solo.map((m) => m.signer)));
 
+  const suggest = (body) => api('/suggest', { method: 'POST', body: JSON.stringify({ idea: 'ha recogido sus juguetes', ...body }) });
+  check('Melchor: el ayudante rechaza la firma de otro Rey (400)', (await suggest({ signer: 'gaspar' })).status === 400);
+
   // ── Portal de los tres: los cuatro valores ───────────────────────────────────
   check('cambiar a Los Reyes Magos (los tres)', (await setChar('reyes_magos')) === 200);
   for (const s of ['melchor', 'gaspar', 'baltasar', 'reyes']) check(`Los tres: se admite la firma «${s}» (201)`, (await reply({ text: `Mensaje firmado por ${s}`, signer: s })).status === 201);
@@ -61,6 +64,16 @@ const TRIO = 'Melchor, Gaspar y Baltasar';
     const f = new FormData(); f.append('image', new Blob([Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0])], { type: 'image/jpeg' }), 'x.jpg'); f.append('signer', 'herodes');
     return (await fetch(`${BASE}/api/rooms/${parentToken}/photo`, { method: 'POST', body: f })).status === 400;
   })());
+
+  // ── «Ayúdame a escribirlo» con el tono del Rey que firma ───────────────────
+  const TONES = { melchor: 'cariñoso y abuelete', gaspar: 'sereno y sabio', baltasar: 'alegre y bonachón', reyes: 'los tres a la vez' };
+  for (const [k, tone] of Object.entries(TONES)) {
+    const r = await suggest({ signer: k }); const j = await r.json();
+    check(`ayudante: con ${k} escribe con el tono «${tone}»`, r.status === 200 && j.data.suggestions.every((t) => t.includes(`(${tone}`)), JSON.stringify(j.data?.suggestions?.[0]));
+    const w = await (await suggest({ signer: k, mode: 'rewrite', idea: 'hoy vamos a pasar por tu casa' })).json();
+    check(`ayudante: «mejorar» con ${k} también usa su tono`, !!w.data?.suggestions?.[0]?.includes(`(${tone}`));
+  }
+  check('ayudante: firma inventada → 400', (await suggest({ signer: 'herodes' })).status === 400);
 
   // ── Voz por Rey y caché por hash(texto + voz) ───────────────────────────────
   const probe = await reply({ text: 'Prueba de voz de Melchor', signer: 'melchor', mode: 'voice' });
@@ -120,6 +133,19 @@ const TRIO = 'Melchor, Gaspar y Baltasar';
     await chips.getByRole('radio', { name: 'Melchor' }).click();
     check('padres: al volver a un Rey, la voz sigue apagada hasta que se active', (await parent.getByRole('radio', { name: /Solo texto/ }).getAttribute('aria-checked')) === 'true' && await conVoz.isEnabled());
   }
+
+  // El ayudante del panel manda la firma elegida (y no el nombre del niño).
+  await chips.getByRole('radio', { name: 'Gaspar', exact: true }).click();
+  await parent.fill('#reply', '');
+  await openIdeas(parent);
+  await parent.getByRole('button', { name: /Ayúdame a escribirlo/ }).click();
+  await parent.fill('#assistant-idea', 'ha recogido sus juguetes');
+  const [req] = await Promise.all([parent.waitForRequest((r) => r.url().includes('/suggest')), parent.getByRole('button', { name: 'Proponer' }).click()]);
+  check('padres: el ayudante pide el mensaje con la firma elegida (Gaspar), sin el nombre del niño', /"signer":"gaspar"/.test(req.postData() || '') && !/Noa/.test(req.postData() || ''), req.postData());
+  await parent.getByRole('list', { name: 'Propuestas' }).getByRole('button').first().waitFor({ timeout: 10000 });
+  check('padres: las propuestas llegan con el tono de Gaspar', /sereno y sabio/.test(await parent.getByRole('list', { name: 'Propuestas' }).innerText()));
+  await parent.getByRole('list', { name: 'Propuestas' }).getByRole('button').first().click();
+  await parent.fill('#reply', '');
 
   // ── Chat del niño: varios remitentes seguidos ────────────────────────────────
   await child.addInitScript(() => { window.__plays = 0; const p = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__plays++; return p.apply(this, arguments); }; });

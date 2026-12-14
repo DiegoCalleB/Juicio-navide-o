@@ -1,5 +1,6 @@
 import 'server-only';
 import type { CharacterId } from '@/lib/characters';
+import { SIGNER_INFO, type Signer } from '@/lib/kings';
 import { isMemoryStore } from '@/services/room-store';
 
 /**
@@ -14,9 +15,9 @@ const MAX_LEN = 300;
 const PERSONA: Record<CharacterId, string> = {
   papa_noel: 'Papá Noel: abuelo bondadoso del Polo Norte, ríe con «¡Jo, jo, jo!», habla de los renos, los elfos, el taller y la nieve.',
   reyes_magos: 'los tres Reyes Magos a la vez (Melchor, Gaspar y Baltasar): hablan siempre en plural, desde Oriente, con sus camellos, sus pajes y la estrella.',
-  melchor: 'el Rey Mago Melchor: sabio, cariñoso y solemne; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
-  gaspar: 'el Rey Mago Gaspar: cálido, cercano y con humor tranquilo; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
-  baltasar: 'el Rey Mago Baltasar: sereno, protector y muy cariñoso; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
+  melchor: 'el Rey Mago Melchor: cariñoso y abuelete, de voz pausada y ternura de abuelo; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
+  gaspar: 'el Rey Mago Gaspar: sereno y sabio, de palabras tranquilas y bien medidas; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
+  baltasar: 'el Rey Mago Baltasar: alegre y bonachón, de risa fácil y buen humor; viaja desde Oriente en camello siguiendo la estrella, con sus pajes.',
   raton_perez: 'el Ratoncito Pérez: pequeño, elegante y educado; vive en un castillo donde guarda con cariño los dientes de los niños.',
   tooth_fairy: 'el Hada de los dientes: un hada pequeña y amable que vuela de casa en casa, recoge los dientes de los niños y deja una moneda bajo la almohada.',
   befana: 'la Befana: una bruja buena y despistada que vuela en escoba la noche de Reyes, lleva dulces a los niños buenos y tiene hollín en la nariz.',
@@ -51,14 +52,25 @@ export interface SuggestInput {
   elfName?: string | null;
   elfFemale?: boolean;
   readingLevel?: 'yes' | 'learning' | 'no' | string | null;
+  /** Portal de los tres Reyes: quién firma el mensaje. Cada Rey escribe con su tono; «los tres», en plural. */
+  signer?: Signer | null;
   idea: string;
+}
+
+/** Quién habla: el Rey que firma (portal de los tres) o el personaje del portal. */
+function speaker(i: SuggestInput): string {
+  if (i.character === 'reyes_magos' && i.signer) {
+    if (i.signer === 'reyes') return `los tres Reyes Magos a la vez (Melchor, Gaspar y Baltasar). Habláis SIEMPRE en primera persona del plural («os escribimos», «hemos visto», «estamos»), nunca en singular, y firmáis los tres.`;
+    return PERSONA[i.signer];
+  }
+  return PERSONA[i.character];
 }
 
 function systemPrompt(i: SuggestInput): string {
   const who =
     i.character === 'duende_chispa'
       ? `${i.elfFemale ? 'una elfa navideña traviesa' : PERSONA.duende_chispa} Se llama ${i.elfName?.trim() || 'Chispa'}${i.elfFemale ? ' y habla en femenino' : ''}.`
-      : PERSONA[i.character];
+      : speaker(i);
   const reading =
     i.readingLevel === 'learning'
       ? 'El niño está aprendiendo a leer: frases muy cortas y palabras muy sencillas.'
@@ -73,6 +85,9 @@ function systemPrompt(i: SuggestInput): string {
     `Cada mensaje: máximo ${MAX_LEN - 60} caracteres, cálido, mágico y divertido, en primera persona del personaje. Puede llevar un emoji como mucho.`,
     reading,
     'Normas: nada que dé miedo, culpa o vergüenza; no prometas regalos concretos; no pidas datos personales, fotos ni direcciones; sin enlaces; no menciones que eres una IA.',
+    ...(i.character === 'reyes_magos' || i.character === 'melchor' || i.character === 'gaspar' || i.character === 'baltasar'
+      ? ['Habla con naturalidad, sin acentos de caricatura: nada de arcaísmos forzados, imitaciones, dialectos ni onomatopeyas de «rey de pega». El tono va en lo que dices, no en cómo deletreas.']
+      : []),
     'Si la idea de los padres es inapropiada para un niño, escribe mensajes amables y neutros sobre la magia de estas fechas.',
   ].join('\n');
 }
@@ -124,7 +139,8 @@ async function callGemini(system: string, user: string): Promise<string[]> {
 export async function suggestMessages(input: SuggestInput): Promise<string[]> {
   const idea = input.idea.trim().slice(0, 300);
   if (isAssistantFake()) {
-    return [`¡Hola, ${NAME_MARK}! Me han contado algo precioso: ${idea}. ¡Estoy muy orgulloso!`, `¡Qué notición, ${NAME_MARK}! ${idea} ✨`, `${idea}. ¡Bravo, ${NAME_MARK}!`].map(clean);
+    const tone = input.signer ? ` (${SIGNER_INFO[input.signer].tone})` : ''; // solo en pruebas: deja ver con qué tono se pidió
+    return [`¡Hola, ${NAME_MARK}! Me han contado algo precioso: ${idea}. ¡Estoy muy orgulloso!`, `¡Qué notición, ${NAME_MARK}! ${idea} ✨`, `${idea}. ¡Bravo, ${NAME_MARK}!`].map((m) => clean(m + tone));
   }
   const list = await callGemini(systemPrompt(input) + '\nDevuelve 3 propuestas distintas entre sí (una más tierna, una más divertida y una más breve).', `Idea de los padres para el mensaje de hoy: «${idea}»`);
   return list.slice(0, 3);
@@ -136,7 +152,7 @@ export async function suggestMessages(input: SuggestInput): Promise<string[]> {
  */
 export async function rewriteMessage(input: SuggestInput): Promise<string> {
   const text = input.idea.trim().slice(0, 300);
-  if (isAssistantFake()) return clean(`✨ ${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) ? '' : '.'} ¡Un abrazo mágico, ${NAME_MARK}!`);
+  if (isAssistantFake()) return clean(`✨ ${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) ? '' : '.'} ¡Un abrazo mágico, ${NAME_MARK}!${input.signer ? ` (${SIGNER_INFO[input.signer].tone})` : ''}`);
   const list = await callGemini(
     systemPrompt(input) +
       '\nAhora tu tarea es REESCRIBIR el mensaje que han escrito los padres: corrige todas las faltas de ortografía y puntuación, y haz que suene como lo diría el personaje, con magia y cariño. ' +

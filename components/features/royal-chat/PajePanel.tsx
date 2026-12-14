@@ -309,7 +309,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     const esc = childName.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const masked = esc ? original.replace(new RegExp(`(^|[^\\p{L}])${esc}(?![\\p{L}])`, 'giu'), '$1[nombre]') : original;
     try {
-      const res = await fetch(`/api/rooms/${token}/suggest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idea: masked, mode: 'rewrite' }) });
+      const res = await fetch(`/api/rooms/${token}/suggest`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idea: masked, mode: 'rewrite', ...(trio ? { signer } : {}) }) });
       const j = (await res.json().catch(() => null)) as ApiResult<{ suggestions: string[] }> | null;
       const out = j?.ok ? j.data?.suggestions[0] : undefined;
       if (!out) throw new Error(j?.error?.message ?? 'No he podido mejorarlo ahora.');
@@ -945,7 +945,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             ))}
           </ul>
           {assistant && !access.locked && (
-            <AssistantBox token={token} childName={childName} characterShort={short} onPick={(t) => { setText(t.slice(0, MAX_CHARS)); setIdeasSheet(false); }} />
+            <AssistantBox token={token} childName={childName} characterShort={who} signer={trio ? signer : undefined} onPick={(t) => { setText(t.slice(0, MAX_CHARS)); setIdeasSheet(false); }} />
           )}
           <div className="flex flex-wrap gap-2 pt-1">
             {character.plans.length > 0 && (
