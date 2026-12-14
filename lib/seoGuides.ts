@@ -455,6 +455,7 @@ export const GUIDES: Record<GuideId, Guide> = {
         ],
       },
       { h2: 'Personajes', paras: ['Papá Noel y el elfo travieso Chispa en Navidad; Melchor, Gaspar y Baltasar, juntos o por separado, para Reyes; el Ratoncito Pérez todo el año, cuando se cae un diente; y Olentzero (País Vasco y Navarra), el Tió de Nadal (Cataluña) y el Apalpador (Galicia) para las tradiciones de cada región. También hay versiones en inglés, italiano y francés.'] },
+      { h2: 'Dónde encontrar el servicio oficial', paras: ['El servicio de España es el de lineamagica.es. En redes usa el nombre Línea Mágica: Instagram @lineamagica.es y TikTok @lnea.mgica, además de Facebook y YouTube. Si buscas «linea magica» y salen vías de escalada o servicios de otros países, no es este: aquí es un chat privado de Navidad para familias de España.'] },
     ],
     faq: [
       { q: '¿Qué es Línea Mágica?', a: 'Un servicio web español de chat privado: Papá Noel, los Reyes Magos, el elfo Chispa o el Ratoncito Pérez escriben a tu peque por su nombre y los mensajes los escribe la familia desde un panel privado.' },
@@ -463,6 +464,7 @@ export const GUIDES: Record<GuideId, Guide> = {
       { q: '¿Quién escribe los mensajes?', a: 'La familia. Ningún desconocido ni ninguna IA habla con tu hijo; tú decides qué dice el personaje, cuándo llega y si lleva voz.' },
       { q: '¿Qué datos se guardan?', a: 'El nombre de pila, el personaje elegido y los mensajes de la conversación. Se borra solo a los 45 días o pasadas las fiestas, o antes si borras el portal.' },
       { q: '¿Línea Mágica es de España?', a: 'Sí. Línea Mágica España es el servicio de lineamagica.es, pensado para familias de España y sus tradiciones: Papá Noel, Reyes Magos, elfo travieso, Ratoncito Pérez y personajes regionales como Olentzero, el Tió de Nadal y el Apalpador.' },
+      { q: '¿Cuál es el sitio oficial de Línea Mágica España?', a: 'lineamagica.es. En redes es Instagram @lineamagica.es y TikTok @lnea.mgica, además de Facebook y YouTube. No tiene relación con la vía de escalada Línea Mágica ni con servicios de nombre parecido de otros países.' },
       { q: '¿Es lo mismo que lineamagica.app?', a: 'No, no es el mismo servicio. Aquí, en lineamagica.es, no hay app que descargar ni llamadas con IA: es un chat privado en el navegador y los mensajes los escribe tu familia.' },
     ],
     links: [

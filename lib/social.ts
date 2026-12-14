@@ -10,3 +10,6 @@ export const SOCIAL: { id: SocialId; name: string; url: string }[] = [
   { id: 'tiktok', name: 'TikTok', url: process.env.NEXT_PUBLIC_SOCIAL_TIKTOK ?? 'https://www.tiktok.com/@lnea.mgica' },
   { id: 'youtube', name: 'YouTube', url: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE ?? 'https://www.youtube.com/channel/UCpfx1ajaddx2fccESOYhEgg' },
 ];
+
+/** Pinterest solo entra en `sameAs` (JSON-LD), no en los iconos de la web. Se activa con NEXT_PUBLIC_SOCIAL_PINTEREST (URL del perfil). */
+export const PINTEREST_URL = process.env.NEXT_PUBLIC_SOCIAL_PINTEREST ?? '';
