@@ -251,8 +251,11 @@ export async function addPhoto(
   caption: string | null,
   delayMinutes: ReplyDelay = 0,
   scheduledAt?: string,
+  /** Quién firma (solo padres, portales de Reyes). */
+  signerInput?: string | null,
 ): Promise<void> {
   assertOpen(room);
+  const signer = role === 'parent' ? checkSigner(room, signerInput, false).signer : null;
   const type = normalizeImageType(mime);
   const spec = type ? IMAGE_TYPES[type] : undefined;
   if (!type || !spec || !spec.magic(image)) throw new RoomError('INVALID_FILE');
@@ -263,6 +266,7 @@ export async function addPhoto(
   const rec = await store.insertMessage({
     roomId: room.id,
     sender: role === 'child' ? 'child' : 'king',
+    signer,
     kind: 'photo',
     imagePath: path,
     body: caption,
@@ -321,8 +325,11 @@ export async function addVideo(
   caption: string | null,
   delayMinutes: ReplyDelay = 0,
   scheduledAt?: string,
+  /** Quién firma (portales de Reyes). */
+  signerInput?: string | null,
 ): Promise<void> {
   assertOpen(room);
+  const { signer } = checkSigner(room, signerInput, false);
   const type = normalizeVideoType(mime);
   const spec = type ? VIDEO_TYPES[type] : undefined;
   if (!type || !spec || !spec.magic(video)) throw new RoomError('INVALID_FILE');
@@ -333,6 +340,7 @@ export async function addVideo(
   const rec = await store.insertMessage({
     roomId: room.id,
     sender: 'king',
+    signer,
     kind: 'video',
     videoPath: path,
     body: caption,

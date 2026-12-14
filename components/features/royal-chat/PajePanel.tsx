@@ -5,6 +5,9 @@ import { vibrate } from '@/lib/haptics';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 import { compressForChat } from '@/lib/image';
+import { SIGNER_INFO, TRIO_PORTAL } from '@/lib/kings';
+import { SignerChips, SignerPreview, useSigner } from './SignerChips';
+import { signerCharacter } from './signers';
 import { MAX_VIDEO_BYTES, REPLY_DELAYS, TRIAL_VOICE_MESSAGES, type ReplyDelay, type RoomMessageDTO } from '@/lib/royal';
 import { IconCamera, IconClose, IconFilm, IconSeal } from './icons';
 import { fmtTime, seedFrom, voiceFollowUps, type ApiResult } from './mapping';
@@ -106,6 +109,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [apoyoAviso, setApoyoAviso] = useState(false);
   const [text, setText] = useState('');
   const [delay, setDelay] = useState<ReplyDelay>(0);
+  // Portal de los tres: quién firma cada mensaje (se recuerda el último).
+  const [signer, chooseSigner] = useSigner(token, character.id);
+  const trio = character.id === TRIO_PORTAL;
   const [mode, setMode] = useState<'voice' | 'text'>('text'); // por defecto sin voz (decisión del dueño, 2-dic: ahorra ElevenLabs); la voz se elige a mano
   const [photo, setPhoto] = useState<{ blob: Blob; url: string } | null>(null);
   const [video, setVideo] = useState<{ file: File; url: string } | null>(null);
@@ -323,7 +329,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     setPreviewing(true);
     setNotice(null);
     try {
-      const res = await fetch(`/api/rooms/${token}/voice-preview`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text.trim() }) });
+      const res = await fetch(`/api/rooms/${token}/voice-preview`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text.trim(), ...(trio ? { signer } : {}) }) });
       if (!res.ok) {
         const j = (await res.json().catch(() => null)) as ApiResult<null> | null;
         throw new Error(j?.error?.message ?? 'No se pudo preparar la voz.');
@@ -363,6 +369,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         form.append('video', video.file, video.file.name || 'video');
         form.append('caption', text.trim());
         form.append('delayMinutes', scheduledAt ? '0' : String(delay));
+        if (trio) form.append('signer', signer);
         if (scheduledAt) form.append('scheduledAt', scheduledAt);
         res = await fetch(`/api/rooms/${token}/video`, { method: 'POST', body: form });
       } else if (photo) {
@@ -370,13 +377,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         form.append('image', photo.blob, 'foto');
         form.append('caption', text.trim());
         form.append('delayMinutes', scheduledAt ? '0' : String(delay));
+        if (trio) form.append('signer', signer);
         if (scheduledAt) form.append('scheduledAt', scheduledAt);
         res = await fetch(`/api/rooms/${token}/photo`, { method: 'POST', body: form });
       } else {
         res = await fetch(`/api/rooms/${token}/reply`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: text.trim(), delayMinutes: scheduledAt ? 0 : delay, mode: voiceAvailable ? mode : 'text', ...(scheduledAt ? { scheduledAt } : {}) }),
+          body: JSON.stringify({ text: text.trim(), delayMinutes: scheduledAt ? 0 : delay, mode: voiceForSigner ? mode : 'text', ...(trio ? { signer } : {}), ...(scheduledAt ? { scheduledAt } : {}) }),
         });
       }
       const json = (await res.json().catch(() => null)) as ApiResult<{ delivered: 'voice' | 'text'; fallback?: 'limit' | 'unavailable' | 'trial' }> | null;
@@ -417,7 +425,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
       const res = await fetch(`/api/rooms/${token}/reply`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: message, delayMinutes: 0, mode: 'text', surprise: true }),
+        body: JSON.stringify({ text: message, delayMinutes: 0, mode: 'text', ...(trio ? { signer } : {}), surprise: true }),
       });
       const json = (await res.json()) as ApiResult<null>;
       if (!json.ok) throw new Error(json.error?.message ?? 'No se pudo enviar.');
@@ -599,7 +607,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const voiceUsed = messages.filter((m) => m.from === 'king' && m.kind === 'voice').length;
   const trialVoiceLeft = access.plan === 'trial' ? Math.max(0, TRIAL_VOICE_MESSAGES - voiceUsed) : null;
   const voiceAvailable = KING_VOICE_ENABLED && (locale === 'es' || locale === 'es-419') && !access.locked && trialVoiceLeft !== 0;
-  const voiceNow = voiceAvailable && mode === 'voice' && !photo;
+  // «Los tres» firman siempre por escrito: el interruptor de voz se bloquea y se apaga.
+  const textOnly = trio && signer === 'reyes';
+  const voiceForSigner = voiceAvailable && !textOnly;
+  const voiceNow = voiceForSigner && mode === 'voice' && !photo && !video;
+  /** Quién habla en los textos del panel: el Rey elegido, o el personaje del portal. */
+  const who = trio && signer !== 'reyes' ? SIGNER_INFO[signer].label : short;
 
   return (
     <div className="fixed inset-0 z-40 flex justify-center bg-black lg:items-center lg:bg-[radial-gradient(ellipse_at_top,#12203a,#04070d)]">
@@ -876,7 +889,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           )}
 
           {messages.map((m, i) => (
-            <PanelMessage key={m.id} m={m} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
+            <PanelMessage key={m.id} m={m} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, signer: x.signer, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
           ))}
 
           {childTyping && (
@@ -1073,6 +1086,20 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           )}
 
 
+          {trio && (
+            <div className="space-y-1.5">
+              <p className="text-[12px] text-[#e8f1ff]/60">Firma el mensaje</p>
+              <SignerChips
+                value={signer}
+                portal={character}
+                onChange={(s) => {
+                  chooseSigner(s);
+                  if (s === 'reyes') setMode('text'); // los tres no tienen voz: se apaga
+                }}
+              />
+            </div>
+          )}
+
           <div className="relative">
             <label htmlFor="reply" className="sr-only">Mensaje de {character.name}</label>
             <textarea
@@ -1098,6 +1125,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] tabular-nums text-[#e8f1ff]/40">{text.length}/{MAX_CHARS}</span>
           </div>
 
+          {trio && !photo && !video && text.trim().length > 0 && (
+            <SignerPreview portal={character} signer={signer} text={text.trim()} voice={voiceNow} childName={childName} />
+          )}
+
           {assistant && !access.locked && (text.trim().length >= 5 || beforePolish !== null) && (
             <div className="flex flex-wrap items-center gap-2">
               {text.trim().length >= 5 && (
@@ -1117,7 +1148,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           {KING_VOICE_ENABLED && !photo && !access.locked && trialVoiceLeft !== null && (
               <p className="text-[11.5px] leading-snug text-[#f6d77a]/85">
                 {trialVoiceLeft > 0
-                  ? `🎙️ ${L('Prueba gratis:', 'Free trial:')} ${trialVoiceLeft === 1 ? L('te queda 1 mensaje', 'you have 1 message left') : L(`te quedan ${trialVoiceLeft} mensajes`, `you have ${trialVoiceLeft} messages left`)} ${L('con la voz de', 'with the voice of')} ${short}.`
+                  ? `🎙️ ${L('Prueba gratis:', 'Free trial:')} ${trialVoiceLeft === 1 ? L('te queda 1 mensaje', 'you have 1 message left') : L(`te quedan ${trialVoiceLeft} mensajes`, `you have ${trialVoiceLeft} messages left`)} ${L('con la voz de', 'with the voice of')} ${who}.`
                   : `🎙️ ${L(`Ya has usado los ${TRIAL_VOICE_MESSAGES} mensajes con voz de la prueba.`, `You have used the ${TRIAL_VOICE_MESSAGES} voice messages of the trial.`)}`}{' '}
                 {billing?.enabled && (
                   <button type="button" onClick={() => setOfferOpen(true)} className="font-bold underline underline-offset-2">
@@ -1137,9 +1168,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                         key={m}
                         type="button"
                         role="radio"
-                        aria-checked={mode === m}
+                        aria-checked={(textOnly ? 'text' : mode) === m}
+                        disabled={textOnly}
                         onClick={() => setMode(m)}
-                        className={`flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold transition-colors ${mode === m ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
+                        className={`flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold transition-colors disabled:cursor-not-allowed ${(textOnly ? 'text' : mode) === m ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'} ${textOnly && m === 'voice' ? 'opacity-40' : ''}`}
                       >
                         {m === 'voice' ? L('🎙️ Con voz', '🎙️ With voice') : L('✏️ Solo texto', '✏️ Text only')}
                       </button>
@@ -1157,6 +1189,11 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                   )}
                 </div>
               ) : null}
+              {textOnly && trialVoiceLeft !== 0 && (
+                <p data-testid="solo-texto" className="text-[11.5px] leading-snug text-[#e8f1ff]/60">
+                  <strong className="text-[#f6d77a]">Solo texto.</strong> Los tres Reyes firman sin voz; elige a Melchor, Gaspar o Baltasar para usarla.
+                </p>
+              )}
             </div>
           )}
 
@@ -1249,8 +1286,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#5eead4] to-[#14b8a6] font-bold text-[#04302b] shadow-lg disabled:opacity-50 active:scale-[0.99]"
           >
             {sending
-              ? voiceNow ? `${L('Grabando la voz de', 'Recording the voice of')} ${short}…` : L('Enviando…', 'Sending…')
-              : video ? `${L('Enviar vídeo como', 'Send video as')} ${short}` : photo ? `${L('Enviar foto como', 'Send photo as')} ${short}` : voiceNow ? `${L('Enviar con la voz de', 'Send with the voice of')} ${short}` : `${L('Enviar como', 'Send as')} ${short}`}
+              ? voiceNow ? `${L('Grabando la voz de', 'Recording the voice of')} ${who}…` : L('Enviando…', 'Sending…')
+              : video ? `${L('Enviar vídeo como', 'Send video as')} ${who}` : photo ? `${L('Enviar foto como', 'Send photo as')} ${who}` : voiceNow ? `${L('Enviar con la voz de', 'Send with the voice of')} ${who}` : `${L('Enviar como', 'Send as')} ${who}`}
           </button>
         </footer>
         ))}
@@ -1262,7 +1299,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             token={token}
             character={character}
             childName={childName}
-            mode={KING_VOICE_ENABLED ? mode : 'text'}
+            mode={KING_VOICE_ENABLED && !textOnly ? mode : 'text'}
+            signer={trio ? signer : undefined}
             onClose={() => setPlanner(false)}
             onDone={(n) => {
               setPlanner(false);
@@ -1346,11 +1384,13 @@ function PanelMessage({
     return <p className="mx-auto w-fit max-w-[90%] rounded-xl bg-white/5 px-3 py-1.5 text-center text-[11.5px] text-[#e8f1ff]/50">Aviso automático enviado: “{m.text}”</p>;
   }
   const child = m.from === 'child';
+  const signed = !child && character.id === TRIO_PORTAL && m.signer ? m.signer : null;
+  const speaker = signed ? signerCharacter(signed, character) : character;
   return (
     <div className={`flex ${child ? 'justify-start' : 'justify-end'}`}>
       <div className={`max-w-[88%] rounded-2xl px-3 py-2 shadow lg:max-w-[68%] ${child ? 'rounded-bl-md bg-[#fde68a] text-[#2b1b0e]' : 'rounded-br-md bg-[#eaf2ff] text-[#2b1b0e]'}`}>
-        <p className="mb-1 text-[11px] font-bold uppercase tracking-wide opacity-60">{child ? childName : character.name}</p>
-        {m.kind === 'voice' && <VoiceNote id={m.id} followUps={followUps} duration={m.duration ?? 5} seed={seedFrom(m.id)} mine={child} character={character} src={m.audioUrl} />}
+        <p className="mb-1 text-[11px] font-bold uppercase tracking-wide opacity-60">{child ? childName : signed ? SIGNER_INFO[signed].signature : character.name}</p>
+        {m.kind === 'voice' && <VoiceNote id={m.id} followUps={followUps} duration={m.duration ?? 5} seed={seedFrom(m.id)} mine={child} character={speaker} src={m.audioUrl} />}
         {m.kind === 'photo' && m.imageUrl && (
           <button type="button" onClick={() => onOpenPhoto(m.imageUrl!)} className="block w-56 overflow-hidden rounded-xl" aria-label="Ver la foto en grande">
             {/* eslint-disable-next-line @next/next/no-img-element */}

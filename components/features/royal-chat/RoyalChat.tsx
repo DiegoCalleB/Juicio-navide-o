@@ -346,7 +346,7 @@ export function RoyalChat({
   );
 }
 
-function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[] }) {
+export function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[] }) {
   const L = useChoose();
   if (message.from === 'system' && message.kind === 'text') {
     return (

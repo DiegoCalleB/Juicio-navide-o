@@ -3,6 +3,7 @@
 import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { useMemo, useState } from 'react';
 import { fillChild, type CharacterPlan, type CharacterProfile } from '@/lib/characters';
+import type { Signer } from '@/lib/kings';
 import { IconClose } from './icons';
 import type { ApiResult } from './mapping';
 
@@ -36,13 +37,15 @@ interface Props {
   childName: string;
   /** Formato elegido en el panel (la sorpresa siempre va por escrito). */
   mode: 'voice' | 'text';
+  /** Quién firma (portal de los tres). Sin él, la firma del portal. */
+  signer?: Signer;
   onClose: () => void;
   /** Se llama al terminar con cuántos mensajes se programaron. */
   onDone: (count: number) => void;
 }
 
 /** Hoja para programar con antelación los mensajes de Nochebuena, la mañana de regalos, etc. */
-export function SchedulePlanner({ token, character, childName, mode, onClose, onDone }: Props) {
+export function SchedulePlanner({ token, character, childName, mode, signer, onClose, onDone }: Props) {
   const L = useChoose();
   const locale = useLocale();
   const [planId, setPlanId] = useState(character.plans[0]?.id ?? '');
@@ -73,7 +76,7 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
         const res = await fetch(`/api/rooms/${token}/reply`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: r.text.trim(), delayMinutes: 0, mode: r.surprise ? 'text' : mode, surprise: r.surprise || undefined, scheduledAt: when.toISOString() }),
+          body: JSON.stringify({ text: r.text.trim(), delayMinutes: 0, mode: r.surprise ? 'text' : mode, ...(signer ? { signer } : {}), surprise: r.surprise || undefined, scheduledAt: when.toISOString() }),
         });
         const json = (await res.json()) as ApiResult<unknown>;
         if (!json.ok) throw new Error(`${r.time}: ${locale === 'en' ? 'could not be scheduled.' : (json.error?.message ?? 'no se pudo programar.')}`);
