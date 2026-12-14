@@ -1,3 +1,5 @@
+import type { Signer } from '@/lib/kings';
+
 export type Bucket = 'voices' | 'media' | 'videos';
 export type Sender = 'child' | 'king' | 'system';
 export type MessageKind = 'text' | 'voice' | 'photo' | 'video';
@@ -65,6 +67,8 @@ export interface MessageRecord {
   id: string;
   roomId: string;
   sender: Sender;
+  /** Quién firma (solo mensajes de los padres en portales de Reyes); null en el resto. */
+  signer: Signer | null;
   kind: MessageKind;
   body: string | null;
   audioPath: string | null;
@@ -81,6 +85,7 @@ export interface MessageRecord {
 export interface NewMessage {
   roomId: string;
   sender: Sender;
+  signer?: Signer | null;
   kind: MessageKind;
   body?: string | null;
   audioPath?: string | null;

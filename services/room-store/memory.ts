@@ -1,5 +1,7 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
+import { RoomError } from '@/services/room-errors';
+import { allowedSigners } from '@/lib/kings';
 import type { Bucket, MessageRecord, NewMessage, NewPass, NewRoom, PassRecord, RoomRecord, RoomStore } from './types';
 
 type RoomRow = Omit<RoomRecord, 'createdAt'> & { creatorHash: string; createdAt: number };
@@ -66,10 +68,18 @@ export class MemoryRoomStore implements RoomStore {
 
   async insertMessage(m: NewMessage): Promise<MessageRecord> {
     const now = new Date().toISOString();
+    // Mismas reglas que la BD (CHECK + trigger de supabase/migrations/20261214000000_message_signer.sql).
+    if (m.signer) {
+      const portal = state().rooms.get(m.roomId)?.characterId ?? '';
+      if (m.sender !== 'king' || !allowedSigners(portal).includes(m.signer) || (m.signer === 'reyes' && m.audioPath)) {
+        throw new RoomError('SIGNER_INVALID');
+      }
+    }
     const rec: MessageRecord = {
       id: randomUUID(),
       roomId: m.roomId,
       sender: m.sender,
+      signer: m.signer ?? null,
       kind: m.kind,
       body: m.body ?? null,
       audioPath: m.audioPath ?? null,

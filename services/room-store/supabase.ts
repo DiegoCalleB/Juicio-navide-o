@@ -28,6 +28,7 @@ interface MessageRow {
   id: string;
   room_id: string;
   sender: MessageRecord['sender'];
+  signer: MessageRecord['signer'];
   kind: MessageRecord['kind'];
   body: string | null;
   audio_path: string | null;
@@ -40,14 +41,17 @@ interface MessageRow {
   edited_at: string | null;
 }
 
-const MESSAGE_COLUMNS = 'id, room_id, sender, kind, body, audio_path, image_path, video_path, duration_s, effect, deliver_at, created_at, edited_at';
+const MESSAGE_COLUMNS = 'id, room_id, sender, signer, kind, body, audio_path, image_path, video_path, duration_s, effect, deliver_at, created_at, edited_at';
 
 const isRateLimit = (err: { message: string } | null) => !!err && err.message.includes('RATE_LIMIT');
+/** La BD rechaza una firma incoherente con el portal (trigger) o con el audio (CHECK): 'reyes' nunca lleva voz. */
+const isSignerViolation = (err: { message: string } | null) => !!err && /SIGNER_MISMATCH|room_messages_signer_/.test(err.message);
 
 const toRecord = (r: MessageRow): MessageRecord => ({
   id: r.id,
   roomId: r.room_id,
   sender: r.sender,
+  signer: r.signer ?? null,
   kind: r.kind,
   body: r.body,
   audioPath: r.audio_path,
@@ -241,6 +245,7 @@ export class SupabaseRoomStore implements RoomStore {
     const row: Record<string, unknown> = {
       room_id: m.roomId,
       sender: m.sender,
+      signer: m.signer ?? null,
       kind: m.kind,
       body: m.body ?? null,
       audio_path: m.audioPath ?? null,
@@ -256,6 +261,7 @@ export class SupabaseRoomStore implements RoomStore {
       .select(MESSAGE_COLUMNS)
       .single<MessageRow>();
     if (isRateLimit(error)) throw new RoomError('RATE_LIMITED');
+    if (isSignerViolation(error)) throw new RoomError('SIGNER_INVALID');
     if (error || !data) throw new Error(`insertMessage: ${error?.message ?? 'sin datos'}`);
     return toRecord(data);
   }

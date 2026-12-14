@@ -1,4 +1,6 @@
 /** Constantes y DTO compartidos de la mensajería (sin secretos). */
+import type { Signer } from '@/lib/kings';
+
 export const REPLY_DELAYS = [0, 2, 10, 30] as const;
 export type ReplyDelay = (typeof REPLY_DELAYS)[number];
 
@@ -6,6 +8,8 @@ export type ReplyDelay = (typeof REPLY_DELAYS)[number];
 export interface RoomMessageDTO {
   id: string;
   from: 'child' | 'king' | 'system';
+  /** Quién firma (solo mensajes de los padres en portales de Reyes). */
+  signer?: Signer;
   kind: 'text' | 'voice' | 'photo' | 'video';
   text?: string;
   audioUrl?: string;
