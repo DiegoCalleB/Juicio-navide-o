@@ -85,6 +85,7 @@ redes con niños, y `magia` no las rastrea. Para volver atrás, retira esas ruta
 - Entornos: `desarrollo` (rama + servicio «Mensajeria-desarrollo» en Railway, almacén en memoria) y producción (rama `ccr-2a8d97cf-nbzebl` + `main`, Supabase real). Se prueba en desarrollo y se publica con fast-forward.
 
 - Voces siempre en castellano de España. Nunca acento latinoamericano.
+- Firma por mensaje en los portales de Reyes (`room_messages.signer`, migración `20261214000000_message_signer.sql`; `sender` sigue siendo `child|king|system`): en el portal de los tres (`reyes_magos`) el padre elige quién firma (`melchor|gaspar|baltasar|reyes`); en el de un solo Rey, solo ese Rey; en el resto de personajes no hay firma. «Los tres» (`reyes`) nunca lleva audio (CHECK en BD + 400 en la API). Reglas y textos en `lib/kings.ts`; las voces por Rey, en `VOICES` (`lib/voice.ts`, con `ELEVENLABS_VOICE_<REY>` como anulación); el audio se cachea por `hash(voz + modelo + texto)`. **Orden de despliegue: aplicar la migración en Supabase ANTES de publicar el código** (el código lee la columna `signer`). Pruebas: `node e2e/run.cjs firmas` (voz simulada con `VOICE_FAKE=1`) y `bash supabase/tests/message_signer.sh` (Postgres desechable).
 - Web/PWA solo. Sin nombres, datos ni fotos de niños fuera de lo necesario; nunca niños en pantalla en redes.
 - No crear PRs sin que se pidan. Sin cambios destructivos en Supabase sin confirmación.
 - Los secretos (Railway, Stripe, claves de API) los pone el usuario; nunca pedirlos ni verlos en el chat.
