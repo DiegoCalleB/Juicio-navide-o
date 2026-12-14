@@ -1,14 +1,14 @@
 keyword,region,volumen,tendencia,intencion,url_destino,estado,cadena,prioridad,competencia_observada
-mensaje de papá noel personalizado,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata,B. Hablar con,,sin medir
+mensaje de papá noel personalizado,España,260,pico dic-2025: 2.400; nov-2026: 70,transaccional,/chat-papa-noel,candidata,B. Hablar con,,sin medir
 carta de papá noel para niños,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata,B. Hablar con,,sin medir
 chat con papá noel para niños,España,sin medir,sin medir,transaccional,/chat-papa-noel,candidata,B. Hablar con,,sin medir
 mensaje de los reyes magos para niños,España,sin medir,sin medir,transaccional,/chat-reyes-magos,candidata,B. Hablar con,,sin medir
 carta de los reyes magos para niños,España,sin medir,sin medir,transaccional,/chat-reyes-magos,candidata,B. Hablar con,,sin medir
-carta del ratoncito pérez,España,sin medir,sin medir (evergreen),transaccional,/chat-ratoncito-perez,candidata,D. Ratoncito,,sin medir
+carta del ratoncito pérez,España,30,plano: 20-50 todo el año,transaccional,/chat-ratoncito-perez,candidata,D. Ratoncito,,sin medir
 mensaje del ratoncito pérez,España,sin medir,sin medir (evergreen),transaccional,/chat-ratoncito-perez,candidata,D. Ratoncito,,sin medir
 elfo de navidad que escribe a los niños,España,sin medir,sin medir,transaccional,/chat-elfo-navidad,candidata,C. Elfo,,sin medir
-elfo travieso ideas,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
-travesuras del elfo,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
+elfo travieso ideas,España,5400,pico dic-2025: 60.500; nov-2026: 2.900,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
+travesuras del elfo,España,720,pico dic-2025: 8.100; nov-2026: 720,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
 qué hace el elfo de navidad cada noche,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
 elf on the shelf ideas,España,sin medir,sin medir,informacional,/diario-de-chispa,candidata,C. Elfo,,sin medir
 olentzero carta niños,País Vasco y Navarra,sin medir,sin medir,transaccional,/chat-olentzero,candidata,E. Regional,,sin medir
@@ -19,65 +19,65 @@ la befana messaggio bambini,Italia,sin medir,sin medir,transaccional,/it/befana,
 lettre du père noël pour enfants,Francia,sin medir,sin medir,transaccional,/fr,candidata,G. Fuera de España,,sin medir
 saint nicolas message enfants,Francia,sin medir,sin medir,transaccional,/fr/saint-nicolas,candidata,G. Fuera de España,,sin medir
 santa claus message for kids,Internacional (EN),sin medir,sin medir,transaccional,/en,candidata,G. Fuera de España,,sin medir
-carta a los reyes magos,España,sin medir,sin medir,informacional,/carta-reyes-magos (por crear),candidata,A. Carta,1,alta
-carta a los reyes magos para imprimir,España,sin medir,sin medir,informacional,/carta-reyes-magos (por crear),candidata,A. Carta,1,alta
-carta a los reyes magos online,España,sin medir,sin medir,comercial,/carta-reyes-magos (por crear),candidata,A. Carta,1,media
+carta a los reyes magos,España,2400,pico dic-2025: 18.100; ene-2026: 8.100; nov-2026: 3.600,informacional,/carta-reyes-magos (por crear),candidata,A. Carta,1,alta
+carta a los reyes magos para imprimir,España,720,pico dic-2025: 6.600; ene-2026: 1.000; nov-2026: 880,informacional,/carta-reyes-magos (por crear),candidata,A. Carta,1,alta
+carta a los reyes magos online,España,40,pico dic-2025: 320; nov-2026: 30,comercial,/carta-reyes-magos (por crear),candidata,A. Carta,1,media
 respuesta de los reyes magos a la carta,España,sin medir,sin medir,comercial,/chat-reyes-magos,candidata,A. Carta,1,baja
-carta a papá noel,España,sin medir,sin medir,informacional,/carta-papa-noel (por crear),candidata,A. Carta,1,alta
+carta a papá noel,España,1300,pico dic-2025: 12.100; nov-2026: 2.900,informacional,/carta-papa-noel (por crear),candidata,A. Carta,1,alta
 carta de papá noel para niños,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,A. Carta,1,media
-hablar con papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,B. Hablar con,1,media
-chat con papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,B. Hablar con,1,media
-llamada de papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel,candidata,B. Hablar con,2,media
-videollamada con papá noel,España,sin medir,sin medir,comercial,/chat-papa-noel (no ofrecemos vídeo),candidata,B. Hablar con,2,alta
-videollamada con los reyes magos,España,sin medir,sin medir,comercial,/chat-reyes-magos (no ofrecemos vídeo),candidata,B. Hablar con,2,alta
-hablar con los reyes magos,España,sin medir,sin medir,comercial,/chat-reyes-magos,candidata,B. Hablar con,1,media
+hablar con papá noel,España,260,pico dic-2025: 2.400; nov-2026: 390,comercial,/chat-papa-noel,candidata,B. Hablar con,1,media
+chat con papá noel,España,70,plano: 30-210 todo el año,comercial,/chat-papa-noel,candidata,B. Hablar con,1,media
+llamada de papá noel,España,480,pico dic-2025: 3.600; nov-2026: 590,comercial,/chat-papa-noel,candidata,B. Hablar con,2,media
+videollamada con papá noel,España,140,pico dic-2025: 1.000; nov-2026: 260,comercial,/chat-papa-noel (no ofrecemos vídeo),candidata,B. Hablar con,2,alta
+videollamada con los reyes magos,España,210,pico dic-2025: 1.300; ene-2026: 1.000; nov-2026: 260,comercial,/chat-reyes-magos (no ofrecemos vídeo),candidata,B. Hablar con,2,alta
+hablar con los reyes magos,España,390,pico ene-2026: 2.400; dic-2025: 1.900; nov-2026: 210,comercial,/chat-reyes-magos,candidata,B. Hablar con,1,media
 chat con el rey melchor,España,sin medir,sin medir,comercial,/chat-rey-melchor,candidata,B. Hablar con,2,baja
 chat con el rey gaspar,España,sin medir,sin medir,comercial,/chat-rey-gaspar,candidata,B. Hablar con,2,baja
 chat con el rey baltasar,España,sin medir,sin medir,comercial,/chat-rey-baltasar,candidata,B. Hablar con,2,baja
 elfo travieso ideas fáciles,España,sin medir,sin medir,informacional,/ideas-elfo (zona de mayores: decisión pendiente),candidata,C. Elfo,1,alta
 calendario elfo travieso 24 días,España,sin medir,sin medir,informacional,/ideas-elfo (decisión pendiente),candidata,C. Elfo,1,alta
 cuándo se va el elfo travieso,España,sin medir,sin medir,informacional,sin página,candidata,C. Elfo,3,media
-carta del elfo travieso,España,sin medir,sin medir,informacional,/chat-elfo-navidad,candidata,C. Elfo,2,media
+carta del elfo travieso,España,320,pico dic-2025: 2.900; nov-2026: 880,informacional,/chat-elfo-navidad,candidata,C. Elfo,2,media
 nombre para el elfo travieso,España,sin medir,sin medir,informacional,sin página,candidata,C. Elfo,3,media
 qué deja el ratoncito pérez,España,sin medir,sin medir,informacional,/chat-ratoncito-perez (pieza nueva),candidata,D. Ratoncito,2,media
 cuánto deja el ratoncito pérez,España,sin medir,sin medir,informacional,/chat-ratoncito-perez (pieza nueva),candidata,D. Ratoncito,2,media
 carta del ratoncito pérez para imprimir,España,sin medir,sin medir,informacional,/chat-ratoncito-perez,candidata,D. Ratoncito,2,media
-casa museo ratoncito pérez,España,sin medir,sin medir,informacional,/chat-ratoncito-perez,candidata,D. Ratoncito,3,baja
+casa museo ratoncito pérez,España,20,plano: 10-30 todo el año,informacional,/chat-ratoncito-perez,candidata,D. Ratoncito,3,baja
 quién es el apalpador,Galicia,sin medir,sin medir,informacional,/chat-apalpador,candidata,E. Regional,3,baja
 pandigueiro / pendigueiro,Galicia,sin medir,sin medir,informacional,/chat-apalpador (añadir nombre),candidata,E. Regional,3,baja
 cuándo viene el apalpador,Galicia,sin medir,sin medir,informacional,/chat-apalpador (añadir Nochevieja),candidata,E. Regional,3,baja
-canción de olentzero,País Vasco y Navarra,sin medir,sin medir,informacional,/chat-olentzero,candidata,E. Regional,3,baja
-caga tió canción,Cataluña,sin medir,sin medir,informacional,/chat-tio-de-nadal,candidata,E. Regional,3,baja
-cuándo vienen los reyes magos,España,sin medir,sin medir,informacional,/chat-reyes-magos (cuenta atrás por crear),candidata,F. Fechas,3,media
-cuántos días faltan para reyes,España,sin medir,sin medir,informacional,/chat-reyes-magos (cuenta atrás por crear),candidata,F. Fechas,3,media
-línea mágica,España,sin medir,sin medir,navegacional,/,candidata,H. Marca,1,baja
-"carta elfo travieso de llegada",España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,1,media
-"carta elfo travieso de bienvenida",España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,1,media
-"carta elfo travieso de despedida",España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,1,media
-"carta elfo travieso editable / imprimir",España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,2,alta
-"cuándo llega / cuándo se va el elfo travieso",España,sin medir,sin medir,informacional,/chat-elfo-navidad (FAQ),publicada 2026-12-05,C. Elfo,2,media
-"carta ratoncito pérez primer diente",España,sin medir,sin medir,informacional,/carta-ratoncito-perez,publicada 2026-12-05,D. Ratoncito,1,media
-"carta ratoncito pérez último diente",España,sin medir,sin medir,informacional,/carta-ratoncito-perez,publicada 2026-12-05,D. Ratoncito,1,baja
-"carta ratoncito pérez editable / personalizada",España,sin medir,sin medir,informacional,/carta-ratoncito-perez,publicada 2026-12-05,D. Ratoncito,1,media
-"ratoncito pérez qué regalar / para qué quiere los dientes / cuántos años tiene",España,sin medir,sin medir,informacional,/chat-ratoncito-perez (FAQ),publicada 2026-12-05,D. Ratoncito,2,media
-"mensaje de papá noel personalizado gratis",España,sin medir,sin medir,transaccional,/chat-papa-noel (título y FAQ),publicada 2026-12-05,B. Hablar con,1,alta
-"olentzero cuándo viene / cómo se pronuncia / mari domingi",País Vasco y Navarra,sin medir,sin medir,informacional,/chat-olentzero (FAQ),publicada 2026-12-05,E. Regional,2,baja
-"tió de nadal origen / canción / cuándo se cuida",Cataluña,sin medir,sin medir,informacional,/chat-tio-de-nadal (FAQ),publicada 2026-12-05,E. Regional,2,baja
-"apalpador origen / cuándo viene / pandigueiro",Galicia,sin medir,sin medir,informacional,/chat-apalpador (FAQ),publicada 2026-12-05,E. Regional,2,baja
-"ideas elfo travieso papel higiénico / peluches / harina / baño / comida",España,sin medir,sin medir,informacional,/ideas-elfo (bloques por tipo) y noches,publicada 2026-12-06,C. Elfo,1,media
-"ideas elfo travieso fáciles y rápidas (3 minutos)",España,sin medir,sin medir,informacional,/ideas-elfo (bloque) y /ideas-elfo/sin-tiempo,publicada 2026-12-06,C. Elfo,1,alta
-"cómo funciona línea mágica / qué es línea mágica",España,sin medir,sin medir,navegacional,/guia,publicada 2026-12-06,C. Elfo,1,baja
-"carta de papá noel para niños / personalizada / para mi hija",España,sin medir,sin medir,informacional,/carta-papa-noel,publicada 2026-12-06,B. Hablar con,1,alta
-"carta de papá noel respuesta a la carta del niño",España,sin medir,sin medir,informacional,/carta-papa-noel,publicada 2026-12-06,A. Carta,1,media
-"mensaje de papá noel para niños que se portan mal",España,sin medir,sin medir,informacional,/carta-papa-noel,publicada 2026-12-06,B. Hablar con,1,media
-"carta reyes magos respuesta / cuando no llega un regalo",España,sin medir,sin medir,informacional,/carta-reyes-magos,publicada 2026-12-06,A. Carta,1,media
+canción de olentzero,País Vasco y Navarra,140,pico dic-2025: 1.300; nov-2026: 170,informacional,/chat-olentzero,candidata,E. Regional,3,baja
+caga tió canción,Cataluña,210,pico dic-2025: 1.600; nov-2026: 320,informacional,/chat-tio-de-nadal,candidata,E. Regional,3,baja
+cuándo vienen los reyes magos,España,1000,pico ene-2026: 6.600; dic-2025: 5.400; nov-2026: 880,informacional,/chat-reyes-magos (cuenta atrás por crear),candidata,F. Fechas,3,media
+cuántos días faltan para reyes,España,110,pico dic-2025: 590; nov-2026: 170,informacional,/chat-reyes-magos (cuenta atrás por crear),candidata,F. Fechas,3,media
+línea mágica,España,10,plano: 10 al mes (marca),navegacional,/,candidata,H. Marca,1,baja
+carta elfo travieso de llegada,España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,1,media
+carta elfo travieso de bienvenida,España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,1,media
+carta elfo travieso de despedida,España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,1,media
+carta elfo travieso editable / imprimir,España,sin medir,sin medir,informacional,/carta-elfo-travieso,publicada 2026-12-05,C. Elfo,2,alta
+cuándo llega / cuándo se va el elfo travieso,España,sin medir,sin medir,informacional,/chat-elfo-navidad (FAQ),publicada 2026-12-05,C. Elfo,2,media
+carta ratoncito pérez primer diente,España,sin medir,sin medir,informacional,/carta-ratoncito-perez,publicada 2026-12-05,D. Ratoncito,1,media
+carta ratoncito pérez último diente,España,sin medir,sin medir,informacional,/carta-ratoncito-perez,publicada 2026-12-05,D. Ratoncito,1,baja
+carta ratoncito pérez editable / personalizada,España,sin medir,sin medir,informacional,/carta-ratoncito-perez,publicada 2026-12-05,D. Ratoncito,1,media
+ratoncito pérez qué regalar / para qué quiere los dientes / cuántos años tiene,España,sin medir,sin medir,informacional,/chat-ratoncito-perez (FAQ),publicada 2026-12-05,D. Ratoncito,2,media
+mensaje de papá noel personalizado gratis,España,sin medir,sin medir,transaccional,/chat-papa-noel (título y FAQ),publicada 2026-12-05,B. Hablar con,1,alta
+olentzero cuándo viene / cómo se pronuncia / mari domingi,País Vasco y Navarra,sin medir,sin medir,informacional,/chat-olentzero (FAQ),publicada 2026-12-05,E. Regional,2,baja
+tió de nadal origen / canción / cuándo se cuida,Cataluña,sin medir,sin medir,informacional,/chat-tio-de-nadal (FAQ),publicada 2026-12-05,E. Regional,2,baja
+apalpador origen / cuándo viene / pandigueiro,Galicia,sin medir,sin medir,informacional,/chat-apalpador (FAQ),publicada 2026-12-05,E. Regional,2,baja
+ideas elfo travieso papel higiénico / peluches / harina / baño / comida,España,sin medir,sin medir,informacional,/ideas-elfo (bloques por tipo) y noches,publicada 2026-12-06,C. Elfo,1,media
+ideas elfo travieso fáciles y rápidas (3 minutos),España,sin medir,sin medir,informacional,/ideas-elfo (bloque) y /ideas-elfo/sin-tiempo,publicada 2026-12-06,C. Elfo,1,alta
+cómo funciona línea mágica / qué es línea mágica,España,sin medir,sin medir,navegacional,/guia,publicada 2026-12-06,C. Elfo,1,baja
+carta de papá noel para niños / personalizada / para mi hija,España,sin medir,sin medir,informacional,/carta-papa-noel,publicada 2026-12-06,B. Hablar con,1,alta
+carta de papá noel respuesta a la carta del niño,España,sin medir,sin medir,informacional,/carta-papa-noel,publicada 2026-12-06,A. Carta,1,media
+mensaje de papá noel para niños que se portan mal,España,sin medir,sin medir,informacional,/carta-papa-noel,publicada 2026-12-06,B. Hablar con,1,media
+carta reyes magos respuesta / cuando no llega un regalo,España,sin medir,sin medir,informacional,/carta-reyes-magos,publicada 2026-12-06,A. Carta,1,media
 "nombres para el elfo travieso (divertidos, originales, español, para elfa)",España,sin medir,sin medir,informacional,/nombres-elfo-travieso,publicada 2026-12-06,C. Elfo,1,media
-"nombres de los renos de papá noel / cuántos renos / rudolph",España,sin medir,sin medir,informacional,/renos-de-papa-noel,publicada 2026-12-06,B. Hablar con,2,alta
-"dónde vive papá noel",España,sin medir,sin medir,informacional,/renos-de-papa-noel,publicada 2026-12-06,B. Hablar con,3,alta
+nombres de los renos de papá noel / cuántos renos / rudolph,España,sin medir,sin medir,informacional,/renos-de-papa-noel,publicada 2026-12-06,B. Hablar con,2,alta
+dónde vive papá noel,España,2900,pico dic-2025: 14.800; nov-2026: 4.400,informacional,/renos-de-papa-noel,publicada 2026-12-06,B. Hablar con,3,alta
 "cuento del ratoncito pérez (corto, resumido, para leer, original, historia)",España,sin medir,sin medir,informacional,/cuento-ratoncito-perez,publicada 2026-12-06,D. Ratoncito,1,media
 "historia de los reyes magos para niños (corta, cuento)",España,sin medir,sin medir,informacional,/historia-reyes-magos,publicada 2026-12-06,A. Carta,2,alta
-"cómo escribir la carta a los reyes magos / cuándo se escribe / ejemplos / para niños",España,sin medir,sin medir,informacional,/como-escribir-carta-reyes-magos,publicada 2026-12-06,A. Carta,1,alta
-"cómo escribir la carta a papá noel / cuándo se escribe / ideas / ejemplos",España,sin medir,sin medir,informacional,/como-escribir-carta-papa-noel,publicada 2026-12-06,A. Carta,1,alta
-"carta olentzero / carta olentzero y mari domingi / mensaje olentzero personalizado",País Vasco y Navarra,sin medir,sin medir,informacional,/carta-olentzero,publicada 2026-12-06,E. Regional,2,baja
-"carta del tió de nadal / caga tió carta niños",Cataluña,sin medir,sin medir,informacional,/carta-tio-de-nadal,publicada 2026-12-06,E. Regional,2,baja
-"carta apalpador / carta del apalpador niños",Galicia,sin medir,sin medir,informacional,/carta-apalpador,publicada 2026-12-06,E. Regional,2,baja
+cómo escribir la carta a los reyes magos / cuándo se escribe / ejemplos / para niños,España,sin medir,sin medir,informacional,/como-escribir-carta-reyes-magos,publicada 2026-12-06,A. Carta,1,alta
+cómo escribir la carta a papá noel / cuándo se escribe / ideas / ejemplos,España,sin medir,sin medir,informacional,/como-escribir-carta-papa-noel,publicada 2026-12-06,A. Carta,1,alta
+carta olentzero / carta olentzero y mari domingi / mensaje olentzero personalizado,País Vasco y Navarra,sin medir,sin medir,informacional,/carta-olentzero,publicada 2026-12-06,E. Regional,2,baja
+carta del tió de nadal / caga tió carta niños,Cataluña,sin medir,sin medir,informacional,/carta-tio-de-nadal,publicada 2026-12-06,E. Regional,2,baja
+carta apalpador / carta del apalpador niños,Galicia,sin medir,sin medir,informacional,/carta-apalpador,publicada 2026-12-06,E. Regional,2,baja
