@@ -11,7 +11,7 @@ export const fmtTime = (iso: string) =>
   new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 
 export function toChatMessage(m: RoomMessageDTO): ChatMessage | null {
-  const base = { id: m.id, from: m.from, time: fmtTime(m.at) };
+  const base = { id: m.id, from: m.from, ...(m.signer ? { signer: m.signer } : {}), time: fmtTime(m.at) };
   if (m.kind === 'voice') {
     return { ...base, kind: 'voice', duration: m.duration ?? 5, seed: seedFrom(m.id), src: m.audioUrl };
   }
@@ -52,13 +52,13 @@ export function startPolling(fn: () => Promise<void>, everyMs: number): () => vo
 }
 
 /** Notas de voz seguidas del mismo remitente que van después de la posición `index` (para reproducirlas en cadena). */
-export function voiceFollowUps<T>(list: T[], index: number, pick: (m: T) => { id: string; from: string; voiceSrc?: string } | null): { id: string; src: string }[] {
+export function voiceFollowUps<T>(list: T[], index: number, pick: (m: T) => { id: string; from: string; signer?: string; voiceSrc?: string } | null): { id: string; src: string }[] {
   const first = list[index] ? pick(list[index]) : null;
   if (!first) return [];
   const out: { id: string; src: string }[] = [];
   for (let j = index + 1; j < list.length; j++) {
     const m = list[j] ? pick(list[j] as T) : null;
-    if (!m || m.from !== first.from || !m.voiceSrc) break;
+    if (!m || m.from !== first.from || m.signer !== first.signer || !m.voiceSrc) break; // otro Rey = otra voz: no se encadena sola
     out.push({ id: m.id, src: m.voiceSrc });
   }
   return out;

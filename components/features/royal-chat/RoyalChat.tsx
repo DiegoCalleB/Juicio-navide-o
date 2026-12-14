@@ -13,6 +13,8 @@ import { voiceFollowUps } from './mapping';
 import { OrientPhoto } from './OrientPhoto';
 import { PhotoPicker } from './PhotoPicker';
 import { RoyalAvatar } from './RoyalAvatar';
+import { showsSigner, signerCharacter, signerName } from './signers';
+import { SIGNER_INFO } from '@/lib/kings';
 import { useVoiceRecorder, type Recording } from './useVoiceRecorder';
 import { VoiceNote } from './VoiceNote';
 import type { Character, ChatMessage } from './types';
@@ -203,7 +205,7 @@ export function RoyalChat({
               character={character}
               onOpenPhoto={setLightbox}
               onOpenVideo={setVideoBox}
-              followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.src : undefined })) : undefined}
+              followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, signer: x.signer, voiceSrc: x.kind === 'voice' ? x.src : undefined })) : undefined}
             />
           ))}
 
@@ -357,16 +359,18 @@ function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { m
     );
   }
   const mine = message.from === 'child';
+  // Portal de los tres: cada burbuja lleva el avatar y la firma de quien la escribe (Melchor, Gaspar, Baltasar o los tres).
+  const signed = !mine && message.signer && showsSigner(character) ? message.signer : null;
+  const speaker = signed ? signerCharacter(signed, character) : character;
   const shell = mine
     ? 'ml-auto rounded-2xl rounded-br-md bg-gradient-to-b from-[#f8e08e] to-[#ecc25a] text-[#2b1b0e]'
     : 'mr-auto rounded-2xl rounded-bl-md bg-[#fbf5e6] text-[#2b1b0e] anim-arrive ring-1 ring-[#f6d77a]/60';
 
-  return (
-    <div className={`flex ${mine ? 'animate-pop justify-end' : 'justify-start'}`}>
-      <div className={`relative max-w-[82%] shadow-md ${shell} ${message.kind === 'photo' || message.kind === 'video' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}>
+  const bubble = (
+      <div className={`relative ${signed ? 'max-w-full' : 'max-w-[82%]'} shadow-md ${shell} ${message.kind === 'photo' || message.kind === 'video' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}>
         {!mine && message.kind === 'text' && <Sparkles />}
         {message.kind === 'text' && <p className={`whitespace-pre-line leading-snug ${mine ? 'text-[15px]' : 'text-[16.5px]'}`}>{message.text}</p>}
-        {message.kind === 'voice' && <VoiceNote id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={character} src={message.src} />}
+        {message.kind === 'voice' && <VoiceNote id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={speaker} hideAvatar={Boolean(signed)} src={message.src} />}
         {message.kind === 'photo' && (
           <figure className="w-64">
             {message.src ? (
@@ -402,6 +406,17 @@ function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { m
             </span>
           )}
         </span>
+      </div>
+  );
+  if (!signed) return <div className={`flex ${mine ? 'animate-pop justify-end' : 'justify-start'}`}>{bubble}</div>;
+  return (
+    <div className="flex max-w-[88%] items-end gap-2" data-signer={signed}>
+      <RoyalAvatar character={speaker} size={34} />
+      <div className="flex min-w-0 flex-col items-start">
+        <p className="mb-0.5 ml-1 text-[12px] font-bold leading-tight text-[#fff6dc]/90" data-testid="signer-name" title={SIGNER_INFO[signed].label}>
+          {signerName(signed)}
+        </p>
+        {bubble}
       </div>
     </div>
   );

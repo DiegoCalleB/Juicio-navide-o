@@ -32,10 +32,12 @@ interface VoiceNoteProps {
   character: Character;
   /** URL real del audio. Sin ella, reproducción simulada (demo). */
   src?: string;
+  /** El avatar ya se pinta fuera de la burbuja (portal de los tres). */
+  hideAvatar?: boolean;
 }
 
 /** Nota de voz: onda determinista; con `src` reproduce audio real (progreso vía rAF). */
-export function VoiceNote({ id, followUps, duration, seed, mine, character, src }: VoiceNoteProps) {
+export function VoiceNote({ id, followUps, duration, seed, mine, character, src, hideAvatar = false }: VoiceNoteProps) {
   const L = useChoose();
   const bars = useMemo(() => waveform(seed), [seed]);
   const real = Boolean(src && id);
@@ -94,7 +96,7 @@ export function VoiceNote({ id, followUps, duration, seed, mine, character, src 
 
   return (
     <div className="flex w-[15.5rem] items-center gap-2.5">
-      {!mine && (
+      {!mine && !hideAvatar && (
         <div className="relative">
           <RoyalAvatar character={character} size={42} />
           <span className="absolute -bottom-0.5 -right-0.5 grid size-[18px] place-items-center rounded-full bg-[#fbf5e6]">

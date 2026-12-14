@@ -1,4 +1,5 @@
 import type { CharacterProfile } from '@/lib/characters';
+import type { Signer } from '@/lib/kings';
 
 export type Sender = 'king' | 'child' | 'system';
 export type Character = CharacterProfile;
@@ -6,6 +7,8 @@ export type Character = CharacterProfile;
 interface BaseMessage {
   id: string;
   from: Sender;
+  /** Quién firma (portales de Reyes). */
+  signer?: Signer;
   time: string;
 }
 
