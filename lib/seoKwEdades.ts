@@ -269,7 +269,7 @@ export const KW_EDADES: Record<string, Guide> = {
     short: 'Mensaje de Papá Noel por edades',
     title: 'Mensaje de Papá Noel por edades: 3 a 8+ años',
     description:
-      'Qué decir en un mensaje de Papá Noel según la edad: ejemplos para 3 años, 4-5, 6-7 y 8 o más, con la clave de cada etapa. Gratis por ahora y controlado por la familia.',
+      'Qué decir en un mensaje de Papá Noel según la edad: ejemplos para 3 años, 4-5, 6-7 y 8 o más, y la clave de cada etapa. Gratis por ahora.',
     h1: 'Mensaje de Papá Noel por edades: qué decir a los 3, 5, 7 y 8 años',
     lead: 'El mensaje de Papá Noel que emociona a un peque de 3 años aburre a uno de 7, y el que encanta a los 7 puede abrumar a los 3. La clave es ajustar tres cosas a la edad: la longitud, el vocabulario y cuánto «sabe» Papá Noel de su vida. Aquí tienes la clave y un ejemplo listo para adaptar en cada etapa. En Línea Mágica los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y por ahora es gratis.',
     characterId: 'papa_noel',
@@ -486,9 +486,9 @@ export const KW_EDADES: Record<string, Guide> = {
     id: 'ideas-elfo-travieso-por-edades',
     path: '/ideas-elfo-travieso-por-edades',
     short: 'Ideas del elfo travieso por edades',
-    title: 'Ideas del elfo travieso por edades: 3 a 7 años',
+    title: 'Elfo travieso por edades: 3 a 7 años',
     description:
-      'Trastadas del elfo travieso según la edad: ideas suaves para 3 años, con historia para 4-5 y con reto para 6-7, y lo que no funciona a ninguna edad. Gratis por ahora.',
+      'Trastadas del elfo travieso según la edad: suaves a los 3 años, con historia a los 4-5 y con reto a los 6-7. Gratis por ahora.',
     h1: 'Ideas del elfo travieso por edades: trastadas que sí funcionan',
     lead: 'La trastada del elfo travieso que hace reír a un peque de 6 años puede asustar a uno de 3, y la que encanta a los 3 aburre a los 7. La regla es sencilla: a los 3, el elfo aparece y hace algo tierno; de 4 a 5, cuenta una mini historia; de 6 a 7, plantea un reto o una búsqueda. Aquí tienes ideas para cada edad y lo que no funciona a ninguna. Y si quieres, el elfo travieso también puede escribirle por chat: los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y por ahora es gratis.',
     characterId: 'duende_chispa',

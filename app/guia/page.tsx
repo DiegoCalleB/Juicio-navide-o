@@ -8,8 +8,8 @@ import { absUrl, breadcrumbLd, faqLd, graphLd, organizationLd, SITE_NAME, webSit
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
 // Página pública de «cómo funciona» (indexable desde el 6-dic, con la REGLA DE ORO derogada): es la que buscan los padres y los asistentes de IA para saber qué es Línea Mágica.
-const TITLE = 'Cómo funciona Línea Mágica España: guía para padres';
-const DESCRIPTION = 'Cómo funciona Línea Mágica España (lineamagica.es) en 5 pasos: abres el portal de tu peque, le das su enlace privado y escribes los mensajes del personaje. Privado y sin descargas.';
+const TITLE = 'Cómo funciona: guía para padres';
+const DESCRIPTION = 'Cómo funciona en 5 pasos: abres el portal de tu peque, le das su enlace privado y escribes los mensajes del personaje. Privado y sin descargas.';
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

@@ -5,7 +5,7 @@ import { SERES } from '@/lib/seresMagicos';
 import { breadcrumbLd, graphLd, SITE_NAME, absUrl } from '@/lib/seo';
 
 const PATH = '/seres-magicos';
-const TITLE = 'Seres mágicos de Navidad: Papá Noel, Reyes, Ratoncito y más';
+const TITLE = 'Seres mágicos de Navidad: Papá Noel y más';
 const DESC = 'Todos los seres mágicos de Línea Mágica: Papá Noel, los Reyes Magos, el Ratoncito Pérez, el elfo travieso, Olentzero y más, con sus chats y cartas para copiar.';
 
 export const metadata: Metadata = {

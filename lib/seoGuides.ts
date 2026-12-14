@@ -319,7 +319,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     id: 'audio-papa-noel',
     path: '/audio-papa-noel-personalizado',
     short: 'Audio de Papá Noel personalizado',
-    title: 'Audio de Papá Noel personalizado con su nombre',
+    title: 'Audio de Papá Noel con su nombre',
     description: 'Papá Noel saluda a tu peque por su nombre con un audio que escribes tú: guiones para copiar, duración por edad y chat privado sin app. Gratis por ahora.',
     h1: 'Un audio de Papá Noel que dice el nombre de tu peque',
     lead: 'En Línea Mágica, Papá Noel puede enviarle a tu peque un audio corto llamándole por su nombre, dentro de su chat privado. El texto lo escribes tú desde tu panel —con su nombre, sus gustos y lo que ha hecho esta semana— y llega con la voz de Papá Noel cuando tú decidas. No es una llamada en directo ni un vídeo: es un mensaje más de su conversación.',
