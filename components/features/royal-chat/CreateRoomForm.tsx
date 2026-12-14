@@ -6,6 +6,7 @@ import { loadFamily, saveFamily } from '@/lib/myFamily';
 import { isLockedDevice } from '@/lib/myLock';
 import { loadKids, mergeKids, saveKids, type Kid } from '@/lib/myKids';
 import { loadPass } from '@/lib/myPass';
+import { isTestName } from '@/lib/testNames';
 import { PassOffer, type BillingInfo } from './PassOffer';
 import { PinSettings } from './PinSettings';
 import { createRoomAction } from '@/app/reyes/actions';
@@ -548,7 +549,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       <Honeypot value={trap} onChange={setTrap} />
       {error && <p role="alert" className="text-sm text-[#ff8a8c]">{error}</p>}
       {trialUsed && billing.enabled && <PassOffer billing={billing} title="Pase de Navidad" tone="landing" />}
-      {passRequired && billing.extraPortals && <PassOffer billing={billing} title="Pase de Navidad para tu familia" tone="landing" extra />}
+      {passRequired && billing.extraPortals && <PassOffer billing={billing} title="Pase de Navidad para tu familia" tone="landing" extra noTrack={isTestName(childName) || isTestName(alias) || extras.some((x) => isTestName(x.name))} />}
 
       <button type="submit" disabled={pending}
         className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] shadow-lg disabled:opacity-60">

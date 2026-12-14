@@ -7,6 +7,8 @@ import type { Faq } from '@/lib/seo';
 export interface GuideSection { h2: string; paras?: string[]; chips?: string[]; list?: { label: string; text?: string }[] }
 export interface Guide {
   id: string;
+  /** Idioma de la guía (por defecto español). */
+  lang?: 'es' | 'en';
   path: string;
   short: string;
   title: string;

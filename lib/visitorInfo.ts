@@ -1,4 +1,6 @@
 import 'server-only';
+import { clientIp } from '@/lib/clientIp';
+import { countryOf } from '@/lib/geoip';
 
 /**
  * Datos agregados de la visita para saber «quién» entra, sin identificar a nadie: tipo de dispositivo, sistema, navegador, idioma
@@ -77,7 +79,7 @@ export function regionOf(acceptLanguage: string | null): string | undefined {
   return m ? m[1]!.toLowerCase() : undefined;
 }
 
-/** País (ISO) y ciudad, solo si el hosting o la CDN los añaden como cabecera. Si no hay cabecera, no se inventa nada. */
+/** País (ISO) y ciudad: cabecera del hosting o CDN si la hay; si no, país por IP con DB-IP (sin ciudad). Nunca se guarda la IP. */
 export function placeOf(h: Hdr): { pais?: string; ciudad?: string } {
   const pais = (h.get('cf-ipcountry') ?? h.get('x-vercel-ip-country') ?? h.get('x-country-code') ?? h.get('cloudfront-viewer-country') ?? '').trim();
   const rawCity = h.get('cf-ipcity') ?? h.get('x-vercel-ip-city') ?? h.get('x-city') ?? '';
@@ -85,6 +87,11 @@ export function placeOf(h: Hdr): { pais?: string; ciudad?: string } {
   try { city = decodeURIComponent(rawCity); } catch { /* ya venía en claro */ }
   const out: { pais?: string; ciudad?: string } = {};
   if (/^[A-Za-z]{2}$/.test(pais) && pais.toUpperCase() !== 'XX' && pais.toUpperCase() !== 'T1') out.pais = pais.toLowerCase();
+  // Sin cabecera del hosting: país de la IP con DB-IP (la IP no sale de aquí ni se guarda).
+  else {
+    const byIp = countryOf(clientIp(h));
+    if (byIp) out.pais = byIp;
+  }
   const c = slug(city);
   if (c) out.ciudad = c;
   return out;

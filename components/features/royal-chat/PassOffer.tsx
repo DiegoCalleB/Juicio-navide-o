@@ -32,6 +32,7 @@ export function PassOffer({
   tone = 'panel',
   onUnlocked,
   extra = false,
+  noTrack = false,
 }: {
   billing: BillingInfo;
   roomToken?: string;
@@ -41,6 +42,8 @@ export function PassOffer({
   onUnlocked?: () => void;
   /** La oferta sale porque la familia llegó al tope de portales gratis (para medirlo y cambiar los textos). */
   extra?: boolean;
+  /** No contar el clic (portales de pruebas). */
+  noTrack?: boolean;
 }) {
   const [waiver, setWaiver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -56,7 +59,7 @@ export function PassOffer({
     if (!waiver) return setError('Marca la casilla para continuar.');
     setBusy(true);
     setError(null);
-    if (extra) trackClick('extra_pase_clic');
+    if (extra && !noTrack) trackClick('extra_pase_clic');
     const err = await startCheckout(roomToken, extra);
     if (err) {
       setError(err);
