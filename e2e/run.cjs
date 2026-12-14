@@ -20,8 +20,12 @@ const filters = args.filter((a) => !a.startsWith('--'));
 const PORT = Number(process.env.E2E_PORT || 3800);
 const BASE = `http://localhost:${PORT}`;
 
-const SPECS = ['seo', 'magia', 'gratis', 'videochat', 'avatar', 'compartir', 'english', 'hada', 'donar', 'videoportada', 'borrar', 'olentzero', 'apalpador', 'reyes', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', 'extras', ...(withVoice ? ['voice'] : [])];
+const SPECS = ['seo', 'magia', 'gratis', 'videochat', 'avatar', 'compartir', 'english', 'hada', 'donar', 'videoportada', 'borrar', 'olentzero', 'apalpador', 'reyes', 'firmas', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', 'extras', ...(withVoice ? ['voice'] : [])];
 const selected = nowArg ? ['blackfriday'] : withBilling ? ['billing'] : SPECS.filter((s) => filters.length === 0 || filters.some((f) => s.includes(f)));
+
+// Voz simulada (sin red ni créditos) y con los controles de voz a la vista: solo cuando se lanza únicamente «firmas».
+// En el resto de pruebas la voz sigue apagada, como siempre.
+const voiceFake = selected.length === 1 && selected[0] === 'firmas';
 
 const env = {
   ...process.env,
@@ -42,7 +46,8 @@ const env = {
   ...(nowArg ? { STRIPE_FAKE: '1', FAKE_NOW: nowArg, STRIPE_WEBHOOK_SECRET: 'whsec_e2e_test_secret_123456' } : {}),
   ...(withBilling ? { STRIPE_FAKE: '1', TRIAL_TEST_SECONDS: '45', STRIPE_WEBHOOK_SECRET: 'whsec_e2e_test_secret_123456' } : {}),
   // Sin --voice, la voz va apagada (no gasta créditos). Con --voice: voz real, en modo prueba gratis (Stripe simulado).
-  NEXT_PUBLIC_ENABLE_VOICE: withVoice ? '1' : '0',
+  NEXT_PUBLIC_ENABLE_VOICE: withVoice || voiceFake ? '1' : '0',
+  ...(voiceFake ? { VOICE_FAKE: '1' } : {}),
   // Ayudante de mensajes con Gemini simulado (sin red, sin gasto).
   GEMINI_FAKE: '1',
   ...(withVoice ? { VOICE_ROOM_DAILY_LIMIT: '5', NODE_USE_ENV_PROXY: '1', STRIPE_FAKE: '1', STRIPE_WEBHOOK_SECRET: 'whsec_e2e_test_secret_123456' } : {}),

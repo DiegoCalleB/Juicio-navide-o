@@ -3,6 +3,7 @@ import type { CharacterId } from '@/lib/characters';
 import type { KingSigner } from '@/lib/kings';
 import { getElevenLabsKey } from '@/lib/env.server';
 import { recordVoiceSpend, type SpendKind } from '@/lib/spend';
+import { isMemoryStore } from '@/services/room-store';
 
 /**
  * Voces de la biblioteca de ElevenLabs. Se pueden cambiar SIN tocar código con
@@ -97,6 +98,14 @@ async function requestOnce(voiceId: string, text: string): Promise<Response> {
   });
 }
 
+/** Pruebas automáticas: audio de mentira y sin red (solo con el almacén en memoria). Apunta qué voz se pidió. */
+const isVoiceFake = () => process.env.VOICE_FAKE === '1' && isMemoryStore();
+export interface FakeVoiceCall { voiceId: string; chars: number }
+export const fakeVoiceLog = (): FakeVoiceCall[] => {
+  const g = globalThis as unknown as { __fakeVoiceLog?: FakeVoiceCall[] };
+  return (g.__fakeVoiceLog ??= []);
+};
+
 /** Sintetiza la voz del personaje. Un reintento ante errores transitorios. */
 export async function synthesizeKingVoice(
   character: CharacterId,
@@ -106,6 +115,12 @@ export async function synthesizeKingVoice(
 ): Promise<{ audio: Buffer; seconds: number; spokenChars: number }> {
   const text = opts?.trusted ? rawText.trim() : prepareSpeechText(rawText);
   if (!text) throw new VoiceError('unavailable', 'texto vacío tras limpiar');
+
+  if (isVoiceFake()) {
+    fakeVoiceLog().push({ voiceId: voiceIdFor(character, opts?.gender, opts?.signer), chars: text.length });
+    if (opts?.roomId) void recordVoiceSpend(opts.roomId, opts.kind ?? 'reply', text.length, voiceModel());
+    return { audio: Buffer.alloc(2000, 0xff), seconds: 4, spokenChars: text.length };
+  }
 
   let res: Response | undefined;
   for (let attempt = 0; attempt < 2; attempt++) {

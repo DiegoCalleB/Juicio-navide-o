@@ -40,7 +40,7 @@ export function useSigner(token: string, portalId: string): [Signer, (s: Signer)
 /** Cuatro chips encima del texto: quién firma este mensaje. */
 export function SignerChips({ value, onChange, portal }: { value: Signer; onChange: (s: Signer) => void; portal: CharacterProfile }) {
   return (
-    <div role="radiogroup" aria-label="Quién firma este mensaje" data-testid="signer-chips" className="flex flex-wrap gap-1.5">
+    <div role="radiogroup" aria-label="Quién firma este mensaje" data-testid="signer-chips" className="grid grid-cols-4 gap-1.5">
       {SIGNERS.map((s) => {
         const on = value === s;
         return (
@@ -51,9 +51,9 @@ export function SignerChips({ value, onChange, portal }: { value: Signer; onChan
             aria-checked={on}
             data-signer={s}
             onClick={() => onChange(s)}
-            className={`flex min-h-10 items-center gap-1.5 rounded-full border py-1 pl-1 pr-3 text-[13px] font-bold transition-colors ${on ? 'border-[#f6d77a] bg-[#f6d77a]/15 text-[#f6d77a]' : 'border-white/15 text-[#e8f1ff]/75 active:bg-white/10'}`}
+            className={`flex min-h-[3.75rem] flex-col items-center justify-center gap-1 rounded-2xl border px-1 py-1.5 text-[12.5px] font-bold leading-none transition-colors ${on ? 'border-[#f6d77a] bg-[#f6d77a]/15 text-[#f6d77a]' : 'border-white/15 text-[#e8f1ff]/75 active:bg-white/10'}`}
           >
-            <RoyalAvatar character={signerCharacter(s, portal)} size={28} />
+            <span aria-hidden className="flex"><RoyalAvatar character={signerCharacter(s, portal)} size={28} /></span>
             {SIGNER_INFO[s].label}
           </button>
         );

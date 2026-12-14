@@ -398,10 +398,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
       setWhenCustom(false);
       setWhenValue('');
       const when = scheduledAt
-        ? `${short} lo enviará ${fmtWhen(scheduledAt)}.`
+        ? `${who} lo enviará ${fmtWhen(scheduledAt)}.`
         : delay === 0
-          ? `${short} ya ha contestado.`
-          : `${short} contestará en ${delay} min.`;
+          ? `${who} ya ha contestado.`
+          : `${who} contestará en ${delay} min.`;
       const fb = json.data?.fallback;
       if (fb) {
         setNotice({
