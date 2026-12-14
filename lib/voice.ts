@@ -1,5 +1,6 @@
 import 'server-only';
 import type { CharacterId } from '@/lib/characters';
+import type { KingSigner } from '@/lib/kings';
 import { getElevenLabsKey } from '@/lib/env.server';
 import { recordVoiceSpend, type SpendKind } from '@/lib/spend';
 
@@ -12,12 +13,23 @@ import { recordVoiceSpend, type SpendKind } from '@/lib/spend';
  * REGLA DEL PROYECTO: solo voces en castellano de España. Nunca acento latinoamericano.
  * (El Abuelo Charlie y Lulu se descartaron por eso.)
  */
-const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
-  papa_noel: 'EGuq18jUC3ilTnuBn2wj', // Ezequiel – castellano, sabio y mágico, con ronquera suave (elegido el 15-nov)
+/**
+ * Voz de cada Rey Mago (mapa fijo en código; ElevenLabs voice_id). Los tres a la vez no tienen voz propia:
+ * solo texto. Cada voz se puede sustituir con ELEVENLABS_VOICE_<REY> sin tocar código.
+ * Todas en castellano de España, sin acento de caricatura.
+ */
+export const VOICES: Record<KingSigner, string> = {
   melchor: 'QtPMrakdgePQIUwOX7Ut', // Arconte – castellano, grave y elegante (elegido el 15-nov)
   gaspar: 'DDpfIxnPLRqm8Yhvf5Ou', // «Linea Magica - Rey Gaspar»: diseñada a medida, cálida y bondadosa (15-nov)
-  reyes_magos: 'QtPMrakdgePQIUwOX7Ut', // provisional (voz de Melchor): una sola voz para los tres; hay que decidir si se mezclan
   baltasar: 'LdvLRu0MKMGFvQ4uNHdR', // «Linea Magica - Rey Baltasar»: diseñada a medida, muy grave y aterciopelada (15-nov)
+};
+
+const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
+  papa_noel: 'EGuq18jUC3ilTnuBn2wj', // Ezequiel – castellano, sabio y mágico, con ronquera suave (elegido el 15-nov)
+  melchor: VOICES.melchor,
+  gaspar: VOICES.gaspar,
+  reyes_magos: VOICES.melchor, // solo el saludo con el nombre; los mensajes de los tres van sin voz (ver VOICES)
+  baltasar: VOICES.baltasar,
   duende_chispa: 'GaI7phBFmsSUxElvPx8l', // «Linea Magica - Elfo Chispa»: diseñada a medida, muy aguda y traviesa (15-nov)
   olentzero: 'U11kvSHXxYZt6Ot3EOzC', // «Linea Magica - Olentzero»: diseñada a medida, abuelo carbonero grave y pausado (2-dic); solo suena en castellano
   tio_nadal: 'GaI7phBFmsSUxElvPx8l', // provisional (voz aguda y traviesa de Chispa): hay que elegir una propia; solo suena en castellano
@@ -42,7 +54,8 @@ export class VoiceError extends Error {
 /** La elfa (cuando los padres eligen chica) tiene su propia voz. */
 const ELFA_VOICE_ID = 'anxpogu2yu4T91ajAsSp'; // Lía – castellana, joven, dulce y aguda (elegida el 15-nov)
 
-export function voiceIdFor(character: CharacterId, gender?: string | null): string {
+export function voiceIdFor(character: CharacterId, gender?: string | null, signer?: KingSigner | null): string {
+  if (signer) return process.env[`ELEVENLABS_VOICE_${signer.toUpperCase()}`]?.trim() || VOICES[signer];
   if (character === 'duende_chispa' && gender === 'f') return process.env.ELEVENLABS_VOICE_DUENDE_CHISPA_F?.trim() || ELFA_VOICE_ID;
   const override = process.env[`ELEVENLABS_VOICE_${character.toUpperCase()}`]?.trim();
   return override || DEFAULT_VOICE_IDS[character];
@@ -89,7 +102,7 @@ export async function synthesizeKingVoice(
   character: CharacterId,
   rawText: string,
   /** Texto propio con etiquetas de emoción ([risas], [susurra]…): no se limpia. Solo para frases internas, nunca texto de usuarios. */
-  opts?: { trusted?: boolean; gender?: string | null; /** Portal al que se apunta el gasto. */ roomId?: string; kind?: SpendKind },
+  opts?: { trusted?: boolean; gender?: string | null; /** Rey que firma: habla con su voz (portal de los tres). */ signer?: KingSigner | null; /** Portal al que se apunta el gasto. */ roomId?: string; kind?: SpendKind },
 ): Promise<{ audio: Buffer; seconds: number; spokenChars: number }> {
   const text = opts?.trusted ? rawText.trim() : prepareSpeechText(rawText);
   if (!text) throw new VoiceError('unavailable', 'texto vacío tras limpiar');
@@ -97,7 +110,7 @@ export async function synthesizeKingVoice(
   let res: Response | undefined;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      res = await requestOnce(voiceIdFor(character, opts?.gender), text);
+      res = await requestOnce(voiceIdFor(character, opts?.gender, opts?.signer), text);
     } catch (err) {
       if (attempt === 1) throw new VoiceError('unavailable', err instanceof Error ? err.message : 'red');
       continue;

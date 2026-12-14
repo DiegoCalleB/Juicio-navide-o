@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { sanitizeText } from '@/lib/sanitize';
 import { CHARACTER_IDS } from '@/lib/characters';
 import { REPLY_DELAYS } from '@/lib/royal';
+import { SIGNERS } from '@/lib/kings';
 
 const text = (min: number, max: number) =>
   z
@@ -69,6 +70,8 @@ export const scheduledAtSchema = z
 export const kingReplySchema = z.object({
   text: text(1, 300),
   mode: z.enum(['voice', 'text']).default('text'),
+  /** Quién firma (portales de Reyes). Sin él, la firma del portal. */
+  signer: z.enum(SIGNERS).optional(),
   surprise: z.boolean().optional(),
   /** Entrega programada: entre 1 minuto y 90 días desde ahora. */
   scheduledAt: scheduledAtSchema.optional(),

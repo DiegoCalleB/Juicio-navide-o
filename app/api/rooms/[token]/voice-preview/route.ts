@@ -21,8 +21,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     if (!found || found.role !== 'parent') return fail('NOT_FOUND', 'Enlace no encontrado', 404);
     const body = (await req.json().catch(() => null)) as { text?: unknown } | null;
     const parsed = kingReplySchema.shape.text.safeParse(body?.text);
+    const signer = kingReplySchema.shape.signer.safeParse((body as { signer?: unknown } | null)?.signer);
+    if (!signer.success) return fail('VALIDATION', 'Firma no válida.', 400);
     if (!parsed.success) return fail('VALIDATION', 'Mensaje no válido.', 400);
-    const out = await previewVoice(found.room, parsed.data);
+    const out = await previewVoice(found.room, parsed.data, signer.data);
     if (!out.ok) return fail(out.reason === 'empty' ? 'VALIDATION' : 'VOICE', REASONS[out.reason], out.reason === 'empty' ? 400 : 409);
     return new NextResponse(new Uint8Array(out.audio), { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
   });

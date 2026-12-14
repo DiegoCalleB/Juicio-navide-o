@@ -38,6 +38,7 @@ export async function guarded(name: string, limit: Limit, fn: () => Promise<Next
       if (err.code === 'RATE_LIMITED') return fail('RATE_LIMITED', 'Demasiados mensajes por ahora. Inténtalo más tarde.', 429);
       if (err.code === 'INVALID_FILE') return fail('VALIDATION', 'Archivo no válido.', 415);
       if (err.code === 'SIGNER_INVALID') return fail('VALIDATION', 'Ese Rey no puede firmar este mensaje.', 400);
+      if (err.code === 'SIGNER_NO_VOICE') return fail('VALIDATION', 'Los tres Reyes a la vez solo envían texto. Elige a un Rey para usar la voz.', 400);
       if (err.code === 'TRIAL_ENDED') return fail('TRIAL_ENDED', 'La prueba gratis de este portal ha terminado.', 402);
     }
     console.error(`[${name}]`, err);

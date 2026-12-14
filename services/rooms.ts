@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash, randomUUID } from 'node:crypto';
 import { CHARACTERS, fillChild, isCharacterId, resolveCharacter, roomExpiresAt, type CharacterId } from '@/lib/characters';
 import { CHILD_AUDIO_ENABLED, KING_VOICE_ENABLED } from '@/lib/features';
+import { defaultSigner, isKingSigner, resolveSigner, type KingSigner, type Signer } from '@/lib/kings';
 import { TRIAL_VOICE_MESSAGES, type ReplyDelay, type RoomMessageDTO } from '@/lib/royal';
 import { deriveChildToken, deriveParentToken, hashToken, newFamilySeed, newToken, TOKEN_REGEX } from '@/lib/tokens';
 import { greetingNameLine, prepareSpeechText, synthesizeKingVoice, voiceLimits, voiceModel, voiceIdFor, VoiceError } from '@/lib/voice';
@@ -186,6 +187,10 @@ export async function listMessages(room: Room, role: Role): Promise<RoomMessageD
     if (m.videoPath) dto.videoUrl = videoUrls.get(m.videoPath);
     if (m.effect) dto.effect = m.effect;
     if (m.durationS !== null) dto.duration = m.durationS;
+    if (m.sender === 'king') {
+      const signer = m.signer ?? defaultSigner(room.character); // mensajes sin firma (fotos, vídeos, portales antiguos): la del portal
+      if (signer) dto.signer = signer;
+    }
     // El niño nunca ve el texto de las notas de voz del personaje (solo el audio).
     if (m.body && (role === 'parent' || m.kind !== 'voice')) dto.text = m.body;
     if (role === 'parent' && Date.parse(m.deliverAt) > now) dto.pending = true;
@@ -364,8 +369,20 @@ const previewCache = (): Map<string, { synth: Synth; exp: number }> => {
   const g = globalThis as unknown as { __voicePreview?: Map<string, { synth: Synth; exp: number }> };
   return (g.__voicePreview ??= new Map());
 };
-const previewKey = (room: Room, text: string) =>
-  createHash('sha256').update(`${room.id}|${voiceIdFor(room.character, room.characterGender)}|${voiceModel()}|${prepareSpeechText(text)}`).digest('base64url');
+/** Caché del audio por hash(texto + voz + modelo): el mismo texto con la misma voz no se paga dos veces. */
+const previewKey = (room: Room, text: string, voiceSigner: KingSigner | null) =>
+  createHash('sha256').update(`${voiceIdFor(room.character, room.characterGender, voiceSigner)}|${voiceModel()}|${prepareSpeechText(text)}`).digest('base64url');
+
+/**
+ * Firma del mensaje según el portal. Lanza SIGNER_INVALID si el portal no admite esa firma y SIGNER_NO_VOICE
+ * si «los tres» piden voz. `voiceSigner` es el rey cuya voz suena (null fuera de los portales de Reyes).
+ */
+function checkSigner(room: Room, requested: string | null | undefined, wantsVoice: boolean): { signer: Signer | null; voiceSigner: KingSigner | null } {
+  const signer = resolveSigner(room.character, requested);
+  if (signer === 'invalid') throw new RoomError('SIGNER_INVALID');
+  if (signer === 'reyes' && wantsVoice) throw new RoomError('SIGNER_NO_VOICE');
+  return { signer, voiceSigner: isKingSigner(signer) ? signer : null };
+}
 
 /** ¿Puede este portal usar la voz ahora? Devuelve el motivo si no. */
 async function voiceAllowance(room: Room, text: string): Promise<'ok' | 'trial' | 'limit'> {
@@ -382,18 +399,19 @@ async function voiceAllowance(room: Room, text: string): Promise<'ok' | 'trial' 
 }
 
 /** Escucha previa para los padres: genera el audio (sin enviarlo) y lo guarda unos minutos para reutilizarlo al enviar. */
-export async function previewVoice(room: Room, text: string): Promise<{ ok: true; audio: Buffer } | { ok: false; reason: 'trial' | 'limit' | 'unavailable' | 'empty' }> {
+export async function previewVoice(room: Room, text: string, signerInput?: string | null): Promise<{ ok: true; audio: Buffer } | { ok: false; reason: 'trial' | 'limit' | 'unavailable' | 'empty' }> {
   assertOpen(room);
+  const { voiceSigner } = checkSigner(room, signerInput, true);
   if (!voiceOn(room)) return { ok: false, reason: 'unavailable' };
   if (!prepareSpeechText(text)) return { ok: false, reason: 'empty' };
   const allowed = await voiceAllowance(room, text);
   if (allowed !== 'ok') return { ok: false, reason: allowed };
-  const key = previewKey(room, text);
+  const key = previewKey(room, text, voiceSigner);
   const cache = previewCache();
   const hit = cache.get(key);
   if (hit && hit.exp > Date.now()) return { ok: true, audio: hit.synth.audio };
   try {
-    const synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender, roomId: room.id, kind: 'preview' });
+    const synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender, signer: voiceSigner, roomId: room.id, kind: 'preview' });
     const now = Date.now();
     for (const [k, v] of cache) if (v.exp <= now) cache.delete(k);
     cache.set(key, { synth, exp: now + PREVIEW_TTL_MS });
@@ -412,13 +430,16 @@ export async function addKingReply(
   effect?: 'surprise',
   /** Entrega programada (ISO). Si va, sustituye al retraso en minutos. */
   scheduledAt?: string,
+  /** Quién firma (portales de Reyes). Sin él, la firma del portal. */
+  signerInput?: string | null,
 ): Promise<ReplyOutcome> {
   assertOpen(room);
+  const { signer, voiceSigner } = checkSigner(room, signerInput, mode === 'voice');
   const store = getRoomStore();
   const deliverAt = scheduledAt ?? new Date(Date.now() + delayMinutes * 60_000).toISOString();
 
   const sendText = async (fallback?: ReplyOutcome['fallback']): Promise<ReplyOutcome> => {
-    const rec = await store.insertMessage({ roomId: room.id, sender: 'king', kind: 'text', body: text, effect: effect ?? null, deliverAt });
+    const rec = await store.insertMessage({ roomId: room.id, sender: 'king', signer, kind: 'text', body: text, effect: effect ?? null, deliverAt });
     notify(room, rec);
     return fallback ? { delivered: 'text', fallback } : { delivered: 'text' };
   };
@@ -432,13 +453,14 @@ export async function addKingReply(
   if (allowed !== 'ok') return sendText(allowed);
 
   let synth: Synth;
-  const cached = previewCache().get(previewKey(room, text));
+  const key = previewKey(room, text, voiceSigner);
+  const cached = previewCache().get(key);
   if (cached && cached.exp > Date.now()) {
     synth = cached.synth; // lo que los padres escucharon es exactamente lo que recibe el niño
-    previewCache().delete(previewKey(room, text));
+    previewCache().delete(key);
   } else {
     try {
-      synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender, roomId: room.id, kind: 'reply' });
+      synth = await synthesizeKingVoice(room.character, text, { gender: room.characterGender, signer: voiceSigner, roomId: room.id, kind: 'reply' });
     } catch (err) {
       console.error('[voice]', err instanceof VoiceError ? err.message : err);
       return sendText(err instanceof VoiceError && err.kind === 'quota' ? 'limit' : 'unavailable');
@@ -450,6 +472,7 @@ export async function addKingReply(
   const rec = await store.insertMessage({
     roomId: room.id,
     sender: 'king',
+    signer,
     kind: 'voice',
     body: text,
     audioPath: path,
