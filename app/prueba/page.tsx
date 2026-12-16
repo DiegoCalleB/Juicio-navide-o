@@ -48,7 +48,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
 
         <header className="text-center">
           <h1 className="font-serif text-[30px] leading-tight text-[#fff6dc] lg:text-[44px]">Papá Noel le escribe a tu peque esta Navidad</h1>
-          <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-snug text-[#fff6dc]/80">Un chat mágico, privado y 100 % personalizado: tú escribes lo que dice. {billing.enabled ? 'Pruébalo 3 días gratis.' : 'Es gratis por ahora.'}</p>
+          <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-snug text-[#fff6dc]/80">Un chat mágico, privado y 100 % personalizado: tú escribes lo que dice. {billing.enabled ? 'Pruébalo 3 días gratis.' : 'Empezar es gratis.'}</p>
           <div className="mx-auto mt-5 max-w-sm">{cta}</div>
         </header>
 
@@ -117,8 +117,8 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
         </section>
         ) : (
           <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
-            <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Gratis por ahora</h2>
-            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
+            <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Sus dos primeros seres mágicos, gratis</h2>
+            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. Si más adelante quieres que le escriban todos los seres mágicos, podrás seguir la aventura con el Pase de Navidad, un pago único.</p>
             <div className="mx-auto mt-4 max-w-sm">{cta}</div>
           </section>
         )}

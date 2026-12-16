@@ -1,4 +1,4 @@
-import { paymentsEnabled } from '@/lib/billing';
+import { extraPortalsPaid, paymentsEnabled } from '@/lib/billing';
 import { SOCIAL, PINTEREST_URL } from '@/lib/social';
 import { getSiteUrl } from '@/lib/site';
 
@@ -82,7 +82,7 @@ export function webApplicationLd() {
     browserRequirements: 'Requiere un navegador moderno. No hay que instalar nada.',
     description: BRAND_DESCRIPTION,
     publisher: { '@id': `${url}/#org` },
-    ...(paymentsEnabled() ? {} : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' } }),
+    ...(paymentsEnabled() || extraPortalsPaid() ? {} : { offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' } }),
   };
 }
 

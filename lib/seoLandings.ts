@@ -22,7 +22,7 @@ export interface LandingUi {
 export const UI: Record<LandingLang, LandingUi> = {
   es: {
     homeLabel: 'Línea Mágica', crumbsAria: 'Migas de pan', ctaTop: 'Abre su portal mágico', ctaBottom: 'Crear el portal de mi peque',
-    freeLine: (p) => `${p ? 'Prueba gratis · sin tarjeta' : 'Gratis por ahora'} · privado · sin descargar nada`,
+    freeLine: (p) => `${p ? 'Prueba gratis · sin tarjeta' : 'Empezar es gratis'} · privado · sin descargar nada`,
     stepsTitle: 'Cómo funciona en 3 pasos', chatTitle: 'Así puede ser la conversación', ideasTitle: 'Ideas de mensajes mágicos',
     ideasHint: 'Cambia [Nombre] por el de tu peque y cópialos tal cual.', copy: 'Copiar mensaje', copied: '¡Copiado!',
     cdUnits: ['días', 'horas', 'min', 'seg'], cdToday: '¡Es hoy!',
@@ -32,7 +32,7 @@ export const UI: Record<LandingLang, LandingUi> = {
   },
   en: {
     homeLabel: 'Línea Mágica', crumbsAria: 'Breadcrumb', ctaTop: 'Open their magic portal', ctaBottom: 'Create the portal for my child',
-    freeLine: (p) => `${p ? 'Free trial · no card' : 'Free for now'} · private · nothing to download`,
+    freeLine: (p) => `${p ? 'Free trial · no card' : 'Free to start'} · private · nothing to download`,
     stepsTitle: 'How it works in 3 steps', chatTitle: 'This is what the conversation can look like', ideasTitle: 'Magic message ideas',
     ideasHint: 'Replace [Name] with your child’s name and copy them as they are.', copy: 'Copy message', copied: 'Copied!',
     cdUnits: ['days', 'hours', 'min', 'sec'], cdToday: 'It’s today!',
@@ -41,7 +41,7 @@ export const UI: Record<LandingLang, LandingUi> = {
   },
   it: {
     homeLabel: 'Línea Mágica', crumbsAria: 'Percorso', ctaTop: 'Apra il suo portale magico', ctaBottom: 'Crei il portale di mio figlio',
-    freeLine: (p) => `${p ? 'Prova gratis · senza carta' : 'Gratis per ora'} · privato · niente da scaricare`,
+    freeLine: (p) => `${p ? 'Prova gratis · senza carta' : 'Gratis per iniziare'} · privato · niente da scaricare`,
     stepsTitle: 'Come funziona in 3 passi', chatTitle: 'Così può essere la conversazione', ideasTitle: 'Idee di messaggi magici',
     ideasHint: 'Sostituisca [Nome] con quello di suo figlio e li copi così come sono.', copy: 'Copia il messaggio', copied: 'Copiato!',
     cdUnits: ['giorni', 'ore', 'min', 'sec'], cdToday: 'È oggi!',
@@ -50,7 +50,7 @@ export const UI: Record<LandingLang, LandingUi> = {
   },
   fr: {
     homeLabel: 'Línea Mágica', crumbsAria: 'Fil d’Ariane', ctaTop: 'Ouvrir son portail magique', ctaBottom: 'Créer le portail de mon enfant',
-    freeLine: (p) => `${p ? 'Essai gratuit · sans carte' : 'Gratuit pour le moment'} · privé · rien à télécharger`,
+    freeLine: (p) => `${p ? 'Essai gratuit · sans carte' : 'Gratuit pour commencer'} · privé · rien à télécharger`,
     stepsTitle: 'Comment ça marche en 3 étapes', chatTitle: 'Voici à quoi peut ressembler la discussion', ideasTitle: 'Idées de messages magiques',
     ideasHint: 'Remplacez [Prénom] par celui de votre enfant et copiez-les tels quels.', copy: 'Copier le message', copied: 'Copié !',
     cdUnits: ['jours', 'heures', 'min', 'sec'], cdToday: 'C’est aujourd’hui !',
@@ -60,7 +60,7 @@ export const UI: Record<LandingLang, LandingUi> = {
   ca: {
     cdUnits: ['dies', 'hores', 'min', 'seg'], cdToday: 'És avui!',
     homeLabel: 'Línea Mágica', crumbsAria: 'Camí', ctaTop: 'Obre el seu portal màgic', ctaBottom: 'Crea el portal del meu fill o filla',
-    freeLine: (p) => `${p ? 'Prova gratis · sense targeta' : 'Gratis de moment'} · privat · sense descarregar res`,
+    freeLine: (p) => `${p ? 'Prova gratis · sense targeta' : 'Gratis per començar'} · privat · sense descarregar res`,
     stepsTitle: 'Com funciona en 3 passos', chatTitle: 'Així pot ser la conversa', ideasTitle: 'Idees de missatges màgics',
     ideasHint: 'Canvia [Nom] pel del teu fill o filla i copia’ls tal qual.', copy: 'Copia el missatge', copied: 'Copiat!',
     faqTitle: 'Preguntes freqüents', moreTitle: 'Més pàgines',
@@ -69,7 +69,7 @@ export const UI: Record<LandingLang, LandingUi> = {
   eu: {
     cdUnits: ['egun', 'ordu', 'min', 'seg'], cdToday: 'Gaur da!',
     homeLabel: 'Línea Mágica', crumbsAria: 'Bidea', ctaTop: 'Ireki bere ate magikoa', ctaBottom: 'Sortu nire seme-alabaren atea',
-    freeLine: (p) => `${p ? 'Probatu doan · txartelik gabe' : 'Oraingoz doan'} · pribatua · ezer deskargatu gabe`,
+    freeLine: (p) => `${p ? 'Probatu doan · txartelik gabe' : 'Hastea doan'} · pribatua · ezer deskargatu gabe`,
     stepsTitle: 'Nola dabilen 3 urratsetan', chatTitle: 'Horrelakoa izan daiteke elkarrizketa', ideasTitle: 'Mezu magikoen ideiak',
     ideasHint: 'Aldatu [Izena] zure seme-alabarenarekin eta kopiatu bere horretan.', copy: 'Kopiatu mezua', copied: 'Kopiatuta!',
     faqTitle: 'Maiz egiten diren galderak', moreTitle: 'Orri gehiago',
@@ -118,7 +118,7 @@ export interface Landing {
 export const freeAnswer = (payments: boolean) =>
   payments
     ? `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase de Navidad con el precio visible antes de pagar.`
-    : 'De momento es gratis y no pide tarjeta. Si algún día cambia, lo diremos claramente antes de cobrar nada.';
+    : 'Los dos primeros seres mágicos de tu peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres mágicos, hay un Pase de Navidad de pago único, sin suscripción.';
 
 const SAFE_ANSWER = 'Solo pedimos el nombre de pila de tu peque: nunca apellidos, dirección ni teléfono. No hay cuentas ni contraseñas: el portal se abre con un enlace privado que solo tiene quien tú elijas. La conversación se borra sola a los 45 días, o pasadas las fiestas si eso es más tarde, y tú puedes borrarla antes.';
 const NOAPP_ANSWER = 'No. Todo funciona desde el navegador del móvil, la tablet o el ordenador, con un enlace. Si quieres, puedes añadirlo a la pantalla de inicio para abrirlo como una app.';
@@ -137,7 +137,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'papa_noel',
     short: 'Papá Noel',
     title: 'Chat con Papá Noel y mensajes personalizados',
-    description: 'Habla con Papá Noel por un chat privado: mensajes personalizados con el nombre de tu peque, escritos por ti, sin descargar nada. Gratis por ahora.',
+    description: 'Habla con Papá Noel por un chat privado: mensajes personalizados con el nombre de tu peque, escritos por ti, sin descargar nada. Empezar es gratis.',
     h1: 'Habla con Papá Noel por chat: un mensaje mágico para tu peque',
     lead: 'Tu hijo o tu hija abre un enlace privado en su móvil o tablet y encuentra a Papá Noel esperándole: lo saluda por su nombre, le cuenta cómo va el taller del Polo Norte y le contesta en el momento. Tú decides qué le dice y cuándo. Sin descargar nada.',
     who: 'Papá Noel',
@@ -197,7 +197,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'reyes_magos',
     short: 'Reyes Magos',
     title: 'Escribe a los Reyes Magos online · Chat',
-    description: 'Un chat privado con los Reyes Magos: Melchor, Gaspar y Baltasar escriben a tu peque por su nombre y le hablan en la víspera. Gratis por ahora.',
+    description: 'Un chat privado con los Reyes Magos: Melchor, Gaspar y Baltasar escriben a tu peque por su nombre y le hablan en la víspera. Empezar es gratis.',
     h1: 'Escribe a los Reyes Magos online: chat con Melchor, Gaspar y Baltasar',
     lead: 'Elige a los tres Reyes juntos o al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Le saludan por su nombre desde Oriente, le preguntan por su carta y le hablan la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
     who: 'el Rey Mago',
@@ -246,7 +246,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'melchor',
     short: 'Rey Melchor',
     title: 'Chat con el Rey Melchor online para niños',
-    description: 'El Rey Mago Melchor escribe a tu peque por su nombre: le habla del oro, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    description: 'El Rey Mago Melchor escribe a tu peque por su nombre: le habla del oro, de su carta y de la noche de Reyes. Chat privado. Empezar es gratis.',
     h1: 'Habla con el Rey Melchor por chat: un mensaje mágico desde Oriente',
     lead: 'Melchor es el más anciano de los tres: lo encuentra con su barba blanca y su capa, le saluda por su nombre y le cuenta cómo va el viaje con sus camellos. Tú decides qué le escribe y cuándo. Sin descargar nada.',
     who: 'el Rey Melchor',
@@ -288,7 +288,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'gaspar',
     short: 'Rey Gaspar',
     title: 'Chat con el Rey Gaspar online para niños',
-    description: 'El Rey Mago Gaspar escribe a tu peque por su nombre: le habla del incienso, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    description: 'El Rey Mago Gaspar escribe a tu peque por su nombre: le habla del incienso, de su carta y de la noche de Reyes. Chat privado. Empezar es gratis.',
     h1: 'Habla con el Rey Gaspar por chat: un mensaje mágico desde Oriente',
     lead: 'Gaspar es, según la tradición, el más joven de los tres: lo encuentra con su capa verde, le saluda por su nombre y le cuenta cómo va el viaje con sus camellos. Tú decides qué le escribe y cuándo. Sin descargar nada.',
     who: 'el Rey Gaspar',
@@ -330,7 +330,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'baltasar',
     short: 'Rey Baltasar',
     title: 'Chat con el Rey Baltasar online para niños',
-    description: 'El Rey Mago Baltasar escribe a tu peque por su nombre: le habla de la mirra, de su carta y de la noche de Reyes. Chat privado. Gratis por ahora.',
+    description: 'El Rey Mago Baltasar escribe a tu peque por su nombre: le habla de la mirra, de su carta y de la noche de Reyes. Chat privado. Empezar es gratis.',
     h1: 'Habla con el Rey Baltasar por chat: un mensaje mágico desde Oriente',
     lead: 'Baltasar es, según la tradición, el más alegre de los tres, y el que más caramelos reparte en las cabalgatas. Lo encuentra tu peque por su nombre, le cuenta cómo va el viaje con sus camellos y responde en el momento. Tú decides qué le escribe y cuándo. Sin descargar nada.',
     who: 'el Rey Baltasar',
@@ -372,7 +372,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'raton_perez',
     short: 'Ratoncito Pérez',
     title: 'Ratoncito Pérez: chat y carta personalizada',
-    description: 'Cartas y mensajes del Ratoncito Pérez con el nombre de tu peque, para el primer diente y el último. Chat privado, sin descargar nada. Gratis por ahora.',
+    description: 'Cartas y mensajes del Ratoncito Pérez con el nombre de tu peque, para el primer diente y el último. Chat privado, sin descargar nada. Empezar es gratis.',
     h1: 'Habla con el Ratoncito Pérez: un chat para cuando se cae un diente',
     lead: 'Un diente que se mueve es el mejor momento para que el Ratoncito Pérez aparezca. Tu peque abre su enlace privado, el Ratoncito le saluda por su nombre desde su casita y le cuenta qué hace con los dientes. Sirve todo el año, cada vez que se caiga uno.',
     who: 'el Ratoncito Pérez',
@@ -422,7 +422,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'duende_chispa',
     short: 'Elfo de Navidad',
     title: 'Chat con el elfo travieso de Navidad',
-    description: 'El elfo travieso escribe a tu peque cada mañana: carta de llegada, travesuras y despedida. Un chat privado, sin descargar nada. Gratis por ahora.',
+    description: 'El elfo travieso escribe a tu peque cada mañana: carta de llegada, travesuras y despedida. Un chat privado, sin descargar nada. Empezar es gratis.',
     h1: 'Chat con el elfo travieso de Navidad: mensajes y travesuras cada mañana',
     lead: 'El elfo travieso llega a casa en diciembre y escribe a tu peque por su nombre: dónde se escondió, qué travesura hizo anoche y qué ha visto desde la estantería. Puedes ponerle el nombre que quieras. Tú decides qué cuenta y cuándo.',
     who: 'el elfo',
@@ -471,7 +471,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'olentzero',
     short: 'Olentzero',
     title: 'Chat con Olentzero online para niños',
-    description: 'Olentzero, el carbonero que baja del monte en Nochebuena, escribe a tu peque por su nombre en un chat privado, en castellano o en euskera. Gratis por ahora.',
+    description: 'Olentzero, el carbonero que baja del monte en Nochebuena, escribe a tu peque por su nombre en un chat privado, en castellano o en euskera. Empezar es gratis.',
     h1: 'Habla con Olentzero por chat: el carbonero que baja del monte en Nochebuena',
     lead: 'En el País Vasco y Navarra, Olentzero baja del monte en Nochebuena con un saco de regalos. Con este chat privado, tu peque abre su enlace y lo encuentra esperándole: lo saluda por su nombre, le cuenta cosas del monte y le contesta en el momento, en castellano o en euskera. Tú decides qué le dice y cuándo.',
     who: 'Olentzero',
@@ -568,7 +568,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
     characterId: 'apalpador',
     short: 'Apalpador',
     title: 'Apalpador: chat y mensaje personalizado',
-    description: 'Línea Mágica España: el Apalpador, el gigante gallego de las castañas, escribe a tu peque por su nombre en un chat privado. Gratis por ahora.',
+    description: 'Línea Mágica España: el Apalpador, el gigante gallego de las castañas, escribe a tu peque por su nombre en un chat privado. Empezar es gratis.',
     h1: 'Habla con el Apalpador por chat: el gigante que reparte castañas',
     lead: 'En Galicia, cuando llega Nochebuena, el Apalpador baja de la montaña con un saco de castañas y toca la barriguita de los niños para saber si han comido bien. Con este chat privado, tu peque abre su enlace y el Apalpador le saluda por su nombre y le cuenta cómo va su camino. Tú decides qué le dice y cuándo.',
     who: 'el Apalpador',
@@ -940,13 +940,13 @@ export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'rey-melc
 
 export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
   lang === 'en'
-    ? payments ? `You can try it free for ${TRIAL_DAYS} days, no card needed.` : 'For now it is free, and no card is needed. If that ever changes, we will say so clearly before charging anything.'
+    ? payments ? `You can try it free for ${TRIAL_DAYS} days, no card needed.` : 'Your little one’s first two magical beings are free, and no card is needed. If you want every magical being to write to them, there is a one-off Christmas Pass — no subscription.'
     : lang === 'it'
-    ? payments ? `Può provarlo ${TRIAL_DAYS} giorni gratis, senza carta.` : 'Per ora sì, e non serve la carta. Se un giorno cambierà, lo diremo chiaramente prima di addebitare qualsiasi cosa.'
+    ? payments ? `Può provarlo ${TRIAL_DAYS} giorni gratis, senza carta.` : 'I primi due esseri magici del tuo piccolo sono gratis, e non serve la carta. Se vuoi che gli scrivano tutti gli esseri magici, c’è un Pass di Natale con pagamento unico, senza abbonamento.'
     : lang === 'fr'
-      ? payments ? `Vous pouvez l’essayer ${TRIAL_DAYS} jours gratuitement, sans carte.` : 'Pour le moment, oui, et sans carte bancaire. Si cela change, nous le dirons clairement avant tout paiement.'
+      ? payments ? `Vous pouvez l’essayer ${TRIAL_DAYS} jours gratuitement, sans carte.` : 'Les deux premiers êtres magiques de votre enfant sont gratuits, et sans carte bancaire. Si vous voulez que tous les êtres magiques lui écrivent, il existe un Pass de Noël en paiement unique, sans abonnement.'
       : lang === 'ca'
-        ? payments ? `Pots provar-ho ${TRIAL_DAYS} dies gratis, sense targeta.` : 'De moment sí, i no demana targeta. Si algun dia canvia, ho direm clarament abans de cobrar res.'
+        ? payments ? `Pots provar-ho ${TRIAL_DAYS} dies gratis, sense targeta.` : 'Els dos primers éssers màgics del teu petit són gratis, i no demanen targeta. Si vols que li escriguin tots els éssers màgics, hi ha un Passi de Nadal de pagament únic, sense subscripció.'
         : lang === 'eu'
-          ? payments ? `${TRIAL_DAYS} egunez doan proba dezakezu, txartelik gabe.` : 'Oraingoz bai, eta ez da txartelik eskatzen. Egunen batean aldatzen bada, argi esango dugu ezer kobratu aurretik.'
+          ? payments ? `${TRIAL_DAYS} egunez doan proba dezakezu, txartelik gabe.` : 'Zure txikiaren lehen bi izaki magikoak doan dira, eta ez da txartelik eskatzen. Izaki magiko guztiek idaztea nahi baduzu, ordainketa bakarreko Gabonetako Pasea dago, harpidetzarik gabe.'
           : freeAnswer(payments);

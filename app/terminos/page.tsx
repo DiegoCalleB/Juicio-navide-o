@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ContactLine, LegalPage, LegalSection } from '@/components/features/LegalPage';
-import { extraPortalsPaid, FREE_KIDS_PER_FAMILY, MAX_PORTALS_PER_KID } from '@/lib/billing';
+import { extraPortalsPaid } from '@/lib/billing';
 import { regionalize } from '@/lib/i18n';
 import { getRequestLocale } from '@/lib/i18n.server';
 
@@ -33,13 +33,13 @@ export default async function TerminosPage() {
         <p>El Pase de Navidad es un <strong>pago único</strong> (no es una suscripción), con el IVA incluido en el precio que se muestra antes de pagar. Incluye portales sin límite de tiempo hasta el 20 de enero con todos los personajes navideños, mensajes con la voz del personaje (con un límite diario razonable por sala), para los hermanos de la familia (hasta 10 portales). El pago lo gestiona Stripe; no vemos ni guardamos los datos de tu tarjeta.</p>
         <p>Como es contenido digital que se activa en el momento, al comprarlo pides expresamente que se active ya y aceptas que pierdes el derecho de desistimiento de 14 días. Si algo no funciona por un fallo nuestro, escríbenos y lo solucionamos o te devolvemos el dinero.</p>
         {extraPortalsPaid() && (
-          <p>Mientras el servicio sea gratis, cada familia puede abrir sin pagar los portales de hasta {FREE_KIDS_PER_FAMILY} peques, cada uno con los personajes que quiera (hasta {MAX_PORTALS_PER_KID} por peque). Para añadir más peques hace falta el Pase de Navidad, que ayuda a mantener la web. Los portales que ya estén abiertos siguen funcionando igual.</p>
+          <p>Mientras el servicio sea gratis, cada peque puede abrir sin pagar los portales de sus dos primeros seres mágicos (los Reyes Magos cuentan como uno solo, juntos o por separado), sin límite de peques por familia. Para que a un mismo peque le escriba un tercer ser mágico hace falta el Pase de Navidad, que abre todos los seres para todos los peques y ayuda a mantener la web. Los portales que ya estén abiertos siguen funcionando igual.</p>
         )}
         <p>El pase y sus enlaces son personales: no se pueden revender. Los enlaces de pase son secretos y quien los tenga puede usarlos, así que guárdalos bien.</p>
       </LegalSection>
 
       <LegalSection title="Apoyo voluntario">
-        <p>Si ofrecemos la opción de apoyar el proyecto con una aportación económica, es voluntaria y sirve para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio ni da ninguna ventaja: con o sin apoyo todo funciona igual. El pago lo gestiona Stripe; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
+        <p>Si ofrecemos la opción de apoyar el proyecto con una aportación económica, es voluntaria y sirve para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio ni sustituye al Pase: es solo una ayuda para cubrir los costes, y tu portal funciona igual la hagas o no. El pago lo gestiona Stripe; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
       </LegalSection>
 
       <LegalSection title="Disponibilidad">
