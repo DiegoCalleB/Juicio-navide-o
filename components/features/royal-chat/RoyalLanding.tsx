@@ -4,6 +4,7 @@ import { BRAND, heroFor } from '@/lib/brand';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { ApoyoPortada } from './ApoyoPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
+import { HeroVideo } from './HeroVideo';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import { QuienEscribe } from './QuienEscribe';
@@ -35,6 +36,13 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
     raton: ['Y en Navidad vuelven Papá Noel, el elfo y los Reyes', '/seres-magicos', 'Todos los seres mágicos'],
   };
   const secundario = SECUNDARIO[hero.phase];
+  // Puente discreto del héroe a la landing de mensaje de los Reyes: en la ventana de Papá Noel
+  // invita a dejar el portal de Reyes preparado; en la de Reyes, lleva a esa misma landing.
+  const PUENTE: Record<string, readonly [string, string, string]> = {
+    noel: ['Y el 26 llegan los Reyes:', '/mensaje-reyes-magos-personalizado', 'puedes dejar su portal preparado'],
+    reyes: ['¿Un mensaje de los Reyes hecho a su medida?', '/mensaje-reyes-magos-personalizado', 'Mensaje personalizado de los Reyes Magos'],
+  };
+  const puente = PUENTE[hero.phase];
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -73,6 +81,9 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             {secundario && (locale === 'es' || locale === 'es-419') && (
               <p className="mt-3 text-[13px] text-[#fff6dc]/70">{secundario[0]} · <Link href={secundario[1]} className="font-semibold text-[#f6d77a] underline underline-offset-2">{secundario[2]}</Link></p>
             )}
+            {puente && (locale === 'es' || locale === 'es-419') && (
+              <p className="mt-2 text-[13px] text-[#fff6dc]/70">{puente[0]} <Link href={puente[1]} className="font-semibold text-[#f6d77a] underline underline-offset-2">{puente[2]}</Link></p>
+            )}
             <PresenciaEnVivo />
             {portales >= 100 && (
               <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
@@ -81,7 +92,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         </header>
 
         <div className="mb-10 lg:mb-0 lg:mx-auto lg:w-full lg:max-w-[34rem]">
-          <LandingVideo />
+          {hero.video ? <HeroVideo src={hero.video.src} poster={hero.video.poster} label={hero.video.label} /> : <LandingVideo />}
         </div>
         </div>
 
@@ -149,7 +160,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
 
         <ApoyoPortada donations={!!billing?.donations} variante={donarV} />
 
-        <DiarioEnPortada now={now} />
+        <DiarioEnPortada now={now} compact={hero.phase === 'noel' || hero.phase === 'reyes'} />
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav aria-label="Chat con personajes mágicos" className="flex flex-wrap justify-center gap-x-1">

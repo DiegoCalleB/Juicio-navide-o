@@ -12,6 +12,11 @@ export interface Hero {
   countdown: string | null;
   /** Personaje que sale preseleccionado en el formulario. */
   defaultCharacter: 'duende_chispa' | 'papa_noel' | 'melchor' | 'raton_perez';
+  /**
+   * Vídeo del héroe de temporada (autoplay en silencio y en bucle, sin audio).
+   * `null` = el hueco está preparado pero el asset aún no existe: la portada cae a los reels de siempre.
+   */
+  video?: { src: string; poster: string; label: string } | null;
 }
 
 /** Fecha y hora en España (año, mes 1-12, día). */
@@ -81,6 +86,9 @@ export function heroFor(now: Date = new Date()): Hero {
         subtitle: 'Papá Noel tiene una línea mágica para escribirse con los peques. Sus mensajes llegan en directo al móvil de casa.',
         countdown: t.m !== 12 ? null : days > 1 ? `Faltan ${days} días para Navidad` : days === 1 ? '¡Mañana es Navidad!' : '¡Feliz Navidad!',
         defaultCharacter: 'papa_noel',
+        // Vídeo aprobado por el dueño (16-dic): el Papá Noel «shhh» de la Story v5, derivado a web
+        // (720×1280, sin audio, 1,0 MB) en public/video/papa-noel-heroe.mp4; el original de 6,4 MB no se sube.
+        video: { src: '/video/papa-noel-heroe.mp4', poster: '/video/papa-noel-heroe-poster.webp', label: 'Papá Noel le escribe a tu peque por su nombre' },
       };
     }
     case 'reyes': {
@@ -91,6 +99,9 @@ export function heroFor(now: Date = new Date()): Hero {
         subtitle: 'Melchor, Gaspar y Baltasar leen cada mensaje desde Oriente y contestan en directo al móvil de casa.',
         countdown: (() => { const jan6 = dayNumber({ y: t.m === 1 ? t.y : t.y + 1, m: 1, d: 6 }); const days = jan6 - dayNumber(t); return days > 1 ? `Faltan ${days} días para Reyes` : days === 1 ? '¡Mañana vienen los Reyes!' : '¡Feliz día de Reyes!'; })(),
         defaultCharacter: 'melchor',
+        // Hueco preparado para el vídeo de Reyes: cuando exista el asset (p. ej. /video/reyes-heroe.mp4
+        // y su póster en public/video/), se rellena aquí y el héroe lo muestra igual que el de Papá Noel.
+        video: null,
       };
     }
     default:
