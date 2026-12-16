@@ -876,6 +876,13 @@ export function isCharacterId(value: string): value is CharacterId {
   return (CHARACTER_IDS as readonly string[]).includes(value);
 }
 
+export type CharacterGroupId = CharacterProfile['group'];
+
+/** Grupo de personaje a efectos del Pase: Melchor, Gaspar, Baltasar y «los tres a la vez» comparten el grupo 'reyes'. */
+export function characterGroupOf(id: CharacterId): CharacterGroupId {
+  return CHARACTERS[id].group;
+}
+
 /** Personajes agrupados para el selector. */
 export const CHARACTER_GROUPS: { id: 'reyes_juntos' | 'noel' | 'reyes' | 'raton' | 'duende' | 'olentzero' | 'tio' | 'apalpador'; label: string; ids: CharacterId[] }[] = [
   { id: 'duende', label: 'El elfo travieso', ids: ['duende_chispa'] },

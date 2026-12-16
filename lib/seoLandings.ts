@@ -118,7 +118,7 @@ export interface Landing {
 export const freeAnswer = (payments: boolean) =>
   payments
     ? `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase de Navidad con el precio visible antes de pagar.`
-    : 'De momento es gratis y no pide tarjeta. Si algún día cambia, lo diremos claramente antes de cobrar nada.';
+    : 'Los dos primeros seres mágicos de tu peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres mágicos, hay un Pase de Navidad de pago único, sin suscripción.';
 
 const SAFE_ANSWER = 'Solo pedimos el nombre de pila de tu peque: nunca apellidos, dirección ni teléfono. No hay cuentas ni contraseñas: el portal se abre con un enlace privado que solo tiene quien tú elijas. La conversación se borra sola a los 45 días, o pasadas las fiestas si eso es más tarde, y tú puedes borrarla antes.';
 const NOAPP_ANSWER = 'No. Todo funciona desde el navegador del móvil, la tablet o el ordenador, con un enlace. Si quieres, puedes añadirlo a la pantalla de inicio para abrirlo como una app.';

@@ -549,7 +549,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       <Honeypot value={trap} onChange={setTrap} />
       {error && <p role="alert" className="text-sm text-[#ff8a8c]">{error}</p>}
       {trialUsed && billing.enabled && <PassOffer billing={billing} title="Pase de Navidad" tone="landing" />}
-      {passRequired && billing.extraPortals && <PassOffer billing={billing} title="Pase de Navidad para tu familia" tone="landing" extra noTrack={isTestName(childName) || isTestName(alias) || extras.some((x) => isTestName(x.name))} />}
+      {passRequired && billing.extraPortals && <PassOffer billing={billing} title="Seguir la aventura con todos los seres mágicos" tone="landing" extra noTrack={isTestName(childName) || isTestName(alias) || extras.some((x) => isTestName(x.name))} />}
 
       <button type="submit" disabled={pending}
         className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] shadow-lg disabled:opacity-60">
@@ -560,7 +560,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       )}
       {!billing.enabled && billing.extraPortals && !hasPass && (
         <p data-extra-note className="text-center text-xs text-[#fff6dc]/50">
-          Gratis por ahora: hasta {billing.extraPortals.free} peques por familia, cada uno con los personajes que quiera. Para el {billing.extraPortals.free + 1}.º peque hay que pagar el Pase de Navidad ({billing.price}, pago único) para poder mantener la web.
+          Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si la aventura sigue con más seres, el Pase de Navidad ({billing.price}, pago único) los abre todos para todos tus peques, hasta el 20 de enero, y ayuda a mantener la web.
         </p>
       )}
       <button type="button" onClick={() => goStep(1)} className="mx-auto block text-[13px] text-[#fff6dc]/60 underline underline-offset-2">

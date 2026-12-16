@@ -1,6 +1,7 @@
-// Uso gratis con tope por familia (EXTRA_PORTALS_PAID=1): 2 peques gratis por familia (con todos los personajes que quieran) y, desde el 3.er peque, Pase de Navidad.
-// Se prueba con: STRIPE_FAKE=1 PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 STRIPE_WEBHOOK_SECRET=whsec_e2e_test_secret_123456 node e2e/run.cjs extras
-// Sin la variable no hace nada. Comprueba que los textos siguen en «Gratis por ahora», que el 3.º pide el pase y que con el pase se abre.
+// Modo de cuota por peque (EXTRA_PORTALS_PAID=1): cada peque tiene gratis sus dos primeros grupos de personaje
+// (los Reyes cuentan como un solo grupo) y añadir un tercer grupo a un mismo peque pide el Pase de Navidad.
+// Sin límite de peques. Se prueba con: STRIPE_FAKE=1 PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 STRIPE_WEBHOOK_SECRET=<redacted> node e2e/run.cjs extras
+// Sin la variable no hace nada. Comprueba los textos nuevos, que el 2.º grupo pide el pase y que con el pase se abre.
 const { BASE, launch, ensureChar } = require('../_lib.cjs');
 if (process.env.EXTRA_PORTALS_PAID !== '1') { console.log('(omitida: solo con EXTRA_PORTALS_PAID=1)'); process.exit(0); }
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
@@ -13,9 +14,9 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const home = await txt('/');
   check('portada: sigue «Gratis por ahora», sin 3 días ni precios', /[Gg]ratis por ahora/.test(home) && !/3 días|3,99|€/.test(home));
   const precios = await txt('/precios');
-  check('/precios: «Gratis por ahora» y la letra pequeña del 3.er portal', /Gratis por ahora/.test(precios) && /Hasta 2 peques por familia/.test(precios) && /3\.º peque/.test(precios) && /mantener la web/.test(precios), precios.slice(0, 160));
+  check('/precios: «Gratis por ahora» y la letra pequeña de los dos seres por peque', /Gratis por ahora/.test(precios) && /dos primeros seres mágicos de cada peque son gratis/i.test(precios) && /Pase de Navidad/.test(precios) && /3,99 €/.test(precios) && /mantener la web/.test(precios), precios.slice(0, 160));
   const terminos = await txt('/terminos');
-  check('/terminos: explica el límite por familia', /hasta 2 peques/.test(terminos));
+  check('/terminos: explica los dos seres mágicos por peque', /dos primeros seres mágicos/.test(terminos) && /tercer ser mágico/.test(terminos));
 
   // Abre un portal; devuelve true si sale la confirmación.
   let nota = '';
@@ -28,21 +29,22 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
     try { await p.waitForSelector('text=está abierto', { timeout: 20000 }); return true; } catch { return false; }
   };
 
-  check('1.er peque: gratis y se abre', await abrir('Lucía'));
-  check('/crear: letra pequeña junto al botón, con el tope, el precio y «mantener la web»', /hasta 2 peques por familia/.test(nota) && /3\.º peque/.test(nota) && /3,99 €/.test(nota) && /mantener la web/.test(nota), nota);
-  check('mismo peque, otro personaje: gratis y se abre', await abrir('Lucía', 'papa_noel'));
-  check('mismo peque (con tildes y mayúsculas distintas), otro personaje: gratis', await abrir('  LUCIA ', 'melchor'));
-  check('2.º peque: gratis y se abre', await abrir('Mateo'));
-  const tercero = await abrir('Sofía');
+  check('1.er peque: su primer ser mágico es gratis y se abre', await abrir('Lucía'));
+  check('/crear: letra pequeña junto al botón, con la regla por peque, el precio y «mantener la web»', /dos primeros seres mágicos de cada peque son gratis/i.test(nota) && /3,99 €/.test(nota) && /mantener la web/.test(nota), nota);
+  check('2.º peque: también gratis con su primer ser (sin límite de peques)', await abrir('Mateo'));
+  check('3.er peque: también gratis con su primer ser (ya no hay tope de peques)', await abrir('Sofía'));
+  check('mismo peque, mismo grupo (con tildes y mayúsculas distintas): gratis', await abrir('  LUCIA '));
+  check('segundo grupo para el mismo peque: también gratis (cuota de 2)', await abrir('Lucía', 'olentzero'));
+  const tercero = await abrir('Lucía', 'tio_nadal');
   const body3 = (await p.locator('body').innerText()).replace(/\s+/g, ' ');
-  check('3.er peque: NO se abre y se ofrece el Pase para la familia', !tercero && /Pase de Navidad para tu familia/.test(body3) && /Conseguir el Pase/.test(body3), body3.slice(0, 200));
-  check('el aviso explica que ayuda a mantener la web', /ayuda a mantener la web/.test(body3));
-
-  check('con el tope alcanzado, otro portal de un peque que ya existe sigue siendo gratis', await abrir('Mateo', 'papa_noel'));
-
-  check('…y el 3.er peque sigue bloqueado hasta pagar', !(await abrir('Sofía')) && /Pase de Navidad para tu familia/.test(await p.locator('body').innerText()));
+  check('tercer grupo para el mismo peque: NO se abre y se ofrece seguir la aventura con el Pase', !tercero && /Seguir la aventura con todos los seres mágicos/.test(body3) && /Conseguir el Pase/.test(body3), body3.slice(0, 200));
+  check('mientras tanto, el primer ser de otro peque sigue siendo gratis', await abrir('Hugo'));
 
   // Pago simulado: casilla + botón → Stripe falso devuelve directo a /pase/listo.
+  await p.goto(BASE + '/crear?personaje=tio_nadal', { waitUntil: 'networkidle', timeout: 120000 });
+  await p.fill('#child', 'Lucía'); await p.getByRole('checkbox').check();
+  await ensureChar(p);
+  await p.getByRole('button', { name: /Abrir el portal/ }).click();
   await p.getByRole('checkbox').last().check();
   await Promise.all([
     p.waitForURL(/\/pase\/listo/, { timeout: 30000 }),
@@ -50,10 +52,10 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   ]);
   check('pago simulado: llega a «Ya tienes tu Pase»', await p.getByText('Ya tienes tu Pase de Navidad').isVisible());
 
-  check('con el Pase, el 3.er peque se abre', await abrir('Sofía'));
-  check('con el Pase, el 4.º peque también', await abrir('Hugo'));
+  check('con el Pase, el tercer grupo de Lucía se abre', await abrir('Lucía', 'tio_nadal'));
+  check('con el Pase, un cuarto grupo también', await abrir('Lucía', 'raton_perez'));
 
-  // Una familia nueva (otro móvil) empieza otra vez con 2 gratis.
+  // Una familia nueva (otro móvil) empieza otra vez con el ser mágico de su peque gratis.
   const ctx2 = await b.newContext({ viewport: { width: 390, height: 844 } });
   const q = await ctx2.newPage();
   await q.goto(BASE + '/crear', { waitUntil: 'networkidle', timeout: 120000 });

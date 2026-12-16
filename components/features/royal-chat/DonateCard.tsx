@@ -26,7 +26,7 @@ const IT_FR: Record<string, { it: string; fr: string }> = {
   'Abriendo el pago…': { it: 'Apro il pagamento…', fr: 'Ouverture du paiement…' },
   'Apoyar con': { it: 'Sostieni con', fr: 'Soutenir avec' },
   'Elige un importe (1 a 200 €)': { it: 'Scegli un importo (da 1 a 200 €)', fr: 'Choisissez un montant (de 1 à 200 €)' },
-  'Es voluntario: con o sin apoyo, todo funciona igual. El pago lo gestiona Stripe.': { it: 'È volontario: con o senza sostegno, tutto funziona allo stesso modo. Il pagamento è gestito da Stripe.', fr: 'C’est volontaire : avec ou sans soutien, tout fonctionne de la même façon. Le paiement est géré par Stripe.' },
+  'Es voluntario: con o sin apoyo, tu portal funciona igual. El pago lo gestiona Stripe.': { it: 'È volontario: con o senza sostegno, il tuo portale funziona allo stesso modo. Il pagamento è gestito da Stripe.', fr: 'C’est volontaire : avec ou sans soutien, votre portail fonctionne de la même façon. Le paiement est géré par Stripe.' },
 };
 
 export function DonateCard({ roomToken, compact = false, publico = false, variante = 'a', id, className = '' }: { roomToken?: string; compact?: boolean; publico?: boolean; variante?: 'a' | 'b'; id?: string; className?: string }) {
@@ -93,7 +93,7 @@ export function DonateCard({ roomToken, compact = false, publico = false, varian
       <button type="button" onClick={() => void donate()} disabled={!valid || busy} className="mt-3 min-h-11 w-full rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-extrabold text-[#2a0f4a] disabled:opacity-50 active:scale-[0.98]">
         {busy ? L('Abriendo el pago…', 'Opening payment…') : valid ? `${L('Apoyar con', 'Support with')} ${eur(cents)}` : L('Elige un importe (1 a 200 €)', 'Choose an amount (1 to 200 €)')}
       </button>
-      <p className="mt-2 text-[11.5px] opacity-60">{L('Es voluntario: con o sin apoyo, todo funciona igual. El pago lo gestiona Stripe.', 'It is voluntary: everything works the same with or without support. Payment is handled by Stripe.')}</p>
+      <p className="mt-2 text-[11.5px] opacity-60">{L('Es voluntario: con o sin apoyo, tu portal funciona igual. El pago lo gestiona Stripe.', 'It is voluntary: your portal works the same with or without support. Payment is handled by Stripe.')}</p>
     </section>
   );
 }

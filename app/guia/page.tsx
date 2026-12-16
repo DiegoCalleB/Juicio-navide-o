@@ -72,8 +72,8 @@ const preguntas = (pagos: boolean) => [
   ['¿Quién escribe los mensajes?', 'Tú. Lo haces desde tu panel, con tu estilo, y los dice el personaje. Solo lee el chat quien tenga su enlace privado.'],
   ['¿Tengo que estar delante todo el tiempo?', 'No. Puedes preparar mensajes, programarlos y contestar cuando puedas.'],
   ['¿Qué pasa si mi peque me pregunta algo difícil?', 'Tú lo ves antes de contestar. Tienes todo el tiempo que necesites para pensar la respuesta.'],
-  ['¿Hace falta tarjeta para probarlo?', pagos ? 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.' : 'No. Es gratis por ahora y no hace falta tarjeta.'],
-  ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : 'No. No hay nada que pagar ni que cancelar.'],
+  ['¿Hace falta tarjeta para probarlo?', pagos ? 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.' : 'No. Los dos primeros seres mágicos de tu peque son gratis y no hace falta tarjeta.'],
+  ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : 'No. Solo pagas si quieres que a tu peque le escriban más seres mágicos: un pago único (el Pase de Navidad), sin nada que cancelar.'],
   ['¿Línea Mágica es una app?', 'No. Línea Mágica España (lineamagica.es) funciona en el navegador, sin descargas ni cuentas: tu peque entra con su enlace privado y tú escribes los mensajes desde tu panel. No es una llamada con IA.'],
   ['¿Para qué edades?', 'Pensado para peques que aún creen en la magia de la Navidad y de los Reyes. Tú conoces mejor que nadie qué le va a hacer ilusión a tu peque.'],
 ];
@@ -112,7 +112,7 @@ export default async function GuiaPage() {
             Tu peque recibe un chat mágico con su personaje favorito. Tú le das voz. Todo en 5 pasos y en menos de un minuto para empezar.
           </p>
           <div className="mx-auto mt-5 max-w-sm">{cta}</div>
-          <p className="mt-2 text-[13px] text-[#fff6dc]/60">{billing.enabled ? '3 días gratis, sin tarjeta.' : 'Gratis por ahora, sin tarjeta.'}</p>
+          <p className="mt-2 text-[13px] text-[#fff6dc]/60">{billing.enabled ? '3 días gratis, sin tarjeta.' : 'Sus dos seres mágicos, gratis y sin tarjeta.'}</p>
         </header>
 
         <section aria-labelledby="pasos" className="mt-9">
@@ -193,8 +193,8 @@ export default async function GuiaPage() {
         </section>
         ) : (
           <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
-            <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Gratis por ahora</h2>
-            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
+            <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Sus dos primeros seres mágicos, gratis</h2>
+            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. Si más adelante quieres que le escriban todos los seres mágicos, podrás seguir la aventura con el Pase de Navidad, un pago único.</p>
             <div className="mx-auto mt-4 max-w-sm">{cta}</div>
           </section>
         )}

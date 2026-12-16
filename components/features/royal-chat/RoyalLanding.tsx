@@ -66,7 +66,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
             <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
             <ul aria-label="Ventajas" className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#fff6dc]/70 lg:justify-start">
-              <li>✓ {billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'}</li>
+              <li>✓ {billing?.enabled === false ? (billing?.extraPortals ? 'Sus dos seres mágicos, gratis' : 'Gratis por ahora') : '3 días gratis'}</li>
               <li>✓ Sin tarjeta</li>
               <li>✓ Bórralo cuando quieras</li>
             </ul>

@@ -14,7 +14,7 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export const metadata: Metadata = {
   title: 'Precios · Prueba gratis y Pase de Navidad',
   description:
-    'Línea Mágica es gratis por ahora, sin tarjeta: Papá Noel, los Reyes Magos y el elfo travieso escriben a tu peque por su nombre en un chat privado.',
+    'Línea Mágica: los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Papá Noel, los Reyes Magos y el elfo travieso escriben a tu peque por su nombre en un chat privado.',
 };
 
 export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string }> }) {
@@ -53,7 +53,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
             </ul>
             {billing.extraPortals && (
               <p className="mx-auto mt-4 max-w-xs text-[12.5px] leading-snug text-[#fff6dc]/60">
-                Hasta {billing.extraPortals.free} peques por familia, cada uno con los personajes que quiera. Para el {billing.extraPortals.free + 1}.º peque hace falta el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) para poder mantener la web.
+                Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. Si quieres que les escriban todos los seres mágicos, el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) los abre todos y ayuda a mantener la web.
               </p>
             )}
             <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
@@ -61,9 +61,9 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
         )}
         <section aria-labelledby="compartir-precios" className="mx-auto mt-8 max-w-md rounded-2xl border border-white/10 bg-white/[.04] p-4 text-center">
           <h2 id="compartir-precios" className="font-serif text-[18px] leading-snug text-[#fff6dc]">Si no puedes apoyar con dinero, compártelo con tus amigos</h2>
-          <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Mándalo por WhatsApp o en tus redes a las familias que conozcas. Es gratis por ahora.</p>
+          <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Mándalo por WhatsApp o en tus redes a las familias que conozcas. Empezar es gratis.</p>
           <div className="mt-3 flex justify-center">
-            <ShareBar path="/precios" title="Línea Mágica · Papá Noel, los Reyes Magos y el elfo travieso" text="Papá Noel, los Reyes Magos o el elfo travieso pueden escribirle a tu peque esta Navidad. Es gratis por ahora:" />
+            <ShareBar path="/precios" title="Línea Mágica · Papá Noel, los Reyes Magos y el elfo travieso" text="Papá Noel, los Reyes Magos o el elfo travieso pueden escribirle a tu peque esta Navidad. Sus dos primeros seres mágicos son gratis:" />
           </div>
         </section>
         <p className="mt-6 text-center text-[13.5px]"><Link href="/prueba" className="text-[#f6d77a] underline underline-offset-2">¿Cómo funciona y qué recibe mi peque?</Link></p>

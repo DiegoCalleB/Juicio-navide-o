@@ -45,28 +45,31 @@ export function paymentsEnabled(): boolean {
   return stripeConfigured();
 }
 
-/** Peques gratis por familia cuando solo se cobra por los extra (EXTRA_PORTALS_PAID=1). Entre 1 y 10; 2 por defecto. */
+/** Obsoleto (16-dic): ya no hay límite de peques por familia. Se mantiene exportado por compatibilidad. */
 export const FREE_KIDS_PER_FAMILY = Math.max(1, Math.min(10, Math.round(Number(process.env.FREE_KIDS_PER_FAMILY)) || 2));
-/** Portales gratis por peque (un personaje cada uno: Papá Noel, Reyes, elfo, Ratoncito…). Entre 1 y 10; 5 por defecto. */
+/** Grupos de personaje gratis por peque en el modo de cuota (EXTRA_PORTALS_PAID=1). Entre 1 y 10; 2 por defecto. */
+export const FREE_GROUPS_PER_KID = Math.max(1, Math.min(10, Math.round(Number(process.env.FREE_GROUPS_PER_KID)) || 2));
+/** Obsoleto (16-dic): el límite ya no es por número de portales, sino por grupos de personaje por peque. Se mantiene por compatibilidad. */
 export const MAX_PORTALS_PER_KID = Math.max(1, Math.min(10, Math.round(Number(process.env.MAX_PORTALS_PER_KID)) || 5));
 
 /**
- * Modo «gratis, con límite por familia» (decisión del dueño, 10-dic): el uso sigue siendo gratis, pero a partir del
- * peque número FREE_KIDS_PER_FAMILY + 1 (por nombre de pila) hace falta el Pase; el mismo peque con otros personajes es gratis hasta MAX_PORTALS_PER_KID. Funciona con PAYMENTS_OFF=1 (los textos siguen en
- * «Gratis por ahora»). Si los cobros normales están activos, ya hay prueba de 3 días en cada portal y esta regla no se aplica.
+ * Modo «gratis, con los seres mágicos de cada peque» (decisión del dueño, 16-dic): cada peque tiene gratis hasta
+ * FREE_GROUPS_PER_KID grupos de personaje (los Reyes Magos cuentan como un solo grupo); añadir un grupo más a un
+ * peque que ya tiene su cuota pide el Pase. Sin límite de peques por familia: cada peque nuevo empieza con su cuota gratis.
+ * Funciona con PAYMENTS_OFF=1. Si los cobros normales están activos, ya hay prueba de 3 días en cada portal y esta regla no se aplica.
  */
 export function extraPortalsPaid(): boolean {
   return process.env.EXTRA_PORTALS_PAID === '1' && !paymentsEnabled() && stripeConfigured();
 }
 
-/** ¿Se puede abrir el pago del Pase? Con los cobros normales o con el límite por familia. */
+/** ¿Se puede abrir el pago del Pase? Con los cobros normales o con el modo del ser mágico por peque. */
 export function checkoutEnabled(): boolean {
   return paymentsEnabled() || extraPortalsPaid();
 }
 
 /**
  * Donativos voluntarios (Stripe Checkout, pago único): apagados salvo DONATIONS_ON=1 y con Stripe configurado.
- * No son un pago por nada: con o sin donativo todo funciona igual (eso los distingue de vender el pase).
+ * No son un pago por nada: con o sin donativo, el portal de cada peque funciona igual (eso los distingue de vender el pase).
  * Independientes de PAYMENTS_OFF: se puede ir gratis y aceptar donativos.
  */
 export function donationsEnabled(): boolean {
@@ -134,7 +137,7 @@ export function derivePassTokens(stripeSessionId: string): { pass: string } {
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** Lo que necesitan las pantallas de los padres para mostrar la oferta. */
-export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean; extraPortals: { free: number } | null } {
+export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean; extraPortals: boolean } {
   const p = currentPrice(now);
   let launchNote: string | null = null;
   let campaign: { label: string; until: string } | null = null;
@@ -149,5 +152,5 @@ export function billingInfo(now: Date = billingNow()): { enabled: boolean; price
     const last = new Date(Date.parse(`${p.launchUntil}T12:00:00Z`) - 86_400_000);
     launchNote = `hasta el ${last.getUTCDate()} de ${MONTHS[last.getUTCMonth()]}`;
   }
-  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid() ? { free: FREE_KIDS_PER_FAMILY } : null };
+  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid() };
 }
