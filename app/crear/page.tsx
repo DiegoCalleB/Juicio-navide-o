@@ -43,7 +43,7 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
             <li>✓ Sin cuenta ni contraseña</li>
             <li>✓ Enlace privado, solo tuyo</li>
             <li>✓ Lo borras cuando quieras</li>
-            <li className="col-span-2">✓ {billing.enabled ? '3 días gratis, sin tarjeta' : 'Gratis por ahora, sin tarjeta'}</li>
+            <li className="col-span-2">✓ {billing.enabled ? '3 días gratis, sin tarjeta' : billing.extraPortals ? 'Sus dos seres mágicos, gratis y sin tarjeta' : 'Gratis por ahora, sin tarjeta'}</li>
           </ul>
         </section>
         <section id="crear" aria-label="Abrir el portal">

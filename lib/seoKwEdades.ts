@@ -22,9 +22,9 @@ export const KW_EDADES: Record<string, Guide> = {
     short: 'Llamada de Papá Noel: la alternativa honesta',
     title: 'Llamada de Papá Noel: qué hay y qué no hay',
     description:
-      'En Línea Mágica no hay llamada ni videollamada en directo con Papá Noel: hay un chat privado y audios con su voz que escribe y controla la familia. Gratis por ahora.',
+      'En Línea Mágica no hay llamada ni videollamada en directo con Papá Noel: hay un chat privado y audios con su voz que escribe y controla la familia. Empezar es gratis.',
     h1: 'Llamada de Papá Noel: la alternativa que controlas tú',
-    lead: 'Si buscas una llamada de Papá Noel, conviene que lo sepas desde el principio: en Línea Mágica no hay llamada ni videollamada en directo, ni una IA improvisando una conversación con tu peque. Lo que hay es un chat privado donde Papá Noel le escribe por su nombre y le manda audios con su voz, y cada mensaje lo escribes y lo controlas tú desde tu panel. Solo se pide su nombre de pila, sin cuentas ni descargas, y por ahora es gratis.',
+    lead: 'Si buscas una llamada de Papá Noel, conviene que lo sepas desde el principio: en Línea Mágica no hay llamada ni videollamada en directo, ni una IA improvisando una conversación con tu peque. Lo que hay es un chat privado donde Papá Noel le escribe por su nombre y le manda audios con su voz, y cada mensaje lo escribes y lo controlas tú desde tu panel. Solo se pide su nombre de pila, sin cuentas ni descargas, y empezar es gratis.',
     characterId: 'papa_noel',
     ctaLabel: 'Que Papá Noel le escriba por su nombre',
     published: '2026-12-13',
@@ -62,7 +62,7 @@ export const KW_EDADES: Record<string, Guide> = {
         list: [
           {
             label: '1. Creas su portal en un minuto',
-            text: 'Eliges a Papá Noel y escribes solo el nombre de pila de tu peque. Sin cuentas, sin descargas y sin tarjeta: por ahora es gratis.',
+            text: 'Eliges a Papá Noel y escribes solo el nombre de pila de tu peque. Sin cuentas, sin descargas y sin tarjeta: empezar es gratis.',
           },
           {
             label: '2. Le das su enlace privado',
@@ -129,9 +129,9 @@ export const KW_EDADES: Record<string, Guide> = {
     short: 'Papá Noel personalizado con nombre',
     title: 'Papá Noel personalizado con nombre: ejemplos',
     description:
-      'Qué hace personalizado un mensaje de Papá Noel, ejemplos para copiar con el nombre de tu peque y cómo crearlo en un minuto. Solo nombre de pila y gratis por ahora.',
+      'Qué hace personalizado un mensaje de Papá Noel, ejemplos para copiar con el nombre de tu peque y cómo crearlo en un minuto. Solo nombre de pila y empezar es gratis.',
     h1: 'Papá Noel personalizado con nombre: ejemplos que funcionan',
-    lead: 'Un mensaje de Papá Noel es personalizado de verdad cuando, además del nombre de tu peque, menciona algo que solo vuestra familia sabe: su mascota, lo que ha aprendido este año o el dibujo que pegó en la nevera. Aquí tienes ejemplos para copiar y adaptar, y cómo crear su chat privado en un minuto: solo se pide su nombre de pila, sin cuentas ni descargas, y por ahora es gratis. Los mensajes los escribes y los controlas tú.',
+    lead: 'Un mensaje de Papá Noel es personalizado de verdad cuando, además del nombre de tu peque, menciona algo que solo vuestra familia sabe: su mascota, lo que ha aprendido este año o el dibujo que pegó en la nevera. Aquí tienes ejemplos para copiar y adaptar, y cómo crear su chat privado en un minuto: solo se pide su nombre de pila, sin cuentas ni descargas, y empezar es gratis. Los mensajes los escribes y los controlas tú.',
     characterId: 'papa_noel',
     ctaLabel: 'Crear su Papá Noel personalizado',
     published: '2026-12-13',
@@ -194,7 +194,7 @@ export const KW_EDADES: Record<string, Guide> = {
         list: [
           {
             label: '1. Elige a Papá Noel y escribe su nombre de pila',
-            text: 'Solo eso. Sin cuentas, sin descargas y sin tarjeta: por ahora es gratis, así que no hay nada que pagar ni que cancelar.',
+            text: 'Solo eso. Sin cuentas, sin descargas y sin tarjeta: empezar es gratis, así que no hay nada que pagar ni que cancelar.',
           },
           {
             label: '2. Dale su enlace privado',
@@ -269,9 +269,9 @@ export const KW_EDADES: Record<string, Guide> = {
     short: 'Mensaje de Papá Noel por edades',
     title: 'Mensaje de Papá Noel por edades: 3 a 8+ años',
     description:
-      'Qué decir en un mensaje de Papá Noel según la edad: ejemplos para 3 años, 4-5, 6-7 y 8 o más, y la clave de cada etapa. Gratis por ahora.',
+      'Qué decir en un mensaje de Papá Noel según la edad: ejemplos para 3 años, 4-5, 6-7 y 8 o más, y la clave de cada etapa. Empezar es gratis.',
     h1: 'Mensaje de Papá Noel por edades: qué decir a los 3, 5, 7 y 8 años',
-    lead: 'El mensaje de Papá Noel que emociona a un peque de 3 años aburre a uno de 7, y el que encanta a los 7 puede abrumar a los 3. La clave es ajustar tres cosas a la edad: la longitud, el vocabulario y cuánto «sabe» Papá Noel de su vida. Aquí tienes la clave y un ejemplo listo para adaptar en cada etapa. En Línea Mágica los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y por ahora es gratis.',
+    lead: 'El mensaje de Papá Noel que emociona a un peque de 3 años aburre a uno de 7, y el que encanta a los 7 puede abrumar a los 3. La clave es ajustar tres cosas a la edad: la longitud, el vocabulario y cuánto «sabe» Papá Noel de su vida. Aquí tienes la clave y un ejemplo listo para adaptar en cada etapa. En Línea Mágica los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y empezar es gratis.',
     characterId: 'papa_noel',
     ctaLabel: 'Que Papá Noel le escriba a su edad',
     published: '2026-12-13',
@@ -379,9 +379,9 @@ export const KW_EDADES: Record<string, Guide> = {
     short: 'Mensaje de los Reyes Magos por edades',
     title: 'Mensaje de los Reyes Magos por edades: 3 a 8+',
     description:
-      'Qué decir en un mensaje de los Reyes Magos según la edad: ejemplos para 3 años, 4-5, 6-7 y 8 o más, de la cabalgata a la mañana del 6. Gratis por ahora.',
+      'Qué decir en un mensaje de los Reyes Magos según la edad: ejemplos para 3 años, 4-5, 6-7 y 8 o más, de la cabalgata a la mañana del 6. Empezar es gratis.',
     h1: 'Mensaje de los Reyes Magos por edades: de la cabalgata a los zapatos',
-    lead: 'Un buen mensaje de los Reyes Magos cambia mucho según la edad: a los 3 años basta un saludo corto de Melchor, Gaspar y Baltasar; a los 6, tu peque querrá saber si los camellos han comido y si su carta llegó bien. Aquí tienes la clave y un ejemplo para cada etapa, pensando en la cabalgata, la noche del 5 y la mañana del 6. En Línea Mágica los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y por ahora es gratis.',
+    lead: 'Un buen mensaje de los Reyes Magos cambia mucho según la edad: a los 3 años basta un saludo corto de Melchor, Gaspar y Baltasar; a los 6, tu peque querrá saber si los camellos han comido y si su carta llegó bien. Aquí tienes la clave y un ejemplo para cada etapa, pensando en la cabalgata, la noche del 5 y la mañana del 6. En Línea Mágica los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y empezar es gratis.',
     characterId: 'reyes_magos',
     ctaLabel: 'Que los Reyes le escriban a su edad',
     published: '2026-12-13',
@@ -488,9 +488,9 @@ export const KW_EDADES: Record<string, Guide> = {
     short: 'Ideas del elfo travieso por edades',
     title: 'Elfo travieso por edades: 3 a 7 años',
     description:
-      'Trastadas del elfo travieso según la edad: suaves a los 3 años, con historia a los 4-5 y con reto a los 6-7. Gratis por ahora.',
+      'Trastadas del elfo travieso según la edad: suaves a los 3 años, con historia a los 4-5 y con reto a los 6-7. Empezar es gratis.',
     h1: 'Ideas del elfo travieso por edades: trastadas que sí funcionan',
-    lead: 'La trastada del elfo travieso que hace reír a un peque de 6 años puede asustar a uno de 3, y la que encanta a los 3 aburre a los 7. La regla es sencilla: a los 3, el elfo aparece y hace algo tierno; de 4 a 5, cuenta una mini historia; de 6 a 7, plantea un reto o una búsqueda. Aquí tienes ideas para cada edad y lo que no funciona a ninguna. Y si quieres, el elfo travieso también puede escribirle por chat: los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y por ahora es gratis.',
+    lead: 'La trastada del elfo travieso que hace reír a un peque de 6 años puede asustar a uno de 3, y la que encanta a los 3 aburre a los 7. La regla es sencilla: a los 3, el elfo aparece y hace algo tierno; de 4 a 5, cuenta una mini historia; de 6 a 7, plantea un reto o una búsqueda. Aquí tienes ideas para cada edad y lo que no funciona a ninguna. Y si quieres, el elfo travieso también puede escribirle por chat: los mensajes los escribe y los controla la familia, solo se pide el nombre de pila, sin cuentas ni descargas, y empezar es gratis.',
     characterId: 'duende_chispa',
     ctaLabel: 'Que el elfo travieso le escriba por su nombre',
     published: '2026-12-13',

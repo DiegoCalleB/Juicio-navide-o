@@ -15,7 +15,7 @@ const RED: Record<string, string> = { instagram: 'ig', facebook: 'fb', tiktok: '
  * Un solo bloque para pedir apoyo: comentar el vídeo en Instagram, seguir el perfil y el donativo (si está encendido).
  * Va bajo «Así de fácil»; el enlace «Colaborar» de arriba lleva aquí.
  */
-const TEXTO_WA = 'Mira esto: Papá Noel, los Reyes Magos o el elfo travieso pueden escribirle a tu peque esta Navidad. Es gratis por ahora:';
+const TEXTO_WA = 'Mira esto: Papá Noel, los Reyes Magos o el elfo travieso pueden escribirle a tu peque esta Navidad. Sus dos primeros seres mágicos son gratis:';
 
 /** Compartir la portada por WhatsApp con quien cada uno quiera. El enlace lleva ?src=wa para medir cuánta gente llega por boca a boca. */
 function CompartirWhatsApp() {
@@ -24,7 +24,7 @@ function CompartirWhatsApp() {
   return (
     <div className="rounded-2xl border border-[#25d366]/40 bg-[#25d366]/[.08] p-4 text-center">
       <h2 className="font-serif text-[19px] leading-snug text-[#fff6dc]">¿Conoces a otra familia con peques?</h2>
-      <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Mándales el enlace por WhatsApp. Es gratis por ahora para todos.</p>
+      <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Mándales el enlace por WhatsApp. Empezar es gratis para todos: cada peque tiene a dos seres mágicos sin pagar nada.</p>
       <a
         href={`https://wa.me/?text=${encodeURIComponent(`${TEXTO_WA} ${url}`)}`}
         target="_blank"

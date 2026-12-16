@@ -48,7 +48,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
 
         <header className="text-center">
           <h1 className="font-serif text-[30px] leading-tight text-[#fff6dc] lg:text-[44px]">Papá Noel le escribe a tu peque esta Navidad</h1>
-          <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-snug text-[#fff6dc]/80">Un chat mágico, privado y 100 % personalizado: tú escribes lo que dice. {billing.enabled ? 'Pruébalo 3 días gratis.' : 'Es gratis por ahora.'}</p>
+          <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-snug text-[#fff6dc]/80">Un chat mágico, privado y 100 % personalizado: tú escribes lo que dice. {billing.enabled ? 'Pruébalo 3 días gratis.' : 'Empezar es gratis.'}</p>
           <div className="mx-auto mt-5 max-w-sm">{cta}</div>
         </header>
 

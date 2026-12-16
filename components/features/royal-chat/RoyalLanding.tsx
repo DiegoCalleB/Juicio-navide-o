@@ -126,6 +126,21 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           </section>
         )}
 
+        {billing?.extraPortals && (locale === 'es' || locale === 'es-419') && (
+          <section aria-labelledby="nota-familias" className="mx-auto mb-10 max-w-md rounded-3xl border-2 border-[#f6d77a]/50 bg-[#f6d77a]/[.06] p-5 text-center lg:max-w-3xl">
+            <h2 id="nota-familias" className={SECTION_TITLE}>Una nota para las familias 💛</h2>
+            <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
+              Línea Mágica la sostiene una familia como la vuestra, y queremos que la magia siga llegando a más casas.
+              Empezar sigue siendo gratis y sin tarjeta: cada peque tiene gratis a sus dos primeros seres mágicos.
+              Si queréis que os escriban todos, el Pase de Navidad ({billing.price}, un solo pago, sin suscripción)
+              los abre para todos vuestros peques hasta el 20 de enero.
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-[15px] font-semibold leading-relaxed text-[#fff6dc]">
+              Y tranquilos: lo que ya tengáis creado sigue siendo vuestro y gratis, sin cambios.
+            </p>
+          </section>
+        )}
+
         <PersonajesOtrosPaises />
 
         {(['es', 'en', 'it', 'fr'] as const).includes(locale as 'es') && (

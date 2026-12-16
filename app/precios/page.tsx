@@ -44,7 +44,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
           </>
         ) : (
           <section aria-labelledby="precio-titulo" className="mx-auto max-w-md rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] px-4 py-6 text-center">
-            <h1 id="precio-titulo" className="font-serif text-[30px] leading-tight text-[#f6d77a]">Gratis por ahora</h1>
+            <h1 id="precio-titulo" className="font-serif text-[30px] leading-tight text-[#f6d77a]">{billing.extraPortals ? 'Empezar es gratis' : 'Gratis por ahora'}</h1>
             <p className="mx-auto mt-2 max-w-xs text-[15px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta. Abre el portal de tu peque y empieza cuando quieras.</p>
             <ul className="mx-auto mt-4 max-w-xs space-y-1 text-left text-[13.5px] leading-snug text-[#fff6dc]/80">
               <li>✓ Solo el nombre de pila de tu peque</li>
@@ -53,7 +53,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
             </ul>
             {billing.extraPortals && (
               <p className="mx-auto mt-4 max-w-xs text-[12.5px] leading-snug text-[#fff6dc]/60">
-                Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. Si quieres que les escriban todos los seres mágicos, el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) los abre todos y ayuda a mantener la web.
+                Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. Si quieres que les escriban todos los seres mágicos, el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) los abre todos y ayuda a mantener la web. Y si ya tenéis portales abiertos, no cambia nada: siguen siendo vuestros y gratis.
               </p>
             )}
             <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>

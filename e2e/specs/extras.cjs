@@ -12,9 +12,9 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const txt = async (path) => { await p.goto(BASE + path, { waitUntil: 'networkidle', timeout: 120000 }); return (await p.locator('body').innerText()).replace(/\s+/g, ' '); };
 
   const home = await txt('/');
-  check('portada: sigue «Gratis por ahora», sin 3 días ni precios', /[Gg]ratis por ahora/.test(home) && !/3 días|3,99|€/.test(home));
+  check('portada: anuncia los dos seres mágicos gratis y la nota a las familias', /dos seres mágicos, gratis/.test(home) && /Una nota para las familias/.test(home) && /sigue siendo vuestro y gratis/.test(home) && !/3 días/.test(home), home.slice(0, 160));
   const precios = await txt('/precios');
-  check('/precios: «Gratis por ahora» y la letra pequeña de los dos seres por peque', /Gratis por ahora/.test(precios) && /dos primeros seres mágicos de cada peque son gratis/i.test(precios) && /Pase de Navidad/.test(precios) && /3,99 €/.test(precios) && /mantener la web/.test(precios), precios.slice(0, 160));
+  check('/precios: «Empezar es gratis» y la letra pequeña de los dos seres por peque', /Empezar es gratis/.test(precios) && /dos primeros seres mágicos de cada peque son gratis/i.test(precios) && /Pase de Navidad/.test(precios) && /3,99 €/.test(precios) && /mantener la web/.test(precios) && /siguen siendo vuestros y gratis/.test(precios), precios.slice(0, 160));
   const terminos = await txt('/terminos');
   check('/terminos: explica los dos seres mágicos por peque', /dos primeros seres mágicos/.test(terminos) && /tercer ser mágico/.test(terminos));
 
