@@ -51,7 +51,7 @@ export function organizationLd() {
     description: BRAND_DESCRIPTION, disambiguatingDescription: BRAND_DISAMBIGUATION,
     areaServed: { '@type': 'Country', name: 'España', identifier: 'ES' },
     knowsAbout: ['Papá Noel', 'Reyes Magos', 'elfo travieso', 'Ratoncito Pérez', 'Olentzero', 'Tió de Nadal', 'Apalpador', 'Navidad en España'],
-    sameAs: [...SOCIAL.map((x) => x.url), PINTEREST_URL].filter(Boolean),
+    sameAs: [...new Set([...SOCIAL.map((x) => x.url), PINTEREST_URL].filter(Boolean))],
     ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: process.env.NEXT_PUBLIC_CONTACT_EMAIL, availableLanguage: ['es'] } } : {}),
   };
 }
