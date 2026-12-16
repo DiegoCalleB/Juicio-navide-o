@@ -69,7 +69,8 @@ export function checkoutEnabled(): boolean {
 
 /**
  * Donativos voluntarios (Stripe Checkout, pago único): apagados salvo DONATIONS_ON=1 y con Stripe configurado.
- * No son un pago por nada: con o sin donativo, el portal de cada peque funciona igual (eso los distingue de vender el pase).
+ * Son una ayuda aparte, no un pago por el servicio; pero si la familia apoya desde su panel con el precio
+ * del Pase o más, ese apoyo le activa el Pase (decisión del dueño, 16-dic: ver donationPassThresholdCents).
  * Independientes de PAYMENTS_OFF: se puede ir gratis y aceptar donativos.
  */
 export function donationsEnabled(): boolean {
@@ -109,6 +110,15 @@ export function currentPrice(now: Date = billingNow()): { cents: number; launch:
 }
 
 export const formatEuros = (cents: number) => (cents / 100).toFixed(2).replace('.', ',') + ' €';
+
+/**
+ * Aportación voluntaria que activa el Pase si nace enlazada a una familia (desde su panel):
+ * el precio del Pase (PASS_PRICE_CENTS, 3,99 € por defecto). No lo bajan ni el lanzamiento ni Black Friday:
+ * es el precio normal del Pase, para que la regla sea siempre la misma.
+ */
+export function donationPassThresholdCents(): number {
+  return num(process.env.PASS_PRICE_CENTS, 399);
+}
 
 /** Año de la Navidad en curso (en enero, la del año anterior). */
 function seasonYear(now: Date): number {

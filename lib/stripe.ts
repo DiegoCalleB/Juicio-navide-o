@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/i18n';
 import 'server-only';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { isStripeFake } from '@/lib/billing';
+import { donationPassThresholdCents, formatEuros, isStripeFake } from '@/lib/billing';
 
 /**
  * Cliente mínimo de Stripe Checkout (sin dependencias): crear la sesión de pago, consultarla
@@ -102,7 +102,9 @@ export async function createCheckoutSession(opts: {
   return toSession(await stripeFetch('checkout/sessions', { method: 'POST', form: f }));
 }
 
-/** Donativo voluntario: un pago único sin contrapartida. No lleva códigos promocionales ni crea ningún pase. */
+/** Donativo voluntario: un pago único, sin códigos promocionales. Si la sesión lleva la sala de la familia
+ * (metadata room_id, solo cuando se apoya desde su panel) y el importe alcanza el precio del Pase, la
+ * confirmación del pago activa el Pase de esa familia (ver fulfillCheckout en services/passes). */
 export async function createDonationSession(opts: { amountCents: number; successUrl: string; cancelUrl: string; locale?: Locale; metadata?: Record<string, string> }): Promise<CheckoutSession> {
   const metadata = { kind: 'donation', ...(opts.metadata ?? {}) };
   if (isStripeFake()) {
@@ -123,7 +125,8 @@ export async function createDonationSession(opts: { amountCents: number; success
   f.set('line_items[0][price_data][unit_amount]', String(opts.amountCents));
   f.set('line_items[0][price_data][product_data][name]', en ? 'Voluntary support · Línea Mágica' : 'Apoyo voluntario · Línea Mágica');
   f.set('line_items[0][price_data][product_data][description]', en ? 'Helps cover servers and the tools that keep Línea Mágica running.' : 'Ayuda a cubrir los servidores y las herramientas que mantienen Línea Mágica.');
-  f.set('custom_text[submit][message]', en ? 'Thank you! This is voluntary support: everything works the same with or without it.' : '¡Gracias! Es un apoyo voluntario: todo funciona igual con o sin él.');
+  const umbral = formatEuros(donationPassThresholdCents());
+  f.set('custom_text[submit][message]', en ? `Thank you! This is voluntary support. If you are supporting from your family's panel with ${umbral} or more, your Christmas Pass switches on.` : `¡Gracias! Es un apoyo voluntario. Si apoyas desde el panel de tu familia con ${umbral} o más, tu Pase de Navidad se activa.`);
   for (const [k, v] of Object.entries(metadata)) f.set(`metadata[${k}]`, v);
   return toSession(await stripeFetch('checkout/sessions', { method: 'POST', form: f }));
 }

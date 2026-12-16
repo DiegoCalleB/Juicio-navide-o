@@ -65,6 +65,7 @@ export const EVENTS = [
   'donar_clic_b', // pulsa «Colaborar» con el titular B
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
+  'donativo_pase_activado', // un donativo desde el panel que alcanza el precio activa el Pase (una vez por pago)
   ...VISIT_EVENTS, // quién entra: dispositivo, sistema, navegador, idioma, región, país y ciudad (vis_ portada, pc_ portal creado, pa_ acceso del peque)
 ] as const;
 export type MetricEvent = (typeof EVENTS)[number];

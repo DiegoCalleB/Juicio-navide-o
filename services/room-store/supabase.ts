@@ -5,7 +5,7 @@ import type { Bucket, MessageRecord, NewMessage, NewPass, NewRoom, PassRecord, R
 
 interface PassRow {
   id: string;
-  kind: 'paid' | 'gift';
+  kind: 'paid' | 'gift' | 'donation';
   stripe_session_id: string | null;
   parent_pass_id: string | null;
   rooms_limit: number;

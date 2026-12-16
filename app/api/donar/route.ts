@@ -19,7 +19,8 @@ const bodySchema = z.object({
   roomToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
 });
 
-/** Crea el pago de Stripe de un donativo voluntario. Solo desde la zona de los padres; nunca desde el chat del peque. */
+/** Crea el pago de Stripe de un donativo voluntario. Solo desde la zona de los padres; nunca desde el chat del peque.
+ * Con roomToken (panel de la familia) la sesión lleva la sala enlazada: si el importe alcanza el precio del Pase, este se activa. */
 export async function POST(req: NextRequest) {
   return guarded('donar', { key: 'donar', max: 10, windowMs: 60_000 }, async () => {
     if (!donationsEnabled()) return fail('NOT_FOUND', 'El apoyo voluntario no está activo.', 404);
@@ -28,11 +29,16 @@ export async function POST(req: NextRequest) {
 
     let locale = await getRequestLocale();
     let cancel = '/';
+    let roomId: string | undefined;
     if (parsed.data.roomToken) {
       const found = await findRoomByToken(parsed.data.roomToken);
       if (!found || found.role !== 'parent') return fail('NOT_FOUND', 'Enlace no encontrado', 404);
       locale = found.room.locale;
       cancel = `/paje/${parsed.data.roomToken}`;
+      // Solo el id interno de la sala, nunca el enlace secreto: con él, si el apoyo alcanza el precio
+      // del Pase, la confirmación del pago se lo activa a esta familia. Sin roomToken (portada, /precios)
+      // el apoyo es anónimo y no activa nada.
+      roomId = found.room.id;
     } else if (locale === 'en') cancel = '/en';
     const origin = originFromHeaders(await headers());
     const session = await createDonationSession({
@@ -40,6 +46,7 @@ export async function POST(req: NextRequest) {
       successUrl: `${origin}/donar/gracias?session_id={CHECKOUT_SESSION_ID}${locale === 'en' ? '&l=en' : ''}`,
       cancelUrl: `${origin}${cancel}`,
       locale,
+      ...(roomId ? { metadata: { room_id: roomId } } : {}),
     });
     if (!session.url) return fail('UNKNOWN', 'No se pudo abrir el pago.', 502);
     await track('donar_clic', { src: 'web' });
