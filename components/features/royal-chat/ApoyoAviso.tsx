@@ -21,7 +21,7 @@ export function ApoyoAviso({ token, onClose }: { token: string; onClose: () => v
           <button type="button" aria-label="Cerrar" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10">✕</button>
         </div>
         <p className="text-[13px] leading-relaxed text-[#e8f1ff]/75">
-          De momento es gratis. Si os ha hecho ilusión, un apoyo voluntario nos ayuda a mantenerla. Con o sin apoyo, todo funciona igual.
+          Empezar es gratis. Si os ha hecho ilusión, un apoyo voluntario nos ayuda a mantenerla. Y si vuestro apoyo es de 3,99 € o más, vuestro Pase de Navidad se activa.
         </p>
         <DonateCard roomToken={token} publico compact={false} />
         <button type="button" onClick={onClose} className="w-full min-h-10 rounded-xl border border-white/20 text-[13px] font-semibold text-[#e8f1ff]/75">Ahora no</button>

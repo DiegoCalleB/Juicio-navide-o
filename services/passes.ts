@@ -1,5 +1,5 @@
 import 'server-only';
-import { derivePassTokens, passExpiresAt, paymentsEnabled } from '@/lib/billing';
+import { derivePassTokens, donationPassThresholdCents, passExpiresAt, paymentsEnabled } from '@/lib/billing';
 import { mailEnabled, sendMail } from '@/lib/mail';
 import { track } from '@/lib/metrics';
 import { passMail } from '@/lib/mailTemplates';
@@ -34,13 +34,48 @@ export async function checkPassById(id: string): Promise<boolean> {
 }
 
 /**
+ * Aportación voluntaria que SÍ activa el Pase (decisión del dueño, 16-dic): la que nace desde el panel
+ * de una familia (la sesión lleva su sala en la metadata) y alcanza el precio del Pase. Se crea el pase
+ * con kind 'donation' para que quede registrado de dónde nació, se cuelga de esa sala (y con ella, de
+ * toda la familia) y se manda el enlace del pase al correo de Stripe, igual que con un pase pagado.
+ * Idempotente, por id de sesión: webhook y página de gracias pueden llamarla dos veces sin duplicar.
+ * La aportación anónima (portada, /precios: sin sala enlazada) o por debajo del precio no activa nada.
+ */
+async function fulfillDonationPass(session: CheckoutSession): Promise<{ passToken: string } | null> {
+  const amount = session.amountTotal;
+  if (amount == null || amount < donationPassThresholdCents()) return null;
+  const roomId = session.metadata.room_id;
+  if (!roomId || !/^[0-9a-f-]{36}$/.test(roomId)) return null;
+  const store = getRoomStore();
+  const tokens = derivePassTokens(session.id);
+  const alreadyDone = !!(await store.findPassByStripeSession(session.id));
+  const pass = await store.insertPass({
+    tokenHash: hashToken(tokens.pass),
+    kind: 'donation',
+    stripeSessionId: session.id,
+    stripePaymentIntent: session.paymentIntent,
+    amountCents: amount,
+    expiresAt: passExpiresAt().toISOString(),
+  });
+  if (!alreadyDone && session.email && mailEnabled()) {
+    const origin = getSiteUrl();
+    const mail = passMail(`${origin}/?pase=${tokens.pass}`);
+    void sendMail({ to: session.email, ...mail, idempotencyKey: `pase-${session.id}` }).catch(() => {});
+  }
+  if (!alreadyDone) await track('donativo_pase_activado', { src: 'web' }).catch(() => {});
+  if (await store.attachPass(roomId, pass.id)) publishRefresh(roomId);
+  return { passToken: tokens.pass };
+}
+
+/**
  * Da por bueno un pago de Stripe: crea el pase (idempotente, por id de sesión) y
  * desbloqueal portal desde la que se pagó. Lo llaman el webhook y la página de pago completado.
+ * Las aportaciones voluntarias van por su propia vía (fulfillDonationPass): solo activan el pase
+ * si nacieron enlazadas a una familia y alcanzan su precio.
  */
 export async function fulfillCheckout(session: CheckoutSession): Promise<{ passToken: string } | null> {
   if (!session.paid) return null;
-  // Los donativos no desbloquean nada ni crean pases.
-  if (session.metadata.kind === 'donation') return null;
+  if (session.metadata.kind === 'donation') return fulfillDonationPass(session);
   const store = getRoomStore();
   const tokens = derivePassTokens(session.id);
   const expiresAt = passExpiresAt().toISOString();

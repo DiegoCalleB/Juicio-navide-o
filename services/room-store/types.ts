@@ -43,7 +43,8 @@ export interface RoomRecord {
 
 export interface PassRecord {
   id: string;
-  kind: 'paid' | 'gift';
+  /** 'donation': nació de una aportación voluntaria desde el panel de la familia que alcanzaba el precio del Pase. */
+  kind: 'paid' | 'gift' | 'donation';
   stripeSessionId: string | null;
   parentPassId: string | null;
   roomsLimit: number;
@@ -52,7 +53,7 @@ export interface PassRecord {
 
 export interface NewPass {
   tokenHash: string;
-  kind: 'paid' | 'gift';
+  kind: 'paid' | 'gift' | 'donation';
   stripeSessionId?: string | null;
   /** Pago de Stripe (pi_…): sirve para retirar el pase si se devuelve el dinero. */
   stripePaymentIntent?: string | null;

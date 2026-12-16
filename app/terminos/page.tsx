@@ -39,7 +39,7 @@ export default async function TerminosPage() {
       </LegalSection>
 
       <LegalSection title="Apoyo voluntario">
-        <p>Si ofrecemos la opción de apoyar el proyecto con una aportación económica, es voluntaria y sirve para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio ni sustituye al Pase: es solo una ayuda para cubrir los costes, y tu portal funciona igual la hagas o no. El pago lo gestiona Stripe; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
+        <p>Si ofrecemos la opción de apoyar el proyecto con una aportación económica, es voluntaria y sirve para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio: es una ayuda aparte. Solo una cosa más: si la haces desde el panel de tu familia y es de 3,99 € o más, tu Pase de Navidad queda activo para tu familia. El pago lo gestiona Stripe; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
       </LegalSection>
 
       <LegalSection title="Disponibilidad">
