@@ -7,7 +7,8 @@ import type { ApiResult } from './mapping';
 
 /**
  * «Ayúdanos a mantener la magia»: donativo voluntario con Stripe. Solo en la zona de los padres, solo si DONATIONS_ON=1.
- * Honesto: hoy es gratis; el donativo ayuda a cubrir costes y no da ninguna ventaja.
+ * Honesto: el donativo ayuda a cubrir costes. Con roomToken (panel de la familia), si el apoyo alcanza el precio
+ * del Pase, el Pase se activa para esa familia; sin roomToken (portada, /precios) es solo apoyo, sin activación.
  */
 /** Traducciones de la tarjeta de apoyo para las portadas en italiano y francés (la clave es el texto en español). */
 const IT_FR: Record<string, { it: string; fr: string }> = {
@@ -27,6 +28,8 @@ const IT_FR: Record<string, { it: string; fr: string }> = {
   'Apoyar con': { it: 'Sostieni con', fr: 'Soutenir avec' },
   'Elige un importe (1 a 200 €)': { it: 'Scegli un importo (da 1 a 200 €)', fr: 'Choisissez un montant (de 1 à 200 €)' },
   'Es voluntario: con o sin apoyo, tu portal funciona igual. El pago lo gestiona Stripe.': { it: 'È volontario: con o senza sostegno, il tuo portale funziona allo stesso modo. Il pagamento è gestito da Stripe.', fr: 'C’est volontaire : avec ou sans soutien, votre portail fonctionne de la même façon. Le paiement est géré par Stripe.' },
+  'Es voluntario. Y si tu apoyo es de 3,99 € o más, tu Pase de Navidad se activa para tu familia. El pago lo gestiona Stripe.': { it: 'È volontario. E se il tuo sostegno è di 3,99 € o più, il tuo Pass di Natale si attiva per la tua famiglia. Il pagamento è gestito da Stripe.', fr: 'C’est volontaire. Et si votre soutien est de 3,99 € ou plus, votre Pass de Noël s’active pour votre famille. Le paiement est géré par Stripe.' },
+  'Es voluntario: un apoyo para mantener la magia, sin más. El pago lo gestiona Stripe.': { it: 'È volontario: un sostegno per mantenere viva la magia, niente di più. Il pagamento è gestito da Stripe.', fr: 'C’est volontaire : un soutien pour faire vivre la magie, rien de plus. Le paiement est géré par Stripe.' },
 };
 
 export function DonateCard({ roomToken, compact = false, publico = false, variante = 'a', id, className = '' }: { roomToken?: string; compact?: boolean; publico?: boolean; variante?: 'a' | 'b'; id?: string; className?: string }) {
@@ -93,7 +96,7 @@ export function DonateCard({ roomToken, compact = false, publico = false, varian
       <button type="button" onClick={() => void donate()} disabled={!valid || busy} className="mt-3 min-h-11 w-full rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-extrabold text-[#2a0f4a] disabled:opacity-50 active:scale-[0.98]">
         {busy ? L('Abriendo el pago…', 'Opening payment…') : valid ? `${L('Apoyar con', 'Support with')} ${eur(cents)}` : L('Elige un importe (1 a 200 €)', 'Choose an amount (1 to 200 €)')}
       </button>
-      <p className="mt-2 text-[11.5px] opacity-60">{L('Es voluntario: con o sin apoyo, tu portal funciona igual. El pago lo gestiona Stripe.', 'It is voluntary: your portal works the same with or without support. Payment is handled by Stripe.')}</p>
+      <p className="mt-2 text-[11.5px] opacity-60">{roomToken ? L('Es voluntario. Y si tu apoyo es de 3,99 € o más, tu Pase de Navidad se activa para tu familia. El pago lo gestiona Stripe.', 'It is voluntary. And if your support is €3.99 or more, your Christmas Pass switches on for your family. Payment is handled by Stripe.') : L('Es voluntario: un apoyo para mantener la magia, sin más. El pago lo gestiona Stripe.', 'It is voluntary: just support to keep the magic going. Payment is handled by Stripe.')}</p>
     </section>
   );
 }

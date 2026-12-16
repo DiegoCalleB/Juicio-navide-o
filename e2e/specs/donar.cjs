@@ -1,4 +1,5 @@
-// Donativo voluntario con Stripe: apagado por defecto; con DONATIONS_ON=1 aparece en la zona de los padres y no crea ningún pase.
+// Donativo voluntario con Stripe: apagado por defecto; con DONATIONS_ON=1 aparece en la zona de los padres.
+// El donativo anónimo (sin sala enlazada) no crea ningún pase; el del panel, si alcanza el precio del Pase, sí lo activa.
 const crypto = require('node:crypto');
 const { BASE, launch, ensureChar, pinSetup } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
@@ -51,7 +52,7 @@ const ON = process.env.DONATIONS_ON === '1';
     await card.getByRole('button', { name: /Apoyar con 10 €/ }).click();
     await p.waitForURL('**/donar/gracias**', { timeout: 20000 });
     check('tras pagar sale «¡Gracias de corazón!»', await p.getByText('¡Gracias de corazón!').isVisible());
-    // Un donativo llega al webhook de Stripe como cualquier pago: no puede crear un pase.
+    // Un donativo ANÓNIMO (sin sala enlazada, como el de la portada) llega al webhook como cualquier pago: no crea ningún pase.
     const sid = 'cs_test_donation_e2e_1';
     const evt = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: sid, payment_status: 'paid', status: 'complete', amount_total: 500, metadata: { kind: 'donation' } } } });
     const t = Math.floor(Date.now() / 1000);
@@ -60,7 +61,7 @@ const ON = process.env.DONATIONS_ON === '1';
     check('el webhook acepta el donativo', hook.status === 200, String(hook.status));
     const passToken = crypto.createHmac('sha256', 'e2e-salt-e2e-salt-e2e-salt').update(`pass:${sid}`).digest('base64url');
     const pr = await fetch(`${BASE}/api/pass/${passToken}`);
-    check('y NO crea ningún pase', pr.status === 404, String(pr.status));
+    check('y NO crea ningún pase (anónimo, sin familia enlazada)', pr.status === 404, String(pr.status));
     // Contraste: el mismo pago sin la marca de donativo sí crea el pase (la prueba detecta el problema)
     const sid2 = 'cs_test_not_donation_e2e_2';
     const evt2 = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: sid2, payment_status: 'paid', status: 'complete', amount_total: 399, metadata: {} } } });
@@ -68,6 +69,15 @@ const ON = process.env.DONATIONS_ON === '1';
     await fetch(BASE + '/api/stripe/webhook', { method: 'POST', headers: { 'stripe-signature': sig2, 'content-type': 'application/json' }, body: evt2 });
     const pt2 = crypto.createHmac('sha256', 'e2e-salt-e2e-salt-e2e-salt').update(`pass:${sid2}`).digest('base64url');
     check('contraste: un pago normal sí crea su pase', (await fetch(`${BASE}/api/pass/${pt2}`)).status === 200);
+    // Y el donativo DESDE EL PANEL (sala enlazada) de 3,99 € o más SÍ activa el Pase de esa familia.
+    const parentToken = href.split('/').pop();
+    const dres = await p.evaluate(async (tok) => { const r = await fetch('/api/donar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amountCents: 1000, roomToken: tok }) }); return r.json(); }, parentToken);
+    check('la API acepta el donativo enlazado desde el panel', dres.ok && typeof dres.data?.url === 'string', JSON.stringify(dres).slice(0, 120));
+    await p.goto(dres.data.url, { waitUntil: 'networkidle', timeout: 60000 });
+    check('la vuelta del donativo enlazado anuncia el Pase activo', await p.getByText(/Pase de Navidad ha quedado activo/).isVisible());
+    const sid3 = new URL(p.url()).searchParams.get('session_id');
+    const pt3 = crypto.createHmac('sha256', 'e2e-salt-e2e-salt-e2e-salt').update(`pass:${sid3}`).digest('base64url');
+    check('y el pase del donativo enlazado existe', (await fetch(`${BASE}/api/pass/${pt3}`)).status === 200);
   }
   console.log(`RESUMEN: ${results.filter(Boolean).length}/${results.length} pruebas OK`);
   await b.close(); process.exit(results.every(Boolean) ? 0 : 1);
