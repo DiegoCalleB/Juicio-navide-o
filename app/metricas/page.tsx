@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cookieValid, METRICS_COOKIE, metricsToken } from '@/lib/metricsAuth';
 import { madridDay, readBusiness, readMetrics, readUsage, type MetricRow, type UsageDay } from '@/lib/metrics';
+import { CHARACTERS, type CharacterId } from '@/lib/characters';
 import { historialDesde } from '@/lib/presence';
 import { getSiteUrl } from '@/lib/site';
 import { creditsPerChar, readAudioByRoom, readVoiceSpend, type AudioRoomRow, type SpendRow } from '@/lib/spend';
@@ -15,7 +16,7 @@ export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#0f1420' };
 export const metadata: Metadata = { title: 'Métricas', robots: { index: false, follow: false } };
 
-const SRC_NAMES: Record<string, string> = { sin_origen: 'Sin origen guardado', fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web (sin origen)', en: 'Portada en inglés', compartido: 'Compartido (enlace del diario)', tg: 'Telegram', pin: 'Pinterest' };
+const SRC_NAMES: Record<string, string> = { sin_origen: 'Sin origen guardado', fb: 'Facebook', ig: 'Instagram', tt: 'TikTok', yt: 'YouTube', wa: 'WhatsApp', x: 'X', li: 'LinkedIn', google: 'Google', buscador: 'Otro buscador', otra_web: 'Otra web', directo: 'Directo / sin origen', web: 'Dentro de la web (sin origen)', en: 'Portada en inglés', compartido: 'Compartido (enlace del diario)', tg: 'Telegram', pin: 'Pinterest', app: 'Compartir desde la app (panel de padres)' };
 
 
 export default async function MetricasPage({ searchParams }: { searchParams: Promise<{ dias?: string }> }) {
@@ -189,6 +190,27 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     { title: 'Cambiar de idioma', event: 'idioma_cambio', names: { es: 'Español', es_419: 'Español (Latinoamérica)', en: 'English', ca: 'Català', eu: 'Euskara' } },
     { title: 'Contacto', event: 'contacto_clic', names: { pie: 'Enlace del pie de la portada' } },
   ];
+
+  // Compartir desde la app: la tarjeta del panel tras el primer mensaje de un personaje nuevo.
+  // La vista lleva el personaje; el clic, «canal:personaje». Las visitas y portales que trae se cuentan con el origen «app».
+  const charName = (id: string) => CHARACTERS[id as CharacterId]?.name ?? id;
+  const compartirVistas = detail('compartir_vista');
+  const clickCanal = new Map<string, { total: number; uniq: number }>();
+  const clickPersonaje = new Map<string, { total: number; uniq: number }>();
+  for (const [k, v] of detail('compartir_click')) {
+    const [canal = 'web', personaje = ''] = k.split(':');
+    const c = clickCanal.get(canal) ?? { total: 0, uniq: 0 };
+    c.total += v.total; c.uniq += v.uniq; clickCanal.set(canal, c);
+    if (personaje) {
+      const p = clickPersonaje.get(personaje) ?? { total: 0, uniq: 0 };
+      p.total += v.total; p.uniq += v.uniq; clickPersonaje.set(personaje, p);
+    }
+  }
+  const canalName = (k: string) => (k === 'whatsapp' ? 'WhatsApp' : k === 'nativo' ? 'Hoja de compartir' : k);
+  const appVisitas = rows.filter((r) => r.event === 'landing' && r.src === 'app').reduce((a, r) => a + r.uniq, 0);
+  const appPortales = rows.filter((r) => r.event === 'portal_creado' && r.src === 'app').reduce((a, r) => a + r.total, 0);
+  const portalesPeriodo = rows.filter((r) => r.event === 'portal_creado').reduce((a, r) => a + r.total, 0);
+  const primerosMensajes = rows.filter((r) => r.event === 'primer_mensaje').reduce((a, r) => a + r.total, 0);
 
   const regionName = (() => {
     try { const dn = new Intl.DisplayNames(['es'], { type: 'region' }); return (c: string) => { try { return dn.of(c.toUpperCase()) ?? c.toUpperCase(); } catch { return c.toUpperCase(); } }; } catch { return (c: string) => c.toUpperCase(); }
@@ -437,6 +459,47 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
               );
             })}
           </div>
+        </section>
+
+        <section aria-label="Compartir desde la app" className="mt-8">
+          <h2 className="mb-1 text-[18px] font-semibold">Compartir desde la app</h2>
+          <p className="mb-3 text-[12.5px] text-white/50">
+            La tarjeta «¿Has visto su cara?» del panel de los padres: sale tras el primer mensaje de un personaje nuevo, una vez por portal y como mucho cada 7 días.
+            Las visitas y los portales que trae llevan el origen «app» (utm_source=app) y también se ven en «Del origen al portal». Solo cuenta desde que se activó cada contador.
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Card t="Ven la tarjeta" v={compartirVistas.reduce((a, [, v]) => a + v.uniq, 0)} s={`${days} días`} />
+            <Card t="Pulsan compartir" v={[...clickCanal.values()].reduce((a, v) => a + v.total, 0)} s={compartirVistas.length ? 'pulsaciones en total' : undefined} />
+            <Card t="Visitas desde la app" v={appVisitas} s="personas distintas" />
+            <Card t="Portales desde la app" v={appPortales} s={appVisitas ? `${pct(appPortales, appVisitas)} de las visitas` : undefined} />
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {[
+              { title: 'La ven, por personaje', data: compartirVistas.map(([k, v]) => [charName(k), v] as [string, { total: number; uniq: number }]) },
+              { title: 'Comparten, por canal', data: [...clickCanal.entries()].map(([k, v]) => [canalName(k), v] as [string, { total: number; uniq: number }]) },
+              { title: 'Comparten, por personaje', data: [...clickPersonaje.entries()].map(([k, v]) => [charName(k), v] as [string, { total: number; uniq: number }]) },
+            ].map((g) => (
+              <div key={g.title} className="rounded-2xl border border-white/10 bg-white/[.03] p-4">
+                <h3 className="mb-2 text-[14px] font-semibold text-white/80">{g.title}</h3>
+                {g.data.length === 0 ? (
+                  <p className="text-[13px] text-white/40">Sin datos todavía.</p>
+                ) : (
+                  <ul className="space-y-1">
+                    {g.data.map(([k, v]) => (
+                      <li key={k} className="flex items-center justify-between text-[14px]">
+                        <span>{k}</span>
+                        <span className="tabular-nums">{v.total} <span className="text-[12px] text-white/50">({v.uniq})</span></span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-[13px] text-white/60">
+            KPI portal → primer mensaje: <strong className="text-white/85">{primerosMensajes}</strong> primeros mensajes del personaje en {days} días
+            frente a <strong className="text-white/85">{portalesPeriodo}</strong> portales creados en el mismo periodo (los portales anteriores a este contador no tienen primer mensaje medido).
+          </p>
         </section>
 
         <section aria-label="Correo y comentarios" className="mt-8">

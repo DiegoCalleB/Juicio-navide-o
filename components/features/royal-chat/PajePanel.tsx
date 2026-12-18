@@ -24,6 +24,8 @@ import { InstallApp } from '@/components/features/InstallApp';
 import { EmailLink } from './EmailLink';
 import { EmailNudge } from './EmailNudge';
 import { FirstMessageNudge } from './FirstMessageNudge';
+import { ShareMomentCard } from './ShareMomentCard';
+import { RecordPrepCard } from './RecordPrepCard';
 import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
@@ -884,6 +886,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               {childName} {L('está escribiendo…', 'is typing…')}
             </p>
           )}
+          {/* Tras el primer intercambio con este personaje: la tarjeta de compartir (ella sola decide si sale: una vez por portal y cada 7 días). */}
+          {messages.some((m) => m.from === 'king') && messages.some((m) => m.from === 'child') && (
+            <ShareMomentCard roomKey={token} characterId={character.id} />
+          )}
           <div ref={endRef} />
         </div>
         )}
@@ -1034,6 +1040,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         </footer>
         ) : (
         <footer className="space-y-2.5 border-t border-white/10 bg-[#121d33] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+          {/* Antes del primer mensaje del portal (el primer saludo): que tengan el móvil listo para grabar la reacción. */}
+          {!messages.some((m) => m.from === 'king') && <RecordPrepCard roomKey={token} />}
           {photoWaiting && (
             <div className="rounded-2xl border border-[#5eead4]/35 bg-[#5eead4]/[.08] p-2.5">
               <p className="px-1 text-[12px] font-bold text-[#5eead4]">📸 {childName} ha enviado una foto o dibujo. Responde con ilusión:</p>
@@ -1263,6 +1271,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             character={character}
             childName={childName}
             mode={KING_VOICE_ENABLED ? mode : 'text'}
+            aviso={<RecordPrepCard roomKey={token} />}
             onClose={() => setPlanner(false)}
             onDone={(n) => {
               setPlanner(false);

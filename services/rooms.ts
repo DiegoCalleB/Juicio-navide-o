@@ -10,6 +10,7 @@ import { parseLocale, type Locale } from '@/lib/i18n';
 import { RoomError } from '@/services/room-errors';
 import { getRoomStore } from '@/services/room-store';
 import { noteRoomVisit } from '@/lib/roomVisit';
+import { track } from '@/lib/metrics';
 import type { MessageRecord, NewRoom } from '@/services/room-store/types';
 import { extraPortalsPaid, FREE_GROUPS_PER_KID, paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
@@ -230,6 +231,20 @@ const voiceOn = (room: Room): boolean => KING_VOICE_ENABLED && (room.locale === 
 /** Notifica a los conectados y deja constancia del retraso si lo hay. */
 function notify(room: Room, rec: MessageRecord): void {
   publishRefresh(room.id, rec.deliverAt);
+  if (rec.sender === 'king') void noteFirstKingMessage(room);
+}
+
+/**
+ * KPI «portal creado → primer mensaje»: si el mensaje que acaba de entrar es el primero del personaje en este
+ * portal, se apunta el evento «primer_mensaje» (origen = personaje). La medición nunca rompe el envío.
+ */
+async function noteFirstKingMessage(room: Room): Promise<void> {
+  try {
+    const prev = await getRoomStore().listMessages(room.id, { deliveredOnly: false });
+    if (prev.filter((m) => m.sender === 'king').length <= 1) await track('primer_mensaje', { src: room.character });
+  } catch {
+    /* sin medición: el mensaje ya está enviado */
+  }
 }
 
 export async function addChildText(room: Room, text: string): Promise<void> {
