@@ -1,7 +1,7 @@
 'use client';
 
 import { useChoose, useLocale } from '@/components/LocaleProvider';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { fillChild, type CharacterPlan, type CharacterProfile } from '@/lib/characters';
 import { IconClose } from './icons';
 import type { ApiResult } from './mapping';
@@ -36,13 +36,15 @@ interface Props {
   childName: string;
   /** Formato elegido en el panel (la sorpresa siempre va por escrito). */
   mode: 'voice' | 'text';
+  /** Aviso opcional sobre la lista (p. ej. la tarjeta «prepara la grabación» al programar un mensaje especial). */
+  aviso?: ReactNode;
   onClose: () => void;
   /** Se llama al terminar con cuántos mensajes se programaron. */
   onDone: (count: number) => void;
 }
 
 /** Hoja para programar con antelación los mensajes de Nochebuena, la mañana de regalos, etc. */
-export function SchedulePlanner({ token, character, childName, mode, onClose, onDone }: Props) {
+export function SchedulePlanner({ token, character, childName, mode, aviso, onClose, onDone }: Props) {
   const L = useChoose();
   const locale = useLocale();
   const [planId, setPlanId] = useState(character.plans[0]?.id ?? '');
@@ -122,6 +124,7 @@ export function SchedulePlanner({ token, character, childName, mode, onClose, on
         )}
 
         <div className="flex-1 space-y-3 overflow-y-auto px-4 pb-3">
+          {aviso}
           <label className="flex items-center gap-3 text-[13px] text-[#e8f1ff]/75">
             <span className="w-12">{L('Día', 'Day')}</span>
             <input
