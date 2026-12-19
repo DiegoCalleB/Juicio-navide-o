@@ -6,8 +6,8 @@ import { trackClick } from '@/lib/clientEvents';
 
 /** Reels de Instagram con los vídeos de la portada. Sus reproducciones suman en cada reel. */
 export const REELS = [
-  { id: 'Dg-QEnyON3w', label: 'Papá Noel le escribe a tu peque', poster: '/video/papa-noel-480.webp' },
-  { id: 'DhIiRClujSU', label: 'Los Reyes Magos les mandan fotos a Alba y Emma', poster: '/video/reyes-magos-480.webp' },
+  { id: 'Dg-QEnyON3w', label: 'Papá Noel le escribe a tu peque', poster: '/video/papa-noel-480.svg' },
+  { id: 'DhJRl-3OQpE', label: 'Los Reyes Magos les mandan fotos a Alba y Emma', poster: '/video/reyes-magos-480.svg' },
   { id: 'DgYZrDuoFRF', label: 'El elfo travieso y Papá Noel hablan con tu peque', poster: '/video/elfo-travieso-480.webp' },
   { id: 'DgbRXMbo6N5', label: 'Mira lo que el elfo le escribe a tu peque', poster: '/video/reel-llave.jpg' },
 ] as const;
