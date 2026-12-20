@@ -147,7 +147,7 @@ export function derivePassTokens(stripeSessionId: string): { pass: string } {
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** Lo que necesitan las pantallas de los padres para mostrar la oferta. */
-export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean; extraPortals: boolean } {
+export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean; extraPortals: boolean; freeGroups: number } {
   const p = currentPrice(now);
   let launchNote: string | null = null;
   let campaign: { label: string; until: string } | null = null;
@@ -162,5 +162,5 @@ export function billingInfo(now: Date = billingNow()): { enabled: boolean; price
     const last = new Date(Date.parse(`${p.launchUntil}T12:00:00Z`) - 86_400_000);
     launchNote = `hasta el ${last.getUTCDate()} de ${MONTHS[last.getUTCMonth()]}`;
   }
-  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid() };
+  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid(), freeGroups: FREE_GROUPS_PER_KID };
 }

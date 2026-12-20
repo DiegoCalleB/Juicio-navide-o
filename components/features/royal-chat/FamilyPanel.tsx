@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { R, useLocale } from '@/components/LocaleProvider';
-import { CHARACTERS, resolveCharacter } from '@/lib/characters';
+import { CHARACTERS, characterGroupOf, resolveCharacter, type CharacterGroupId } from '@/lib/characters';
 import { saveFamily } from '@/lib/myFamily';
 import { saveKids } from '@/lib/myKids';
 import { saveRoom } from '@/lib/myRooms';
@@ -46,6 +46,7 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const [msg, setMsg] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
+  const [pushOpen, setPushOpen] = useState(false);
 
   // Este móvil recuerda la familia y todos sus portales (así "Tus portales" se recupera en un móvil nuevo).
   useEffect(() => {
@@ -88,6 +89,29 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
       setMsg(e instanceof Error ? e.message : 'No se pudo guardar.');
     }
   };
+
+  // Empujón al siguiente ser (solo padres, solo si la familia no tiene Pase): el primer peque que ya
+  // agotó sus grupos gratis es el candidato natural al Pase. Se muestra del 6 al 20 de enero
+  // (hora del navegador), cuando Reyes se despide y el Ratoncito toma el relevo todo el año.
+  const GROUP_NAMES: Record<CharacterGroupId, string> = {
+    noel: 'Papá Noel', reyes: 'los Reyes Magos', raton: 'el Ratoncito Pérez', duende: 'el elfo travieso',
+    olentzero: 'el Olentzero', tio: 'el Tió de Nadal', apalpador: 'el Apalpador',
+  };
+  const kidKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const byKid = new Map<string, { name: string; token: string; groups: Set<CharacterGroupId> }>();
+  for (const r of family.rooms) {
+    const k = kidKey(r.childName);
+    const e = byKid.get(k) ?? { name: r.childName, token: r.parentToken, groups: new Set<CharacterGroupId>() };
+    e.groups.add(characterGroupOf(r.character));
+    byKid.set(k, e);
+  }
+  const freeGroups = billing.freeGroups ?? 2;
+  const hasPass = family.rooms.some((r) => r.access.plan === 'pass');
+  const quotaKid = !hasPass && billing.extraPortals ? [...byKid.values()].find((k) => k.groups.size >= freeGroups) : undefined;
+  const nowDate = new Date();
+  const inPushWindow = nowDate.getMonth() === 0 && nowDate.getDate() >= 6 && nowDate.getDate() <= 20;
+  const quotaBeings = quotaKid ? [...quotaKid.groups].map((g) => GROUP_NAMES[g]) : [];
+  const beingsText = quotaBeings.length > 1 ? `${quotaBeings.slice(0, -1).join(', ')} y ${quotaBeings[quotaBeings.length - 1]}` : quotaBeings[0] ?? '';
 
   const title = savedName || 'Tu familia';
   const mailSubject = `Tu enlace de Línea Mágica${savedName ? ` · ${savedName}` : ''}`;
@@ -134,6 +158,18 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
             );
           })}
         </ul>
+
+        {quotaKid && inPushWindow && (pushOpen ? (
+          <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={quotaKid.token} title={`Más seres mágicos para ${quotaKid.name}`} childName={quotaKid.name} tone="panel" extra /></div>
+        ) : (
+          <section className="space-y-2 rounded-2xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.08] p-4 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md">
+            <p className="text-[15px] font-extrabold text-[#f6d77a]">✨ ¿Un ser mágico más para {quotaKid.name}?</p>
+            <p className="text-[13.5px] leading-snug opacity-85"><R>{quotaKid.name} ya tiene a {beingsText}: sus seres gratis están completos. Con el Pase de Navidad puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite hasta el 20 de enero.</R></p>
+            <button type="button" onClick={() => setPushOpen(true)} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.98]">
+              Ver el Pase · {billing.price}
+            </button>
+          </section>
+        ))}
 
         {billing.enabled && trialRoom && (offerOpen ? (
           <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={trialRoom.parentToken} title="Pase de Navidad para toda la familia" tone="panel" /></div>

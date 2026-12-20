@@ -18,6 +18,8 @@ export interface BillingInfo {
   donations?: boolean;
   /** Modo de cuota por peque (EXTRA_PORTALS_PAID=1): los dos primeros grupos de personaje de cada peque son gratis. */
   extraPortals?: boolean | null;
+  /** Grupos de personaje gratis por peque en el modo de cuota (FREE_GROUPS_PER_KID). */
+  freeGroups?: number;
 }
 
 /**
