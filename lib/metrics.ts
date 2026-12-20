@@ -65,6 +65,7 @@ export const EVENTS = [
   'donar_clic_b', // pulsa «Colaborar» con el titular B
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
+  'donativo_pase_activado', // un donativo desde el panel que alcanza el precio activa el Pase (una vez por pago)
   ...VISIT_EVENTS, // quién entra: dispositivo, sistema, navegador, idioma, región, país y ciudad (vis_ portada, pc_ portal creado, pa_ acceso del peque)
 ] as const;
 export type MetricEvent = (typeof EVENTS)[number];
@@ -166,13 +167,32 @@ export async function track(event: MetricEvent, opts: { src?: string | null } = 
 }
 
 /** Los enlaces de «compartir» llevan ?utm_source=…: se traducen al mismo vocabulario de orígenes. */
-const UTM_SRC: Record<string, string> = { whatsapp: 'wa', facebook: 'fb', x: 'x', telegram: 'tg', pinterest: 'pin', native: 'compartido', copy: 'compartido' };
+const UTM_SRC: Record<string, string> = { whatsapp: 'wa', facebook: 'fb', x: 'x', telegram: 'tg', pinterest: 'pin', native: 'compartido', copy: 'compartido', pequeplanmadrid: 'pequeplanmadrid', pequeplan: 'pequeplanmadrid', chatgpt: 'chatgpt' };
+
+/**
+ * Traduce un utm_source al vocabulario de orígenes. Los conocidos usan UTM_SRC y
+ * cualquier otro (prensa, newsletters, socios) se registra saneado con su propio
+ * nombre en vez de descartarse: descartarlo perdía la atribución de campañas
+ * enteras (pasó con utm_source=pequeplanmadrid del reportaje de Peque Plan
+ * Madrid, dic-2026: 0 visitas registradas con ese origen). Si el valor lleva
+ * dominio («chatgpt.com»), manda la primera etiqueta («chatgpt»). El resultado
+ * siempre cumple el formato de origen de metrics_daily (^[a-z0-9_]{1,20}$).
+ */
+export function utmSourceOf(utmParam?: string | null): string | undefined {
+  const raw = (utmParam ?? '').trim().toLowerCase();
+  if (!raw) return undefined;
+  if (UTM_SRC[raw]) return UTM_SRC[raw];
+  const first = raw.split('.')[0]!;
+  if (UTM_SRC[first]) return UTM_SRC[first];
+  const clean = first.replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 20);
+  return clean || undefined;
+}
 
 /** Origen de la visita de entrada (el mismo que se apunta en «landing»): ?src=, o ?utm_source= de compartir, o la app/web de la que viene. */
 export async function entrySource(srcParam?: string | null, utmParam?: string | null): Promise<string> {
   try {
     const h = await headers();
-    const utm = UTM_SRC[(utmParam ?? '').toLowerCase()];
+    const utm = utmSourceOf(utmParam);
     const host = (h.get('x-forwarded-host') ?? h.get('host') ?? '').split(',')[0]!.trim().replace(/:\d+$/, '');
     return sourceOf(srcParam || utm, h.get('referer'), h.get('user-agent'), host || null);
   } catch {
