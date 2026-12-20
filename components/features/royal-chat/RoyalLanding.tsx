@@ -151,6 +151,21 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
 
         <DiarioEnPortada now={now} />
 
+        {locale === 'es' && (
+          <section aria-labelledby="mencion-planazo" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
+            <h2 id="mencion-planazo" className={SECTION_TITLE}>Nos han hecho un reportaje</h2>
+            <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
+              Planazo, la guía de planes con niños de Murcia y la Costa Blanca, ha publicado
+              «Los Reyes Magos le escriben a tu peque por su nombre», un reportaje sobre Línea Mágica.
+              Puedes leerlo en sus dos ediciones:
+            </p>
+            <nav aria-label="Reportaje de Línea Mágica en Planazo" className="mt-4 flex flex-wrap justify-center gap-2">
+              <a href="https://planazomurcia.com/linea-magica-reyes/" rel="noopener" className="inline-flex min-h-11 items-center rounded-full border border-[#f6d77a]/60 px-4 text-[14px] font-semibold text-[#f6d77a] active:scale-95">Leerlo en Planazo Murcia</a>
+              <a href="https://planazocostablanca.com/linea-magica-reyes/" rel="noopener" className="inline-flex min-h-11 items-center rounded-full border border-[#f6d77a]/60 px-4 text-[14px] font-semibold text-[#f6d77a] active:scale-95">Leerlo en Planazo Costa Blanca</a>
+            </nav>
+          </section>
+        )}
+
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav aria-label="Chat con personajes mágicos" className="flex flex-wrap justify-center gap-x-1">
             <Link href="/cuanto-deja-el-ratoncito-perez" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cuánto deja el Ratoncito</Link>
