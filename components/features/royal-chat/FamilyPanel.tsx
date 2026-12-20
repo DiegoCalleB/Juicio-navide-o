@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { R, useLocale } from '@/components/LocaleProvider';
-import { CHARACTERS, characterGroupOf, resolveCharacter, type CharacterGroupId } from '@/lib/characters';
+import { CHARACTERS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import { trackClick, trackClient } from '@/lib/clientEvents';
 import { saveFamily } from '@/lib/myFamily';
 import { saveKids } from '@/lib/myKids';
@@ -95,31 +95,35 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   };
 
   // Empujón al siguiente ser (solo padres, solo si la familia no tiene Pase): el primer peque que ya
-  // agotó sus grupos gratis es el candidato natural al Pase. Se muestra del 6 al 20 de enero
+  // agotó sus seres gratis es el candidato natural al Pase. Se muestra del 6 al 20 de enero
   // (hora del navegador), cuando Reyes se despide y el Ratoncito toma el relevo todo el año.
-  const GROUP_NAMES: Record<CharacterGroupId, string> = {
-    noel: 'Papá Noel', reyes: 'los Reyes Magos', raton: 'el Ratoncito Pérez', duende: 'el elfo travieso',
-    olentzero: 'el Olentzero', tio: 'el Tió de Nadal', apalpador: 'el Apalpador',
+  // La cuota cuenta seres, como en el servidor: cada personaje es un ser (cada Rey, el suyo;
+  // el chat con los tres Reyes juntos es un solo ser).
+  const BEING_NAMES: Partial<Record<CharacterId, string>> = {
+    papa_noel: 'Papá Noel', san_nicolas: 'San Nicolás', reyes_magos: 'los Reyes Magos', melchor: 'el Rey Melchor',
+    gaspar: 'el Rey Gaspar', baltasar: 'el Rey Baltasar', befana: 'la Befana', duende_chispa: 'el elfo travieso',
+    raton_perez: 'el Ratoncito Pérez', tooth_fairy: 'el Hada de los dientes', olentzero: 'el Olentzero',
+    tio_nadal: 'el Tió de Nadal', apalpador: 'el Apalpador',
   };
   const kidKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-  const byKid = new Map<string, { name: string; token: string; groups: Set<CharacterGroupId> }>();
+  const byKid = new Map<string, { name: string; token: string; beings: Set<CharacterId> }>();
   for (const r of family.rooms) {
     const k = kidKey(r.childName);
-    const e = byKid.get(k) ?? { name: r.childName, token: r.parentToken, groups: new Set<CharacterGroupId>() };
-    e.groups.add(characterGroupOf(r.character));
+    const e = byKid.get(k) ?? { name: r.childName, token: r.parentToken, beings: new Set<CharacterId>() };
+    e.beings.add(r.character);
     byKid.set(k, e);
   }
   const freeGroups = billing.freeGroups ?? 2;
   const hasPass = family.rooms.some((r) => r.access.plan === 'pass');
-  const quotaKid = !hasPass && billing.extraPortals ? [...byKid.values()].find((k) => k.groups.size >= freeGroups) : undefined;
+  const quotaKid = !hasPass && billing.extraPortals ? [...byKid.values()].find((k) => k.beings.size >= freeGroups) : undefined;
   const nowDate = new Date();
   const inPushWindow = nowDate.getMonth() === 0 && nowDate.getDate() >= 6 && nowDate.getDate() <= 20;
-  const quotaBeings = quotaKid ? [...quotaKid.groups].map((g) => GROUP_NAMES[g]) : [];
+  const quotaBeings = quotaKid ? [...quotaKid.beings].map((id) => BEING_NAMES[id] ?? CHARACTERS[id].name) : [];
   const beingsText = quotaBeings.length > 1 ? `${quotaBeings.slice(0, -1).join(', ')} y ${quotaBeings[quotaBeings.length - 1]}` : quotaBeings[0] ?? '';
   // La sugerencia nombra un ser que el peque aún no tiene (si ya tiene al Ratoncito, se ofrece el elfo).
-  const pushSuggestion = quotaKid && !quotaKid.groups.has('raton')
+  const pushSuggestion = quotaKid && !quotaKid.beings.has('raton_perez') && !quotaKid.beings.has('tooth_fairy')
     ? 'Con el Pase de Navidad puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite hasta el 20 de enero.'
-    : quotaKid && !quotaKid.groups.has('duende')
+    : quotaKid && !quotaKid.beings.has('duende_chispa')
       ? 'Con el Pase de Navidad puede sumar al elfo travieso y a cualquier otro ser, sin límite hasta el 20 de enero.'
       : 'Con el Pase de Navidad puede sumar a cualquier otro ser mágico, sin límite hasta el 20 de enero.';
   const dismissPush = () => {
