@@ -1,6 +1,6 @@
 import 'server-only';
 import { createHash, randomUUID } from 'node:crypto';
-import { CHARACTERS, characterGroupOf, fillChild, isCharacterId, resolveCharacter, roomExpiresAt, type CharacterId, type CharacterGroupId } from '@/lib/characters';
+import { CHARACTERS, fillChild, isCharacterId, resolveCharacter, roomExpiresAt, type CharacterId } from '@/lib/characters';
 import { CHILD_AUDIO_ENABLED, KING_VOICE_ENABLED } from '@/lib/features';
 import { TRIAL_VOICE_MESSAGES, type ReplyDelay, type RoomMessageDTO } from '@/lib/royal';
 import { deriveChildToken, deriveParentToken, hashToken, newFamilySeed, newToken, TOKEN_REGEX } from '@/lib/tokens';
@@ -78,14 +78,15 @@ export async function createRoom(
   let familyName: string | null = input.familyName?.trim() || null;
   let familyPassId: string | null = null;
   let familyPin: { parentPin: string; pinRecovery: string | null } | null = null;
-  // Grupos de personaje que ya tiene ESTE peque (por nombre de pila, dentro de su familia): hasta FREE_GROUPS_PER_KID son gratis.
+  // Seres mágicos que ya tiene ESTE peque (por nombre de pila, dentro de su familia): hasta FREE_GROUPS_PER_KID son gratis.
+  // Cada ser cuenta por sí mismo (Melchor, Gaspar y Baltasar son tres seres; el chat con los tres juntos es un solo ser).
   const kidKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-  const kidGroups = new Set<CharacterGroupId>();
+  const kidBeings = new Set<CharacterId>();
   const thisKid = kidKey(input.childName);
   if (input.familyToken && TOKEN_REGEX.test(input.familyToken)) {
     const existing = await store.listRoomsByFamilyHash(hashToken(input.familyToken));
     for (const x of existing) {
-      if (kidKey(x.childName) === thisKid && isCharacterId(x.characterId)) kidGroups.add(characterGroupOf(x.characterId));
+      if (kidKey(x.childName) === thisKid && isCharacterId(x.characterId)) kidBeings.add(x.characterId);
     }
     if (existing.length > 0) {
       familyToken = input.familyToken;
@@ -107,11 +108,11 @@ export async function createRoom(
       if ((await store.countTrialRoomsByCreatorSince(creatorHash, since)) >= TRIALS_PER_CREATOR) throw new RoomError('TRIAL_USED');
       trialEndsAt = new Date(Date.now() + trialMs()).toISOString();
     }
-  } else if (extraPortalsPaid() && kidGroups.size >= FREE_GROUPS_PER_KID && !kidGroups.has(characterGroupOf(input.characterId))) {
-    // Cada peque tiene gratis hasta FREE_GROUPS_PER_KID seres mágicos; un grupo más para ese mismo peque pide el Pase
-    // (el de la familia o el de este móvil). Lo ya creado queda gratis: si el grupo ya es suyo, no se pide nada,
-    // aunque ya tenga más grupos de los de la cuota (creados antes de esta regla).
-    // Un peque nuevo en la familia empieza con kidGroups vacío: su cuota también es gratis.
+  } else if (extraPortalsPaid() && kidBeings.size >= FREE_GROUPS_PER_KID && !kidBeings.has(input.characterId)) {
+    // Cada peque tiene gratis hasta FREE_GROUPS_PER_KID seres mágicos; un ser más para ese mismo peque pide el Pase
+    // (el de la familia o el de este móvil). Lo ya creado queda gratis: si el ser ya es suyo, no se pide nada,
+    // aunque ya tenga más seres de los de la cuota (creados antes de esta regla).
+    // Un peque nuevo en la familia empieza con kidBeings vacío: su cuota también es gratis.
     const pass = input.passToken ? await checkPass(input.passToken) : null;
     if (pass?.state === 'ok' && pass.pass) passId = pass.pass.id;
     else if (familyPassId && (await checkPassById(familyPassId))) passId = familyPassId;
