@@ -173,6 +173,12 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <Link href="/terminos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
             <TrackedLink href="/contacto" ev="contacto_clic" detail="pie" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Contacto</TrackedLink>
           </nav>
+          {locale === 'es' && (
+            <p>
+              Planes con niños en Murcia y la Costa Blanca:{' '}
+              <a href="https://planazomurcia.com" rel="noopener" className="text-[#fff6dc]/60 underline-offset-2 hover:underline">Planazo</a>
+            </p>
+          )}
           <p>Con cariño, desde el Polo Norte.</p>
         </footer>
       </div>
