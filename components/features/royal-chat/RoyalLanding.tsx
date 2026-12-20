@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HomeFaq } from '@/components/seo/HomeFaq';
 import { BRAND, heroFor } from '@/lib/brand';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { ApoyoPortada } from './ApoyoPortada';
@@ -20,6 +21,20 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
   const hero = heroFor(now);
   // Los botones de «abrir portal» llevan el origen de la visita para saber qué red trae portales.
   const crearHref = origen && origen !== 'web' && origen !== 'directo' ? `/crear?src=${origen}` : '/crear';
+  // Escaparate de temporada: el protagonista manda en los enlaces destacados y los demás quedan
+  // visibles como secundarios (nunca se esconde ni se mueve ninguna página).
+  const DESTACADOS: Record<string, readonly (readonly [string, string])[]> = {
+    noel: [['/chat-papa-noel', 'Chat con Papá Noel'], ['/audio-papa-noel-personalizado', 'Audio de Papá Noel'], ['/ideas-elfo', 'Trastadas del elfo'], ['/mensajes-elfo-travieso', 'Mensajes del elfo'], ['/chat-reyes-magos', 'Chat con los Reyes Magos'], ['/cuenta-atras-reyes-magos', 'Cuenta atrás de Reyes'], ['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'], ['/sobre-linea-magica', 'Qué es Línea Mágica']],
+    reyes: [['/chat-reyes-magos', 'Chat con los Reyes Magos'], ['/mensaje-reyes-magos-personalizado', 'Mensaje de los Reyes'], ['/cuenta-atras-reyes-magos', 'Cuenta atrás de Reyes'], ['/chat-papa-noel', 'Chat con Papá Noel'], ['/chat-elfo-navidad', 'Chat con el elfo'], ['/ideas-elfo', 'Trastadas del elfo'], ['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'], ['/sobre-linea-magica', 'Qué es Línea Mágica']],
+    raton: [['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'], ['/cuanto-deja-el-ratoncito-perez', 'Cuánto deja el Ratoncito'], ['/chat-papa-noel', 'Chat con Papá Noel'], ['/chat-reyes-magos', 'Chat con los Reyes Magos'], ['/chat-elfo-navidad', 'Chat con el elfo'], ['/ideas-elfo', 'Trastadas del elfo'], ['/seres-magicos', 'Todos los seres mágicos'], ['/sobre-linea-magica', 'Qué es Línea Mágica']],
+  };
+  const destacados = DESTACADOS[hero.phase] ?? [['/chat-elfo-navidad', 'Chat con el elfo'], ['/ideas-elfo', 'Trastadas del elfo'], ['/mensajes-elfo-travieso', 'Mensajes del elfo'], ['/chat-papa-noel', 'Chat con Papá Noel'], ['/audio-papa-noel-personalizado', 'Audio de Papá Noel'], ['/chat-reyes-magos', 'Chat con los Reyes Magos'], ['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'], ['/sobre-linea-magica', 'Qué es Línea Mágica']] as const;
+  const SECUNDARIO: Record<string, readonly [string, string, string]> = {
+    noel: ['El elfo travieso sigue con sus trastadas hasta el 24', '/ideas-elfo', 'Ver las trastadas'],
+    reyes: ['Papá Noel ya descansa en el Polo Norte; ahora escriben los Reyes', '/cuenta-atras-reyes-magos', 'Cuenta atrás de Reyes'],
+    raton: ['Y en Navidad vuelven Papá Noel, el elfo y los Reyes', '/seres-magicos', 'Todos los seres mágicos'],
+  };
+  const secundario = SECUNDARIO[hero.phase];
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -51,16 +66,16 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
             <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
             <ul aria-label="Ventajas" className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#fff6dc]/70 lg:justify-start">
-              <li>✓ {billing?.enabled === false ? 'Gratis por ahora' : '3 días gratis'}</li>
+              <li>✓ {billing?.enabled === false ? (billing?.extraPortals ? 'Sus dos seres mágicos, gratis' : 'Gratis por ahora') : '3 días gratis'}</li>
               <li>✓ Sin tarjeta</li>
               <li>✓ Bórralo cuando quieras</li>
             </ul>
-            <PresenciaEnVivo />
-            {familias >= 100 && (
-              <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Más de {Math.floor(familias / 10) * 10} familias ya han abierto su portal mágico</p>
+            {secundario && (locale === 'es' || locale === 'es-419') && (
+              <p className="mt-3 text-[13px] text-[#fff6dc]/70">{secundario[0]} · <Link href={secundario[1]} className="font-semibold text-[#f6d77a] underline underline-offset-2">{secundario[2]}</Link></p>
             )}
+            <PresenciaEnVivo />
             {portales >= 100 && (
-              <p className={familias >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13px] font-semibold text-[#f6d77a]'}>Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
+              <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
             )}
           </div>
         </header>
@@ -104,23 +119,33 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
               ningún desconocido ni ninguna IA habla con tu hijo. Funciona en el navegador, sin app ni cuentas, con un enlace privado.
             </p>
             <nav aria-label="Páginas destacadas" className="mt-4 flex flex-wrap justify-center gap-2">
-              {([
-                ['/chat-papa-noel', 'Chat con Papá Noel'],
-                ['/audio-papa-noel-personalizado', 'Audio de Papá Noel'],
-                ['/chat-reyes-magos', 'Chat con los Reyes Magos'],
-                ['/mensaje-reyes-magos-personalizado', 'Mensaje de los Reyes'],
-                ['/chat-elfo-navidad', 'Chat con el elfo'],
-                ['/mensajes-elfo-travieso', 'Mensajes del elfo'],
-                ['/chat-ratoncito-perez', 'Chat con el Ratoncito Pérez'],
-                ['/sobre-linea-magica', 'Qué es Línea Mágica'],
-              ] as const).map(([href, label]) => (
+              {destacados.map(([href, label]) => (
                 <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-3.5 text-[13.5px] font-semibold text-[#fff6dc] active:scale-95">{label}</Link>
               ))}
             </nav>
           </section>
         )}
 
+        {billing?.extraPortals && (locale === 'es' || locale === 'es-419') && (
+          <section aria-labelledby="nota-familias" className="mx-auto mb-10 max-w-md rounded-3xl border-2 border-[#f6d77a]/50 bg-[#f6d77a]/[.06] p-5 text-center lg:max-w-3xl">
+            <h2 id="nota-familias" className={SECTION_TITLE}>Una nota para las familias 💛</h2>
+            <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
+              Línea Mágica la sostiene una familia como la vuestra, y queremos que la magia siga llegando a más casas.
+              Empezar sigue siendo gratis y sin tarjeta: cada peque tiene gratis a sus dos primeros seres mágicos.
+              Si queréis que os escriban todos, el Pase de Navidad ({billing.price}, un solo pago, sin suscripción)
+              los abre para todos vuestros peques hasta el 20 de enero.
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-[15px] font-semibold leading-relaxed text-[#fff6dc]">
+              Y tranquilos: lo que ya tengáis creado sigue siendo vuestro y gratis, sin cambios.
+            </p>
+          </section>
+        )}
+
         <PersonajesOtrosPaises />
+
+        {(['es', 'en', 'it', 'fr'] as const).includes(locale as 'es') && (
+          <HomeFaq lang={locale as 'es' | 'en' | 'it' | 'fr'} path={locale === 'es' ? '/' : `/${locale}`} />
+        )}
 
         <ApoyoPortada donations={!!billing?.donations} variante={donarV} />
 
@@ -128,6 +153,9 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
 
         <footer className="mt-6 space-y-3 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
           <nav aria-label="Chat con personajes mágicos" className="flex flex-wrap justify-center gap-x-1">
+            <Link href="/cuanto-deja-el-ratoncito-perez" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cuánto deja el Ratoncito</Link>
+            <Link href="/cuenta-atras-reyes-magos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Cuenta atrás de Reyes</Link>
+            <Link href="/seres-magicos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Todos los seres mágicos</Link>
             <Link href="/chat-rey-melchor" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Melchor</Link>
             <Link href="/chat-rey-gaspar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Gaspar</Link>
             <Link href="/chat-rey-baltasar" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Rey Baltasar</Link>
@@ -145,6 +173,12 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <Link href="/terminos" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Condiciones de uso</Link>
             <TrackedLink href="/contacto" ev="contacto_clic" detail="pie" className="inline-flex min-h-10 items-center px-3 text-[13px] text-[#fff6dc]/60 underline-offset-2 hover:underline">Contacto</TrackedLink>
           </nav>
+          {locale === 'es' && (
+            <p>
+              Planes con niños en Murcia y la Costa Blanca:{' '}
+              <a href="https://planazomurcia.com" rel="noopener" className="text-[#fff6dc]/60 underline-offset-2 hover:underline">Planazo</a>
+            </p>
+          )}
           <p>Con cariño, desde el Polo Norte.</p>
         </footer>
       </div>
