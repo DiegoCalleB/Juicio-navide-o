@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { R, useLocale } from '@/components/LocaleProvider';
 import { CHARACTERS, characterGroupOf, resolveCharacter, type CharacterGroupId } from '@/lib/characters';
+import { trackClick, trackClient } from '@/lib/clientEvents';
 import { saveFamily } from '@/lib/myFamily';
 import { saveKids } from '@/lib/myKids';
 import { saveRoom } from '@/lib/myRooms';
@@ -47,6 +48,9 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const [copied, setCopied] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
   const [pushOpen, setPushOpen] = useState(false);
+  const [pushDismissed, setPushDismissed] = useState(() => {
+    try { return localStorage.getItem(`lm_empujon_fuera_${familyToken}`) === '1'; } catch { return false; }
+  });
 
   // Este móvil recuerda la familia y todos sus portales (así "Tus portales" se recupera en un móvil nuevo).
   useEffect(() => {
@@ -112,6 +116,21 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const inPushWindow = nowDate.getMonth() === 0 && nowDate.getDate() >= 6 && nowDate.getDate() <= 20;
   const quotaBeings = quotaKid ? [...quotaKid.groups].map((g) => GROUP_NAMES[g]) : [];
   const beingsText = quotaBeings.length > 1 ? `${quotaBeings.slice(0, -1).join(', ')} y ${quotaBeings[quotaBeings.length - 1]}` : quotaBeings[0] ?? '';
+  // La sugerencia nombra un ser que el peque aún no tiene (si ya tiene al Ratoncito, se ofrece el elfo).
+  const pushSuggestion = quotaKid && !quotaKid.groups.has('raton')
+    ? 'Con el Pase de Navidad puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite hasta el 20 de enero.'
+    : quotaKid && !quotaKid.groups.has('duende')
+      ? 'Con el Pase de Navidad puede sumar al elfo travieso y a cualquier otro ser, sin límite hasta el 20 de enero.'
+      : 'Con el Pase de Navidad puede sumar a cualquier otro ser mágico, sin límite hasta el 20 de enero.';
+  const dismissPush = () => {
+    setPushDismissed(true);
+    try { localStorage.setItem(`lm_empujon_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
+  };
+
+  // La vista de la tarjeta se cuenta una vez por pestaña (trackClient ya lo garantiza).
+  useEffect(() => {
+    if (quotaKid && inPushWindow && !pushDismissed) trackClient('extra_pase_tarjeta_vista');
+  }, [quotaKid, inPushWindow, pushDismissed]);
 
   const title = savedName || 'Tu familia';
   const mailSubject = `Tu enlace de Línea Mágica${savedName ? ` · ${savedName}` : ''}`;
@@ -159,13 +178,14 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
           })}
         </ul>
 
-        {quotaKid && inPushWindow && (pushOpen ? (
+        {quotaKid && inPushWindow && !pushDismissed && (pushOpen ? (
           <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={quotaKid.token} title={`Más seres mágicos para ${quotaKid.name}`} childName={quotaKid.name} tone="panel" extra /></div>
         ) : (
-          <section className="space-y-2 rounded-2xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.08] p-4 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md">
+          <section className="relative space-y-2 rounded-2xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.08] p-4 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md">
+            <button type="button" onClick={dismissPush} aria-label="Ahora no" className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/10 text-[13px] active:scale-95">✕</button>
             <p className="text-[15px] font-extrabold text-[#f6d77a]">✨ ¿Un ser mágico más para {quotaKid.name}?</p>
-            <p className="text-[13.5px] leading-snug opacity-85"><R>{quotaKid.name} ya tiene a {beingsText}: sus seres gratis están completos. Con el Pase de Navidad puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite hasta el 20 de enero.</R></p>
-            <button type="button" onClick={() => setPushOpen(true)} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.98]">
+            <p className="text-[13.5px] leading-snug opacity-85"><R>{quotaKid.name} ya tiene a {beingsText}: sus seres gratis están completos. {pushSuggestion}</R></p>
+            <button type="button" onClick={() => { trackClick('extra_pase_tarjeta_clic'); setPushOpen(true); }} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.98]">
               Ver el Pase · {billing.price}
             </button>
           </section>
