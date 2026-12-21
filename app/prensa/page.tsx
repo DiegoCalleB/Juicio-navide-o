@@ -1,0 +1,67 @@
+import type { Metadata } from 'next';
+import { GuidePage } from '@/components/seo/GuidePage';
+import type { Guide } from '@/lib/seoGuides';
+
+const G: Guide = {
+  id: 'prensa',
+  path: '/prensa',
+  short: 'Prensa',
+  title: 'Línea Mágica en los medios: reportajes y menciones',
+  description: 'Medios que han contado Línea Mágica: Peque Plan Madrid, Planazo Murcia y Costa Blanca y La Diversiva, con enlace a cada reportaje.',
+  h1: 'Han hablado de Línea Mágica',
+  lead: 'Línea Mágica es un proyecto personal: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben a cada peque por su nombre, con los mensajes que escribe y controla su familia. Estos medios lo han contado en sus páginas; aquí está cada reportaje, con su enlace.',
+  characterId: 'reyes_magos',
+  ctaLabel: 'Crear el portal de mi peque',
+  published: '2026-12-21',
+  publishedLabel: '21 de diciembre de 2026',
+  sections: [
+    {
+      h2: 'Peque Plan Madrid — 18 de diciembre de 2026',
+      paras: [
+        'El primer reportaje: «Chat gratis con Papá Noel y los Reyes Magos». Peque Plan Madrid explica que aquí no es el niño quien escribe una carta, sino que es el personaje quien le escribe a él, llamándole por su nombre, y que la conversación la prepara y la controla la familia desde su panel. También cuenta las 24 ideas de trastadas del elfo travieso y que los dos primeros seres mágicos de cada peque son gratis.',
+      ],
+    },
+    {
+      h2: 'Planazo Murcia y Planazo Costa Blanca — 20 de diciembre de 2026',
+      paras: [
+        'Planazo publicó la ficha de Línea Mágica en su agenda de planes en Murcia y en Costa Blanca: chat privado con los Reyes Magos desde un enlace, sin cuentas ni descargas, con la familia escribiendo y aprobando cada mensaje. Su mascota Plani presenta el plan en ambas webs, y la ficha sigue en su agenda hasta el 5 de enero.',
+      ],
+    },
+    {
+      h2: 'La Diversiva (Málaga) — 21 de diciembre de 2026',
+      paras: [
+        'Con el titular «Los Reyes Magos pueden escribirle a tu peque y tener una conversación», La Diversiva cuenta cómo Melchor, Gaspar y Baltasar pueden escribir antes de la noche del 5 de enero mencionando lo que el peque ha pedido o una anécdota que solo sabe la familia. Destaca que ningún mensaje llega al peque sin pasar antes por un adulto, y que también están el Olentzero, el Tió de Nadal, el Apalpador y el Ratoncito Pérez.',
+      ],
+    },
+    {
+      h2: 'Para medios y blogs',
+      paras: [
+        'Si quieres contar Línea Mágica en tu medio, escríbeme a hola@lineamagica.es: te paso fotos de los personajes, los datos del proyecto y acceso completo para que lo pruebes con tu familia antes de escribir una línea. Sin compromiso.',
+      ],
+    },
+  ],
+  faq: [
+    { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026) y La Diversiva (21 de diciembre de 2026). Cada reportaje está enlazado en esta página.' },
+    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos.' },
+    { q: '¿Puedo publicar un reportaje sobre Línea Mágica?', a: 'Sí. Escribe a hola@lineamagica.es y te paso material, fotos y acceso completo para probarlo. Línea Mágica es un proyecto personal, sin empresa detrás.' },
+  ],
+  links: [
+    { href: 'https://www.pequeplanmadrid.es/noticias/especial-navidad-chat-gratis-con-papa-noel-y-los-reyes-magos-descubre-la-magia-de-hablar-con-ellos-esta-navidad-9265.aspx', label: 'El reportaje de Peque Plan Madrid' },
+    { href: 'https://planazomurcia.com/linea-magica-reyes/', label: 'La ficha de Planazo Murcia' },
+    { href: 'https://planazocostablanca.com/linea-magica-reyes/', label: 'La ficha de Planazo Costa Blanca' },
+    { href: 'https://ladiversiva.com/los-reyes-magos-pueden-escribirle-a-tu-peque-y-tener-una-conversacion/', label: 'La noticia de La Diversiva' },
+    { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
+  ],
+};
+
+export const metadata: Metadata = {
+  title: G.title,
+  description: G.description,
+  alternates: { canonical: G.path },
+  openGraph: { type: 'article', siteName: 'Línea Mágica', locale: 'es_ES', title: G.title, description: G.description, url: G.path },
+  twitter: { card: 'summary_large_image', title: G.title, description: G.description },
+};
+
+export default function Page() {
+  return <GuidePage guide={G} />;
+}

@@ -113,6 +113,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
                 <img src={LADIVERSIVA_LOGO_SRC} alt="La Diversiva" width={482} height={129} className="h-8 w-auto" />
               </a>
             </nav>
+            <p className="mt-3 text-[13px] text-[#fff6dc]/70">Todos juntos, en la <Link href="/prensa" className="font-semibold text-[#f6d77a] underline underline-offset-2">página de prensa</Link>.</p>
           </section>
         )}
 

@@ -30,6 +30,14 @@ Texto completo para asistentes de IA: [llms-full.txt](/llms-full.txt)
 - Ratoncito Pérez: [mensaje personalizado](/mensaje-ratoncito-perez-personalizado), [cuándo viene](/cuando-viene-el-ratoncito-perez) y [el primer diente](/primer-diente-que-hacer).
 - Regionales: [quién es Olentzero](/quien-es-olentzero) y su [mensaje personalizado](/mensaje-olentzero-personalizado); [qué es el Tió de Nadal](/que-es-el-tio-de-nadal) y su [mensaje](/mensaje-tio-de-nadal-personalizado); [quién es el Apalpador](/quien-es-el-apalpador) y su [mensaje](/mensaje-apalpador-personalizado); [quién es la Befana](/quien-es-la-befana).
 
+## Prensa y menciones
+Medios que han contado Línea Mágica, con enlace a cada reportaje (página viva en /prensa):
+- [Prensa: han hablado de Línea Mágica](/prensa): índice de reportajes y menciones, con fecha y medio.
+- Peque Plan Madrid, 18-12-2026: «Chat gratis con Papá Noel y los Reyes Magos» — https://www.pequeplanmadrid.es/noticias/especial-navidad-chat-gratis-con-papa-noel-y-los-reyes-magos-descubre-la-magia-de-hablar-con-ellos-esta-navidad-9265.aspx
+- Planazo Murcia, 20-12-2026: ficha «Línea Mágica: Reyes» en su agenda de planes — https://planazomurcia.com/linea-magica-reyes/
+- Planazo Costa Blanca, 20-12-2026: ficha «Línea Mágica: Reyes» — https://planazocostablanca.com/linea-magica-reyes/
+- La Diversiva, 21-12-2026: «Los Reyes Magos pueden escribirle a tu peque y tener una conversación» — https://ladiversiva.com/los-reyes-magos-pueden-escribirle-a-tu-peque-y-tener-una-conversacion/
+
 ## Índice de recursos
 - [Cartas, ideas y guías de Navidad](/recursos): todas las cartas para copiar, ideas del elfo y guías, por tema.
 
