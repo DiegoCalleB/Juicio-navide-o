@@ -157,6 +157,11 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
               Ya han contado Línea Mágica en sus páginas. Si quieres leer lo que dicen de nosotros, aquí están los reportajes:
             </p>
+            <p className="mt-4 flex justify-center">
+              <a href="https://planazomurcia.com" rel="noopener" aria-label="Planazo Murcia" className="inline-flex items-center rounded-full bg-white px-4 py-2 active:scale-95">
+                <img src="https://planazomurcia.com/img/logo.webp" alt="Planazo Murcia" width={630} height={191} loading="lazy" className="h-9 w-auto" />
+              </a>
+            </p>
             <nav aria-label="Reportajes sobre Línea Mágica" className="mt-4 flex flex-wrap justify-center gap-2">
               <a href="https://www.pequeplanmadrid.es/noticias/especial-navidad-chat-gratis-con-papa-noel-y-los-reyes-magos-descubre-la-magia-de-hablar-con-ellos-esta-navidad-9265.aspx" rel="noopener" className="inline-flex min-h-11 items-center rounded-full border border-[#f6d77a]/60 px-4 text-[14px] font-semibold text-[#f6d77a] active:scale-95">Peque Plan Madrid</a>
               <a href="https://planazomurcia.com/linea-magica-reyes/" rel="noopener" className="inline-flex min-h-11 items-center rounded-full border border-[#f6d77a]/60 px-4 text-[14px] font-semibold text-[#f6d77a] active:scale-95">Planazo Murcia</a>
