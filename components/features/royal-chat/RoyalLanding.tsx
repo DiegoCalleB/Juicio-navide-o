@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { HomeFaq } from '@/components/seo/HomeFaq';
 import { BRAND, heroFor } from '@/lib/brand';
+import { PLANAZO_LOGO_SRC } from '@/lib/planazo-logo';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { ApoyoPortada } from './ApoyoPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
@@ -159,7 +160,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             </p>
             <p className="mt-4 flex justify-center">
               <a href="https://planazomurcia.com" rel="noopener" aria-label="Planazo Murcia" className="inline-flex items-center rounded-full bg-white px-4 py-2 active:scale-95">
-                <img src="https://planazomurcia.com/img/logo.webp" alt="Planazo Murcia" width={630} height={191} loading="lazy" className="h-9 w-auto" />
+                <img src={PLANAZO_LOGO_SRC} alt="Planazo Murcia" width={630} height={191} className="h-9 w-auto" />
               </a>
             </p>
             <nav aria-label="Reportajes sobre Línea Mágica" className="mt-4 flex flex-wrap justify-center gap-2">
