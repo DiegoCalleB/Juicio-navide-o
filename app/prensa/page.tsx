@@ -9,7 +9,7 @@ const G: Guide = {
   title: 'Línea Mágica en los medios: reportajes y menciones',
   description: 'Medios que han contado Línea Mágica: Peque Plan Madrid, Planazo Murcia y Costa Blanca y La Diversiva, con enlace a cada reportaje.',
   h1: 'Han hablado de Línea Mágica',
-  lead: 'Línea Mágica es un proyecto personal: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben a cada peque por su nombre, con los mensajes que escribe y controla su familia. Estos medios lo han contado en sus páginas; aquí está cada reportaje, con su enlace.',
+  lead: 'Línea Mágica es un proyecto personal: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben a cada peque por su nombre, con los mensajes que escribe y controla su familia. Estos medios han publicado sobre el proyecto; aquí está cada reportaje, con su enlace.',
   characterId: 'reyes_magos',
   ctaLabel: 'Crear el portal de mi peque',
   published: '2026-12-21',

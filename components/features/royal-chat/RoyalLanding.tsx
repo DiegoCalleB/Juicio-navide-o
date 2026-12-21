@@ -92,7 +92,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <section aria-labelledby="reportajes" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
             <h2 id="reportajes" className={SECTION_TITLE}>Reportajes y menciones</h2>
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
-              Ya han contado Línea Mágica en sus páginas. Esto es lo que dicen:
+              Ya han hablado de Línea Mágica en sus páginas. Esto es lo que dicen:
             </p>
             <nav aria-label="Reportajes sobre Línea Mágica" className="mt-4 flex flex-wrap justify-center gap-2">
               <a href="https://www.pequeplanmadrid.es/noticias/especial-navidad-chat-gratis-con-papa-noel-y-los-reyes-magos-descubre-la-magia-de-hablar-con-ellos-esta-navidad-9265.aspx" rel="noopener" aria-label="Reportaje en Peque Plan Madrid" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
