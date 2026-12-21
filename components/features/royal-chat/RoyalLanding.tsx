@@ -3,6 +3,7 @@ import { HomeFaq } from '@/components/seo/HomeFaq';
 import { BRAND, heroFor } from '@/lib/brand';
 import { PLANAZO_LOGO_SRC } from '@/lib/planazo-logo';
 import { PEQUEPLAN_ICON_SRC } from '@/lib/pequeplan-logo';
+import { LADIVERSIVA_LOGO_SRC } from '@/lib/ladiversiva-logo';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { ApoyoPortada } from './ApoyoPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
@@ -107,6 +108,9 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
                   <b className="text-[19px] font-extrabold lowercase tracking-tight text-[#0a4d68]">planazo</b>
                   <small className="mt-[2px] text-[11px] font-bold lowercase text-[#a8510a]">costa blanca</small>
                 </span>
+              </a>
+              <a href="https://ladiversiva.com/los-reyes-magos-pueden-escribirle-a-tu-peque-y-tener-una-conversacion/" rel="noopener" aria-label="Noticia en La Diversiva" className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 active:scale-95">
+                <img src={LADIVERSIVA_LOGO_SRC} alt="La Diversiva" width={482} height={129} className="h-8 w-auto" />
               </a>
             </nav>
           </section>
