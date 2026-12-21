@@ -91,7 +91,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <section aria-labelledby="reportajes" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
             <h2 id="reportajes" className={SECTION_TITLE}>Reportajes y menciones</h2>
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
-              Ya han contado Línea Mágica en sus páginas. Si quieres leer lo que dicen de nosotros, aquí están los reportajes:
+              Ya han contado Línea Mágica en sus páginas. Esto es lo que dicen:
             </p>
             <nav aria-label="Reportajes sobre Línea Mágica" className="mt-4 flex flex-wrap justify-center gap-2">
               <a href="https://www.pequeplanmadrid.es/noticias/especial-navidad-chat-gratis-con-papa-noel-y-los-reyes-magos-descubre-la-magia-de-hablar-con-ellos-esta-navidad-9265.aspx" rel="noopener" aria-label="Reportaje en Peque Plan Madrid" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
@@ -102,8 +102,11 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
                 <img src={PLANAZO_LOGO_SRC} alt="Planazo Murcia" width={630} height={191} className="h-8 w-auto" />
               </a>
               <a href="https://planazocostablanca.com/linea-magica-reyes/" rel="noopener" aria-label="Reportaje en Planazo Costa Blanca" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
-                <img src={PLANAZO_LOGO_SRC} alt="" width={630} height={191} className="h-8 w-auto" />
-                <span className="text-[15px] font-extrabold text-[#123a6d]">Costa Blanca</span>
+                <svg viewBox="0 0 62 62" className="h-9 w-9" aria-hidden="true"><circle cx="31" cy="31" r="29" fill="#e6fbff" /><circle cx="31" cy="27" r="11" fill="#ffc23a" /><path d="M6 38q6-5 12.5 0t12.5 0 12.5 0 12.5 0" stroke="#05bfdb" strokeWidth="5" fill="none" strokeLinecap="round" /><path d="M10 47q5.5-4 10.5 0t10.5 0 10.5 0 10.5 0" stroke="#0a4d68" strokeWidth="5" fill="none" strokeLinecap="round" /></svg>
+                <span className="flex flex-col items-start leading-[.9]">
+                  <b className="text-[19px] font-extrabold lowercase tracking-tight text-[#0a4d68]">planazo</b>
+                  <small className="mt-[2px] text-[11px] font-bold lowercase text-[#a8510a]">costa blanca</small>
+                </span>
               </a>
             </nav>
           </section>
