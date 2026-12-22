@@ -878,7 +878,8 @@ export function isCharacterId(value: string): value is CharacterId {
 
 export type CharacterGroupId = CharacterProfile['group'];
 
-/** Grupo de personaje a efectos del Pase: Melchor, Gaspar, Baltasar y «los tres a la vez» comparten el grupo 'reyes'. */
+/** Grupo temático del personaje (para agrupar en el selector). La cuota del Pase NO usa grupos:
+ *  cuenta seres mágicos uno a uno (ver createRoom en services/rooms.ts). */
 export function characterGroupOf(id: CharacterId): CharacterGroupId {
   return CHARACTERS[id].group;
 }
