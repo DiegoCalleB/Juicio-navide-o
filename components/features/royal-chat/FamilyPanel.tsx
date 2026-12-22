@@ -138,19 +138,18 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const secondBeing = secondKid ? [...secondKid.beings][0] : undefined;
   const secondBeingName = secondBeing ? (BEING_NAMES[secondBeing] ?? CHARACTERS[secondBeing].name) : '';
   const hasReyes = secondKid ? REY_IDS.some((id) => secondKid.beings.has(id)) : false;
-  const seasonalPick: CharacterId = nowDate.getMonth() === 11 && nowDate.getDate() <= 25
-    ? 'papa_noel'
+  // Prioridad por fecha, sin ofrecer nunca un ser cuya fiesta ya pasó:
+  // hasta el 25 Papá Noel, del 26 al 5 los Reyes, y el resto del año el Ratoncito.
+  const secondCandidates: CharacterId[] = nowDate.getMonth() === 11 && nowDate.getDate() <= 25
+    ? ['papa_noel', 'reyes_magos', 'duende_chispa', 'raton_perez']
     : (nowDate.getMonth() === 11 || (nowDate.getMonth() === 0 && nowDate.getDate() <= 5))
-      ? 'reyes_magos'
-      : 'raton_perez';
-  const secondSuggestion: CharacterId | undefined = (() => {
-    if (!secondKid || !secondBeing) return undefined;
-    const sp: CharacterId = seasonalPick;
-    if (secondBeing === 'papa_noel' || secondBeing === 'san_nicolas') return hasReyes ? 'duende_chispa' : 'reyes_magos';
-    if (hasReyes) return sp === 'reyes_magos' ? 'papa_noel' : sp;
-    if (secondBeing === sp) return (['papa_noel', 'reyes_magos'] as CharacterId[]).find((c) => c !== sp) ?? 'papa_noel';
-    return sp;
-  })();
+      ? ['reyes_magos', 'duende_chispa', 'raton_perez']
+      : ['raton_perez', 'duende_chispa'];
+  const secondSuggestion: CharacterId | undefined = secondKid && secondBeing
+    ? secondCandidates.find((c) => c !== secondBeing
+        && !(hasReyes && REY_IDS.includes(c))
+        && !((secondBeing === 'papa_noel' || secondBeing === 'san_nicolas') && (c === 'papa_noel' || c === 'san_nicolas')))
+    : undefined;
   const secondSuggestionName = secondSuggestion ? (BEING_NAMES[secondSuggestion] ?? CHARACTERS[secondSuggestion].name) : '';
   const showSecondCard = Boolean(secondKid && secondSuggestion && secondSuggestion !== secondBeing && !secondDismissed && !(quotaKid && inPushWindow && !pushDismissed));
   const dismissSecond = () => {

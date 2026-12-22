@@ -16,9 +16,9 @@ export interface BillingInfo {
   campaign: { label: string; until: string } | null;
   /** Donativos voluntarios activos (DONATIONS_ON=1). */
   donations?: boolean;
-  /** Modo de cuota por peque (EXTRA_PORTALS_PAID=1): los dos primeros grupos de personaje de cada peque son gratis. */
+  /** Modo de cuota por peque (EXTRA_PORTALS_PAID=1): los dos primeros seres mágicos de cada peque son gratis. */
   extraPortals?: boolean | null;
-  /** Grupos de personaje gratis por peque en el modo de cuota (FREE_GROUPS_PER_KID). */
+  /** Seres mágicos gratis por peque en el modo de cuota (FREE_GROUPS_PER_KID). */
   freeGroups?: number;
 }
 

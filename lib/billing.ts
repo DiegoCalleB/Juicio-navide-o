@@ -47,15 +47,17 @@ export function paymentsEnabled(): boolean {
 
 /** Obsoleto (16-dic): ya no hay límite de peques por familia. Se mantiene exportado por compatibilidad. */
 export const FREE_KIDS_PER_FAMILY = Math.max(1, Math.min(10, Math.round(Number(process.env.FREE_KIDS_PER_FAMILY)) || 2));
-/** Grupos de personaje gratis por peque en el modo de cuota (EXTRA_PORTALS_PAID=1). Entre 1 y 10; 2 por defecto. */
+/** Seres mágicos gratis por peque en el modo de cuota (EXTRA_PORTALS_PAID=1). Entre 1 y 10; 2 por defecto.
+ *  El nombre de la constante y de la variable es histórico: la cuota cuenta seres, no grupos. */
 export const FREE_GROUPS_PER_KID = Math.max(1, Math.min(10, Math.round(Number(process.env.FREE_GROUPS_PER_KID)) || 2));
-/** Obsoleto (16-dic): el límite ya no es por número de portales, sino por grupos de personaje por peque. Se mantiene por compatibilidad. */
+/** Obsoleto (16-dic): el límite ya no es por número de portales, sino por seres mágicos por peque. Se mantiene por compatibilidad. */
 export const MAX_PORTALS_PER_KID = Math.max(1, Math.min(10, Math.round(Number(process.env.MAX_PORTALS_PER_KID)) || 5));
 
 /**
- * Modo «gratis, con los seres mágicos de cada peque» (decisión del dueño, 16-dic): cada peque tiene gratis hasta
- * FREE_GROUPS_PER_KID grupos de personaje (los Reyes Magos cuentan como un solo grupo); añadir un grupo más a un
- * peque que ya tiene su cuota pide el Pase. Sin límite de peques por familia: cada peque nuevo empieza con su cuota gratis.
+ * Modo «gratis, con los seres mágicos de cada peque» (decisión del dueño, 16-dic; cuenta por seres desde el 21-dic):
+ * cada peque tiene gratis hasta FREE_GROUPS_PER_KID seres mágicos, contados uno a uno (Melchor, Gaspar y Baltasar
+ * son tres seres; el chat con los tres Reyes juntos es un solo ser); añadir un ser más a un peque que ya tiene
+ * su cuota pide el Pase. Sin límite de peques por familia: cada peque nuevo empieza con su cuota gratis.
  * Funciona con PAYMENTS_OFF=1. Si los cobros normales están activos, ya hay prueba de 3 días en cada portal y esta regla no se aplica.
  */
 export function extraPortalsPaid(): boolean {
