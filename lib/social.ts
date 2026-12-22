@@ -13,3 +13,9 @@ export const SOCIAL: { id: SocialId; name: string; url: string }[] = [
 
 /** Pinterest solo entra en `sameAs` (JSON-LD), no en los iconos de la web. Perfil @lneamgica; se puede cambiar con NEXT_PUBLIC_SOCIAL_PINTEREST. */
 export const PINTEREST_URL = process.env.NEXT_PUBLIC_SOCIAL_PINTEREST ?? 'https://www.pinterest.com/lneamgica/';
+
+/** Threads solo entra en `sameAs` (JSON-LD), no en los iconos de la web. Perfil @lineamagica.es; se puede cambiar con NEXT_PUBLIC_SOCIAL_THREADS. */
+export const THREADS_URL = process.env.NEXT_PUBLIC_SOCIAL_THREADS ?? 'https://www.threads.com/@lineamagica.es';
+
+/** Trustpilot solo entra en `sameAs` (JSON-LD), no en los iconos de la web. Perfil reclamado el 2026-12-22; se puede cambiar con NEXT_PUBLIC_TRUSTPILOT. */
+export const TRUSTPILOT_URL = process.env.NEXT_PUBLIC_TRUSTPILOT ?? 'https://es.trustpilot.com/review/lineamagica.es';
