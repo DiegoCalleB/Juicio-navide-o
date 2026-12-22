@@ -4,7 +4,7 @@ rng=np.random.default_rng(4);Z=np.load('capas.npz');ex0=lambda m:cv2.GaussianBlu
 im=cv2.resize(cv2.imread('boomclap_fotograma_inicial.png'),(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)
 king=Z['king'];elf=Z['elf'];gold=Z['gold'];ka,ea,ga=map(ex0,(king,elf,gold))
 hole=cv2.GaussianBlur(cv2.resize(cv2.dilate(king|elf|gold,np.ones((17,17),np.uint8)).astype(np.float32),(W,H)),(0,0),3).clip(0,1)[...,None]
-bg=im*(1-hole)+cv2.resize(cv2.imread('bg2.png'),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)*hole
+bg=im*(1-hole)+cv2.resize(cv2.imread('bg3.png'),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)*hole
 tube=np.zeros((H,W),np.uint8);cv2.fillPoly(tube,[(np.array([(467,644),(480,639),(496,642),(526,757),(510,764),(498,772)])*Q).astype(np.int32)],1);ta=cv2.GaussianBlur((tube*(ea>.5)).astype(np.float32),(0,0),1)[...,None]
 g=cv2.cvtColor(im.astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32);g=cv2.GaussianBlur(g,(0,0),5)*.8+g*.2
 gi=im*(1-ta)+np.clip(np.stack([45*(.35+g/190),150*(.35+g/190),205*(.35+g/190)],-1),0,255)*ta
@@ -32,13 +32,18 @@ def disp(x,y,s):
     dy=dy+max(s['lid'],s['sq'])*5.2*(G(x,y,311,540,7,3.6)+.8*G(x,y,288,540,4,3.6))-s['brow']*3.2*G(x,y,305,529,20,6)-s['sq']*1.8*G(x,y,306,556,16,6)
     h=G(x,y,308,708,40,44);h2=G(x,y,285,705,62,50);dx=dx+s['hx']*h-26*s['reach']*h2;dy=dy+s['hy']*h-7*s['reach']*h2
     return dx,dy
-OUT,IN=4.6,5.7
+OUT,IN=4.6,5.8
 def elfpose(t):
     x=y=0;s=1+.012*np.sin(2*np.pi*t*2.18);b=2.5*np.sin(2*np.pi*t*1.09)
     if t<SHOT1:s-=.05*ss(t,SHOT1-.4,SHOT1-.05)
     else:j=t-SHOT1;s+=.07*np.exp(-j*5)*np.cos(j*16);b+=9*np.exp(-j*4)*np.cos(j*9)
     if 3.6<t<OUT:s+=.02*np.sin(2*np.pi*(t-3.6)*5);b+=3*np.sin(2*np.pi*(t-3.6)*5)
-    if OUT<t<IN+.6:x=300*(ss(t,OUT,OUT+.5)-ss(t,IN,IN+.6));y=-16*abs(np.sin((t-OUT)*np.pi*8/(IN+.6-OUT)))
+    if OUT<t<IN+.6:
+        hop=lambda u,n:((np.floor(u*n)+ss(u*n%1,0,.85))/n,abs(np.sin(np.pi*np.clip((u*n%1)/.85,0,1))))
+        if t<OUT+.6:h,k=hop(min((t-OUT)/.6,.9999),2);x=310*h
+        elif t<IN:h,k=1,0;x=310
+        else:h,k=hop(min((t-IN)/.6,.9999),2);x=310*(1-h)
+        y=-44*k;s+=.06*k-.05*(1-k);b+=(14 if t<IN else -14)*k
     if t<SHOT2:s-=.06*ss(t,SHOT2-.6,SHOT2-.04);b-=5*ss(t,SHOT2-.6,SHOT2-.04)
     else:
         j=t-SHOT2;s+=.08*np.exp(-j*4)*np.cos(j*14);b+=11*np.exp(-j*4)*np.cos(j*9)
@@ -82,7 +87,7 @@ def draw(img,p,t,s):
         u=np.linspace(0,1,18);c=np.stack([x+np.sin(u*9+p.ph[0])*5,y+u*(26+16*np.sin(p.ph[1]))],1);cv2.polylines(img,[fx(c+[1,1.4])],False,(18,14,20),2,cv2.LINE_AA,4);cv2.polylines(img,[fx(c)],False,[min(v*lum,255) for v in p.c],2,cv2.LINE_AA,4);return
     cv2.fillConvexPoly(img,fx(q),[float(v*lum) for v in p.c],cv2.LINE_AA,4)
 over=lambda b,f,a:b+(f-b)*a[...,None]
-ff=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p mudo3.mp4'.split(),stdin=subprocess.PIPE)
+ff=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p mudo4.mp4'.split(),stdin=subprocess.PIPE)
 nz=[cv2.GaussianBlur(rng.normal(0,3.2,(H,W)).astype(np.float32),(0,0),.7)[...,None] for _ in range(5)]
 rm=lambda a,mx,my,**k:cv2.remap(a,mx,my,cv2.INTER_LINEAR,**k)
 for n in range(N):
@@ -97,8 +102,8 @@ for n in range(N):
     f=np.ascontiguousarray(f)
     for p in parts:
         if p.state!=2 and back(p):draw(f,p,t,s)
-    v=(yy-1062-ey)/es+1062;ux=xx-ex-eb*np.clip((1000-v)/360,0,1.1)**1.5;mx,my=(ux*Q).astype(np.float32),(v*Q).astype(np.float32)
-    f=over(f,rm(gi if t>OUT+.55 else im,mx,my,borderMode=cv2.BORDER_REPLICATE),rm(ea,mx,my))
+    v=(yy-1062-ey)/es+1062;ux=xx-ex-eb*np.clip((1000-v)/360,0,1.1)**1.5;ux=(2*590-ux) if OUT<=t<OUT+.6 else ux;mx,my=(ux*Q).astype(np.float32),(v*Q).astype(np.float32)
+    f=over(f,rm(gi if t>OUT+.65 else im,mx,my,borderMode=cv2.BORDER_REPLICATE),rm(ea,mx,my))
     dx,dy=disp(xx,yy,s);mx,my=((xx-dx)*Q).astype(np.float32),((yy-dy)*Q).astype(np.float32)
     f=np.ascontiguousarray(over(f,rm(im,mx,my,borderMode=cv2.BORDER_REPLICATE),rm(ka,mx,my)))
     for p in parts:
@@ -110,4 +115,4 @@ for n in range(N):
     f=cv2.warpAffine(f,np.float32([[a,0,(1-a)*W/2+sx*Q],[0,a,(1-a)*H/2+sy*Q]]),(W,H))+nz[n%5]
     ff.stdin.write(np.clip(f,0,255).astype(np.uint8).tobytes())
 ff.stdin.close();ff.wait()
-import runpy;runpy.run_path('audio3.py')
+import os;os.system('ffmpeg -v error -y -i mudo4.mp4 -i foley.wav -c:v copy -c:a aac -b:a 192k -ac 2 -shortest -movflags +faststart boomclap_v4.mp4')
