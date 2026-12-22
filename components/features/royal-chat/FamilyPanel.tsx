@@ -51,6 +51,9 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const [pushDismissed, setPushDismissed] = useState(() => {
     try { return localStorage.getItem(`lm_empujon_fuera_${familyToken}`) === '1'; } catch { return false; }
   });
+  const [secondDismissed, setSecondDismissed] = useState(() => {
+    try { return localStorage.getItem(`lm_segundo_fuera_${familyToken}`) === '1'; } catch { return false; }
+  });
 
   // Este móvil recuerda la familia y todos sus portales (así "Tus portales" se recupera en un móvil nuevo).
   useEffect(() => {
@@ -126,6 +129,38 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
     : quotaKid && !quotaKid.beings.has('duende_chispa')
       ? 'Con el Pase de Navidad puede sumar al elfo travieso y a cualquier otro ser, sin límite hasta el 20 de enero.'
       : 'Con el Pase de Navidad puede sumar a cualquier otro ser mágico, sin límite hasta el 20 de enero.';
+  // Aviso a los que solo tienen UN ser (idea de Diego, 22-dic): la mayoría de las familias no sabe
+  // que el segundo ser de su peque también es gratis. Se sugiere el ser de la fiesta que viene
+  // (Papá Noel hasta el 25, Reyes hasta el 5, el Ratoncito el resto del año) y no compite con la
+  // tarjeta del Pase: si aquella se muestra, esta espera.
+  const REY_IDS: CharacterId[] = ['reyes_magos', 'melchor', 'gaspar', 'baltasar'];
+  const secondKid = !hasPass ? [...byKid.values()].find((k) => k.beings.size === 1) : undefined;
+  const secondBeing = secondKid ? [...secondKid.beings][0] : undefined;
+  const secondBeingName = secondBeing ? (BEING_NAMES[secondBeing] ?? CHARACTERS[secondBeing].name) : '';
+  const hasReyes = secondKid ? REY_IDS.some((id) => secondKid.beings.has(id)) : false;
+  const seasonalPick: CharacterId = nowDate.getMonth() === 11 && nowDate.getDate() <= 25
+    ? 'papa_noel'
+    : (nowDate.getMonth() === 11 || (nowDate.getMonth() === 0 && nowDate.getDate() <= 5))
+      ? 'reyes_magos'
+      : 'raton_perez';
+  const secondSuggestion: CharacterId | undefined = (() => {
+    if (!secondKid || !secondBeing) return undefined;
+    const sp: CharacterId = seasonalPick;
+    if (secondBeing === 'papa_noel' || secondBeing === 'san_nicolas') return hasReyes ? 'duende_chispa' : 'reyes_magos';
+    if (hasReyes) return sp === 'reyes_magos' ? 'papa_noel' : sp;
+    if (secondBeing === sp) return (['papa_noel', 'reyes_magos'] as CharacterId[]).find((c) => c !== sp) ?? 'papa_noel';
+    return sp;
+  })();
+  const secondSuggestionName = secondSuggestion ? (BEING_NAMES[secondSuggestion] ?? CHARACTERS[secondSuggestion].name) : '';
+  const showSecondCard = Boolean(secondKid && secondSuggestion && secondSuggestion !== secondBeing && !secondDismissed && !(quotaKid && inPushWindow && !pushDismissed));
+  const dismissSecond = () => {
+    setSecondDismissed(true);
+    try { localStorage.setItem(`lm_segundo_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
+  };
+  useEffect(() => {
+    if (showSecondCard) trackClient('segundo_ser_tarjeta_vista');
+  }, [showSecondCard]);
+
   const dismissPush = () => {
     setPushDismissed(true);
     try { localStorage.setItem(`lm_empujon_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
@@ -194,6 +229,17 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
             </button>
           </section>
         ))}
+
+        {showSecondCard && secondKid && secondSuggestion && (
+          <section className="relative space-y-2 rounded-2xl border border-[#5eead4]/40 bg-[#5eead4]/[.06] p-4 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md">
+            <button type="button" onClick={dismissSecond} aria-label="Ahora no" className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/10 text-[13px] active:scale-95">✕</button>
+            <p className="text-[15px] font-extrabold text-[#5eead4]">¿Sabías que {secondKid.name} puede tener más seres mágicos?</p>
+            <p className="text-[13.5px] leading-snug opacity-85"><R>De momento solo le escribe {secondBeingName}, pero su segundo ser también es gratis: crea su portal con {secondSuggestionName} y {secondKid.name} tendrá a los dos.</R></p>
+            <Link href={`/crear?personaje=${secondSuggestion}&src=familia_segundo`} onClick={() => trackClick('segundo_ser_tarjeta_clic')} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-[#5eead4] font-bold text-[#04302b] active:scale-[0.98]">
+              Crear el portal con {secondSuggestionName} · gratis
+            </Link>
+          </section>
+        )}
 
         {billing.enabled && trialRoom && (offerOpen ? (
           <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={trialRoom.parentToken} title="Pase de Navidad para toda la familia" tone="panel" /></div>
