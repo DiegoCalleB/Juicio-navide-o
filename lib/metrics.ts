@@ -53,6 +53,7 @@ export const EVENTS = [
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
   'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
   'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
+  'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, planazo_murcia, planazo_costablanca, ladiversiva, pequeplanes, sortirambnens)
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)

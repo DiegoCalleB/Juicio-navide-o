@@ -188,6 +188,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     { title: 'Instalar la app', event: 'instalar', names: { clic: 'Pulsan «Instalar»', hecho: 'App instalada' } },
     { title: 'Cambiar de idioma', event: 'idioma_cambio', names: { es: 'Español', es_419: 'Español (Latinoamérica)', en: 'English', ca: 'Català', eu: 'Euskara' } },
     { title: 'Contacto', event: 'contacto_clic', names: { pie: 'Enlace del pie de la portada' } },
+    { title: 'Prensa y colaboraciones', event: 'prensa_clic', names: { pequeplan: 'Peque Plan Madrid', planazo_murcia: 'Planazo Murcia', planazo_costablanca: 'Planazo Costa Blanca', ladiversiva: 'La Diversiva', pequeplanes: 'Pequeplanes', sortirambnens: 'Sortir amb Nens' } },
   ];
 
   const regionName = (() => {
