@@ -34,6 +34,14 @@ const G: Guide = {
       ],
     },
     {
+      h2: 'Colaboraciones',
+      paras: [
+        'Además de los reportajes, hay medios y proyectos que colaboran difundiendo Línea Mágica sin publicar un reportaje. Los cuento aquí tal cual, para que se sepa qué es cada cosa:',
+        'Pequeplanes: prueba comercial por clics. Su banner de Reyes lleva a esta web y solo pago por las visitas reales que llegan desde España, con un tope acordado; ni es un reportaje ni pretende parecerlo.',
+        'Sortir amb Nens: el medio catalán de planes en familia comparte el chat del Tió de Nadal en su Instagram, para que las familias catalanas lo descubran antes de la noche del 24.',
+      ],
+    },
+    {
       h2: 'Para medios y blogs',
       paras: [
         'Si quieres contar Línea Mágica en tu medio, escríbeme a hola@lineamagica.es: te paso fotos de los personajes, los datos del proyecto y acceso completo para que lo pruebes con tu familia antes de escribir una línea. Sin compromiso.',
@@ -42,7 +50,7 @@ const G: Guide = {
   ],
   faq: [
     { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026) y La Diversiva (21 de diciembre de 2026). Cada reportaje está enlazado en esta página.' },
-    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos.' },
+    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics y Sortir amb Nens comparte el Tió de forma gratuita.' },
     { q: '¿Puedo publicar un reportaje sobre Línea Mágica?', a: 'Sí. Escribe a hola@lineamagica.es y te paso material, fotos y acceso completo para probarlo. Línea Mágica es un proyecto personal, sin empresa detrás.' },
   ],
   links: [
@@ -50,6 +58,8 @@ const G: Guide = {
     { href: 'https://planazomurcia.com/linea-magica-reyes/', label: 'La ficha de Planazo Murcia' },
     { href: 'https://planazocostablanca.com/linea-magica-reyes/', label: 'La ficha de Planazo Costa Blanca' },
     { href: 'https://ladiversiva.com/los-reyes-magos-pueden-escribirle-a-tu-peque-y-tener-una-conversacion/', label: 'La noticia de La Diversiva' },
+    { href: 'https://pequeplanes.com/', label: 'Pequeplanes' },
+    { href: 'https://sortirambnens.cat/', label: 'Sortir amb Nens' },
     { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
   ],
 };
