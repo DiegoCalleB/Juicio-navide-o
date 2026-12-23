@@ -15,6 +15,10 @@ export default async function TerminosPage() {
         <p>{r('Una herramienta de entretenimiento familiar: los padres escriben, desde su móvil, los mensajes que su hijo recibe como si vinieran de Papá Noel o de los Reyes Magos. No somos ni representamos a ningún personaje real ni de marca.')}</p>
       </LegalSection>
 
+      <LegalSection title="Quién está detrás">
+        <p>Línea Mágica es un proyecto personal de Diego de la Calle Berzal. Para cualquier duda sobre estas condiciones, escríbenos a <a className="text-[#f6d77a] underline underline-offset-2" href="mailto:hola@lineamagica.es">hola@lineamagica.es</a>.</p>
+      </LegalSection>
+
       <LegalSection title="Quién puede usarlo">
         <p>Solo personas mayores de edad. El niño usa la app siempre bajo la supervisión de un adulto, que es el responsable de crear el portal y de lo que se escribe en él.</p>
       </LegalSection>
