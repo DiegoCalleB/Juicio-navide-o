@@ -16,7 +16,7 @@ export default async function TerminosPage() {
       </LegalSection>
 
       <LegalSection title="Quién está detrás">
-        <p>Línea Mágica es un proyecto personal de Diego de la Calle Berzal. Para cualquier duda sobre estas condiciones, escríbenos a <a className="text-[#f6d77a] underline underline-offset-2" href="mailto:hola@lineamagica.es">hola@lineamagica.es</a>.</p>
+        <p>Línea Mágica es un proyecto personal de Diego de la Calle Berzal, su fundador. Para cualquier duda sobre estas condiciones, escríbenos a <a className="text-[#f6d77a] underline underline-offset-2" href="mailto:hola@lineamagica.es">hola@lineamagica.es</a>.</p>
       </LegalSection>
 
       <LegalSection title="Quién puede usarlo">

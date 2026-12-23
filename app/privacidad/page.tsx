@@ -11,7 +11,7 @@ export default async function PrivacidadPage() {
   return (
     <LegalPage title="Privacidad" intro="Esta app está pensada para que los padres creen una conversación mágica con sus hijos. Te contamos qué guardamos y por qué.">
       <LegalSection title="Quién es el responsable">
-        <p>Línea Mágica es un proyecto personal creado y gestionado por Diego de la Calle Berzal, que es el responsable de los datos que se guardan en esta web. Para cualquier cosa sobre tus datos, escríbenos a <a className="text-[#f6d77a] underline underline-offset-2" href="mailto:hola@lineamagica.es">hola@lineamagica.es</a>.</p>
+        <p>Línea Mágica es un proyecto personal de Diego de la Calle Berzal, su fundador y el responsable de los datos que se guardan en esta web. Para cualquier cosa sobre tus datos, escríbenos a <a className="text-[#f6d77a] underline underline-offset-2" href="mailto:hola@lineamagica.es">hola@lineamagica.es</a>.</p>
       </LegalSection>
 
       <LegalSection title="Quién usa la app">
