@@ -49,6 +49,13 @@ const config: NextConfig = {
     if (isDev) return [];
     return [
       {
+        // El dominio raíz también vive en Railway: lo que entre sin www salta al www conservando ruta y query.
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: 'lineamagica.es' }],
+        destination: 'https://www.lineamagica.es/:path*',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [
           { type: 'header' as const, key: 'x-forwarded-proto', value: 'http' },
