@@ -455,6 +455,10 @@ export const GUIDES: Record<GuideId, Guide> = {
         ],
       },
       { h2: 'Personajes', paras: ['Papá Noel y el elfo travieso Chispa en Navidad; Melchor, Gaspar y Baltasar, juntos o por separado, para Reyes; el Ratoncito Pérez todo el año, cuando se cae un diente; y Olentzero (País Vasco y Navarra), el Tió de Nadal (Cataluña) y el Apalpador (Galicia) para las tradiciones de cada región. También hay versiones en inglés, italiano y francés.'] },
+      {
+        h2: 'Quién está detrás',
+        paras: ['Línea Mágica es un proyecto personal de Diego de la Calle Berzal, su fundador. Lo creó y lo mantiene él mismo: diseña los personajes, escribe los textos y contesta en persona a las familias que escriben a hola@lineamagica.es. No hay una empresa ni un equipo comercial detrás: es un proyecto hecho en casa, con la ilusión por delante.'],
+      },
       { h2: 'Dónde encontrar el servicio oficial', paras: ['El servicio de España es el de lineamagica.es. En redes usa el nombre Línea Mágica: Instagram @lineamagica.es y TikTok @lnea.mgica, además de Threads @lineamagica.es, Pinterest, Facebook y YouTube. Las opiniones de las familias están en Trustpilot (es.trustpilot.com/review/lineamagica.es). Si buscas «linea magica» y salen vías de escalada o servicios de otros países, no es este: aquí es un chat privado de Navidad para familias de España.'] },
     ],
     faq: [
