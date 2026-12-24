@@ -10,6 +10,9 @@ import { useVoiceRecorder } from './useVoiceRecorder';
 /** Tope del dictado: una frase cortita, como la que cabe escrita en la demo. */
 const DICTADO_MAX_SEGUNDOS = 18;
 
+/** Segundos a «m:ss» para el reproductor mínimo. */
+const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
 /**
  * Prueba de voz de la portada: el visitante escribe un mensaje corto, elige personaje —con su
  * retrato, el mismo del chat (public/icons/characters, como en RoyalAvatar y Retrato)— y lo
@@ -41,6 +44,11 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [sonando, setSonando] = useState(false);
   const urlRef = useRef<string | null>(null);
+  // Reproductor propio y mínimo (botón redondo + progreso fino), sin los controles nativos
+  // del navegador: la barra gris rompía la tarjeta. El <audio> va oculto y se manda desde aquí.
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [tiempo, setTiempo] = useState(0);
+  const [duracion, setDuracion] = useState(0);
 
   // Dictado por voz: grabar → transcribir → el texto cae en el campo, editable.
   const { recording, elapsed, error: errorGrabacion, start, stop } = useVoiceRecorder();
@@ -125,6 +133,8 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
     setEstado('cargando');
     setError('');
     setSonando(false);
+    setTiempo(0);
+    setDuracion(0);
     try {
       const res = await fetch('/api/voice-demo', {
         method: 'POST',
@@ -151,7 +161,7 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
 
   return (
     <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto max-w-md lg:max-w-3xl'}>
-      <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-4 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-6">
+      <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-4 pb-8 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-6 sm:pb-10">
         {/* Halo cálido y destellos: solo decoración, sin imágenes nuevas */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(246,215,122,.16),transparent_62%)]" />
         <span aria-hidden className="anim-twinkle absolute left-4 top-4 text-[13px] text-[#f6d77a]">✦</span>
@@ -276,19 +286,49 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
           )}
 
           {audioUrl && (
-            <div className="mx-auto mt-4 max-w-xl">
+            <div className="mx-auto mt-5 max-w-xl">
               {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <audio
                 key={audioUrl}
-                controls
+                ref={audioRef}
                 autoPlay
                 src={audioUrl}
-                className="w-full"
+                className="hidden"
                 aria-label="Tu mensaje con la voz del personaje"
                 onPlay={() => setSonando(true)}
                 onPause={() => setSonando(false)}
                 onEnded={() => setSonando(false)}
+                onTimeUpdate={(e) => setTiempo(e.currentTarget.currentTime)}
+                onLoadedMetadata={(e) => setDuracion(e.currentTarget.duration || 0)}
               />
+              <div className="mx-auto flex max-w-sm items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => { const a = audioRef.current; if (!a) return; if (a.paused) void a.play(); else a.pause(); }}
+                  aria-label={sonando ? 'Pausar' : 'Escuchar de nuevo'}
+                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[#2a0f4a] shadow-[0_8px_24px_rgba(246,215,122,.35)] transition active:scale-95 motion-reduce:transition-none"
+                >
+                  {sonando ? (
+                    <svg aria-hidden width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.2" /><rect x="14" y="4" width="5" height="16" rx="1.2" /></svg>
+                  ) : (
+                    <svg aria-hidden width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" /></svg>
+                  )}
+                </button>
+                <div
+                  role="progressbar"
+                  aria-label="Progreso de la escucha"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={duracion ? Math.round((tiempo / duracion) * 100) : 0}
+                  className="h-1.5 flex-1 cursor-pointer rounded-full bg-white/15"
+                  onClick={(e) => { const a = audioRef.current; if (!a || !duracion) return; const r = e.currentTarget.getBoundingClientRect(); a.currentTime = ((e.clientX - r.left) / r.width) * duracion; }}
+                >
+                  <div className="h-full rounded-full bg-[#f6d77a]" style={{ width: `${duracion ? Math.min(100, (tiempo / duracion) * 100) : 0}%` }} />
+                </div>
+                <span className="shrink-0 text-[12px] font-semibold tabular-nums text-[#fff6dc]/70">
+                  {fmtTiempo(tiempo)} / {fmtTiempo(duracion)}
+                </span>
+              </div>
               <p aria-live="polite" className="mt-2 flex min-h-5 items-center justify-center gap-1.5 text-center text-[13px] font-semibold text-[#7ee2a8]">
                 {sonando && (
                   <>
