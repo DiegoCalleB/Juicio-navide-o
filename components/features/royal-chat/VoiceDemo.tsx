@@ -10,8 +10,12 @@ import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../ui';
  * Prueba de voz de la portada: el visitante escribe un mensaje corto, elige personaje y lo
  * escucha con su voz de verdad (POST /api/voice-demo). No crea ningún portal ni guarda nada:
  * es solo la demo del mecanismo —tú escribes el texto y le llega con la voz del personaje—.
+ *
+ * Con `embed` es la variante del widget para webs externas (/embed/voz): mismo comportamiento,
+ * pero la escucha se cuenta como 'prueba_voz_embed' y el enlace final sale del iframe
+ * (URL absoluta con target _top) en vez de navegar dentro de él.
  */
-export function VoiceDemo() {
+export function VoiceDemo({ embed = false }: { embed?: boolean }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>('papa_noel');
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
@@ -43,7 +47,7 @@ export function VoiceDemo() {
       urlRef.current = url;
       setAudioUrl(url);
       setEstado('idle');
-      trackClick('prueba_voz', character);
+      trackClick(embed ? 'prueba_voz_embed' : 'prueba_voz', character);
     } catch {
       setError('La voz no está disponible ahora mismo. Inténtalo de nuevo.');
       setEstado('error');
@@ -51,7 +55,7 @@ export function VoiceDemo() {
   };
 
   return (
-    <section aria-labelledby="prueba-voz-title" className="mx-auto mb-10 max-w-md lg:max-w-3xl">
+    <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto mb-10 max-w-md lg:max-w-3xl'}>
       <div className={`p-5 ${CARD}`}>
         <h2 id="prueba-voz-title" className={SECTION_TITLE}>Pruébalo: escucha su voz</h2>
         <p className="mx-auto max-w-2xl text-center text-[15px] leading-relaxed text-[#fff6dc]/85">
@@ -107,7 +111,11 @@ export function VoiceDemo() {
             <audio key={audioUrl} controls autoPlay src={audioUrl} className="w-full" aria-label="Tu mensaje con la voz del personaje" />
             <p className="mt-3 text-center text-[13.5px] text-[#fff6dc]/75">
               ¿Te imaginas su cara al oírlo?{' '}
-              <Link href="/crear" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</Link>
+              {embed ? (
+                <a href="https://www.lineamagica.es/crear" target="_top" rel="noreferrer" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</a>
+              ) : (
+                <Link href="/crear" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</Link>
+              )}
             </p>
           </div>
         )}
