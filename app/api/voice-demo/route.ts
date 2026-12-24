@@ -5,19 +5,12 @@ import { fail, guarded } from '@/lib/http';
 import { getClientNetwork, rateLimit } from '@/lib/security';
 import { prepareSpeechText, synthesizeKingVoice, VoiceError } from '@/lib/voice';
 import { isVoiceDemoCharacter, VOICE_DEMO_MAX_CHARS, voiceDemoTextBlocked } from '@/lib/voice-demo';
+import { consumeVoiceDemoDaily } from '@/lib/voice-demo-limits';
 
 export const dynamic = 'force-dynamic';
 
 /** Generaciones por IP y minuto en la demo (además del límite por navegador de `guarded`). */
 const PER_IP_PER_MINUTE = 5;
-/** Ventana del tope diario global: 24 h fijas, como el resto de límites en memoria del proyecto. */
-const DAILY_WINDOW_MS = 24 * 3_600_000;
-
-/** Tope diario global de generaciones de la demo (cada una gasta créditos de ElevenLabs). */
-function demoDailyLimit(): number {
-  const n = Number(process.env.VOICE_DEMO_DAILY_LIMIT);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 200;
-}
 
 /**
  * Prueba pública de voz de la portada: sintetiza un mensaje corto con la voz del personaje
@@ -45,7 +38,7 @@ export async function POST(req: NextRequest) {
     if (voiceDemoTextBlocked(raw)) {
       return fail('VALIDATION', 'Uy, ese mensaje no suena muy mágico. Prueba con otro texto.', 400);
     }
-    if (!rateLimit('voice-demo:daily', demoDailyLimit(), DAILY_WINDOW_MS)) {
+    if (!consumeVoiceDemoDaily()) {
       return fail('VOICE', 'Hoy la prueba ya ha cantado mucho y está descansando. Vuelve mañana y escúchala otra vez.', 429);
     }
     try {

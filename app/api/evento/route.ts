@@ -22,6 +22,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'planazo_murcia', 'planazo_costablanca', 'ladiversiva', 'pequeplanes', 'sortirambnens'] },
   prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador'] },
   prueba_voz_embed: { ev: 'prueba_voz_embed', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador'] },
+  prueba_voz_dictado: { ev: 'prueba_voz_dictado' },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
   extra_pase_clic: { ev: 'extra_pase_clic' },
