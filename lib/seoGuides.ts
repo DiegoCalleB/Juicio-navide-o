@@ -21,6 +21,8 @@ export interface Guide {
   /** Fecha real de publicación/actualización si difiere de CONTENT_UPDATED. */
   published?: string;
   publishedLabel?: string;
+  modified?: string;
+  modifiedLabel?: string;
   sections: GuideSection[];
   faq: Faq[];
   links: { href: string; label: string }[];
