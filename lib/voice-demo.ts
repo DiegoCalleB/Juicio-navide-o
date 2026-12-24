@@ -34,6 +34,19 @@ export function isVoiceDemoCharacter(value: unknown): value is VoiceDemoCharacte
 export const VOICE_DEMO_MAX_CHARS = 140;
 
 /**
+ * Frases fijas de la muestra del hero: un saludo ya escrito del personaje de temporada
+ * (el que trae `heroFor` en lib/brand.ts) que se escucha con un solo toque, sin escribir
+ * nada —«que se oiga antes de leerse»—. Cortas (máx. 140, como el resto de la demo) y
+ * cálidas; el texto va tal cual al mismo endpoint de la demo, con sus mismas guardas.
+ */
+export const VOICE_DEMO_SAMPLES: Partial<Record<VoiceDemoCharacterId, string>> = {
+  papa_noel: '¡Ho, ho, ho! ¡Hola! Llevo toda la noche repartiendo regalos y quería saludarte: ¡Feliz Navidad!',
+  melchor: '¡Hola! Soy Melchor. Ya vamos de camino desde Oriente, con los camellos cargados de regalos. ¡Nos vemos la noche de Reyes!',
+  raton_perez: '¡Hola! Soy el Ratoncito Pérez. Cuando se te caiga un diente, déjalo bajo la almohada y ven a saludarme a mi castillo.',
+  duende_chispa: '¡Psss! ¡Hola! Soy Chispa, el elfo travieso. Ya estoy por casa haciendo de las mías… ¿a que no me descubres?',
+};
+
+/**
  * Filtro básico de contenido para una demo anónima: si el texto dispara la lista, no se
  * genera ningún audio. Comparación por palabras completas, sin acentos ni mayúsculas,
  * para no bloquear textos inocentes que contengan esas letras de pasada.

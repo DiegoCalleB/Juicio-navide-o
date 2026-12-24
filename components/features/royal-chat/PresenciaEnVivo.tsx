@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 
 const KEY = 'lm_presencia';
 const LATIDO_MS = 60_000;
-/** Solo se enseña si hay al menos esta cifra. */
-const MINIMO = 3;
 
 function idAnonimo(): string | null {
   try {
@@ -19,9 +17,18 @@ function idAnonimo(): string | null {
   }
 }
 
-/** «Ahora mismo» en la portada: cuántas familias hay en la web, en general (no por pantalla ni por persona). */
+/**
+ * Prueba social de la portada: «Hoy ya la han usado N familias», el acumulado real del
+ * día (familias distintas que hoy han creado un portal o han enviado mensajes en los
+ * suyos, contado en el servidor). Antes aquí vivía el «ahora mismo hay X familias» en
+ * directo, pero la presencia solo guarda unos 15 minutos y ni en la noche más fuerte
+ * del año pasaba de 3-5: sonaba a sitio vacío. El latido se sigue mandando igual
+ * (alimenta la presencia y trae el dato del día en la respuesta); lo que cambia es
+ * solo lo que se enseña. Sin dato (o con el modo «silencioso» de los paneles de los
+ * padres) no se enseña nada.
+ */
 export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }) {
-  const [n, setN] = useState(0);
+  const [hoy, setHoy] = useState(0);
 
   useEffect(() => {
     const id = idAnonimo();
@@ -35,8 +42,8 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
           body: JSON.stringify({ id }),
           keepalive: true,
         });
-        const data = (await res.json()) as { n?: number };
-        if (vivo && typeof data.n === 'number') setN(data.n);
+        const data = (await res.json()) as { hoy?: number };
+        if (vivo && typeof data.hoy === 'number') setHoy(data.hoy);
       } catch {
         /* sin red: se calla */
       }
@@ -51,10 +58,10 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
     };
   }, []);
 
-  if (silencioso || n < MINIMO) return null; // «silencioso»: solo late, no se enseña (paneles de los padres)
+  if (silencioso || hoy < 1) return null; // «silencioso»: solo late, no se enseña (paneles de los padres)
   return (
     <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
-      {n === 1 ? 'Ahora mismo hay 1 familia en Línea Mágica' : `Ahora mismo hay ${n} familias en Línea Mágica`}
+      {hoy === 1 ? 'Hoy ya la ha usado 1 familia' : `Hoy ya la han usado ${hoy} familias`}
     </p>
   );
 }
