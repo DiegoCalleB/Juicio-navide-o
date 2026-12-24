@@ -342,6 +342,33 @@ export async function familiasActivasHoy(): Promise<number> {
   }
 }
 
+let pequesCache: { n: number; at: number } | null = null;
+
+/**
+ * Peques únicos con línea mágica: combinaciones distintas de familia y nombre en
+ * `rooms` (un peque con tres seres cuenta una sola vez). Alimenta la tercera señal de
+ * la portada, «Más de N peques ya tienen su línea mágica»: adopción, no contenido —
+ * ningún contador público toca los mensajes de las familias. Se guarda 5 minutos en
+ * memoria, como los demás contadores de la portada. Nunca rompe: si falla, 0 (y la
+ * línea no se enseña).
+ */
+export async function pequesUnicos(): Promise<number> {
+  if (pequesCache && Date.now() - pequesCache.at < 300_000) return pequesCache.n;
+  if (isMemoryStore()) return 0;
+  try {
+    const { data, error } = await getAdminClient().from('rooms').select('family_hash,child_name').limit(10_000);
+    if (error) throw new Error(error.message);
+    const vistos = new Set<string>();
+    for (const r of (data ?? []) as { family_hash: string | null; child_name: string | null }[]) {
+      if (r.family_hash && r.child_name) vistos.add(`${r.family_hash}|${r.child_name.toLowerCase()}`);
+    }
+    pequesCache = { n: vistos.size, at: Date.now() };
+    return vistos.size;
+  } catch {
+    return 0;
+  }
+}
+
 /** Borra los hashes de visitantes de días anteriores (se llama desde la limpieza diaria). */
 export async function purgeSeen(): Promise<void> {
   if (isMemoryStore()) return;

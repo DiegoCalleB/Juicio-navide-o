@@ -23,7 +23,7 @@ import { TrackedLink } from '../TrackedLink';
 import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../ui';
 import type { BillingInfo } from './PassOffer';
 
-export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0, donarV = 'a', origen }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number; familias?: number; donarV?: 'a' | 'b'; origen?: string }) {
+export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0, peques = 0, donarV = 'a', origen }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number; familias?: number; peques?: number; donarV?: 'a' | 'b'; origen?: string }) {
   // Decisión del dueño: sin pregunta de edad ni fricciones. «Mi cuenta» (arriba) y «Condiciones de uso» (abajo)
   // se ven siempre.
   const r = (t: string) => regionalize(t, locale);
@@ -75,6 +75,9 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <PresenciaEnVivo />
           {portales >= 100 && (
             <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
+          )}
+          {peques >= 100 && (
+            <p className={portales >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13px] font-semibold text-[#f6d77a]'}>Más de {Math.floor((peques - 1) / 10) * 10} peques ya tienen su línea mágica</p>
           )}
           {(locale === 'es' || locale === 'es-419') && (
             <div className="mt-6 lg:mt-8">
