@@ -1,0 +1,23 @@
+// Icono oficial de Bilbao Planes y Ocio (red Planes y Ocio), tomado de su propia web.
+// Incrustado en base64 para que cargue siempre desde nuestra propia web.
+// Sin redibujar.
+export const BILBAO_PLANES_LOGO_SRC =
+  'data:image/png;base64,' +
+  'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE2UlEQVR4nOWbTUwcZRjHf8/sUuC0cNASSDZZGg0QU6CXYqKbiDSR' +
+  'aiSpt3riAJzQoCkcjCUt9QCEEvWguz1wglubkJiuiYAJMUoPVmmMcKmbkGioHqAnlkTn8bDD136wu8zszC78TuzuvM/8/w/zvvP1' +
+  'PEKR0ZHaIPg7MMxWTKMJ0RBQB9QAVdZmCWAb2EQljmGuYxqr8O+KjG9tFFOfFCOojrwQBu1B6AaabYZbQ4mBzMv4P8tO6DuMYwnQ' +
+  'kdoA4usHerFvOhtrwAz6X1TGt547EdB2AnSkNoBhDKMyBFQ7oCkfdhCdxjQn7CbCVgL05vlB4BZQayeODbaAUbn97MuTBjhRAnT0' +
+  'xYuYMo3QedIdO4qyhKFDcuvvJ4UOLTgBevN8HxA5ydgio8CA3H52r5BBRkF7GK2bAqKUnnlIaopaGgsalBc6Vj+LyPWCZXmB6px8' +
+  '+tf7+WyaVwL0s4b7KNfsqXIZ4YF88ud7uTbLOQV0rH627MwDKNd0rH4212bHJkDvNEyVzWGfCZHreqfh2DUh6xTQyWAfKlHnVXmA' +
+  'aL/c2Mh4dsiYAJ0MXUTNX7P9XoYoYrTJjXjadULmKaDmNKfHPIBYntJIS4BOBAehRK7wnKXT8naEI/9ljTQGSEicAq7t5cOnDmjL' +
+  'jn5+wclwW1RpSAb+2L+BOnoE7Mow3t3YuEGt5XGf/QRopDGAMuS+JpdRhjTSGNj7eHAE7Eo/7t3Pe0m15RUA//7XFb5eJ6Krqq3x' +
+  'IkdPPqlrjH71sq34Fr3AJFhHgH79UpjiPcYqRZotz9YUMKXHUzleYHlOJiD59PZsYXn2a6QliN+9wz91jqeuGamfU7fnnB+HaNZI' +
+  'S9DAT4dTEcsOPx0G0Oq1Dg9pNRBt8lqFZ4g2+amoCLm5z1zXCWlzPhXn1gCAkAFa52TE8kLrDJAar2V4h9QYHLyiPotU+al0dE7l' +
+  'xPZ1gMN6DZLFCWeVhEGyMuOssm0Am16r8JBNPxW+OEK710ry5pzPuVhK3EBk3bmIZYbIuoHqqtc6PEN11cBnrnitwzN85opf3v15' +
+  'Qx++uoZLj8RK6F5gTa7+tGE9EZKYU1HLBsuz9UyQeU/FeIHl2QCQt39cJlmEeFZYszwffi/gn0GYsBs55xwuEF143dF4yaDM7P15' +
+  '6N1gZRTYcX5vJceO5RU4lAC5svAcyPgO/ZQxbXkFUt8Oa+UEyfLT08qW5XGftAmry52DiH7hniYXUflAwktH6ooz1wj98MYiesqq' +
+  'RIQlee37N1O/zlwjZBpDJGtvTwtqeUojYwIkvPgElYHianIRlQEJL2asJD/2pK2PrkyBflQcVW4hd+Xydx9n/TXXcH3UNQuUa7Xo' +
+  'nFxeOLZoOr9i6ZWu+0iZ1QsrD6RjwX6xNIAVaM62KPeYy8c8FFgNqo/fmkIo7TVBuSuXvs0651MpvGXml+4+0BJtmZEBaY8Vr2UG' +
+  'QNpj9zBpQ1kqdGzRUJYwaSvUPNhtm3vcPYiot21zKqNyKeZu29xh9GlXgET1MKpDiEuFlsoOItNU7UzIhYM7u5PgXOvs064Au1X9' +
+  'aJFbZ4UZKhNRu8b3KE7z9O9Xw6jRAw41T0MMMeel5WHpNk9nQ397J4hIB9CK0IRqCKQO1RrEqk1QEohsg24iEkdZB1ZRXZFXvilq' +
+  '+/z/fkZzk3DJWEQAAAAASUVORK5CYII=';

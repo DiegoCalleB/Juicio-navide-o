@@ -40,6 +40,7 @@ const G: Guide = {
         'Pequeplanes: prueba comercial por clics. Su banner de Reyes lleva a esta web y solo pago por las visitas reales que llegan desde España, con un tope acordado; ni es un reportaje ni pretende parecerlo.',
         'Sortir amb Nens: el medio catalán de planes en familia comparte el chat del Tió de Nadal en su Instagram, para que las familias catalanas lo descubran antes de la noche del 24.',
         'Agenda Navarra (Plan N): la agenda de planes de Navarra publicó la ficha del chat del Olentzero la víspera de Nochebuena, gratis, para que las familias navarras lo descubrieran justo a tiempo.',
+        'Bilbao Planes y Ocio: la agenda de planes de Bilbao publicó la ficha del chat del Olentzero para la noche de Nochebuena, gratis, dentro de su agenda de planes con niños.',
       ],
     },
     {
@@ -51,7 +52,7 @@ const G: Guide = {
   ],
   faq: [
     { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026) y La Diversiva (21 de diciembre de 2026). Cada reportaje está enlazado en esta página.' },
-    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra publicó la ficha del Olentzero gratis en su agenda.' },
+    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra y Bilbao Planes y Ocio publicaron la ficha del Olentzero gratis en sus agendas.' },
     { q: '¿Puedo publicar un reportaje sobre Línea Mágica?', a: 'Sí. Escribe a hola@lineamagica.es y te paso material, fotos y acceso completo para probarlo. Línea Mágica es un proyecto personal, sin empresa detrás.' },
   ],
   links: [
@@ -62,6 +63,7 @@ const G: Guide = {
     { href: 'https://pequeplanes.com/', label: 'Pequeplanes' },
     { href: 'https://sortirambnens.cat/', label: 'Sortir amb Nens' },
     { href: 'https://agendanavarra.com/eventos/olentzero-ya-puede-escribir-a-los-peques-por-chat-3095', label: 'La ficha de Agenda Navarra' },
+    { href: 'https://bilbao.planesyocio.com/event/88d858fd-0a0d-4825-93ce-4587ce603adc', label: 'La ficha de Bilbao Planes y Ocio' },
     { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
   ],
 };
