@@ -24,9 +24,10 @@ function idAnonimo(): string | null {
  *   24-dic, cuando el cambio del hero la sustituyó por la línea del día porque la
  *   cifra en directo era baja (3-5) y sonaba a sitio vacío. El dueño la pidió de
  *   vuelta esa misma noche (24-dic, 21:46: «me gusta entrar y ver cuánta gente hay
- *   en cada momento»), así que se enseña SIEMPRE que hay dato, con la cifra real
- *   tal cual —también 0 o 1, sin mínimo ni redondeo— en cuanto llega la primera
- *   respuesta del latido.
+ *   en cada momento») y minutos después fijó el mínimo (21:53: «Pon un mínimo de
+ *   3 para mostrar la de familias»): se enseña SOLO si la presencia es 3 o más;
+ *   por debajo no se pinta nada, sin texto sustituto. La cifra y la API no cambian:
+ *   solo cambia el pintado.
  * - «Hoy ya la han usado N peques»: el acumulado real del día (peques distintos cuyo
  *   portal se ha creado hoy o ha tenido mensajes hoy; hasta el 24-dic se contaban
  *   familias y el dueño pidió peques). Solo se enseña si es 1 o más.
@@ -69,9 +70,11 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
   if (silencioso || ahora === null) return null; // «silencioso»: solo late, no se enseña (paneles de los padres); sin respuesta aún, nada que enseñar
   return (
     <>
-      <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
-        {ahora === 1 ? 'Ahora mismo hay 1 familia en Línea Mágica' : `Ahora mismo hay ${ahora} familias en Línea Mágica`}
-      </p>
+      {ahora >= 3 && (
+        <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
+          {`Ahora mismo hay ${ahora} familias en Línea Mágica`}
+        </p>
+      )}
       {hoy >= 1 && (
         <p className="mt-1 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
           {hoy === 1 ? 'Hoy ya la ha usado 1 peque' : `Hoy ya la han usado ${hoy} peques`}
