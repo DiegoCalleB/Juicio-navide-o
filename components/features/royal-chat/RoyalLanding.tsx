@@ -7,6 +7,7 @@ import { LADIVERSIVA_LOGO_SRC } from '@/lib/ladiversiva-logo';
 import { PEQUEPLANES_LOGO_SRC } from '@/lib/pequeplanes-logo';
 import { SORTIRAMBNENS_LOGO_SRC } from '@/lib/sortirambnens-logo';
 import { AGENDA_NAVARRA_LOGO_SRC } from '@/lib/agendanavarra-logo';
+import { BILBAO_PLANES_LOGO_SRC } from '@/lib/bilbaoplanes-logo';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { ApoyoPortada } from './ApoyoPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
@@ -133,6 +134,10 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
               <TrackedLink href="https://agendanavarra.com/eventos/olentzero-ya-puede-escribir-a-los-peques-por-chat-3095" external ev="prensa_clic" detail="agendanavarra" ariaLabel="Agenda Navarra" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
                 <img src={AGENDA_NAVARRA_LOGO_SRC} alt="" width={192} height={192} className="h-8 w-8 rounded-md" />
                 <span className="text-[15px] font-extrabold text-[#1c1917]">Agenda Navarra</span>
+              </TrackedLink>
+              <TrackedLink href="https://bilbao.planesyocio.com/event/88d858fd-0a0d-4825-93ce-4587ce603adc" external ev="prensa_clic" detail="bilbaoplanes" ariaLabel="Bilbao Planes y Ocio" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
+                <img src={BILBAO_PLANES_LOGO_SRC} alt="" width={64} height={64} className="h-8 w-8 rounded-md" />
+                <span className="text-[15px] font-extrabold text-[#1c1917]">Bilbao Planes y Ocio</span>
               </TrackedLink>
             </nav>
             <p className="mt-3 text-[13px] text-[#fff6dc]/70">Todos juntos, en la <Link href="/prensa" className="font-semibold text-[#f6d77a] underline underline-offset-2">página de prensa</Link>.</p>
