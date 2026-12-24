@@ -25,9 +25,11 @@ recomendado es 620 px:
   height="620"
   style="border: 0; border-radius: 16px; max-width: 480px;"
   loading="lazy"
-  allow="autoplay"
+  allow="microphone; autoplay"
 ></iframe>
 ```
+
+El permiso `microphone` del atributo `allow` es imprescindible: sin él el navegador bloquea el micrófono dentro del iframe y el botón de dictar no funciona (escribir y escuchar sí).
 
 No hay que añadir nada más: el propio widget lleva una línea de atribución
 («Hecho con Línea Mágica») que enlaza a la portada, y el enlace «Abre el portal de

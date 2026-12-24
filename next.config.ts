@@ -93,6 +93,9 @@ const config: NextConfig = {
         headers: [
           { key: 'Content-Security-Policy', value: cspEmbed },
           { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          // El dictado por voz necesita micrófono dentro del iframe: se abre solo en esta ruta
+          // (la delegación final la hace el atributo allow="microphone" de la web que incrusta).
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=*, geolocation=()' },
         ],
       },
       {
