@@ -61,6 +61,7 @@ export const EVENTS = [
   'trustpilot_clic', // pulsa «Contarlo en Trustpilot» en la tarjeta del panel de la familia
   'prueba_voz', // escucha la prueba de voz de la portada (origen = personaje: papa_noel, melchor, gaspar, baltasar, duende_chispa, raton_perez)
   'prueba_voz_embed', // escucha la prueba de voz desde el widget embebido en una web externa (origen = personaje, igual que prueba_voz)
+  'prueba_voz_muestra', // escucha la muestra ya escrita del personaje de temporada en el hero, con un solo toque (origen = personaje)
   'prueba_voz_dictado', // dicta la frase de la prueba de voz con el micrófono en vez de escribirla (portada y embed)
   'panel_dictado', // dicta el mensaje en el panel de padres en vez de escribirlo (una por transcripción completada)
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
@@ -284,6 +285,60 @@ export async function familiasAbiertas(): Promise<number> {
     return n;
   } catch {
     return base;
+  }
+}
+
+let familiasHoyCache: { n: number; day: string; at: number } | null = null;
+
+/**
+ * Familias distintas ACTIVAS hoy (hora de Madrid): las que han creado un portal hoy
+ * (`rooms.created_at`) más las que han enviado mensajes hoy en portales que ya tenían
+ * (`room_messages` del día, unido a su portal). Es la cifra honesta de «hoy ya la han
+ * usado X familias» que enseña la portada: cuenta también a las que vuelven, no solo
+ * a las nuevas. Se lee una ventana amplia (48 h) y se filtra por el día de Madrid de
+ * cada fecha, para no depender de la zona horaria guardada. Se guarda 1 minuto en
+ * memoria para no leer las tablas en cada latido de presencia. Nunca rompe: si falla,
+ * 0 (y la línea no se enseña).
+ */
+export async function familiasActivasHoy(): Promise<number> {
+  const day = madridDay();
+  if (familiasHoyCache && familiasHoyCache.day === day && Date.now() - familiasHoyCache.at < 60_000) return familiasHoyCache.n;
+  if (isMemoryStore()) return 0;
+  try {
+    const db = getAdminClient();
+    const desde = new Date(Date.now() - 48 * 3_600_000).toISOString();
+    const familias = new Set<string>();
+    // Portales creados hoy: su familia cuenta como activa.
+    for (let i = 0; ; i += 1000) {
+      const { data, error } = await db.from('rooms').select('family_hash,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
+      if (error) throw new Error(error.message);
+      for (const r of (data ?? []) as { family_hash: string | null; created_at: string }[]) {
+        if (r.family_hash && madridDay(new Date(r.created_at)) === day) familias.add(r.family_hash);
+      }
+      if (!data || data.length < 1000) break;
+    }
+    // Mensajes de hoy en cualquier portal: la familia de ese portal también cuenta.
+    const salasConMensajes = new Set<string>();
+    for (let i = 0; ; i += 1000) {
+      const { data, error } = await db.from('room_messages').select('room_id,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
+      if (error) throw new Error(error.message);
+      for (const m of (data ?? []) as { room_id: string; created_at: string }[]) {
+        if (madridDay(new Date(m.created_at)) === day) salasConMensajes.add(m.room_id);
+      }
+      if (!data || data.length < 1000) break;
+    }
+    const ids = [...salasConMensajes];
+    for (let i = 0; i < ids.length; i += 200) {
+      const { data, error } = await db.from('rooms').select('family_hash').in('id', ids.slice(i, i + 200));
+      if (error) throw new Error(error.message);
+      for (const r of (data ?? []) as { family_hash: string | null }[]) {
+        if (r.family_hash) familias.add(r.family_hash);
+      }
+    }
+    familiasHoyCache = { n: familias.size, day, at: Date.now() };
+    return familias.size;
+  } catch {
+    return 0;
   }
 }
 

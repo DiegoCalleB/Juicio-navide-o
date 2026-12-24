@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
-import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, type VoiceDemoCharacterId } from '@/lib/voice-demo';
+import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, type VoiceDemoCharacterId } from '@/lib/voice-demo';
 import { BTN_PRIMARY } from '../ui';
 import { useVoiceRecorder } from './useVoiceRecorder';
 
@@ -39,8 +39,157 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  *
  * La tarjeta está compactada en móvil (rejilla de 4 columnas, campo de 2 filas, espaciados
  * cortos) para que se vea entera de una vez en una pantalla típica sin hacer scroll dentro.
+ *
+ * Con `sampleCharacter` (solo la portada, con el personaje de temporada de `heroFor`) la
+ * tarjeta abre con la muestra: un saludo ya escrito de ese personaje que se escucha con
+ * un solo toque, antes de la demo libre —«que se oiga antes de leerse»—.
  */
-export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel' }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId }) {
+/**
+ * La muestra del hero: un saludo ya escrito del personaje de temporada, presentado como
+ * burbuja suya, que se escucha con UN toque —sin elegir personaje ni escribir nada—.
+ * Reutiliza el mismo endpoint y las mismas guardas que la demo libre (POST
+ * /api/voice-demo con la frase fija de lib/voice-demo.ts) y el mismo reproductor mínimo
+ * de la casa; la escucha se cuenta aparte ('prueba_voz_muestra') para distinguirla de
+ * la de texto propio. Si el audio ya está generado, el botón solo reproduce o pausa:
+ * no se gasta otra síntesis.
+ */
+function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
+  const texto = VOICE_DEMO_SAMPLES[character];
+  const datos = VOICE_DEMO_CHARACTERS.find((c) => c.id === character);
+  const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
+  const [error, setError] = useState('');
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [sonando, setSonando] = useState(false);
+  const urlRef = useRef<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [tiempo, setTiempo] = useState(0);
+  const [duracion, setDuracion] = useState(0);
+
+  useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); }, []);
+
+  if (!texto || !datos) return null;
+
+  const escuchar = async () => {
+    if (estado === 'cargando') return;
+    if (audioUrl && audioRef.current) {
+      const a = audioRef.current;
+      if (a.paused) void a.play();
+      else a.pause();
+      return;
+    }
+    setEstado('cargando');
+    setError('');
+    try {
+      const res = await fetch('/api/voice-demo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ character, text: texto }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+        setError(data?.error?.message ?? 'La voz no está disponible ahora mismo. Inténtalo de nuevo.');
+        setEstado('error');
+        return;
+      }
+      const url = URL.createObjectURL(await res.blob());
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      urlRef.current = url;
+      setAudioUrl(url);
+      setEstado('idle');
+      trackClick('prueba_voz_muestra', character);
+    } catch {
+      setError('La voz no está disponible ahora mismo. Inténtalo de nuevo.');
+      setEstado('error');
+    }
+  };
+
+  return (
+    <div className="mx-auto mt-5 max-w-xl">
+      <div className="flex items-start gap-3 text-left">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`/icons/characters/${character}-192.png`}
+          width={56}
+          height={56}
+          alt={`Avatar de ${datos.label}`}
+          decoding="async"
+          className="size-12 shrink-0 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)]"
+        />
+        <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-white/10 bg-[#120822]/60 px-4 py-3">
+          <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#f6d77a]/85">{datos.label}</p>
+          <p className="mt-0.5 text-[15px] leading-snug text-[#fff6dc]">«{texto}»</p>
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-center gap-3">
+        <button
+          type="button"
+          onClick={escuchar}
+          disabled={estado === 'cargando'}
+          aria-label="Escucha cómo le hablaría a tu peque"
+          className="flex size-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[#2a0f4a] shadow-[0_10px_28px_rgba(246,215,122,.4)] transition active:scale-95 motion-reduce:transition-none disabled:cursor-wait disabled:opacity-70"
+        >
+          {estado === 'cargando' ? (
+            <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="animate-spin">
+              <path d="M12 3a9 9 0 1 0 9 9" />
+            </svg>
+          ) : sonando ? (
+            <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.2" /><rect x="14" y="4" width="5" height="16" rx="1.2" /></svg>
+          ) : (
+            <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" /></svg>
+          )}
+        </button>
+        <div className="min-w-0 flex-1 text-left">
+          <p className="text-[15px] font-bold leading-tight text-[#fff6dc]">Escucha cómo le hablaría a tu peque</p>
+          {audioUrl ? (
+            <div className="mt-1.5 flex items-center gap-2.5">
+              <div
+                role="progressbar"
+                aria-label="Progreso de la escucha"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={duracion ? Math.round((tiempo / duracion) * 100) : 0}
+                className="h-1.5 flex-1 cursor-pointer rounded-full bg-white/15"
+                onClick={(e) => { const a = audioRef.current; if (!a || !duracion) return; const r = e.currentTarget.getBoundingClientRect(); a.currentTime = ((e.clientX - r.left) / r.width) * duracion; }}
+              >
+                <div className="h-full rounded-full bg-[#f6d77a]" style={{ width: `${duracion ? Math.min(100, (tiempo / duracion) * 100) : 0}%` }} />
+              </div>
+              <span className="shrink-0 text-[12px] font-semibold tabular-nums text-[#fff6dc]/70">
+                {fmtTiempo(tiempo)} / {fmtTiempo(duracion)}
+              </span>
+            </div>
+          ) : (
+            <p className="mt-0.5 text-[13px] leading-snug text-[#fff6dc]/65">Un toque y suena su voz de verdad, sin escribir nada.</p>
+          )}
+        </div>
+      </div>
+
+      {audioUrl && (
+        <>
+          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+          <audio
+            key={audioUrl}
+            ref={audioRef}
+            autoPlay
+            src={audioUrl}
+            className="hidden"
+            aria-label="Saludo del personaje con su voz"
+            onPlay={() => setSonando(true)}
+            onPause={() => setSonando(false)}
+            onEnded={() => setSonando(false)}
+            onTimeUpdate={(e) => setTiempo(e.currentTarget.currentTime)}
+            onLoadedMetadata={(e) => setDuracion(e.currentTarget.duration || 0)}
+          />
+        </>
+      )}
+      {estado === 'error' && (
+        <p role="alert" className="mt-2 text-left text-[13px] font-semibold text-[#ff9d9d]">{error}</p>
+      )}
+    </div>
+  );
+}
+
+export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>(initialCharacter);
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
@@ -180,6 +329,11 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel' }: { e
             Escribe un mensaje cortito —o díctalo en voz alta—, elige quién lo dice y escúchalo con su voz de verdad.
             Así le llega a tu peque cuando tú escribes desde tu móvil. Sin crear ningún portal: es solo una prueba.
           </p>
+
+          {sampleCharacter && <MuestraDeVoz character={sampleCharacter} />}
+          {sampleCharacter && (
+            <p className="mt-6 text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#fff6dc]/50">O escribe tú el mensaje</p>
+          )}
 
           <div className="mt-4 grid grid-cols-4 gap-1.5 sm:mt-5 sm:grid-cols-3 sm:gap-2.5" role="group" aria-label="Elige quién lo dice">
             {VOICE_DEMO_CHARACTERS.map((c) => {

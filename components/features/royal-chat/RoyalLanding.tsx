@@ -78,7 +78,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           )}
           {(locale === 'es' || locale === 'es-419') && (
             <div className="mt-6 lg:mt-8">
-              <VoiceDemo />
+              <VoiceDemo sampleCharacter={hero.defaultCharacter} />
             </div>
           )}
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">

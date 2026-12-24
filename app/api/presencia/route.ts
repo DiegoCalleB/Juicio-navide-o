@@ -1,11 +1,22 @@
 import { NextResponse } from 'next/server';
+import { familiasActivasHoy } from '@/lib/metrics';
 import { conectadosAhora, idValido, latido } from '@/lib/presence';
 
 export const dynamic = 'force-dynamic';
 
 const NO_CACHE = { 'Cache-Control': 'no-store' };
 
-/** Latido de un navegador abierto en la portada o en el panel de los padres. Devuelve cuántos hay ahora (redondeado). */
+/**
+ * Estado que enseña la portada: cuántos navegadores hay ahora (`n`) y cuántas familias
+ * distintas han usado Línea Mágica hoy (`hoy`: han creado un portal o han enviado
+ * mensajes hoy — el acumulado real del día).
+ */
+async function estado(): Promise<{ n: number; hoy: number }> {
+  const [n, hoy] = await Promise.all([conectadosAhora().catch(() => 0), familiasActivasHoy().catch(() => 0)]);
+  return { n, hoy };
+}
+
+/** Latido de un navegador abierto en la portada o en el panel de los padres. Devuelve cuántos hay ahora (redondeado) y el acumulado de hoy. */
 export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => null)) as { id?: unknown } | null;
@@ -14,9 +25,9 @@ export async function POST(req: Request) {
   } catch {
     /* un fallo aquí nunca rompe la página */
   }
-  return NextResponse.json({ n: await conectadosAhora().catch(() => 0) }, { headers: NO_CACHE });
+  return NextResponse.json(await estado(), { headers: NO_CACHE });
 }
 
 export async function GET() {
-  return NextResponse.json({ n: await conectadosAhora().catch(() => 0) }, { headers: NO_CACHE });
+  return NextResponse.json(await estado(), { headers: NO_CACHE });
 }
