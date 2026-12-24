@@ -18,16 +18,23 @@ function idAnonimo(): string | null {
 }
 
 /**
- * Prueba social de la portada: «Hoy ya la han usado N familias», el acumulado real del
- * día (familias distintas que hoy han creado un portal o han enviado mensajes en los
- * suyos, contado en el servidor). Antes aquí vivía el «ahora mismo hay X familias» en
- * directo, pero la presencia solo guarda unos 15 minutos y ni en la noche más fuerte
- * del año pasaba de 3-5: sonaba a sitio vacío. El latido se sigue mandando igual
- * (alimenta la presencia y trae el dato del día en la respuesta); lo que cambia es
- * solo lo que se enseña. Sin dato (o con el modo «silencioso» de los paneles de los
- * padres) no se enseña nada.
+ * Prueba social de la portada, dos líneas:
+ * - «Ahora mismo hay N familias en Línea Mágica»: los navegadores con latido en los
+ *   últimos 2,5 minutos, contados en el servidor. Estuvo en la portada hasta el
+ *   24-dic, cuando el cambio del hero la sustituyó por la línea del día porque la
+ *   cifra en directo era baja (3-5) y sonaba a sitio vacío. El dueño la pidió de
+ *   vuelta esa misma noche (24-dic, 21:46: «me gusta entrar y ver cuánta gente hay
+ *   en cada momento»), así que se enseña SIEMPRE que hay dato, con la cifra real
+ *   tal cual —también 0 o 1, sin mínimo ni redondeo— en cuanto llega la primera
+ *   respuesta del latido.
+ * - «Hoy ya la han usado N peques»: el acumulado real del día (peques distintos cuyo
+ *   portal se ha creado hoy o ha tenido mensajes hoy; hasta el 24-dic se contaban
+ *   familias y el dueño pidió peques). Solo se enseña si es 1 o más.
+ * El latido se manda igual en el modo «silencioso» de los paneles de los padres,
+ * pero allí no se enseña ninguna de las dos líneas.
  */
 export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }) {
+  const [ahora, setAhora] = useState<number | null>(null);
   const [hoy, setHoy] = useState(0);
 
   useEffect(() => {
@@ -42,7 +49,8 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
           body: JSON.stringify({ id }),
           keepalive: true,
         });
-        const data = (await res.json()) as { hoy?: number };
+        const data = (await res.json()) as { n?: number; hoy?: number };
+        if (vivo && typeof data.n === 'number') setAhora(data.n);
         if (vivo && typeof data.hoy === 'number') setHoy(data.hoy);
       } catch {
         /* sin red: se calla */
@@ -58,10 +66,17 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
     };
   }, []);
 
-  if (silencioso || hoy < 1) return null; // «silencioso»: solo late, no se enseña (paneles de los padres)
+  if (silencioso || ahora === null) return null; // «silencioso»: solo late, no se enseña (paneles de los padres); sin respuesta aún, nada que enseñar
   return (
-    <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
-      {hoy === 1 ? 'Hoy ya la ha usado 1 familia' : `Hoy ya la han usado ${hoy} familias`}
-    </p>
+    <>
+      <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
+        {ahora === 1 ? 'Ahora mismo hay 1 familia en Línea Mágica' : `Ahora mismo hay ${ahora} familias en Línea Mágica`}
+      </p>
+      {hoy >= 1 && (
+        <p className="mt-1 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
+          {hoy === 1 ? 'Hoy ya la ha usado 1 peque' : `Hoy ya la han usado ${hoy} peques`}
+        </p>
+      )}
+    </>
   );
 }
