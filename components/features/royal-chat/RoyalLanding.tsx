@@ -123,6 +123,10 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
               <TrackedLink href="https://ladiversiva.com/los-reyes-magos-pueden-escribirle-a-tu-peque-y-tener-una-conversacion/" external ev="prensa_clic" detail="ladiversiva" ariaLabel="Noticia en La Diversiva" className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 active:scale-95">
                 <img src={LADIVERSIVA_LOGO_SRC} alt="La Diversiva" width={482} height={129} className="h-8 w-auto" />
               </TrackedLink>
+              <TrackedLink href="https://www.instagram.com/pequesplanesbadajoz/" external ev="prensa_clic" detail="pequesbadajoz" ariaLabel="Peques Planes Badajoz" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
+                <img src={PEQUESBADAJOZ_LOGO_SRC} alt="" width={192} height={192} className="h-8 w-8 rounded-full" />
+                <span className="text-[15px] font-extrabold text-[#27306e]">Peques Planes Badajoz</span>
+              </TrackedLink>
             </nav>
             <p className="mt-5 text-[12px] font-bold uppercase tracking-[.14em] text-[#fff6dc]/60">Colaboraciones</p>
             <nav aria-label="Colaboraciones con Línea Mágica" className="mt-2 flex flex-wrap justify-center gap-2">
@@ -140,10 +144,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
                 <img src={BILBAO_PLANES_LOGO_SRC} alt="" width={64} height={64} className="h-8 w-8 rounded-md" />
                 <span className="text-[15px] font-extrabold text-[#1c1917]">Bilbao Planes y Ocio</span>
               </TrackedLink>
-              <TrackedLink href="https://www.instagram.com/pequesplanesbadajoz/" external ev="prensa_clic" detail="pequesbadajoz" ariaLabel="Peques Planes Badajoz" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
-                <img src={PEQUESBADAJOZ_LOGO_SRC} alt="" width={192} height={192} className="h-8 w-8 rounded-full" />
-                <span className="text-[15px] font-extrabold text-[#27306e]">Peques Planes Badajoz</span>
-              </TrackedLink>
+              
             </nav>
             <p className="mt-3 text-[13px] text-[#fff6dc]/70">Todos juntos, en la <Link href="/prensa" className="font-semibold text-[#f6d77a] underline underline-offset-2">página de prensa</Link>.</p>
           </section>
