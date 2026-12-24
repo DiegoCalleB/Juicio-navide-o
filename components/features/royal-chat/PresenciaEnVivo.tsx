@@ -18,7 +18,7 @@ function idAnonimo(): string | null {
 }
 
 /**
- * Prueba social de la portada, dos líneas:
+ * Prueba social de la portada, una línea:
  * - «Ahora mismo hay N familias en Línea Mágica»: los navegadores con latido en los
  *   últimos 2,5 minutos, contados en el servidor. Estuvo en la portada hasta el
  *   24-dic, cuando el cambio del hero la sustituyó por la línea del día porque la
@@ -28,15 +28,16 @@ function idAnonimo(): string | null {
  *   3 para mostrar la de familias»): se enseña SOLO si la presencia es 3 o más;
  *   por debajo no se pinta nada, sin texto sustituto. La cifra y la API no cambian:
  *   solo cambia el pintado.
- * - «Hoy ya la han usado N peques»: el acumulado real del día (peques distintos cuyo
- *   portal se ha creado hoy o ha tenido mensajes hoy; hasta el 24-dic se contaban
- *   familias y el dueño pidió peques). Solo se enseña si es 1 o más.
+ * La segunda línea, «Hoy ya la han usado N peques», se retiró esa misma noche
+ * (24-dic, 22:17) por decisión del dueño: el contraste entre los portales totales
+ * y los de hoy jugaba en contra («da sensación de que hay muchos portales pero
+ * pocos usándolo»). La API /api/presencia sigue devolviendo el campo `hoy`,
+ * ya sin uso en la portada.
  * El latido se manda igual en el modo «silencioso» de los paneles de los padres,
- * pero allí no se enseña ninguna de las dos líneas.
+ * pero allí no se enseña la línea.
  */
 export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }) {
   const [ahora, setAhora] = useState<number | null>(null);
-  const [hoy, setHoy] = useState(0);
 
   useEffect(() => {
     const id = idAnonimo();
@@ -50,9 +51,8 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
           body: JSON.stringify({ id }),
           keepalive: true,
         });
-        const data = (await res.json()) as { n?: number; hoy?: number };
+        const data = (await res.json()) as { n?: number };
         if (vivo && typeof data.n === 'number') setAhora(data.n);
-        if (vivo && typeof data.hoy === 'number') setHoy(data.hoy);
       } catch {
         /* sin red: se calla */
       }
@@ -73,11 +73,6 @@ export function PresenciaEnVivo({ silencioso = false }: { silencioso?: boolean }
       {ahora >= 3 && (
         <p className="mt-3 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
           {`Ahora mismo hay ${ahora} familias en Línea Mágica`}
-        </p>
-      )}
-      {hoy >= 1 && (
-        <p className="mt-1 text-[13px] font-semibold text-[#7ee2a8]" aria-live="polite">
-          {hoy === 1 ? 'Hoy ya la ha usado 1 peque' : `Hoy ya la han usado ${hoy} peques`}
         </p>
       )}
     </>
