@@ -66,7 +66,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             </p>
           )}
           <p className="mx-auto mt-4 max-w-[21rem] text-balance text-[15.5px] leading-snug text-[#fff6dc]/75 lg:mx-0 lg:mt-5 lg:max-w-lg lg:text-[19px]">
-            {r('Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez le escriben a tu peque por su nombre, en directo.')}
+            {r('Tú escribes el texto y a tu peque le llega con la voz del personaje, en directo.')}
           </p>
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
             <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
