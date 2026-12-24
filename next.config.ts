@@ -26,6 +26,12 @@ const csp = [
   ...(isDev ? [] : ['upgrade-insecure-requests']),
 ].join('; ');
 
+// La única ruta que puede vivir en un iframe ajeno es la prueba de voz embebible (/embed/voz):
+// la misma CSP que el resto de la web, pero con frame-ancestors abierto. Los navegadores
+// actuales dan prioridad a frame-ancestors sobre el X-Frame-Options global cuando la CSP
+// trae esa directiva, así que basta con sustituir la CSP en esa ruta (ver headers()).
+const cspEmbed = csp.replace("frame-ancestors 'none'", 'frame-ancestors *');
+
 // Con dominio fijo, el redirect a HTTPS va siempre a él (nunca a lo que diga la cabecera Host).
 const siteOrigin = (() => {
   try {
@@ -78,6 +84,15 @@ const config: NextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=()' },
+        ],
+      },
+      {
+        // El widget embebible (/embed/voz): puede cargarse en iframes de otros dominios y no se indexa.
+        // Al ir después de la regla global, su CSP (con frame-ancestors abierto) sustituye a la general en estas rutas.
+        source: '/embed/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: cspEmbed },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
         ],
       },
       {
