@@ -26,6 +26,10 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * pero la escucha se cuenta como 'prueba_voz_embed' y el enlace final sale del iframe
  * (URL absoluta con target _top) en vez de navegar dentro de él.
  *
+ * Con `initialCharacter` (las landings de personaje, CharacterLanding) la demo abre con ese
+ * personaje ya elegido —en la de los Reyes Magos, Melchor— en vez de con Papá Noel, que sigue
+ * siendo el valor por defecto de la portada y del embed.
+ *
  * La frase también se puede dictar: el botón de micrófono graba con `useVoiceRecorder`, sube el
  * audio a POST /api/transcribe y la transcripción cae en el mismo campo de texto, editable,
  * antes de escucharla. Escribir sigue siendo el camino por defecto; el micrófono es un atajo.
@@ -36,8 +40,8 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * La tarjeta está compactada en móvil (rejilla de 4 columnas, campo de 2 filas, espaciados
  * cortos) para que se vea entera de una vez en una pantalla típica sin hacer scroll dentro.
  */
-export function VoiceDemo({ embed = false }: { embed?: boolean }) {
-  const [character, setCharacter] = useState<VoiceDemoCharacterId>('papa_noel');
+export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel' }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId }) {
+  const [character, setCharacter] = useState<VoiceDemoCharacterId>(initialCharacter);
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
   const [error, setError] = useState('');
