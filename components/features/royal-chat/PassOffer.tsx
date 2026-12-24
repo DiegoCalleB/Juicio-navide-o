@@ -16,8 +16,10 @@ export interface BillingInfo {
   campaign: { label: string; until: string } | null;
   /** Donativos voluntarios activos (DONATIONS_ON=1). */
   donations?: boolean;
-  /** Uso gratis con tope por familia (EXTRA_PORTALS_PAID=1): cuántos portales gratis tiene cada familia. */
-  extraPortals?: { free: number } | null;
+  /** Modo de cuota por peque (EXTRA_PORTALS_PAID=1): los dos primeros seres mágicos de cada peque son gratis. */
+  extraPortals?: boolean | null;
+  /** Seres mágicos gratis por peque en el modo de cuota (FREE_GROUPS_PER_KID). */
+  freeGroups?: number;
 }
 
 /**
@@ -32,6 +34,7 @@ export function PassOffer({
   tone = 'panel',
   onUnlocked,
   extra = false,
+  noTrack = false,
 }: {
   billing: BillingInfo;
   roomToken?: string;
@@ -41,6 +44,8 @@ export function PassOffer({
   onUnlocked?: () => void;
   /** La oferta sale porque la familia llegó al tope de portales gratis (para medirlo y cambiar los textos). */
   extra?: boolean;
+  /** No contar el clic (portales de pruebas). */
+  noTrack?: boolean;
 }) {
   const [waiver, setWaiver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -56,7 +61,7 @@ export function PassOffer({
     if (!waiver) return setError('Marca la casilla para continuar.');
     setBusy(true);
     setError(null);
-    if (extra) trackClick('extra_pase_clic');
+    if (extra && !noTrack) trackClick('extra_pase_clic');
     const err = await startCheckout(roomToken, extra);
     if (err) {
       setError(err);
@@ -103,8 +108,8 @@ export function PassOffer({
       ) : (
         <>
           <ul className="space-y-1 opacity-85">
-            {extra ? <li>✓ Todos los peques de tu familia, hasta el 20 de enero</li> : <li><R>✓ {childName ? `${childName} sigue` : 'Seguís'} escribiéndose hasta el 20 de enero</R></li>}
-            <li>✓ Papá Noel, el elfo y los Reyes, para todos los hermanos</li>
+            {extra ? <li>✓ Todos los seres mágicos para todos tus peques, hasta el 20 de enero</li> : <li><R>✓ {childName ? `${childName} sigue` : 'Seguís'} escribiéndose hasta el 20 de enero</R></li>}
+            <li>✓ Papá Noel, los Reyes, el elfo travieso, el Ratoncito Pérez y los seres de cada tierra</li>
             <li>✓ Pago único, sin suscripción</li>
           </ul>
           <label className="flex items-start gap-2.5 text-[12px] leading-snug opacity-80">

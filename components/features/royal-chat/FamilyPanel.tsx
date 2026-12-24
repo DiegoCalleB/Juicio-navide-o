@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { R, useLocale } from '@/components/LocaleProvider';
-import { CHARACTERS, resolveCharacter } from '@/lib/characters';
+import { CHARACTERS, resolveCharacter, type CharacterId } from '@/lib/characters';
+import { trackClick, trackClient } from '@/lib/clientEvents';
 import { saveFamily } from '@/lib/myFamily';
 import { saveKids } from '@/lib/myKids';
 import { saveRoom } from '@/lib/myRooms';
@@ -16,6 +17,7 @@ import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
 import { DeletePortal } from './DeletePortal';
 import { RoyalAvatar } from './RoyalAvatar';
+import QRCode from 'react-qr-code';
 
 function timeLeft(iso: string): string {
   const h = Math.max(1, Math.ceil((Date.parse(iso) - Date.now()) / 3_600_000));
@@ -46,6 +48,13 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const [msg, setMsg] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
+  const [pushOpen, setPushOpen] = useState(false);
+  const [pushDismissed, setPushDismissed] = useState(() => {
+    try { return localStorage.getItem(`lm_empujon_fuera_${familyToken}`) === '1'; } catch { return false; }
+  });
+  const [secondDismissed, setSecondDismissed] = useState(() => {
+    try { return localStorage.getItem(`lm_segundo_fuera_${familyToken}`) === '1'; } catch { return false; }
+  });
 
   // Este móvil recuerda la familia y todos sus portales (así "Tus portales" se recupera en un móvil nuevo).
   useEffect(() => {
@@ -89,6 +98,79 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
     }
   };
 
+  // Empujón al siguiente ser (solo padres, solo si la familia no tiene Pase): el primer peque que ya
+  // agotó sus seres gratis es el candidato natural al Pase. Se muestra del 6 al 20 de enero
+  // (hora del navegador), cuando Reyes se despide y el Ratoncito toma el relevo todo el año.
+  // La cuota cuenta seres, como en el servidor: cada personaje es un ser (cada Rey, el suyo;
+  // el chat con los tres Reyes juntos es un solo ser).
+  const BEING_NAMES: Partial<Record<CharacterId, string>> = {
+    papa_noel: 'Papá Noel', san_nicolas: 'San Nicolás', reyes_magos: 'los Reyes Magos', melchor: 'el Rey Melchor',
+    gaspar: 'el Rey Gaspar', baltasar: 'el Rey Baltasar', befana: 'la Befana', duende_chispa: 'el elfo travieso',
+    raton_perez: 'el Ratoncito Pérez', tooth_fairy: 'el Hada de los dientes', olentzero: 'el Olentzero',
+    tio_nadal: 'el Tió de Nadal', apalpador: 'el Apalpador',
+  };
+  const kidKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const byKid = new Map<string, { name: string; token: string; beings: Set<CharacterId> }>();
+  for (const r of family.rooms) {
+    const k = kidKey(r.childName);
+    const e = byKid.get(k) ?? { name: r.childName, token: r.parentToken, beings: new Set<CharacterId>() };
+    e.beings.add(r.character);
+    byKid.set(k, e);
+  }
+  const freeGroups = billing.freeGroups ?? 2;
+  const hasPass = family.rooms.some((r) => r.access.plan === 'pass');
+  const quotaKid = !hasPass && billing.extraPortals ? [...byKid.values()].find((k) => k.beings.size >= freeGroups) : undefined;
+  const nowDate = new Date();
+  const inPushWindow = nowDate.getMonth() === 0 && nowDate.getDate() >= 6 && nowDate.getDate() <= 20;
+  const quotaBeings = quotaKid ? [...quotaKid.beings].map((id) => BEING_NAMES[id] ?? CHARACTERS[id].name) : [];
+  const beingsText = quotaBeings.length > 1 ? `${quotaBeings.slice(0, -1).join(', ')} y ${quotaBeings[quotaBeings.length - 1]}` : quotaBeings[0] ?? '';
+  // La sugerencia nombra un ser que el peque aún no tiene (si ya tiene al Ratoncito, se ofrece el elfo).
+  const pushSuggestion = quotaKid && !quotaKid.beings.has('raton_perez') && !quotaKid.beings.has('tooth_fairy')
+    ? 'Con el Pase de Navidad puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite hasta el 20 de enero.'
+    : quotaKid && !quotaKid.beings.has('duende_chispa')
+      ? 'Con el Pase de Navidad puede sumar al elfo travieso y a cualquier otro ser, sin límite hasta el 20 de enero.'
+      : 'Con el Pase de Navidad puede sumar a cualquier otro ser mágico, sin límite hasta el 20 de enero.';
+  // Aviso a los que solo tienen UN ser (idea de Diego, 22-dic): la mayoría de las familias no sabe
+  // que el segundo ser de su peque también es gratis. Se sugiere el ser de la fiesta que viene
+  // (Papá Noel hasta el 25, Reyes hasta el 5, el Ratoncito el resto del año) y no compite con la
+  // tarjeta del Pase: si aquella se muestra, esta espera.
+  const REY_IDS: CharacterId[] = ['reyes_magos', 'melchor', 'gaspar', 'baltasar'];
+  const secondKid = !hasPass ? [...byKid.values()].find((k) => k.beings.size === 1) : undefined;
+  const secondBeing = secondKid ? [...secondKid.beings][0] : undefined;
+  const secondBeingName = secondBeing ? (BEING_NAMES[secondBeing] ?? CHARACTERS[secondBeing].name) : '';
+  const hasReyes = secondKid ? REY_IDS.some((id) => secondKid.beings.has(id)) : false;
+  // Prioridad por fecha, sin ofrecer nunca un ser cuya fiesta ya pasó:
+  // hasta el 25 Papá Noel, del 26 al 5 los Reyes, y el resto del año el Ratoncito.
+  const secondCandidates: CharacterId[] = nowDate.getMonth() === 11 && nowDate.getDate() <= 25
+    ? ['papa_noel', 'reyes_magos', 'duende_chispa', 'raton_perez']
+    : (nowDate.getMonth() === 11 || (nowDate.getMonth() === 0 && nowDate.getDate() <= 5))
+      ? ['reyes_magos', 'duende_chispa', 'raton_perez']
+      : ['raton_perez', 'duende_chispa'];
+  const secondSuggestion: CharacterId | undefined = secondKid && secondBeing
+    ? secondCandidates.find((c) => c !== secondBeing
+        && !(hasReyes && REY_IDS.includes(c))
+        && !((secondBeing === 'papa_noel' || secondBeing === 'san_nicolas') && (c === 'papa_noel' || c === 'san_nicolas')))
+    : undefined;
+  const secondSuggestionName = secondSuggestion ? (BEING_NAMES[secondSuggestion] ?? CHARACTERS[secondSuggestion].name) : '';
+  const showSecondCard = Boolean(secondKid && secondSuggestion && secondSuggestion !== secondBeing && !secondDismissed && !(quotaKid && inPushWindow && !pushDismissed));
+  const dismissSecond = () => {
+    setSecondDismissed(true);
+    try { localStorage.setItem(`lm_segundo_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
+  };
+  useEffect(() => {
+    if (showSecondCard) trackClient('segundo_ser_tarjeta_vista');
+  }, [showSecondCard]);
+
+  const dismissPush = () => {
+    setPushDismissed(true);
+    try { localStorage.setItem(`lm_empujon_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
+  };
+
+  // La vista de la tarjeta se cuenta una vez por pestaña (trackClient ya lo garantiza).
+  useEffect(() => {
+    if (quotaKid && inPushWindow && !pushDismissed) trackClient('extra_pase_tarjeta_vista');
+  }, [quotaKid, inPushWindow, pushDismissed]);
+
   const title = savedName || 'Tu familia';
   const mailSubject = `Tu enlace de Línea Mágica${savedName ? ` · ${savedName}` : ''}`;
   const trialRoom = family.rooms.find((r) => r.access.plan === 'trial');
@@ -129,11 +211,45 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
                     {copied === `c-${room.parentToken}` ? '¡Copiado!' : 'Copiar enlace del peque'}
                   </button>
                 </div>
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="w-[108px] shrink-0 rounded-lg bg-white p-1.5" aria-hidden="true">
+                    <QRCode value={childLink} size={96} style={{ height: 'auto', maxWidth: '100%', width: '100%' }} />
+                  </div>
+                  <p className="text-[12.5px] leading-snug opacity-75">
+                    <span className="font-semibold text-[#e8f1ff]">Pásalo a la tablet</span>
+                    <br />
+                    Escanea este código con la cámara de la tablet o el iPad y el portal de {room.childName} se abre allí, sin teclear el enlace.
+                  </p>
+                </div>
                 <div className="mt-2 border-t border-white/10 pt-2"><DeletePortal token={room.parentToken} childName={room.childName} compact onDeleted={() => window.location.reload()} /></div>
               </li>
             );
           })}
         </ul>
+
+        {quotaKid && inPushWindow && !pushDismissed && (pushOpen ? (
+          <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={quotaKid.token} title={`Más seres mágicos para ${quotaKid.name}`} childName={quotaKid.name} tone="panel" extra /></div>
+        ) : (
+          <section className="relative space-y-2 rounded-2xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.08] p-4 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md">
+            <button type="button" onClick={dismissPush} aria-label="Ahora no" className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/10 text-[13px] active:scale-95">✕</button>
+            <p className="text-[15px] font-extrabold text-[#f6d77a]">✨ ¿Un ser mágico más para {quotaKid.name}?</p>
+            <p className="text-[13.5px] leading-snug opacity-85"><R>{quotaKid.name} ya tiene a {beingsText}: sus seres gratis están completos. {pushSuggestion}</R></p>
+            <button type="button" onClick={() => { trackClick('extra_pase_tarjeta_clic'); setPushOpen(true); }} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.98]">
+              Ver el Pase · {billing.price}
+            </button>
+          </section>
+        ))}
+
+        {showSecondCard && secondKid && secondSuggestion && (
+          <section className="relative space-y-2 rounded-2xl border border-[#5eead4]/40 bg-[#5eead4]/[.06] p-4 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md">
+            <button type="button" onClick={dismissSecond} aria-label="Ahora no" className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/10 text-[13px] active:scale-95">✕</button>
+            <p className="text-[15px] font-extrabold text-[#5eead4]">¿Sabías que {secondKid.name} puede tener más seres mágicos?</p>
+            <p className="text-[13.5px] leading-snug opacity-85"><R>De momento solo le escribe {secondBeingName}, pero su segundo ser también es gratis: crea su portal con {secondSuggestionName} y {secondKid.name} tendrá a los dos.</R></p>
+            <Link href={`/crear?personaje=${secondSuggestion}&src=familia_segundo`} onClick={() => trackClick('segundo_ser_tarjeta_clic')} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-[#5eead4] font-bold text-[#04302b] active:scale-[0.98]">
+              Crear el portal con {secondSuggestionName} · gratis
+            </Link>
+          </section>
+        )}
 
         {billing.enabled && trialRoom && (offerOpen ? (
           <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={trialRoom.parentToken} title="Pase de Navidad para toda la familia" tone="panel" /></div>
