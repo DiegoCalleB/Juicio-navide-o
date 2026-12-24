@@ -6,7 +6,12 @@ import type { CharacterId } from '@/lib/characters';
  * servidor): solo datos y reglas de la demo, nada de claves ni de red.
  */
 
-/** Personajes con voz en castellano configurada en lib/voice.ts (el Apalpador, de momento, con la de Olentzero). */
+/**
+ * Personajes con voz propia en la demo: la de lib/voice.ts más las variables
+ * ELEVENLABS_VOICE_* de producción (Olentzero, el Apalpador y, desde el 24-dic, el Tió de
+ * Nadal con su voz catalana «Linea Magica - Tio de Nadal catala», ELEVENLABS_VOICE_TIO_NADAL;
+ * sin la variable, el Tió caería en el default provisional de Chispa).
+ */
 export const VOICE_DEMO_CHARACTERS = [
   { id: 'papa_noel', label: 'Papá Noel' },
   { id: 'melchor', label: 'Rey Melchor' },
@@ -15,6 +20,7 @@ export const VOICE_DEMO_CHARACTERS = [
   { id: 'duende_chispa', label: 'El elfo travieso' },
   { id: 'raton_perez', label: 'Ratoncito Pérez' },
   { id: 'olentzero', label: 'Olentzero' },
+  { id: 'tio_nadal', label: 'Tió de Nadal' },
   { id: 'apalpador', label: 'El Apalpador' },
 ] as const satisfies readonly { id: CharacterId; label: string }[];
 

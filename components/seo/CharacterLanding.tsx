@@ -14,10 +14,11 @@ const CARD = 'rounded-2xl border border-white/10 bg-white/[.05] p-4';
 /**
  * Personaje con el que abre la prueba de voz en esta landing, o null si no lleva demo:
  * solo las landings de chat en castellano (la demo y sus voces son solo en castellano) de un
- * personaje con voz en la demo. El Tió de Nadal se queda fuera: no tiene voz propia en la
- * demo (en el producto suena con la del elfo). La de los Reyes Magos abre con Melchor,
- * porque la demo no tiene a los tres juntos. Las páginas de cartas, la cuenta atrás y
- * «cuánto deja» comparten plantilla pero no son landings de chat: no llevan la demo.
+ * personaje con voz en la demo. El Tió de Nadal entró el 24-dic, cuando estrenó voz propia
+ * (ELEVENLABS_VOICE_TIO_NADAL); antes sonaba con la del elfo y se quedaba fuera. La de los
+ * Reyes Magos abre con Melchor, porque la demo no tiene a los tres juntos. Las páginas de
+ * cartas, la cuenta atrás y «cuánto deja» comparten plantilla pero no son landings de chat:
+ * no llevan la demo.
  */
 function demoCharacterFor(landing: Landing): VoiceDemoCharacterId | null {
   if ((landing.lang ?? 'es') !== 'es') return null;
