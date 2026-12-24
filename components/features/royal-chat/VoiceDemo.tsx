@@ -37,8 +37,9 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * en el campo), el contador de segundos con el punto de grabación y «Cancelar» (descarta el
  * audio sin transcribir). La parada automática a los 18 s queda como red de seguridad.
  *
- * La tarjeta está compactada en móvil (rejilla de 4 columnas, campo de 2 filas, espaciados
- * cortos) para que se vea entera de una vez en una pantalla típica sin hacer scroll dentro.
+ * La tarjeta está compactada en móvil (rejilla de 5 columnas —los 9 personajes en 2 filas—,
+ * avatares de 40 px, campo de 2 filas, espaciados cortos) para que se vea entera de una vez
+ * en una pantalla típica sin hacer scroll dentro: 607,6 px a 360×740 con los 9 personajes.
  *
  * Con `sampleCharacter` (solo la portada, con el personaje de temporada de `heroFor`) la
  * tarjeta abre con la muestra: un saludo ya escrito de ese personaje que se escucha con
@@ -314,7 +315,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
 
   return (
     <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto max-w-md lg:max-w-3xl'}>
-      <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-4 pb-8 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-6 sm:pb-10">
+      <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-4 pb-6 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-6 sm:pb-10">
         {/* Halo cálido y destellos: solo decoración, sin imágenes nuevas */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(246,215,122,.16),transparent_62%)]" />
         <span aria-hidden className="anim-twinkle absolute left-4 top-4 text-[13px] text-[#f6d77a]">✦</span>
@@ -335,7 +336,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
             <p className="mt-6 text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#fff6dc]/50">O escribe tú el mensaje</p>
           )}
 
-          <div className="mt-4 grid grid-cols-4 gap-1.5 sm:mt-5 sm:grid-cols-3 sm:gap-2.5" role="group" aria-label="Elige quién lo dice">
+          <div className="mt-3 grid grid-cols-5 gap-1 sm:mt-5 sm:grid-cols-3 sm:gap-2.5" role="group" aria-label="Elige quién lo dice">
             {VOICE_DEMO_CHARACTERS.map((c) => {
               const sel = character === c.id;
               return (
@@ -344,7 +345,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
                   type="button"
                   onClick={() => setCharacter(c.id)}
                   aria-pressed={sel}
-                  className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-center transition duration-200 active:scale-95 motion-reduce:transition-none sm:gap-1.5 sm:px-1.5 sm:py-3 ${
+                  className={`flex flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-center transition duration-200 active:scale-95 motion-reduce:transition-none sm:gap-1.5 sm:px-1.5 sm:py-3 ${
                     sel
                       ? 'bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[#2a0f4a] shadow-[0_8px_24px_rgba(246,215,122,.35)]'
                       : 'border border-white/15 bg-white/[.04] text-[#fff6dc] hover:border-[#f6d77a]/40 hover:bg-white/[.08]'
@@ -357,9 +358,9 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
                     height={56}
                     alt={`Avatar de ${c.label}`}
                     decoding="async"
-                    className={`size-12 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)] sm:size-14 ${sel ? 'animate-pop' : ''}`}
+                    className={`size-10 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)] sm:size-14 ${sel ? 'animate-pop' : ''}`}
                   />
-                  <span className="text-[11px] font-bold leading-tight sm:text-[13px]">{c.label}</span>
+                  <span className="text-[10px] font-bold leading-tight sm:text-[13px]">{c.label}</span>
                 </button>
               );
             })}
