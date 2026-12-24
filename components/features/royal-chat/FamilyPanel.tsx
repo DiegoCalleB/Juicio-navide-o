@@ -16,6 +16,7 @@ import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
 import { DeletePortal } from './DeletePortal';
 import { RoyalAvatar } from './RoyalAvatar';
+import QRCode from 'react-qr-code';
 
 function timeLeft(iso: string): string {
   const h = Math.max(1, Math.ceil((Date.parse(iso) - Date.now()) / 3_600_000));
@@ -128,6 +129,16 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
                   <button type="button" onClick={() => copy(`c-${room.parentToken}`, childLink)} className="min-h-11 rounded-xl bg-white/10 font-semibold active:scale-[0.98]">
                     {copied === `c-${room.parentToken}` ? '¡Copiado!' : 'Copiar enlace del peque'}
                   </button>
+                </div>
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="w-[108px] shrink-0 rounded-lg bg-white p-1.5" aria-hidden="true">
+                    <QRCode value={childLink} size={96} style={{ height: 'auto', maxWidth: '100%', width: '100%' }} />
+                  </div>
+                  <p className="text-[12.5px] leading-snug opacity-75">
+                    <span className="font-semibold text-[#e8f1ff]">Pásalo a la tablet</span>
+                    <br />
+                    Escanea este código con la cámara de la tablet o el iPad y el portal de {room.childName} se abre allí, sin teclear el enlace.
+                  </p>
                 </div>
                 <div className="mt-2 border-t border-white/10 pt-2"><DeletePortal token={room.parentToken} childName={room.childName} compact onDeleted={() => window.location.reload()} /></div>
               </li>
