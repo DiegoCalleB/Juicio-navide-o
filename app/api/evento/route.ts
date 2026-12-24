@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { guarded, json } from '@/lib/http';
 import { track, type MetricEvent } from '@/lib/metrics';
+import { CHARACTER_IDS } from '@/lib/characters';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +15,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   cta_crear: { ev: 'cta_crear', detail: ['arriba', 'abajo'] },
   red_clic: { ev: 'red_clic', detail: ['ig', 'fb', 'tt', 'yt', 'otra'] },
   compartir_red: { ev: 'compartir_red', detail: ['nativo', 'whatsapp', 'facebook', 'x', 'telegram', 'pinterest', 'copiar', 'imagen'] },
+  // Tarjeta «¿Has visto su cara?» del panel: la vista lleva el personaje; el clic, «canal:personaje».
+  compartir_vista: { ev: 'compartir_vista', detail: CHARACTER_IDS },
+  compartir_click: { ev: 'compartir_click', detail: CHARACTER_IDS.flatMap((id) => [`whatsapp:${id}`, `nativo:${id}`]) },
   enlace_guardar: { ev: 'enlace_guardar', detail: ['whatsapp', 'copiar'] },
   instalar: { ev: 'instalar', detail: ['clic', 'hecho'] },
   idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu', 'it', 'fr'] },
