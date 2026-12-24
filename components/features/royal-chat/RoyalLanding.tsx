@@ -72,6 +72,10 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <p className="mx-auto mt-4 max-w-[21rem] text-balance text-[15.5px] leading-snug text-[#fff6dc]/75 lg:mx-0 lg:mt-5 lg:max-w-lg lg:text-[19px]">
             {r('Tú escribes el texto y a tu peque le llega con la voz del personaje, en directo.')}
           </p>
+          <PresenciaEnVivo />
+          {portales >= 100 && (
+            <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
+          )}
           {(locale === 'es' || locale === 'es-419') && (
             <div className="mt-6 lg:mt-8">
               <VoiceDemo />
@@ -86,10 +90,6 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             </ul>
             {secundario && (locale === 'es' || locale === 'es-419') && (
               <p className="mt-3 text-[13px] text-[#fff6dc]/70">{secundario[0]} · <Link href={secundario[1]} className="font-semibold text-[#f6d77a] underline underline-offset-2">{secundario[2]}</Link></p>
-            )}
-            <PresenciaEnVivo />
-            {portales >= 100 && (
-              <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
             )}
           </div>
         </header>
