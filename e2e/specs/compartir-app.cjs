@@ -46,7 +46,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   check('la tarjeta tiene botón de WhatsApp', await wa.isVisible());
   const href = decodeURIComponent((await wa.getAttribute('href')) || '');
   check('el texto de WhatsApp es el del plan', href.includes('Te tengo que enseñar esto') && href.includes('los mensajes los escribo y los controlo yo'), href.slice(0, 90));
-  check('el enlace es la web pública con utm_source=app', href.includes('https://lineamagica.es/?utm_source=app&utm_medium=compartir&utm_campaign=familias'), href.slice(-110));
+  check('el enlace es la web pública con utm_source=app', href.includes('https://www.lineamagica.es/?utm_source=app&utm_medium=compartir&utm_campaign=familias'), href.slice(-110));
   check('nunca se comparte el enlace privado del portal', !href.includes('/r/') && !href.includes(childToken) && !href.includes(paje.split('/paje/')[1]), '');
   check('el bloque de reacción pide @lineamagica.es y #MiMomentoMágico', (await card.innerText()).includes('@lineamagica.es') && (await card.innerText()).includes('#MiMomentoMágico'));
   check('el bloque trae los consejos de privacidad', (await card.innerText()).includes('Sin apellidos, sin colegio, sin ubicación') && (await card.innerText()).includes('sin permiso expreso'));

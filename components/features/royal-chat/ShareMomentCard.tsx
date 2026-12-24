@@ -11,7 +11,7 @@ import { trackClick } from '@/lib/clientEvents';
  * utm_source=app, jamás el enlace privado del portal.
  */
 
-const SHARE_URL = 'https://lineamagica.es/?utm_source=app&utm_medium=compartir&utm_campaign=familias';
+const SHARE_URL = 'https://www.lineamagica.es/?utm_source=app&utm_medium=compartir&utm_campaign=familias';
 const WA_TEXT = `Te tengo que enseñar esto 😍 He creado un chat privado donde Papá Noel / los Reyes Magos le escriben a mi peque por su nombre, con cosas que solo sabe la familia… y lo mejor: los mensajes los escribo y los controlo yo desde mi móvil. La cara que ha puesto no tiene precio. Puedes crear el tuyo gratis aquí: ${SHARE_URL}`;
 
 const KEY_NUNCA = 'lm_compartir_nunca';

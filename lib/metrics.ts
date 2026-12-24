@@ -35,6 +35,10 @@ export const EVENTS = [
   'aviso_primero_clic', // pulsa «Escribirle» en ese aviso
   'apoyo_aviso_vista', // ve el aviso de apoyo (padres con 5 o más mensajes; como mucho cada 30 días)
   'apoyo_aviso_cerrar', // lo cierra con «Ahora no» o la ✕
+  'extra_pase_tarjeta_vista', // ve la tarjeta del empujón al siguiente ser en el panel de su familia (una vez por pestaña)
+  'extra_pase_tarjeta_clic', // pulsa «Ver el Pase» en esa tarjeta
+  'segundo_ser_tarjeta_vista', // ve la tarjeta «puedes tener más» (peque con un solo ser) en el panel de su familia
+  'segundo_ser_tarjeta_clic', // pulsa «Crear su portal» en esa tarjeta
   'extra_pase_bloqueo', // intenta abrir un portal por encima de los gratis de su familia y se le ofrece el Pase (EXTRA_PORTALS_PAID=1)
   'extra_pase_clic', // pulsa «Conseguir el Pase» en esa oferta
   'extra_pase_pagado', // paga ese Pase (una vez por pago)
@@ -53,6 +57,11 @@ export const EVENTS = [
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
   'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
   'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
+  'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, planazo_murcia, planazo_costablanca, ladiversiva, pequeplanes, sortirambnens)
+  'trustpilot_clic', // pulsa «Contarlo en Trustpilot» en la tarjeta del panel de la familia
+  'prueba_voz', // escucha la prueba de voz de la portada (origen = personaje: papa_noel, melchor, gaspar, baltasar, duende_chispa, raton_perez)
+  'prueba_voz_embed', // escucha la prueba de voz desde el widget embebido en una web externa (origen = personaje, igual que prueba_voz)
+  'prueba_voz_dictado', // dicta la frase de la prueba de voz con el micrófono en vez de escribirla (portada y embed)
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)
@@ -170,13 +179,32 @@ export async function track(event: MetricEvent, opts: { src?: string | null } = 
 }
 
 /** Los enlaces de «compartir» llevan ?utm_source=…: se traducen al mismo vocabulario de orígenes. */
-const UTM_SRC: Record<string, string> = { whatsapp: 'wa', facebook: 'fb', x: 'x', telegram: 'tg', pinterest: 'pin', native: 'compartido', copy: 'compartido', app: 'app' };
+const UTM_SRC: Record<string, string> = { whatsapp: 'wa', facebook: 'fb', x: 'x', telegram: 'tg', pinterest: 'pin', native: 'compartido', copy: 'compartido', app: 'app', pequeplanmadrid: 'pequeplanmadrid', pequeplan: 'pequeplanmadrid', chatgpt: 'chatgpt' };
+
+/**
+ * Traduce un utm_source al vocabulario de orígenes. Los conocidos usan UTM_SRC y
+ * cualquier otro (prensa, newsletters, socios) se registra saneado con su propio
+ * nombre en vez de descartarse: descartarlo perdía la atribución de campañas
+ * enteras (pasó con utm_source=pequeplanmadrid del reportaje de Peque Plan
+ * Madrid, dic-2026: 0 visitas registradas con ese origen). Si el valor lleva
+ * dominio («chatgpt.com»), manda la primera etiqueta («chatgpt»). El resultado
+ * siempre cumple el formato de origen de metrics_daily (^[a-z0-9_]{1,20}$).
+ */
+export function utmSourceOf(utmParam?: string | null): string | undefined {
+  const raw = (utmParam ?? '').trim().toLowerCase();
+  if (!raw) return undefined;
+  if (UTM_SRC[raw]) return UTM_SRC[raw];
+  const first = raw.split('.')[0]!;
+  if (UTM_SRC[first]) return UTM_SRC[first];
+  const clean = first.replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 20);
+  return clean || undefined;
+}
 
 /** Origen de la visita de entrada (el mismo que se apunta en «landing»): ?src=, o ?utm_source= de compartir, o la app/web de la que viene. */
 export async function entrySource(srcParam?: string | null, utmParam?: string | null): Promise<string> {
   try {
     const h = await headers();
-    const utm = UTM_SRC[(utmParam ?? '').toLowerCase()];
+    const utm = utmSourceOf(utmParam);
     const host = (h.get('x-forwarded-host') ?? h.get('host') ?? '').split(',')[0]!.trim().replace(/:\d+$/, '');
     return sourceOf(srcParam || utm, h.get('referer'), h.get('user-agent'), host || null);
   } catch {
