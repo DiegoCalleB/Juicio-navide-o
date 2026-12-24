@@ -70,6 +70,11 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <p className="mx-auto mt-4 max-w-[21rem] text-balance text-[15.5px] leading-snug text-[#fff6dc]/75 lg:mx-0 lg:mt-5 lg:max-w-lg lg:text-[19px]">
             {r('Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez le escriben a tu peque por su nombre, en directo.')}
           </p>
+          {(locale === 'es' || locale === 'es-419') && (
+            <div className="mt-6 lg:mt-8">
+              <VoiceDemo />
+            </div>
+          )}
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
             <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
             <ul aria-label="Ventajas" className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#fff6dc]/70 lg:justify-start">
@@ -91,8 +96,6 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <LandingVideo />
         </div>
         </div>
-
-        {(locale === 'es' || locale === 'es-419') && <VoiceDemo />}
 
         {locale === 'es' && (
           <section aria-labelledby="reportajes" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
