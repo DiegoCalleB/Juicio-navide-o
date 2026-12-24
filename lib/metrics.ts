@@ -35,6 +35,10 @@ export const EVENTS = [
   'aviso_primero_clic', // pulsa «Escribirle» en ese aviso
   'apoyo_aviso_vista', // ve el aviso de apoyo (padres con 5 o más mensajes; como mucho cada 30 días)
   'apoyo_aviso_cerrar', // lo cierra con «Ahora no» o la ✕
+  'extra_pase_tarjeta_vista', // ve la tarjeta del empujón al siguiente ser en el panel de su familia (una vez por pestaña)
+  'extra_pase_tarjeta_clic', // pulsa «Ver el Pase» en esa tarjeta
+  'segundo_ser_tarjeta_vista', // ve la tarjeta «puedes tener más» (peque con un solo ser) en el panel de su familia
+  'segundo_ser_tarjeta_clic', // pulsa «Crear su portal» en esa tarjeta
   'extra_pase_bloqueo', // intenta abrir un portal por encima de los gratis de su familia y se le ofrece el Pase (EXTRA_PORTALS_PAID=1)
   'extra_pase_clic', // pulsa «Conseguir el Pase» en esa oferta
   'extra_pase_pagado', // paga ese Pase (una vez por pago)

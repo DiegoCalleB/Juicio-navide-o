@@ -25,6 +25,10 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
   extra_pase_clic: { ev: 'extra_pase_clic' },
+  extra_pase_tarjeta_vista: { ev: 'extra_pase_tarjeta_vista' },
+  extra_pase_tarjeta_clic: { ev: 'extra_pase_tarjeta_clic' },
+  segundo_ser_tarjeta_vista: { ev: 'segundo_ser_tarjeta_vista' },
+  segundo_ser_tarjeta_clic: { ev: 'segundo_ser_tarjeta_clic' },
   apoyo_aviso_vista: { ev: 'apoyo_aviso_vista' },
   apoyo_aviso_cerrar: { ev: 'apoyo_aviso_cerrar' },
 };
