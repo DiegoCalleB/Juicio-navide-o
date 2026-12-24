@@ -1,10 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
 import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, type VoiceDemoCharacterId } from '@/lib/voice-demo';
 import { BTN_PRIMARY } from '../ui';
+import { useVoiceRecorder } from './useVoiceRecorder';
+
+/** Tope del dictado: una frase cortita, como la que cabe escrita en la demo. */
+const DICTADO_MAX_SEGUNDOS = 18;
 
 /**
  * Prueba de voz de la portada: el visitante escribe un mensaje corto, elige personaje —con su
@@ -18,6 +22,10 @@ import { BTN_PRIMARY } from '../ui';
  * Con `embed` es la variante del widget para webs externas (/embed/voz): mismo comportamiento,
  * pero la escucha se cuenta como 'prueba_voz_embed' y el enlace final sale del iframe
  * (URL absoluta con target _top) en vez de navegar dentro de él.
+ *
+ * La frase también se puede dictar: el botón de micrófono graba con `useVoiceRecorder`, sube el
+ * audio a POST /api/transcribe y la transcripción cae en el mismo campo de texto, editable,
+ * antes de escucharla. Escribir sigue siendo el camino por defecto; el micrófono es un atajo.
  */
 export function VoiceDemo({ embed = false }: { embed?: boolean }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>('papa_noel');
@@ -28,7 +36,68 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
   const [sonando, setSonando] = useState(false);
   const urlRef = useRef<string | null>(null);
 
+  // Dictado por voz: grabar → transcribir → el texto cae en el campo, editable.
+  const { recording, elapsed, error: errorGrabacion, start, stop } = useVoiceRecorder();
+  const [soportaDictado, setSoportaDictado] = useState(false);
+  const [transcribiendo, setTranscribiendo] = useState(false);
+  const [errorDictado, setErrorDictado] = useState('');
+  const subiendoRef = useRef(false);
+
   useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); }, []);
+
+  useEffect(() => {
+    setSoportaDictado(!!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined');
+  }, []);
+
+  // Los textos del hook están pensados para el chat del peque; aquí se traduce a un aviso propio.
+  useEffect(() => {
+    if (errorGrabacion) setErrorDictado('No he podido usar el micrófono. Puedes escribir el mensaje como siempre.');
+  }, [errorGrabacion]);
+
+  const pararYTranscribir = useCallback(async () => {
+    if (subiendoRef.current) return;
+    subiendoRef.current = true;
+    try {
+      const { blob } = await stop();
+      if (!blob || blob.size === 0) {
+        setErrorDictado('No se ha oído nada. Inténtalo otra vez o escribe el mensaje.');
+        return;
+      }
+      setTranscribiendo(true);
+      setErrorDictado('');
+      try {
+        const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm';
+        const form = new FormData();
+        form.set('audio', blob, `dictado.${ext}`);
+        const res = await fetch('/api/transcribe', { method: 'POST', body: form });
+        const data = (await res.json().catch(() => null)) as { text?: string; error?: { message?: string } } | null;
+        if (!res.ok || !data?.text) {
+          setErrorDictado(data?.error?.message ?? 'El dictado no está disponible ahora mismo. Puedes escribir el mensaje como siempre.');
+          return;
+        }
+        setText(data.text.slice(0, VOICE_DEMO_MAX_CHARS));
+        setError('');
+        setEstado('idle');
+        trackClick('prueba_voz_dictado');
+      } catch {
+        setErrorDictado('El dictado no está disponible ahora mismo. Puedes escribir el mensaje como siempre.');
+      } finally {
+        setTranscribiendo(false);
+      }
+    } finally {
+      subiendoRef.current = false;
+    }
+  }, [stop]);
+
+  // Parada automática al llegar al tope del dictado.
+  useEffect(() => {
+    if (recording && elapsed >= DICTADO_MAX_SEGUNDOS) void pararYTranscribir();
+  }, [recording, elapsed, pararYTranscribir]);
+
+  const empezarDictado = () => {
+    setErrorDictado('');
+    void start();
+  };
 
   const escuchar = async () => {
     const limpio = text.trim();
@@ -74,7 +143,7 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
           <p className="text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#f6d77a]/85">✦ Su voz, de verdad ✦</p>
           <h2 id="prueba-voz-title" className="mb-3 mt-2 text-center font-serif text-[26px] leading-tight text-[#f6d77a] sm:text-[28px]">Pruébalo: escucha su voz</h2>
           <p className="mx-auto max-w-2xl text-center text-[15.5px] leading-relaxed text-[#fff6dc]/85">
-            Escribe un mensaje cortito, elige quién lo dice y escúchalo con su voz de verdad.
+            Escribe un mensaje cortito —o díctalo en voz alta—, elige quién lo dice y escúchalo con su voz de verdad.
             Así le llega a tu peque cuando tú escribes desde tu móvil. Sin crear ningún portal: es solo una prueba.
           </p>
 
@@ -119,7 +188,45 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
               placeholder="¡Hola! Este año me he portado muy bien y he ayudado mucho en casa…"
               className="w-full resize-none rounded-2xl border border-white/15 bg-[#120822]/60 px-4 py-3 text-[15px] leading-snug text-[#fff6dc] placeholder:text-[#fff6dc]/40 focus:border-[#f6d77a]/70 focus:outline-none"
             />
-            <p className="mt-1 text-right text-[12px] text-[#fff6dc]/50">{text.length}/{VOICE_DEMO_MAX_CHARS}</p>
+            <div className="mt-1.5 flex min-h-8 items-center justify-between gap-3">
+              {soportaDictado ? (
+                <button
+                  type="button"
+                  onClick={recording ? () => void pararYTranscribir() : empezarDictado}
+                  disabled={transcribiendo}
+                  aria-pressed={recording}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition active:scale-95 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60 ${
+                    recording
+                      ? 'border-[#ff9d9d]/70 bg-[#ff9d9d]/10 text-[#ff9d9d]'
+                      : 'border-[#f6d77a]/40 text-[#f6d77a] hover:bg-[#f6d77a]/10'
+                  }`}
+                >
+                  {recording ? (
+                    <>
+                      <span aria-hidden className="anim-dot inline-block size-2 rounded-full bg-[#ff9d9d]" />
+                      Grabando… {Math.floor(elapsed)} s · pulsa para parar
+                    </>
+                  ) : transcribiendo ? (
+                    'Escribiéndolo…'
+                  ) : (
+                    <>
+                      <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+                        <rect x="9" y="2" width="6" height="12" rx="3" />
+                        <path d="M5 10a7 7 0 0 0 14 0" />
+                        <path d="M12 19v3" />
+                      </svg>
+                      Díctalo en voz alta
+                    </>
+                  )}
+                </button>
+              ) : (
+                <span />
+              )}
+              <p className="text-[12px] text-[#fff6dc]/50">{text.length}/{VOICE_DEMO_MAX_CHARS}</p>
+            </div>
+            {errorDictado && (
+              <p role="alert" className="mt-1 text-[12.5px] font-semibold text-[#ff9d9d]">{errorDictado}</p>
+            )}
           </div>
 
           <div className="mx-auto max-w-sm">
