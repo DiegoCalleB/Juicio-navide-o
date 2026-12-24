@@ -39,6 +39,7 @@ const G: Guide = {
         'Además de los reportajes, hay medios y proyectos que colaboran difundiendo Línea Mágica sin publicar un reportaje. Los cuento aquí tal cual, para que se sepa qué es cada cosa:',
         'Pequeplanes: prueba comercial por clics. Su banner de Reyes lleva a esta web y solo pago por las visitas reales que llegan desde España, con un tope acordado; ni es un reportaje ni pretende parecerlo.',
         'Sortir amb Nens: el medio catalán de planes en familia comparte el chat del Tió de Nadal en su Instagram, para que las familias catalanas lo descubran antes de la noche del 24.',
+        'Agenda Navarra (Plan N): la agenda de planes de Navarra publicó la ficha del chat del Olentzero la víspera de Nochebuena, gratis, para que las familias navarras lo descubrieran justo a tiempo.',
       ],
     },
     {
@@ -50,7 +51,7 @@ const G: Guide = {
   ],
   faq: [
     { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026) y La Diversiva (21 de diciembre de 2026). Cada reportaje está enlazado en esta página.' },
-    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics y Sortir amb Nens comparte el Tió de forma gratuita.' },
+    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra publicó la ficha del Olentzero gratis en su agenda.' },
     { q: '¿Puedo publicar un reportaje sobre Línea Mágica?', a: 'Sí. Escribe a hola@lineamagica.es y te paso material, fotos y acceso completo para probarlo. Línea Mágica es un proyecto personal, sin empresa detrás.' },
   ],
   links: [
@@ -60,6 +61,7 @@ const G: Guide = {
     { href: 'https://ladiversiva.com/los-reyes-magos-pueden-escribirle-a-tu-peque-y-tener-una-conversacion/', label: 'La noticia de La Diversiva' },
     { href: 'https://pequeplanes.com/', label: 'Pequeplanes' },
     { href: 'https://sortirambnens.cat/', label: 'Sortir amb Nens' },
+    { href: 'https://agendanavarra.com/eventos/olentzero-ya-puede-escribir-a-los-peques-por-chat-3095', label: 'La ficha de Agenda Navarra' },
     { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
   ],
 };
