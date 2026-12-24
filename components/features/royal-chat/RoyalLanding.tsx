@@ -13,6 +13,7 @@ import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import { QuienEscribe } from './QuienEscribe';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
+import { VoiceDemo } from './VoiceDemo';
 import { PersonajesOtrosPaises } from '@/components/seo/MasPersonajes';
 import { SrcKeeper } from '../SrcKeeper';
 import { TrackedLink } from '../TrackedLink';
@@ -89,6 +90,8 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <LandingVideo />
         </div>
         </div>
+
+        {(locale === 'es' || locale === 'es-419') && <VoiceDemo />}
 
         {locale === 'es' && (
           <section aria-labelledby="reportajes" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
