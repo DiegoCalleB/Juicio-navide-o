@@ -55,6 +55,9 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const [secondDismissed, setSecondDismissed] = useState(() => {
     try { return localStorage.getItem(`lm_segundo_fuera_${familyToken}`) === '1'; } catch { return false; }
   });
+  const [trustDismissed, setTrustDismissed] = useState(() => {
+    try { return localStorage.getItem(`lm_trustpilot_fuera_${familyToken}`) === '1'; } catch { return false; }
+  });
 
   // Este móvil recuerda la familia y todos sus portales (así "Tus portales" se recupera en un móvil nuevo).
   useEffect(() => {
@@ -164,6 +167,11 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const dismissPush = () => {
     setPushDismissed(true);
     try { localStorage.setItem(`lm_empujon_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
+  };
+
+  const dismissTrust = () => {
+    setTrustDismissed(true);
+    try { localStorage.setItem(`lm_trustpilot_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
   };
 
   // La vista de la tarjeta se cuenta una vez por pestaña (trackClient ya lo garantiza).
@@ -308,6 +316,17 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
           <p className="text-[11.5px] opacity-55"><R>Solo se ve en esta página y en el asunto del correo. Mejor un apodo que un apellido.</R></p>
           {msg && <p role="status" className="text-[12px] text-[#7ee2a8]">{msg}</p>}
         </section>
+
+        {!trustDismissed && (
+          <section className="relative space-y-2 rounded-2xl border border-white/10 bg-white/[.03] p-4 lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md">
+            <button type="button" onClick={dismissTrust} aria-label="Ahora no" className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/10 text-[13px] active:scale-95">✕</button>
+            <p className="text-[15px] font-extrabold">⭐ ¿Os ha hecho ilusión?</p>
+            <p className="text-[13.5px] leading-snug opacity-85"><R>Línea Mágica es un proyecto personal: lo hago yo solo, sin empresa detrás. Si la magia ha llegado a vuestra casa, contarlo en Trustpilot me ayuda muchísimo a que otras familias lo descubran. Solo os llevará un minuto.</R></p>
+            <a href="https://es.trustpilot.com/review/lineamagica.es" target="_blank" rel="noopener noreferrer" onClick={() => trackClick('trustpilot_clic')} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-white/10 font-semibold active:scale-[0.98]">
+              Contarlo en Trustpilot
+            </a>
+          </section>
+        )}
       </div>
     </div>
   );
