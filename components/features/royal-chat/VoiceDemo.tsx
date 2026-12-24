@@ -26,6 +26,12 @@ const DICTADO_MAX_SEGUNDOS = 18;
  * La frase también se puede dictar: el botón de micrófono graba con `useVoiceRecorder`, sube el
  * audio a POST /api/transcribe y la transcripción cae en el mismo campo de texto, editable,
  * antes de escucharla. Escribir sigue siendo el camino por defecto; el micrófono es un atajo.
+ * Al grabar, la fila muestra los controles claros: «Parar» (detiene, transcribe y el texto cae
+ * en el campo), el contador de segundos con el punto de grabación y «Cancelar» (descarta el
+ * audio sin transcribir). La parada automática a los 18 s queda como red de seguridad.
+ *
+ * La tarjeta está compactada en móvil (rejilla de 4 columnas, campo de 2 filas, espaciados
+ * cortos) para que se vea entera de una vez en una pantalla típica sin hacer scroll dentro.
  */
 export function VoiceDemo({ embed = false }: { embed?: boolean }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>('papa_noel');
@@ -89,6 +95,20 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
     }
   }, [stop]);
 
+  // Cancelar el dictado: se detiene la grabación y el audio se descarta, sin transcribir.
+  // Comparte la guarda con pararYTranscribir para que no se crucen si la parada automática
+  // de los 18 s salta en el mismo instante.
+  const cancelarDictado = useCallback(async () => {
+    if (subiendoRef.current) return;
+    subiendoRef.current = true;
+    try {
+      await stop();
+      setErrorDictado('');
+    } finally {
+      subiendoRef.current = false;
+    }
+  }, [stop]);
+
   // Parada automática al llegar al tope del dictado.
   useEffect(() => {
     if (recording && elapsed >= DICTADO_MAX_SEGUNDOS) void pararYTranscribir();
@@ -131,7 +151,7 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
 
   return (
     <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto max-w-md lg:max-w-3xl'}>
-      <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-5 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-7">
+      <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-4 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-6">
         {/* Halo cálido y destellos: solo decoración, sin imágenes nuevas */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(246,215,122,.16),transparent_62%)]" />
         <span aria-hidden className="anim-twinkle absolute left-4 top-4 text-[13px] text-[#f6d77a]">✦</span>
@@ -141,13 +161,13 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
 
         <div className="relative">
           <p className="text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#f6d77a]/85">✦ Su voz, de verdad ✦</p>
-          <h2 id="prueba-voz-title" className="mb-3 mt-2 text-center font-serif text-[26px] leading-tight text-[#f6d77a] sm:text-[28px]">Pruébalo: escucha su voz</h2>
+          <h2 id="prueba-voz-title" className="mb-2 mt-1.5 text-center font-serif text-[26px] leading-tight text-[#f6d77a] sm:text-[28px]">Pruébalo: escucha su voz</h2>
           <p className="mx-auto max-w-2xl text-center text-[15.5px] leading-relaxed text-[#fff6dc]/85">
             Escribe un mensaje cortito —o díctalo en voz alta—, elige quién lo dice y escúchalo con su voz de verdad.
             Así le llega a tu peque cuando tú escribes desde tu móvil. Sin crear ningún portal: es solo una prueba.
           </p>
 
-          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-2.5" role="group" aria-label="Elige quién lo dice">
+          <div className="mt-4 grid grid-cols-4 gap-1.5 sm:mt-5 sm:grid-cols-3 sm:gap-2.5" role="group" aria-label="Elige quién lo dice">
             {VOICE_DEMO_CHARACTERS.map((c) => {
               const sel = character === c.id;
               return (
@@ -156,7 +176,7 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
                   type="button"
                   onClick={() => setCharacter(c.id)}
                   aria-pressed={sel}
-                  className={`flex flex-col items-center gap-1.5 rounded-2xl px-1.5 py-3 text-center transition duration-200 active:scale-95 motion-reduce:transition-none ${
+                  className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-center transition duration-200 active:scale-95 motion-reduce:transition-none sm:gap-1.5 sm:px-1.5 sm:py-3 ${
                     sel
                       ? 'bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[#2a0f4a] shadow-[0_8px_24px_rgba(246,215,122,.35)]'
                       : 'border border-white/15 bg-white/[.04] text-[#fff6dc] hover:border-[#f6d77a]/40 hover:bg-white/[.08]'
@@ -169,56 +189,72 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
                     height={56}
                     alt={`Avatar de ${c.label}`}
                     decoding="async"
-                    className={`size-14 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)] ${sel ? 'animate-pop' : ''}`}
+                    className={`size-12 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)] sm:size-14 ${sel ? 'animate-pop' : ''}`}
                   />
-                  <span className="text-[13px] font-bold leading-tight">{c.label}</span>
+                  <span className="text-[11px] font-bold leading-tight sm:text-[13px]">{c.label}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="mx-auto mt-4 max-w-xl">
+          <div className="mx-auto mt-3 max-w-xl">
             <label htmlFor="prueba-voz-texto" className="sr-only">Tu mensaje</label>
             <textarea
               id="prueba-voz-texto"
               value={text}
               onChange={(e) => setText(e.target.value)}
               maxLength={VOICE_DEMO_MAX_CHARS}
-              rows={3}
+              rows={2}
               placeholder="¡Hola! Este año me he portado muy bien y he ayudado mucho en casa…"
               className="w-full resize-none rounded-2xl border border-white/15 bg-[#120822]/60 px-4 py-3 text-[15px] leading-snug text-[#fff6dc] placeholder:text-[#fff6dc]/40 focus:border-[#f6d77a]/70 focus:outline-none"
             />
             <div className="mt-1.5 flex min-h-8 items-center justify-between gap-3">
               {soportaDictado ? (
-                <button
-                  type="button"
-                  onClick={recording ? () => void pararYTranscribir() : empezarDictado}
-                  disabled={transcribiendo}
-                  aria-pressed={recording}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition active:scale-95 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60 ${
-                    recording
-                      ? 'border-[#ff9d9d]/70 bg-[#ff9d9d]/10 text-[#ff9d9d]'
-                      : 'border-[#f6d77a]/40 text-[#f6d77a] hover:bg-[#f6d77a]/10'
-                  }`}
-                >
-                  {recording ? (
-                    <>
-                      <span aria-hidden className="anim-dot inline-block size-2 rounded-full bg-[#ff9d9d]" />
-                      Grabando… {Math.floor(elapsed)} s · pulsa para parar
-                    </>
-                  ) : transcribiendo ? (
-                    'Escribiéndolo…'
-                  ) : (
-                    <>
-                      <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
-                        <rect x="9" y="2" width="6" height="12" rx="3" />
-                        <path d="M5 10a7 7 0 0 0 14 0" />
-                        <path d="M12 19v3" />
+                recording ? (
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => void pararYTranscribir()}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#ff9d9d] bg-[#ff9d9d]/15 px-4 py-1.5 text-[13.5px] font-bold text-[#ffb3b3] transition active:scale-95 motion-reduce:transition-none"
+                    >
+                      <svg aria-hidden width="11" height="11" viewBox="0 0 24 24" fill="currentColor" className="shrink-0">
+                        <rect x="5" y="5" width="14" height="14" rx="2.5" />
                       </svg>
-                      Díctalo en voz alta
-                    </>
-                  )}
-                </button>
+                      Parar
+                    </button>
+                    <span className="flex items-center gap-1.5 text-[13px] font-semibold tabular-nums text-[#ff9d9d]">
+                      <span aria-hidden className="anim-dot inline-block size-2 rounded-full bg-[#ff6b6b]" />
+                      {Math.floor(elapsed)} s
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void cancelarDictado()}
+                      className="px-1 py-1.5 text-[12.5px] font-medium text-[#fff6dc]/55 underline-offset-2 transition hover:text-[#fff6dc]/85 hover:underline active:scale-95 motion-reduce:transition-none"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={empezarDictado}
+                    disabled={transcribiendo}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#f6d77a]/40 px-3.5 py-1.5 text-[13px] font-semibold text-[#f6d77a] transition hover:bg-[#f6d77a]/10 active:scale-95 motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {transcribiendo ? (
+                      'Escribiéndolo…'
+                    ) : (
+                      <>
+                        <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+                          <rect x="9" y="2" width="6" height="12" rx="3" />
+                          <path d="M5 10a7 7 0 0 0 14 0" />
+                          <path d="M12 19v3" />
+                        </svg>
+                        Díctalo en voz alta
+                      </>
+                    )}
+                  </button>
+                )
               ) : (
                 <span />
               )}
@@ -230,7 +266,7 @@ export function VoiceDemo({ embed = false }: { embed?: boolean }) {
           </div>
 
           <div className="mx-auto max-w-sm">
-            <button type="button" onClick={escuchar} disabled={estado === 'cargando' || !text.trim()} className={`${BTN_PRIMARY} disabled:cursor-not-allowed disabled:opacity-60`}>
+            <button type="button" onClick={escuchar} disabled={estado === 'cargando' || !text.trim()} className={`${BTN_PRIMARY} !min-h-12 disabled:cursor-not-allowed disabled:opacity-60`}>
               {estado === 'cargando' ? 'Preparando su voz…' : '▶ Escuchar su voz'}
             </button>
           </div>
