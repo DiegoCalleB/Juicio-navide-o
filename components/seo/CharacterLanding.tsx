@@ -5,9 +5,27 @@ import { CopyButton } from '@/components/seo/CopyButton';
 import { paymentsEnabled } from '@/lib/billing';
 import { LANDINGS, LANDING_ORDER, UI, freeAnswerLang, type Landing } from '@/lib/seoLandings';
 import { breadcrumbLd, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
+import { VoiceDemo } from '@/components/features/royal-chat/VoiceDemo';
+import { isVoiceDemoCharacter, type VoiceDemoCharacterId } from '@/lib/voice-demo';
 
 const BTN = 'mx-auto mt-5 flex min-h-14 w-full max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-4 text-center text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]';
 const CARD = 'rounded-2xl border border-white/10 bg-white/[.05] p-4';
+
+/**
+ * Personaje con el que abre la prueba de voz en esta landing, o null si no lleva demo:
+ * solo las landings de chat en castellano (la demo y sus voces son solo en castellano) de un
+ * personaje con voz en la demo. El Tió de Nadal se queda fuera: no tiene voz propia en la
+ * demo (en el producto suena con la del elfo). La de los Reyes Magos abre con Melchor,
+ * porque la demo no tiene a los tres juntos. Las páginas de cartas, la cuenta atrás y
+ * «cuánto deja» comparten plantilla pero no son landings de chat: no llevan la demo.
+ */
+function demoCharacterFor(landing: Landing): VoiceDemoCharacterId | null {
+  if ((landing.lang ?? 'es') !== 'es') return null;
+  if (!landing.path.startsWith('/chat-')) return null;
+  if (landing.characterId === 'reyes_magos') return 'melchor';
+  const id = landing.characterId;
+  return isVoiceDemoCharacter(id) ? id : null;
+}
 
 /**
  * Landing de un personaje (componente de servidor: todo el contenido SEO sale en el HTML inicial).
@@ -19,6 +37,7 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
   const pay = paymentsEnabled();
   const faqs = landing.faq.map((f) => ({ ...f, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay)) }));
   const cta = landing.ctaHref ?? `/crear?personaje=${landing.characterId}&src=${landing.id}`;
+  const demoCharacter = demoCharacterFor(landing);
   // Solo existen portadas propias en /en, /it y /fr: el catalán y el euskera cuelgan de la portada principal (antes enlazaban a /ca y /eu, que dan 404).
   const homePath = lang === 'en' || lang === 'it' || lang === 'fr' ? `/${lang}` : '/';
   const others = (landing.related ?? LANDING_ORDER.filter((id) => id !== landing.id)).map((id) => LANDINGS[id]);
@@ -47,6 +66,12 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
           {landing.countdown && <Countdown {...landing.countdown} units={ui.cdUnits} todayText={ui.cdToday} />}
         </header>
+
+        {demoCharacter && (
+          <div className="mt-9">
+            <VoiceDemo initialCharacter={demoCharacter} />
+          </div>
+        )}
 
         <section aria-labelledby="pasos" className="mt-9">
           <h2 id="pasos" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.stepsTitle}</h2>
