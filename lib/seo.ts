@@ -1,5 +1,5 @@
 import { extraPortalsPaid, paymentsEnabled } from '@/lib/billing';
-import { SOCIAL, PINTEREST_URL } from '@/lib/social';
+import { SOCIAL, PINTEREST_URL, THREADS_URL, TRUSTPILOT_URL } from '@/lib/social';
 import { getSiteUrl } from '@/lib/site';
 
 export const SITE_NAME = 'Línea Mágica';
@@ -45,15 +45,18 @@ export interface Crumb { name: string; path: string }
 /** Organization canónica (#org). La misma en home, guías y /sobre-linea-magica para que buscadores e IA resuelvan una sola entidad. */
 export function organizationLd() {
   const url = getSiteUrl();
-  return {
+  const ld = {
     '@type': 'Organization', '@id': `${url}/#org`, name: SITE_NAME, alternateName: [SITE_ALTERNATE_NAME, 'lineamagica.es', 'Linea Magica', 'lineamagica'], url,
     logo: { '@type': 'ImageObject', url: `${url}/icon.png` }, image: `${url}/icon.png`,
     description: BRAND_DESCRIPTION, disambiguatingDescription: BRAND_DISAMBIGUATION,
     areaServed: { '@type': 'Country', name: 'España', identifier: 'ES' },
     knowsAbout: ['Papá Noel', 'Reyes Magos', 'elfo travieso', 'Ratoncito Pérez', 'Olentzero', 'Tió de Nadal', 'Apalpador', 'Navidad en España'],
-    sameAs: [...new Set([...SOCIAL.map((x) => x.url), PINTEREST_URL].filter(Boolean))],
+    sameAs: [...SOCIAL.map((x) => x.url), PINTEREST_URL, THREADS_URL, TRUSTPILOT_URL].filter(Boolean),
     ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: process.env.NEXT_PUBLIC_CONTACT_EMAIL, availableLanguage: ['es'] } } : {}),
   };
+  // Pinterest está en SOCIAL y además entra como PINTEREST_URL: se deduplica para que no salga dos veces en el sameAs.
+  ld.sameAs = [...new Set(ld.sameAs)];
+  return ld;
 }
 
 /** WebSite canónico (#web), con el nombre desambiguado para la búsqueda de marca. */
