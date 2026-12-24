@@ -22,7 +22,7 @@ export async function latido(id: string, pais: string): Promise<void> {
   if (Math.random() < 0.05) await db.from('presencia').delete().lt('visto', new Date(ahora - LIMPIEZA_MS).toISOString());
 }
 
-/** Personas conectadas ahora mismo. Si falla la base de datos, devuelve 0 (no se enseña nada). */
+/** Personas conectadas ahora mismo, cifra exacta sin redondear. Si falla la base de datos, devuelve 0 (y la portada enseña ese 0 tal cual). */
 export async function conectadosAhora(): Promise<number> {
   const { count, error } = await getAdminClient()
     .from('presencia')

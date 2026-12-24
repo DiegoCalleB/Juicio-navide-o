@@ -293,9 +293,10 @@ let familiasHoyCache: { n: number; day: string; at: number } | null = null;
 /**
  * Familias distintas ACTIVAS hoy (hora de Madrid): las que han creado un portal hoy
  * (`rooms.created_at`) más las que han enviado mensajes hoy en portales que ya tenían
- * (`room_messages` del día, unido a su portal). Es la cifra honesta de «hoy ya la han
- * usado X familias» que enseña la portada: cuenta también a las que vuelven, no solo
- * a las nuevas. Se lee una ventana amplia (48 h) y se filtra por el día de Madrid de
+ * (`room_messages` del día, unido a su portal). Cuenta también a las que vuelven, no
+ * solo a las nuevas. La portada enseñaba esta cifra («Hoy ya la han usado X
+ * familias») hasta el 24-dic, cuando el dueño pidió contar peques: ahora enseña
+ * `pequesActivosHoy`. Se lee una ventana amplia (48 h) y se filtra por el día de Madrid de
  * cada fecha, para no depender de la zona horaria guardada. Se guarda 1 minuto en
  * memoria para no leer las tablas en cada latido de presencia. Nunca rompe: si falla,
  * 0 (y la línea no se enseña).
@@ -337,6 +338,63 @@ export async function familiasActivasHoy(): Promise<number> {
     }
     familiasHoyCache = { n: familias.size, day, at: Date.now() };
     return familias.size;
+  } catch {
+    return 0;
+  }
+}
+
+let pequesHoyCache: { n: number; day: string; at: number } | null = null;
+
+/**
+ * Peques distintos ACTIVOS hoy (hora de Madrid): los de los portales creados hoy más
+ * los de los portales con mensajes hoy. Es la misma actividad que cuenta
+ * `familiasActivasHoy`, pero por peque (familia + nombre, como en `pequesUnicos`: un
+ * peque con varios seres cuenta una sola vez) en vez de por familia. Es la cifra que
+ * enseña la portada desde el 24-dic por decisión del dueño: «Hoy ya la han usado X
+ * peques». Misma ventana (48 h con filtro por día de Madrid) y misma caché de 1
+ * minuto. Nunca rompe: si falla, 0 (y la línea no se enseña).
+ */
+export async function pequesActivosHoy(): Promise<number> {
+  const day = madridDay();
+  if (pequesHoyCache && pequesHoyCache.day === day && Date.now() - pequesHoyCache.at < 60_000) return pequesHoyCache.n;
+  if (isMemoryStore()) return 0;
+  try {
+    const db = getAdminClient();
+    const desde = new Date(Date.now() - 48 * 3_600_000).toISOString();
+    const peques = new Set<string>();
+    const clave = (familyHash: string | null, childName: string | null) =>
+      familyHash && childName ? `${familyHash}|${childName.toLowerCase()}` : null;
+    // Portales creados hoy: su peque cuenta como activo.
+    for (let i = 0; ; i += 1000) {
+      const { data, error } = await db.from('rooms').select('family_hash,child_name,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
+      if (error) throw new Error(error.message);
+      for (const r of (data ?? []) as { family_hash: string | null; child_name: string | null; created_at: string }[]) {
+        const k = clave(r.family_hash, r.child_name);
+        if (k && madridDay(new Date(r.created_at)) === day) peques.add(k);
+      }
+      if (!data || data.length < 1000) break;
+    }
+    // Mensajes de hoy en cualquier portal: el peque de ese portal también cuenta.
+    const salasConMensajes = new Set<string>();
+    for (let i = 0; ; i += 1000) {
+      const { data, error } = await db.from('room_messages').select('room_id,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
+      if (error) throw new Error(error.message);
+      for (const m of (data ?? []) as { room_id: string; created_at: string }[]) {
+        if (madridDay(new Date(m.created_at)) === day) salasConMensajes.add(m.room_id);
+      }
+      if (!data || data.length < 1000) break;
+    }
+    const ids = [...salasConMensajes];
+    for (let i = 0; i < ids.length; i += 200) {
+      const { data, error } = await db.from('rooms').select('family_hash,child_name').in('id', ids.slice(i, i + 200));
+      if (error) throw new Error(error.message);
+      for (const r of (data ?? []) as { family_hash: string | null; child_name: string | null }[]) {
+        const k = clave(r.family_hash, r.child_name);
+        if (k) peques.add(k);
+      }
+    }
+    pequesHoyCache = { n: peques.size, day, at: Date.now() };
+    return peques.size;
   } catch {
     return 0;
   }
