@@ -20,7 +20,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   video_reel: { ev: 'video_reel', detail: ['r1', 'r2'] },
   contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
   prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'planazo_murcia', 'planazo_costablanca', 'ladiversiva', 'pequeplanes', 'sortirambnens'] },
-  prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez'] },
+  prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador'] },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
   extra_pase_clic: { ev: 'extra_pase_clic' },

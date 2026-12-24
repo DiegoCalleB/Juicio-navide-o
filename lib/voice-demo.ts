@@ -6,7 +6,7 @@ import type { CharacterId } from '@/lib/characters';
  * servidor): solo datos y reglas de la demo, nada de claves ni de red.
  */
 
-/** Personajes con voz propia en castellano configurada en lib/voice.ts. */
+/** Personajes con voz en castellano configurada en lib/voice.ts (el Apalpador, de momento, con la de Olentzero). */
 export const VOICE_DEMO_CHARACTERS = [
   { id: 'papa_noel', label: 'Papá Noel' },
   { id: 'melchor', label: 'Rey Melchor' },
@@ -14,6 +14,8 @@ export const VOICE_DEMO_CHARACTERS = [
   { id: 'baltasar', label: 'Rey Baltasar' },
   { id: 'duende_chispa', label: 'El elfo travieso' },
   { id: 'raton_perez', label: 'Ratoncito Pérez' },
+  { id: 'olentzero', label: 'Olentzero' },
+  { id: 'apalpador', label: 'El Apalpador' },
 ] as const satisfies readonly { id: CharacterId; label: string }[];
 
 export type VoiceDemoCharacterId = (typeof VOICE_DEMO_CHARACTERS)[number]['id'];

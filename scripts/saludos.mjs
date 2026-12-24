@@ -14,6 +14,8 @@ const VOICES = {
   melchor: 'QtPMrakdgePQIUwOX7Ut',
   gaspar: 'DDpfIxnPLRqm8Yhvf5Ou',
   baltasar: 'LdvLRu0MKMGFvQ4uNHdR',
+  olentzero: 'U11kvSHXxYZt6Ot3EOzC',
+  apalpador: 'U11kvSHXxYZt6Ot3EOzC', // provisional: la voz de Olentzero hasta elegir una propia
 };
 const HOLA = {
   papa_noel: '[risas] ¡Jo, jo, jo! ¡Hola!',
@@ -23,6 +25,8 @@ const HOLA = {
   melchor: '¡Hola!',
   gaspar: '¡Hola!',
   baltasar: '¡Hola!',
+  olentzero: '¡Hola!',
+  apalpador: '¡Hola!',
 };
 const BODY = {
   papa_noel: '[cálido] ¡Qué alegría que hayas abierto mi mensaje! Aquí en el Polo Norte no para de nevar, y los renos y yo estábamos deseando hablar contigo. Escríbeme cuando quieras: te leo siempre.',
@@ -32,6 +36,8 @@ const BODY = {
   melchor: 'Soy el Rey Melchor. Venimos desde Oriente con nuestros camellos, siguiendo la estrella, y he leído tu carta con muchísima atención. Escríbeme cuando quieras: los pajes me traen tus mensajes al momento.',
   gaspar: 'Soy el Rey Gaspar. Hemos cruzado el desierto siguiendo la estrella, y mi camello no deja de preguntar por ti. He leído tu carta con muchísimo cariño. Escríbeme cuando quieras: aquí estoy.',
   baltasar: 'Soy el Rey Baltasar. [cálido] Desde Oriente, bajo la luz de la estrella, he leído tu carta con muchísima ilusión. Mis pajes me traerán todos tus mensajes. Escríbeme cuando quieras.',
+  olentzero: 'Soy Olentzero, el carbonero del monte. [cálido] Paso el año haciendo carbón en mi txabola, y en Nochebuena bajo con mi saco a dejarte tus regalos. He leído tu carta junto al fuego y me ha hecho muchísima ilusión. Escríbeme cuando quieras: aquí estoy.',
+  apalpador: 'Soy el Apalpador. [cálido] ¡Bo Nadal! Vivo entre los castaños de las montañas de Galicia, y en estas fechas bajo a visitar a los niños y a palparles la barriguiña, para ver si han comido bien. Escríbeme cuando quieras: te leo con muchísimo cariño.',
 };
 
 const key = process.env.ELEVENLABS_API_KEY;
