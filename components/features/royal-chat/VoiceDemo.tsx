@@ -14,8 +14,12 @@ import { BTN_PRIMARY } from '../ui';
  * El brillo es el de la casa, sin assets nuevos: cielo estrellado .royal-sky, destellos
  * .anim-twinkle y puntos .anim-dot de app/globals.css (todos se apagan solos con
  * prefers-reduced-motion, igual que .animate-pop de Tailwind).
+ *
+ * Con `embed` es la variante del widget para webs externas (/embed/voz): mismo comportamiento,
+ * pero la escucha se cuenta como 'prueba_voz_embed' y el enlace final sale del iframe
+ * (URL absoluta con target _top) en vez de navegar dentro de él.
  */
-export function VoiceDemo() {
+export function VoiceDemo({ embed = false }: { embed?: boolean }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>('papa_noel');
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
@@ -49,7 +53,7 @@ export function VoiceDemo() {
       urlRef.current = url;
       setAudioUrl(url);
       setEstado('idle');
-      trackClick('prueba_voz', character);
+      trackClick(embed ? 'prueba_voz_embed' : 'prueba_voz', character);
     } catch {
       setError('La voz no está disponible ahora mismo. Inténtalo de nuevo.');
       setEstado('error');
@@ -57,7 +61,7 @@ export function VoiceDemo() {
   };
 
   return (
-    <section aria-labelledby="prueba-voz-title" className="mx-auto max-w-md lg:max-w-3xl">
+    <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto max-w-md lg:max-w-3xl'}>
       <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-5 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-7">
         {/* Halo cálido y destellos: solo decoración, sin imágenes nuevas */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(246,215,122,.16),transparent_62%)]" />
@@ -156,7 +160,11 @@ export function VoiceDemo() {
               </p>
               <p className="mt-1 text-center text-[13.5px] text-[#fff6dc]/75">
                 ¿Te imaginas su cara al oírlo?{' '}
-                <Link href="/crear" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</Link>
+                {embed ? (
+                  <a href="https://www.lineamagica.es/crear" target="_top" rel="noreferrer" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</a>
+                ) : (
+                  <Link href="/crear" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</Link>
+                )}
               </p>
             </div>
           )}
