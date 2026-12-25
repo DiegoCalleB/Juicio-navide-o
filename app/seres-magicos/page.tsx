@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   title: { absolute: `${TITLE} · ${SITE_NAME}` },
   description: DESC,
   alternates: { canonical: PATH },
-  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'es_ES', title: TITLE, description: DESC, url: PATH },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC },
+  openGraph: { type: 'website', siteName: SITE_NAME, locale: 'es_ES', title: TITLE, description: DESC, url: PATH, images: ['/opengraph-image'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/opengraph-image'] },
 };
 
 /** Hub indexable: enlaza a cada ser mágico y a todas sus páginas públicas. */
