@@ -32,6 +32,10 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * personaje ya elegido —en la de los Reyes Magos, Melchor— en vez de con Papá Noel, que sigue
  * siendo el valor por defecto de la portada y del embed.
  *
+ * Con `reyesPrimero` (solo la portada en fase 'reyes') la rejilla abre con los tres Reyes
+ * —Melchor, Gaspar y Baltasar— y sigue con el resto en su orden de siempre; sin la prop
+ * (embed y landings) el orden es el de VOICE_DEMO_CHARACTERS, intacto.
+ *
  * La frase también se puede dictar: el botón de micrófono graba con `useVoiceRecorder`, sube el
  * audio a POST /api/transcribe y la transcripción cae en el mismo campo de texto, editable,
  * antes de escucharla. Escribir sigue siendo el camino por defecto; el micrófono es un atajo.
@@ -192,7 +196,7 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
   );
 }
 
-export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId }) {
+export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter, reyesPrimero = false }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId; reyesPrimero?: boolean }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>(initialCharacter);
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
@@ -315,6 +319,11 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
     }
   };
 
+  // En fase de Reyes (solo la portada), los tres Reyes abren la rejilla; el resto sigue en su orden.
+  const personajes = reyesPrimero
+    ? [...VOICE_DEMO_CHARACTERS.filter((c) => c.id === 'melchor' || c.id === 'gaspar' || c.id === 'baltasar'), ...VOICE_DEMO_CHARACTERS.filter((c) => c.id !== 'melchor' && c.id !== 'gaspar' && c.id !== 'baltasar')]
+    : VOICE_DEMO_CHARACTERS;
+
   return (
     <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto max-w-md lg:max-w-3xl'}>
       <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-4 pb-6 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-6 sm:pb-10">
@@ -339,7 +348,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
           )}
 
           <div className="mt-3 grid grid-cols-5 gap-1 sm:mt-5 sm:grid-cols-3 sm:gap-2.5" role="group" aria-label="Elige quién lo dice">
-            {VOICE_DEMO_CHARACTERS.map((c) => {
+            {personajes.map((c) => {
               const sel = character === c.id;
               return (
                 <button
