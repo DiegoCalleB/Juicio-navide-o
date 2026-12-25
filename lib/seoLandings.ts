@@ -27,7 +27,7 @@ export const UI: Record<LandingLang, LandingUi> = {
     ideasHint: 'Cambia [Nombre] por el de tu peque y cópialos tal cual.', copy: 'Copiar mensaje', copied: '¡Copiado!',
     cdUnits: ['días', 'horas', 'min', 'seg'], cdToday: '¡Es hoy!',
     faqTitle: 'Preguntas frecuentes', moreTitle: 'Más personajes mágicos',
-    footer: [['/', 'Inicio'], ['/recursos', 'Cartas, ideas y guías'], ['/guia', 'Cómo funciona'], ['/sobre-linea-magica', 'Qué es Línea Mágica'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
+    footer: [['/', 'Inicio'], ['/recursos', 'Cartas, ideas y guías'], ['/guia', 'Cómo funciona'], ['/precios', 'Precios'], ['/sobre-linea-magica', 'Qué es Línea Mágica'], ['/diario-de-chispa', 'Diario del elfo travieso'], ['/terminos', 'Condiciones de uso']],
     moreLinks: ['/privacidad', '/prueba'],
   },
   en: {
@@ -118,14 +118,14 @@ export interface Landing {
 export const freeAnswer = (payments: boolean) =>
   payments
     ? `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase de Navidad con el precio visible antes de pagar.`
-    : 'Los dos primeros seres mágicos de tu peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres mágicos, hay un Pase de Navidad de pago único, sin suscripción.';
+    : 'Los dos primeros seres mágicos de tu peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres mágicos, hay un Pase de Navidad de pago único (3,99 €), sin suscripción.';
 
 const SAFE_ANSWER = 'Solo pedimos el nombre de pila de tu peque: nunca apellidos, dirección ni teléfono. No hay cuentas ni contraseñas: el portal se abre con un enlace privado que solo tiene quien tú elijas. La conversación se borra sola a los 45 días, o pasadas las fiestas si eso es más tarde, y tú puedes borrarla antes.';
 const NOAPP_ANSWER = 'No. Todo funciona desde el navegador del móvil, la tablet o el ordenador, con un enlace. Si quieres, puedes añadirlo a la pantalla de inicio para abrirlo como una app.';
 const PANEL_ANSWER = 'Desde el tuyo. Tienes un panel privado con la conversación en directo y respondes como el personaje, con texto, foto o vídeo, ahora mismo o programado para más tarde. Tu peque usa su propio enlace en su móvil o tablet.';
 
 const STEPS = (who: string): [string, string][] => [
-  ['Crea su portal', `Escribe solo el nombre de pila de tu peque y elige a ${who}. Tarda un minuto.`],
+  ['Crea su portal', `Escribe solo el nombre de pila de tu peque y elige ${who.startsWith('el ') ? `al ${who.slice(3)}` : `a ${who}`}. Tarda un minuto.`],
   ['Dale su enlace privado', `Es un enlace solo suyo: ábrelo en su móvil o tablet y ${who} le saluda por su nombre.`],
   ['Contesta como si fueras él', 'Desde tu panel ves la conversación y respondes con texto, fotos o vídeo. Si no sabes qué decir, tienes ideas de mensajes para cada momento.'],
 ];
