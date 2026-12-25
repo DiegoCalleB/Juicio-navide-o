@@ -77,7 +77,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
           )}
           {peques >= 100 && (
-            <p className={portales >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13px] font-semibold text-[#f6d77a]'}>Más de {Math.floor((peques - 1) / 10) * 10} peques ya tienen su línea mágica</p>
+            <p className={portales >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13px] font-semibold text-[#f6d77a]'}>Más de {Math.floor((peques - 1) / 10) * 10} peques ya están hablando en directo con sus seres mágicos</p>
           )}
           {(locale === 'es' || locale === 'es-419') && (
             <div className="mt-6 lg:mt-8">
