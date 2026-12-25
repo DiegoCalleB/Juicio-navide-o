@@ -81,7 +81,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           )}
           {(locale === 'es' || locale === 'es-419') && (
             <div className="mt-6 lg:mt-8">
-              <VoiceDemo sampleCharacter={hero.defaultCharacter} initialCharacter={hero.phase === 'reyes' ? hero.defaultCharacter : undefined} reyesPrimero={hero.phase === 'reyes'} />
+              <VoiceDemo sampleCharacter={hero.defaultCharacter} initialCharacter={hero.phase === 'reyes' ? hero.defaultCharacter : undefined} reyesPrimero={hero.phase === 'reyes'} soloReyes={hero.phase === 'reyes'} />
             </div>
           )}
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
@@ -98,7 +98,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         </header>
 
         <div className="mb-10 lg:mb-0 lg:mx-auto lg:w-full lg:max-w-[34rem]">
-          <LandingVideo />
+          <LandingVideo soloReyes={hero.phase === 'reyes'} />
         </div>
         </div>
 
@@ -153,7 +153,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           </section>
         )}
 
-        <QuienEscribe reyesPrimero={hero.phase === 'reyes'} />
+        <QuienEscribe reyesPrimero={hero.phase === 'reyes'} soloReyes={hero.phase === 'reyes'} />
 
         {(
           <section aria-labelledby="pasos-title" className="mb-10">
