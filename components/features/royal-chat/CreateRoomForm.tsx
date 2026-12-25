@@ -33,7 +33,7 @@ type Reading = 'yes' | 'learning' | 'no';
 interface Extra { name: string; characterId: CharacterId | ''; reading: Reading }
 interface CreatedRoom { name: string; characterId: CharacterId; alias: string; gender: 'm' | 'f'; child: string; parent: string }
 
-export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, src }: { billing: BillingInfo; defaultCharacter?: CharacterId; initialCharacter?: CharacterId; src?: string }) {
+export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, src, reyesSeason }: { billing: BillingInfo; defaultCharacter?: CharacterId; initialCharacter?: CharacterId; src?: string; reyesSeason?: boolean }) {
   // `defaultCharacter` ya no se marca solo: se destaca como "De temporada" y se obliga a elegir, para que se vean todas las opciones.
   const locale = useLocale();
   const r = useRegional();
@@ -64,6 +64,8 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
   const [pinDone, setPinDone] = useState(false);
   /** El selector de personajes se pliega al elegir uno, para que se vea lo que sigue. */
   const [pickerOpen, setPickerOpen] = useState(!initialCharacter);
+  /** En temporada de Reyes, los personajes de la Navidad ya pasada van en un bloque plegado, cerrado por defecto. */
+  const [navidadOpen, setNavidadOpen] = useState(false);
   /** Paso a paso: 1 = el peque (nombre, lectura, consentimiento) · 2 = el personaje y crear. */
   const [step, setStep] = useState<1 | 2>(1);
   const goStep = (n: 1 | 2) => {
@@ -327,6 +329,44 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
   );
   const picked = characterId ? resolveCharacter(CHARACTERS[characterId], { alias, gender, locale: roomLocale }) : null;
 
+  /** Temporada de Reyes (decisión del dueño, 25-dic): los Reyes arriba del todo del selector y los
+   * seres de la Navidad que ya pasó (elfo, Papá Noel, Olentzero y Tió) juntos en un bloque plegado
+   * al final. El Ratoncito (todo el año) y el Apalpador (aún viene el 31) se quedan en la lista,
+   * sin plegar y en su orden. Fuera de la fase, el selector se pinta exactamente como siempre. */
+  const GRUPOS_NAVIDAD_PASADA: readonly string[] = ['duende', 'noel', 'olentzero', 'tio'];
+  const gruposNavidad = reyesSeason ? CHARACTER_GROUPS.filter((g) => GRUPOS_NAVIDAD_PASADA.includes(g.id)) : [];
+  const gruposVisibles = reyesSeason
+    ? [
+        ...CHARACTER_GROUPS.filter((g) => g.id === 'reyes_juntos' || g.id === 'reyes'),
+        ...CHARACTER_GROUPS.filter((g) => g.id !== 'reyes_juntos' && g.id !== 'reyes' && !GRUPOS_NAVIDAD_PASADA.includes(g.id)),
+      ]
+    : CHARACTER_GROUPS;
+  const renderGroup = (group: (typeof CHARACTER_GROUPS)[number]) => (
+    <div key={group.id}>
+      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-[#f6d77a]/80">{group.label}</p>
+      <div className={`grid gap-2 ${group.ids.length === 1 ? 'grid-cols-1' : 'grid-cols-3'}`}>
+        {group.ids.map((id) => {
+          const c = resolveCharacter(CHARACTERS[id], { locale });
+          const selected = characterId === id;
+          return (
+            <label key={id} className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 transition-colors ${group.ids.length === 1 ? 'flex-row' : 'flex-col text-center'} ${selected ? 'border-[#f6d77a] bg-[#f6d77a]/10' : 'border-white/10 bg-white/[.03]'}`}>
+              <input type="radio" name="character" value={id} checked={selected} onChange={() => setCharacterId(id)} onClick={() => setPickerOpen(false)} className="sr-only" />
+              <RoyalAvatar character={c} size={group.ids.length === 1 ? 52 : 48} />
+              {(defaultCharacter === id || isChristmasDayArrival(id)) && (
+                <span className="rounded-full bg-[#7ee2a8]/15 px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-[#7ee2a8]">En temporada</span>
+              )}
+              <span className={group.ids.length === 1 ? '' : 'contents'}>
+                <span className="block text-[14px] font-bold text-[#fff6dc]">{group.ids.length === 1 ? c.name : c.shortName}</span>
+                <span className="block text-[11px] leading-tight text-[#fff6dc]/55">{c.tagline}</span>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+      {group.id === 'duende' && elfBlock}
+    </div>
+  );
+
   return (
     <>
     <div className="mb-3 text-center">
@@ -444,31 +484,23 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
             )}
           </>
         )}
-        {pickerOpen && CHARACTER_GROUPS.map((group) => (
-          <div key={group.id}>
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-[#f6d77a]/80">{group.label}</p>
-            <div className={`grid gap-2 ${group.ids.length === 1 ? 'grid-cols-1' : 'grid-cols-3'}`}>
-              {group.ids.map((id) => {
-                const c = resolveCharacter(CHARACTERS[id], { locale });
-                const selected = characterId === id;
-                return (
-                  <label key={id} className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 transition-colors ${group.ids.length === 1 ? 'flex-row' : 'flex-col text-center'} ${selected ? 'border-[#f6d77a] bg-[#f6d77a]/10' : 'border-white/10 bg-white/[.03]'}`}>
-                    <input type="radio" name="character" value={id} checked={selected} onChange={() => setCharacterId(id)} onClick={() => setPickerOpen(false)} className="sr-only" />
-                    <RoyalAvatar character={c} size={group.ids.length === 1 ? 52 : 48} />
-                    {(defaultCharacter === id || isChristmasDayArrival(id)) && (
-                      <span className="rounded-full bg-[#7ee2a8]/15 px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-[#7ee2a8]">En temporada</span>
-                    )}
-                    <span className={group.ids.length === 1 ? '' : 'contents'}>
-                      <span className="block text-[14px] font-bold text-[#fff6dc]">{group.ids.length === 1 ? c.name : c.shortName}</span>
-                      <span className="block text-[11px] leading-tight text-[#fff6dc]/55">{c.tagline}</span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          {group.id === 'duende' && elfBlock}
+        {pickerOpen && gruposVisibles.map((group) => renderGroup(group))}
+        {pickerOpen && gruposNavidad.length > 0 && (
+          <div>
+            <button type="button" onClick={() => setNavidadOpen((v) => !v)} aria-expanded={navidadOpen} className="flex w-full items-center justify-between gap-2 rounded-2xl border border-white/10 bg-white/[.03] px-3 py-2.5 text-left">
+              <span>
+                <span className="block text-[11px] font-bold uppercase tracking-widest text-[#f6d77a]/80">Personajes de Navidad</span>
+                <span className="mt-0.5 block text-[11px] leading-tight text-[#fff6dc]/55">Su día ya ha pasado este año, pero puedes elegirlos igualmente.</span>
+              </span>
+              <span className="shrink-0 text-[12px] font-semibold text-[#f6d77a]">{navidadOpen ? 'Ocultar ▴' : 'Toca para verlos ▾'}</span>
+            </button>
+            {navidadOpen && (
+              <div className="mt-3 space-y-3">
+                {gruposNavidad.map((group) => renderGroup(group))}
+              </div>
+            )}
           </div>
-        ))}
+        )}
       </fieldset>
 
       {extras.map((x, i) => (

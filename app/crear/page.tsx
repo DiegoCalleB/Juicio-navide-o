@@ -22,6 +22,7 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
   await trackEntry('crear_vista', src);
   const initialCharacter = personaje && isCharacterId(personaje) ? personaje : undefined;
   const billing = billingInfo();
+  const hero = heroFor(siteNow());
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -47,7 +48,7 @@ export default async function CrearPage({ searchParams }: { searchParams: Promis
           </ul>
         </section>
         <section id="crear" aria-label="Abrir el portal">
-          <CreateRoomForm src={origen} billing={billing} defaultCharacter={heroFor(siteNow()).defaultCharacter} initialCharacter={initialCharacter} />
+          <CreateRoomForm src={origen} billing={billing} defaultCharacter={hero.defaultCharacter} reyesSeason={hero.phase === 'reyes'} initialCharacter={initialCharacter} />
         </section>
       </div>
     </div>
