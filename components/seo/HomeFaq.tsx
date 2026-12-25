@@ -10,7 +10,7 @@ const FAQS: Record<HomeLang, { title: string; items: { q: string; a: string }[] 
   es: {
     title: 'Preguntas frecuentes',
     items: [
-      { q: '¿Qué es Línea Mágica?', a: 'Un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez escriben a tu peque por su nombre. Los mensajes los escribes tú como familia.' },
+      { q: '¿Qué es Línea Mágica?', a: 'Un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso o el Ratoncito Pérez —y también el Olentzero, el Tió de Nadal o el Apalpador— escriben a tu peque por su nombre. Los mensajes los escribes tú como familia.' },
       { q: '¿Hace falta descargar algo?', a: 'No. Se abre desde el navegador del móvil, la tablet o el ordenador, con un enlace privado.' },
       { q: '¿Cuánto cuesta?', a: '__FREE__' },
     ],
