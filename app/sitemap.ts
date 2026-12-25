@@ -20,8 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const hoy = new Date('2026-12-12T00:00:00Z');
   // Páginas de intención y entidad publicadas el 12-dic (audio, alternativa videollamada, sobre, mensaje Reyes, mensajes elfo).
   const dic12 = new Date('2026-12-12T00:00:00Z');
-  // Página de prensa publicada el 21-dic.
-  const dic21 = new Date('2026-12-21T00:00:00Z');
+  // Páginas tocadas el 25-dic: prensa (pasada de la auditoría) y precios (entra en el sitemap).
+  const dic25 = new Date('2026-12-25T00:00:00Z');
   // Solo el mundo mágico (REGLA DE ORO): la zona de mayores no se indexa.
   return [
     { url: `${base}/`, lastModified: edited, changeFrequency: 'weekly', priority: 1 },
@@ -36,7 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/audio-papa-noel-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/alternativa-videollamada-papa-noel`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/sobre-linea-magica`, lastModified: dic12, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/prensa`, lastModified: dic21, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/prensa`, lastModified: dic25, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/precios`, lastModified: dic25, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/mensaje-reyes-magos-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/mensajes-elfo-travieso`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/llamada-papa-noel`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },

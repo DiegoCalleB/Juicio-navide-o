@@ -22,6 +22,7 @@ export const absUrl = (path = '/') => `${getSiteUrl()}${path === '/' ? '' : path
  */
 export const HREFLANG_GROUPS: Record<string, string>[] = [
   { es: '/chat-papa-noel', en: '/en/santa-claus', it: '/it/babbo-natale', fr: '/fr/pere-noel' },
+  { es: '/chat-reyes-magos' },
   { es: '/chat-elfo-navidad', en: '/en/elf', it: '/it/elfo', fr: '/fr/lutin' },
   { es: '/chat-ratoncito-perez', en: '/en/tooth-fairy' },
   { es: '/chat-tio-de-nadal', ca: '/ca/xat-tio-de-nadal' },

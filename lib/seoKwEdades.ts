@@ -22,7 +22,7 @@ export const KW_EDADES: Record<string, Guide> = {
     short: 'Llamada de Papá Noel: la alternativa honesta',
     title: 'Llamada de Papá Noel: qué hay y qué no hay',
     description:
-      'En Línea Mágica no hay llamada ni videollamada en directo con Papá Noel: hay un chat privado y audios con su voz que escribe y controla la familia. Empezar es gratis.',
+      'En Línea Mágica no hay llamada ni videollamada con Papá Noel: hay un chat privado y audios con su voz que escribe y controla la familia. Empezar es gratis.',
     h1: 'Llamada de Papá Noel: la alternativa que controlas tú',
     lead: 'Si buscas una llamada de Papá Noel, conviene que lo sepas desde el principio: en Línea Mágica no hay llamada ni videollamada en directo, ni una IA improvisando una conversación con tu peque. Lo que hay es un chat privado donde Papá Noel le escribe por su nombre y le manda audios con su voz, y cada mensaje lo escribes y lo controlas tú desde tu panel. Solo se pide su nombre de pila, sin cuentas ni descargas, y empezar es gratis.',
     characterId: 'papa_noel',

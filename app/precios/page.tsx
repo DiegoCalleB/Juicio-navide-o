@@ -8,13 +8,19 @@ import { DonateCard } from '@/components/features/royal-chat/DonateCard';
 import { BTN_PRIMARY } from '@/components/features/ui';
 import { PricingSection } from '@/components/features/royal-chat/PricingSection';
 import { ShareBar } from '@/components/features/ShareBar';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { absUrl, graphLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
+const PRECIOS_DESCRIPTION =
+  'Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si quieres que le escriban todos, el Pase de Navidad cuesta 3,99 €, pago único.';
 export const metadata: Metadata = {
   title: 'Precios · Prueba gratis y Pase de Navidad',
-  description:
-    'Línea Mágica: los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Papá Noel, los Reyes Magos y el elfo travieso escriben a tu peque por su nombre en un chat privado.',
+  description: PRECIOS_DESCRIPTION,
+  alternates: { canonical: '/precios' },
+  openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES', title: 'Precios · Prueba gratis y Pase de Navidad', description: PRECIOS_DESCRIPTION, url: '/precios', images: ['/opengraph-image'] },
+  twitter: { card: 'summary_large_image', title: 'Precios · Prueba gratis y Pase de Navidad', description: PRECIOS_DESCRIPTION, images: ['/opengraph-image'] },
 };
 
 export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string }> }) {
@@ -24,6 +30,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
   if (!billing.enabled && billing.donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
+      <JsonLd data={graphLd({ '@type': 'Product', name: 'Pase de Navidad de Línea Mágica', description: 'El Pase de Navidad de Línea Mágica: pago único de 3,99 € que abre todos los seres mágicos para todos los peques de la familia. Sin suscripción.', offers: { '@type': 'Offer', url: absUrl('/precios'), price: '3.99', priceCurrency: 'EUR', priceValidUntil: '2027-01-20', availability: 'https://schema.org/InStock' } })} />
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 lg:max-w-5xl lg:pt-10">
         <nav className="mb-6 flex items-center justify-between">

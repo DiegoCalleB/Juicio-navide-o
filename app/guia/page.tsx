@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: '/guia' },
-  openGraph: { type: 'article', siteName: 'Línea Mágica', locale: 'es_ES', title: TITLE, description: DESCRIPTION, url: '/guia' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { type: 'article', siteName: 'Línea Mágica', locale: 'es_ES', title: TITLE, description: DESCRIPTION, url: '/guia', images: ['/opengraph-image'] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/opengraph-image'] },
 };
 
 const PASOS: { n: string; t: string; d: string; extra?: string; imgs?: { src: string; alt: string; cap: string }[] }[] = [

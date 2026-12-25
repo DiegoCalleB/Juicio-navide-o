@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: { absolute: L.title + ' · Línea Mágica' },
   description: L.description,
   alternates: landingAlternates(L.path),
-  openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'it_IT', title: L.title, description: L.description, url: L.path },
-  twitter: { card: 'summary_large_image', title: L.title, description: L.description },
+  openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'it_IT', title: L.title, description: L.description, url: L.path, images: ['/opengraph-image'] },
+  twitter: { card: 'summary_large_image', title: L.title, description: L.description, images: ['/opengraph-image'] },
 };
 
 export default function Page() {
