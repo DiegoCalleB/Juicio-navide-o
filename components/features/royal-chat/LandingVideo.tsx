@@ -20,8 +20,12 @@ export function contar(ev: 'ver' | 'ig' | 'seguir' | 'wa') {
 /**
  * «Míralo en acción». Se deslizan de lado. No se carga nada de Instagram hasta pulsar un vídeo: la portada sigue
  * ligera y sin terceros. Si el primero no carga, queda el MP4 propio como respaldo.
+ * Con `soloReyes` (la portada en fase 'reyes') el escaparate de vídeos es 100 % Reyes: solo
+ * queda el reel de los Reyes Magos y los del elfo quedan aparcados hasta el año que viene
+ * (y sin el respaldo propio, que es un vídeo del elfo: el enlace pasa a ser el de Instagram).
  */
-export function LandingVideo() {
+export function LandingVideo({ soloReyes = false }: { soloReyes?: boolean }) {
+  const reels = soloReyes ? REELS.filter((r) => r.id === 'DhJRl-3OQpE') : REELS;
   const [abiertos, setAbiertos] = useState<Record<string, 'reel' | 'propio'>>({});
   const abrir = (id: string) => {
     setAbiertos((a) => ({ ...a, [id]: 'reel' }));
@@ -32,7 +36,7 @@ export function LandingVideo() {
     <section aria-labelledby="video-title" className="text-center">
       <h2 id="video-title" className="mb-3 font-serif text-[24px] text-[#f6d77a]">Míralo en acción</h2>
       <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:justify-center lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {REELS.map((r, i) => {
+        {reels.map((r, i) => {
           const modo = abiertos[r.id];
           return (
             <li key={r.id} className="w-[15.5rem] shrink-0 snap-center">
@@ -67,7 +71,7 @@ export function LandingVideo() {
               {modo === 'reel' && (
                 <p className="mt-2 text-[12.5px] text-[#fff6dc]/60">
                   ¿No carga?{' '}
-                  {i === 0 ? (
+                  {i === 0 && !soloReyes ? (
                     <button type="button" onClick={() => setAbiertos((a) => ({ ...a, [r.id]: 'propio' }))} className="underline underline-offset-2">Míralo aquí</button>
                   ) : (
                     <a href={REEL_URL(r.id)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Ábrelo en Instagram</a>

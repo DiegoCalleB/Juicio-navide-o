@@ -36,6 +36,11 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * —Melchor, Gaspar y Baltasar— y sigue con el resto en su orden de siempre; sin la prop
  * (embed y landings) el orden es el de VOICE_DEMO_CHARACTERS, intacto.
  *
+ * Con `soloReyes` (la portada y el embed en fase 'reyes'; decisión del dueño, 25-dic) la
+ * rejilla muestra SOLO a los tres Reyes: el elfo queda aparcado hasta el año que viene y
+ * los demás seres esperan a que pase la fase. Quien pasa `soloReyes` pasa también
+ * `initialCharacter` con uno de los tres (Melchor), para que el elegido esté en la rejilla.
+ *
  * La frase también se puede dictar: el botón de micrófono graba con `useVoiceRecorder`, sube el
  * audio a POST /api/transcribe y la transcripción cae en el mismo campo de texto, editable,
  * antes de escucharla. Escribir sigue siendo el camino por defecto; el micrófono es un atajo.
@@ -196,7 +201,7 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
   );
 }
 
-export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter, reyesPrimero = false }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId; reyesPrimero?: boolean }) {
+export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter, reyesPrimero = false, soloReyes = false }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId; reyesPrimero?: boolean; soloReyes?: boolean }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>(initialCharacter);
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
@@ -320,9 +325,13 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
   };
 
   // En fase de Reyes (solo la portada), los tres Reyes abren la rejilla; el resto sigue en su orden.
-  const personajes = reyesPrimero
-    ? [...VOICE_DEMO_CHARACTERS.filter((c) => c.id === 'melchor' || c.id === 'gaspar' || c.id === 'baltasar'), ...VOICE_DEMO_CHARACTERS.filter((c) => c.id !== 'melchor' && c.id !== 'gaspar' && c.id !== 'baltasar')]
-    : VOICE_DEMO_CHARACTERS;
+  // Con `soloReyes` (portada y embed en fase 'reyes') el escaparate es solo de Reyes: se filtra.
+  const esRey = (id: VoiceDemoCharacterId) => id === 'melchor' || id === 'gaspar' || id === 'baltasar';
+  const personajes = soloReyes
+    ? VOICE_DEMO_CHARACTERS.filter((c) => esRey(c.id))
+    : reyesPrimero
+      ? [...VOICE_DEMO_CHARACTERS.filter((c) => esRey(c.id)), ...VOICE_DEMO_CHARACTERS.filter((c) => !esRey(c.id))]
+      : VOICE_DEMO_CHARACTERS;
 
   return (
     <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto max-w-md lg:max-w-3xl'}>
@@ -347,7 +356,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
             <p className="mt-6 text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#fff6dc]/50">O escribe tú el mensaje</p>
           )}
 
-          <div className="mt-3 grid grid-cols-5 gap-1 sm:mt-5 sm:grid-cols-3 sm:gap-2.5" role="group" aria-label="Elige quién lo dice">
+          <div className={`mt-3 grid gap-1 sm:mt-5 sm:gap-2.5 ${soloReyes ? 'grid-cols-3' : 'grid-cols-5 sm:grid-cols-3'}`} role="group" aria-label="Elige quién lo dice">
             {personajes.map((c) => {
               const sel = character === c.id;
               return (
