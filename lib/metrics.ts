@@ -35,10 +35,6 @@ export const EVENTS = [
   'aviso_primero_clic', // pulsa «Escribirle» en ese aviso
   'apoyo_aviso_vista', // ve el aviso de apoyo (padres con 5 o más mensajes; como mucho cada 30 días)
   'apoyo_aviso_cerrar', // lo cierra con «Ahora no» o la ✕
-  'extra_pase_tarjeta_vista', // ve la tarjeta del empujón al siguiente ser en el panel de su familia (una vez por pestaña)
-  'extra_pase_tarjeta_clic', // pulsa «Ver el Pase» en esa tarjeta
-  'segundo_ser_tarjeta_vista', // ve la tarjeta «puedes tener más» (peque con un solo ser) en el panel de su familia
-  'segundo_ser_tarjeta_clic', // pulsa «Crear su portal» en esa tarjeta
   'extra_pase_bloqueo', // intenta abrir un portal por encima de los gratis de su familia y se le ofrece el Pase (EXTRA_PORTALS_PAID=1)
   'extra_pase_clic', // pulsa «Conseguir el Pase» en esa oferta
   'extra_pase_pagado', // paga ese Pase (una vez por pago)
@@ -57,29 +53,20 @@ export const EVENTS = [
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
   'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
   'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
-  'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, planazo_murcia, planazo_costablanca, ladiversiva, pequeplanes, sortirambnens)
-  'trustpilot_clic', // pulsa «Contarlo en Trustpilot» en la tarjeta del panel de la familia
-  'prueba_voz', // escucha la prueba de voz de la portada (origen = personaje: papa_noel, melchor, gaspar, baltasar, duende_chispa, raton_perez)
-  'prueba_voz_embed', // escucha la prueba de voz desde el widget embebido en una web externa (origen = personaje, igual que prueba_voz)
-  'prueba_voz_muestra', // escucha la muestra ya escrita del personaje de temporada en el hero, con un solo toque (origen = personaje)
-  'prueba_voz_dictado', // dicta la frase de la prueba de voz con el micrófono en vez de escribirla (portada y embed)
-  'panel_dictado', // dicta el mensaje en el panel de padres en vez de escribirlo (una por transcripción completada)
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)
   'video_reel', // abre un vídeo de la portada (origen = r1 o r2)
   'contacto_clic', // pulsa «Contacto» en el pie
   'compartir_wa_clic', // pulsa «Compartir por WhatsApp» en la portada
-  'compartir_vista', // ve la tarjeta «¿Has visto su cara?» en el panel de los padres (origen = personaje)
-  'compartir_click', // pulsa compartir en esa tarjeta (origen = «canal:personaje»: whatsapp o nativo)
-  'primer_mensaje', // primer mensaje del personaje en un portal: el KPI «portal creado → primer mensaje» (origen = personaje)
+  'compartir_nochebuena_vista', // ve la tarjeta «La magia se comparte» en el panel de los padres (solo el 25 dic)
+  'compartir_nochebuena_click', // pulsa «Reenviar por WhatsApp» en esa tarjeta
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
   'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)
   'donar_clic_a', // pulsa «Colaborar» con el titular A
   'donar_clic_b', // pulsa «Colaborar» con el titular B
   'donar_clic', // pulsa «Colaborar» (se abre el pago de Stripe)
   'donar_gracias', // vuelve de Stripe tras un donativo
-  'donativo_pase_activado', // un donativo desde el panel que alcanza el precio activa el Pase (una vez por pago)
   ...VISIT_EVENTS, // quién entra: dispositivo, sistema, navegador, idioma, región, país y ciudad (vis_ portada, pc_ portal creado, pa_ acceso del peque)
 ] as const;
 export type MetricEvent = (typeof EVENTS)[number];
@@ -181,32 +168,13 @@ export async function track(event: MetricEvent, opts: { src?: string | null } = 
 }
 
 /** Los enlaces de «compartir» llevan ?utm_source=…: se traducen al mismo vocabulario de orígenes. */
-const UTM_SRC: Record<string, string> = { whatsapp: 'wa', facebook: 'fb', x: 'x', telegram: 'tg', pinterest: 'pin', native: 'compartido', copy: 'compartido', app: 'app', pequeplanmadrid: 'pequeplanmadrid', pequeplan: 'pequeplanmadrid', chatgpt: 'chatgpt' };
-
-/**
- * Traduce un utm_source al vocabulario de orígenes. Los conocidos usan UTM_SRC y
- * cualquier otro (prensa, newsletters, socios) se registra saneado con su propio
- * nombre en vez de descartarse: descartarlo perdía la atribución de campañas
- * enteras (pasó con utm_source=pequeplanmadrid del reportaje de Peque Plan
- * Madrid, dic-2026: 0 visitas registradas con ese origen). Si el valor lleva
- * dominio («chatgpt.com»), manda la primera etiqueta («chatgpt»). El resultado
- * siempre cumple el formato de origen de metrics_daily (^[a-z0-9_]{1,20}$).
- */
-export function utmSourceOf(utmParam?: string | null): string | undefined {
-  const raw = (utmParam ?? '').trim().toLowerCase();
-  if (!raw) return undefined;
-  if (UTM_SRC[raw]) return UTM_SRC[raw];
-  const first = raw.split('.')[0]!;
-  if (UTM_SRC[first]) return UTM_SRC[first];
-  const clean = first.replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 20);
-  return clean || undefined;
-}
+const UTM_SRC: Record<string, string> = { whatsapp: 'wa', facebook: 'fb', x: 'x', telegram: 'tg', pinterest: 'pin', native: 'compartido', copy: 'compartido' };
 
 /** Origen de la visita de entrada (el mismo que se apunta en «landing»): ?src=, o ?utm_source= de compartir, o la app/web de la que viene. */
 export async function entrySource(srcParam?: string | null, utmParam?: string | null): Promise<string> {
   try {
     const h = await headers();
-    const utm = utmSourceOf(utmParam);
+    const utm = UTM_SRC[(utmParam ?? '').toLowerCase()];
     const host = (h.get('x-forwarded-host') ?? h.get('host') ?? '').split(',')[0]!.trim().replace(/:\d+$/, '');
     return sourceOf(srcParam || utm, h.get('referer'), h.get('user-agent'), host || null);
   } catch {
@@ -285,145 +253,6 @@ export async function familiasAbiertas(): Promise<number> {
     return n;
   } catch {
     return base;
-  }
-}
-
-let familiasHoyCache: { n: number; day: string; at: number } | null = null;
-
-/**
- * Familias distintas ACTIVAS hoy (hora de Madrid): las que han creado un portal hoy
- * (`rooms.created_at`) más las que han enviado mensajes hoy en portales que ya tenían
- * (`room_messages` del día, unido a su portal). Cuenta también a las que vuelven, no
- * solo a las nuevas. La portada enseñaba esta cifra («Hoy ya la han usado X
- * familias») hasta el 24-dic, cuando el dueño pidió contar peques: ahora enseña
- * `pequesActivosHoy`. Se lee una ventana amplia (48 h) y se filtra por el día de Madrid de
- * cada fecha, para no depender de la zona horaria guardada. Se guarda 1 minuto en
- * memoria para no leer las tablas en cada latido de presencia. Nunca rompe: si falla,
- * 0 (y la línea no se enseña).
- */
-export async function familiasActivasHoy(): Promise<number> {
-  const day = madridDay();
-  if (familiasHoyCache && familiasHoyCache.day === day && Date.now() - familiasHoyCache.at < 60_000) return familiasHoyCache.n;
-  if (isMemoryStore()) return 0;
-  try {
-    const db = getAdminClient();
-    const desde = new Date(Date.now() - 48 * 3_600_000).toISOString();
-    const familias = new Set<string>();
-    // Portales creados hoy: su familia cuenta como activa.
-    for (let i = 0; ; i += 1000) {
-      const { data, error } = await db.from('rooms').select('family_hash,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
-      if (error) throw new Error(error.message);
-      for (const r of (data ?? []) as { family_hash: string | null; created_at: string }[]) {
-        if (r.family_hash && madridDay(new Date(r.created_at)) === day) familias.add(r.family_hash);
-      }
-      if (!data || data.length < 1000) break;
-    }
-    // Mensajes de hoy en cualquier portal: la familia de ese portal también cuenta.
-    const salasConMensajes = new Set<string>();
-    for (let i = 0; ; i += 1000) {
-      const { data, error } = await db.from('room_messages').select('room_id,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
-      if (error) throw new Error(error.message);
-      for (const m of (data ?? []) as { room_id: string; created_at: string }[]) {
-        if (madridDay(new Date(m.created_at)) === day) salasConMensajes.add(m.room_id);
-      }
-      if (!data || data.length < 1000) break;
-    }
-    const ids = [...salasConMensajes];
-    for (let i = 0; i < ids.length; i += 200) {
-      const { data, error } = await db.from('rooms').select('family_hash').in('id', ids.slice(i, i + 200));
-      if (error) throw new Error(error.message);
-      for (const r of (data ?? []) as { family_hash: string | null }[]) {
-        if (r.family_hash) familias.add(r.family_hash);
-      }
-    }
-    familiasHoyCache = { n: familias.size, day, at: Date.now() };
-    return familias.size;
-  } catch {
-    return 0;
-  }
-}
-
-let pequesHoyCache: { n: number; day: string; at: number } | null = null;
-
-/**
- * Peques distintos ACTIVOS hoy (hora de Madrid): los de los portales creados hoy más
- * los de los portales con mensajes hoy. Es la misma actividad que cuenta
- * `familiasActivasHoy`, pero por peque (familia + nombre, como en `pequesUnicos`: un
- * peque con varios seres cuenta una sola vez) en vez de por familia. Es la cifra que
- * enseña la portada desde el 24-dic por decisión del dueño: «Hoy ya la han usado X
- * peques». Misma ventana (48 h con filtro por día de Madrid) y misma caché de 1
- * minuto. Nunca rompe: si falla, 0 (y la línea no se enseña).
- */
-export async function pequesActivosHoy(): Promise<number> {
-  const day = madridDay();
-  if (pequesHoyCache && pequesHoyCache.day === day && Date.now() - pequesHoyCache.at < 60_000) return pequesHoyCache.n;
-  if (isMemoryStore()) return 0;
-  try {
-    const db = getAdminClient();
-    const desde = new Date(Date.now() - 48 * 3_600_000).toISOString();
-    const peques = new Set<string>();
-    const clave = (familyHash: string | null, childName: string | null) =>
-      familyHash && childName ? `${familyHash}|${childName.toLowerCase()}` : null;
-    // Portales creados hoy: su peque cuenta como activo.
-    for (let i = 0; ; i += 1000) {
-      const { data, error } = await db.from('rooms').select('family_hash,child_name,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
-      if (error) throw new Error(error.message);
-      for (const r of (data ?? []) as { family_hash: string | null; child_name: string | null; created_at: string }[]) {
-        const k = clave(r.family_hash, r.child_name);
-        if (k && madridDay(new Date(r.created_at)) === day) peques.add(k);
-      }
-      if (!data || data.length < 1000) break;
-    }
-    // Mensajes de hoy en cualquier portal: el peque de ese portal también cuenta.
-    const salasConMensajes = new Set<string>();
-    for (let i = 0; ; i += 1000) {
-      const { data, error } = await db.from('room_messages').select('room_id,created_at').gte('created_at', desde).order('created_at', { ascending: true }).range(i, i + 999);
-      if (error) throw new Error(error.message);
-      for (const m of (data ?? []) as { room_id: string; created_at: string }[]) {
-        if (madridDay(new Date(m.created_at)) === day) salasConMensajes.add(m.room_id);
-      }
-      if (!data || data.length < 1000) break;
-    }
-    const ids = [...salasConMensajes];
-    for (let i = 0; i < ids.length; i += 200) {
-      const { data, error } = await db.from('rooms').select('family_hash,child_name').in('id', ids.slice(i, i + 200));
-      if (error) throw new Error(error.message);
-      for (const r of (data ?? []) as { family_hash: string | null; child_name: string | null }[]) {
-        const k = clave(r.family_hash, r.child_name);
-        if (k) peques.add(k);
-      }
-    }
-    pequesHoyCache = { n: peques.size, day, at: Date.now() };
-    return peques.size;
-  } catch {
-    return 0;
-  }
-}
-
-let pequesCache: { n: number; at: number } | null = null;
-
-/**
- * Peques únicos con línea mágica: combinaciones distintas de familia y nombre en
- * `rooms` (un peque con tres seres cuenta una sola vez). Alimenta la tercera señal de
- * la portada, «Más de N peques ya tienen su línea mágica»: adopción, no contenido —
- * ningún contador público toca los mensajes de las familias. Se guarda 5 minutos en
- * memoria, como los demás contadores de la portada. Nunca rompe: si falla, 0 (y la
- * línea no se enseña).
- */
-export async function pequesUnicos(): Promise<number> {
-  if (pequesCache && Date.now() - pequesCache.at < 300_000) return pequesCache.n;
-  if (isMemoryStore()) return 0;
-  try {
-    const { data, error } = await getAdminClient().from('rooms').select('family_hash,child_name').limit(10_000);
-    if (error) throw new Error(error.message);
-    const vistos = new Set<string>();
-    for (const r of (data ?? []) as { family_hash: string | null; child_name: string | null }[]) {
-      if (r.family_hash && r.child_name) vistos.add(`${r.family_hash}|${r.child_name.toLowerCase()}`);
-    }
-    pequesCache = { n: vistos.size, at: Date.now() };
-    return vistos.size;
-  } catch {
-    return 0;
   }
 }
 
