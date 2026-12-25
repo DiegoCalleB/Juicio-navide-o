@@ -1,7 +1,7 @@
 /** Contadores propios desde el navegador (sin datos personales). Nunca rompen nada. */
 
 /** Eventos de «vista» que se cuentan una vez por pestaña. */
-export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase_tarjeta_vista' | 'segundo_ser_tarjeta_vista'): void {
+export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'compartir_nochebuena_vista'): void {
   try {
     const key = `lm_ev_${ev}`;
     if (sessionStorage.getItem(key)) return;
@@ -12,7 +12,7 @@ export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase
   }
 }
 
-export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'compartir_click' | 'compartir_vista' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'video_reel' | 'contacto_clic' | 'extra_pase_clic' | 'prensa_clic' | 'prueba_voz' | 'prueba_voz_embed' | 'prueba_voz_muestra' | 'prueba_voz_dictado' | 'panel_dictado' | 'extra_pase_tarjeta_clic' | 'segundo_ser_tarjeta_clic' | 'trustpilot_clic';
+export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'video_reel' | 'contacto_clic' | 'extra_pase_clic' | 'compartir_nochebuena_click';
 
 /** Pulsaciones de botones: cada pulsación cuenta. `detail` dice cuál (posición, red, canal…); el servidor solo acepta valores de su lista. */
 export function trackClick(ev: ClickEvent, detail?: string): void {
