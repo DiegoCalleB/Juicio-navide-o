@@ -44,17 +44,17 @@ export function Icon({ id }: { id: SocialId }) {
 }
 
 /**
- * Invitación a seguirnos y a comentar en redes. Solo en la zona de los padres.
+ * Invitación a seguirme y a comentar en redes. Solo en la zona de los padres.
  * Pide opiniones y sugerencias, y deja claro que no hace falta (ni conviene) publicar fotos de los peques.
  */
 export function SocialInvite({ className = '' }: { className?: string }) {
   const links = SOCIAL.filter((s) => s.url);
   if (links.length === 0) return null;
   return (
-    <section aria-label="Seguirnos en redes" className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
-      <p className="font-semibold text-[#f6d77a]">💬 Ayúdanos a crecer y a mejorar</p>
-      <p className="mt-0.5 opacity-80">Si te está gustando, cuéntanos qué tal en redes: un comentario, una idea o un «me gusta» nos ayuda un montón. Y si algo falla o se puede mejorar, ¡dínoslo!</p>
-      <ul className="mt-3 flex flex-wrap gap-2.5" aria-label="Nuestras redes">
+    <section aria-label="Seguirme en redes" className={`rounded-2xl border border-[#f6d77a]/35 bg-[#f6d77a]/[.07] p-3.5 text-[13px] leading-relaxed ${className}`}>
+      <p className="font-semibold text-[#f6d77a]">💬 Ayúdame a crecer y a mejorar</p>
+      <p className="mt-0.5 opacity-80">Si te está gustando, cuéntame qué tal en redes: un comentario, una idea o un «me gusta» me ayuda un montón. Y si algo falla o se puede mejorar, ¡dímelo!</p>
+      <ul className="mt-3 flex flex-wrap gap-2.5" aria-label="Mis redes">
         {links.map((s) => (
           <li key={s.id}>
             <a

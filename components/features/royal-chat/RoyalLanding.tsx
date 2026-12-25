@@ -182,7 +182,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <section aria-labelledby="que-es-title" className="mx-auto mb-10 max-w-md text-center lg:max-w-3xl">
             <h2 id="que-es-title" className={SECTION_TITLE}>¿Qué es Línea Mágica?</h2>
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/80">
-              Línea Mágica es un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso Chispa o el Ratoncito Pérez
+              Línea Mágica es un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso Chispa o el Ratoncito Pérez —y también el Olentzero, el Tió de Nadal o el Apalpador—
               escriben a tu peque por su nombre. Los mensajes los escribes tú desde tu panel y pueden llevar la voz del personaje:
               ningún desconocido ni ninguna IA habla con tu hijo. Funciona en el navegador, sin app ni cuentas, con un enlace privado.
             </p>
@@ -198,7 +198,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <section aria-labelledby="nota-familias" className="mx-auto mb-10 max-w-md rounded-3xl border-2 border-[#f6d77a]/50 bg-[#f6d77a]/[.06] p-5 text-center lg:max-w-3xl">
             <h2 id="nota-familias" className={SECTION_TITLE}>Una nota para las familias 💛</h2>
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
-              Línea Mágica la sostiene una familia como la vuestra, y queremos que la magia siga llegando a más casas.
+              Línea Mágica la sostiene una familia como la vuestra, y quiero que la magia siga llegando a más casas.
               Empezar sigue siendo gratis y sin tarjeta: cada peque tiene gratis a sus dos primeros seres mágicos.
               Si queréis que os escriban todos, el Pase de Navidad ({billing.price}, un solo pago, sin suscripción)
               los abre para todos vuestros peques hasta el 20 de enero.

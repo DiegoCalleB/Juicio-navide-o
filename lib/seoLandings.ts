@@ -201,7 +201,11 @@ export const LANDINGS: Record<LandingId, Landing> = {
     h1: 'Escribe a los Reyes Magos online: chat con Melchor, Gaspar y Baltasar',
     lead: 'Elige a los tres Reyes juntos o al Rey que más ilusión le haga a tu peque: Melchor, Gaspar o Baltasar. Le saludan por su nombre desde Oriente, le preguntan por su carta y le hablan la víspera de Reyes, en una conversación privada y en tiempo real. Tú decides qué le dice y cuándo.',
     who: 'el Rey Mago',
-    steps: STEPS('el Rey Mago que elijas'),
+    steps: [
+      ['Crea su portal', 'Escribe solo el nombre de pila de tu peque y elige al Rey Mago que quieras. Tarda un minuto.'],
+      ['Dale su enlace privado', 'Es un enlace solo suyo: ábrelo en su móvil o tablet y el Rey Mago que elijas le saluda por su nombre.'],
+      ['Contesta como si fueras él', 'Desde tu panel ves la conversación y respondes con texto, fotos o vídeo. Si no sabes qué decir, tienes ideas de mensajes para cada momento.'],
+    ],
     chat: [
       { from: 'personaje', text: 'Querido Mateo, soy Melchor. Mis camellos y yo hemos recibido tu carta en Oriente. Cuéntame, ¿qué tal te has portado?' },
       { from: 'ninio', text: 'Bien. ¿Os va a dar tiempo a llegar a mi casa?' },
@@ -229,7 +233,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
     },
     faq: [
-      { q: '¿Cómo se escribe a los Reyes Magos online?', a: 'Crea el portal de tu peque, elige a Melchor, Gaspar o Baltasar y dale el enlace privado. El Rey le saluda por su nombre y le contesta en el chat, en tiempo real.' },
+      { q: '¿Cómo se escribe a los Reyes Magos online?', a: 'Crea el portal de tu peque, elige a Melchor, Gaspar o Baltasar y dale el enlace privado. El Rey le saluda por su nombre y desde el panel de padres le contestáis en el chat, en tiempo real, con su voz.' },
       { q: '¿Cómo respondo a la carta a los Reyes Magos de mi hijo?', a: 'Abre su portal y contesta tú como los Reyes: acusa recibo de la carta, comenta algo concreto de lo que ha pedido, pregúntale cómo se ha portado y, si hace falta, avísale con cariño de que no todo cabe en los camellos. Abajo tienes ideas de mensajes para copiar.' },
       { q: '¿Cuándo se escribe la carta a los Reyes Magos?', a: 'No hay una fecha oficial. Lo habitual es escribirla a finales de diciembre o a principios de enero y entregarla antes de la noche del 5 de enero, que es cuando llegan los Reyes.' },
       { q: '¿Qué hago si no puedo traerle todo lo que ha pedido?', a: 'Es lo normal. Los Reyes pueden contestar que no todo cabe en los camellos y celebrar lo que sí llega. Tienes un mensaje listo para copiar en «Ideas de mensajes mágicos».' },
@@ -404,7 +408,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
       text: 'El Ratoncito Pérez no es solo de Navidad: puedes abrir un portal cada vez que a tu peque se le caiga un diente. Le acompaña antes de que se caiga, la noche de la visita y la mañana siguiente, cuando encuentra su sorpresa.',
     },
     faq: [
-      { q: '¿Cómo puedo hablar con el Ratoncito Pérez?', a: 'Crea el portal de tu peque, elige al Ratoncito Pérez y dale su enlace privado. El Ratoncito le escribe por su nombre y le contesta en el chat.' },
+      { q: '¿Cómo puedo hablar con el Ratoncito Pérez?', a: 'Crea el portal de tu peque, elige al Ratoncito Pérez y dale su enlace privado. El Ratoncito le escribe por su nombre y desde el panel de padres le contestáis en el chat, en tiempo real, con su voz.' },
       { q: '¿Qué le dejo debajo de la almohada a cambio del diente?', a: 'No hay una regla fija: cada familia decide. Lo más habitual es una moneda pequeña o un detalle sencillo, acompañado de una nota del Ratoncito con el nombre de tu peque. Lo importante es que al despertar encuentre algo y una carta suya.' },
       { q: '¿Qué hago si se me olvida dejar el regalo?', a: 'Pasa en muchas casas. Escribe como el Ratoncito: esa noche había muchísimos dientes que recoger y no le dio tiempo a llegar, pero esta noche pasa sin falta. Tienes el mensaje listo para copiar en «Ideas de mensajes mágicos».' },
       { q: '¿Para qué quiere el Ratoncito Pérez los dientes?', a: 'Depende de la versión que cuentes en casa. La más popular dice que los usa para construir su casita o que los guarda en una colección especial. Elige la que más guste a tu peque y cuéntala siempre igual.' },

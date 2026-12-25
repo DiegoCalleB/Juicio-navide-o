@@ -51,7 +51,7 @@ export function DiarioEnPortada({ now }: { now: Date }) {
       )}
 
       <p className="mt-6 text-center">
-        <Link href="/diario-de-chispa" className="text-[14px] font-semibold text-[#f6d77a] underline-offset-4 hover:underline">Ver todas las noches, también las que vienen →</Link>
+        <Link href="/diario-de-chispa" className="text-[14px] font-semibold text-[#f6d77a] underline-offset-4 hover:underline">Ver todas las noches →</Link>
       </p>
     </section>
   );
