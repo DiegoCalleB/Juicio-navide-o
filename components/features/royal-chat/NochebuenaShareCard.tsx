@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 /**
  * Aviso de Navidad: invita a los padres a reenviar Línea Mágica al grupo familiar.
  * Solo en el panel de los padres (nunca en la vista del peque), una sola vez por familia
- * (localStorage) y solo hasta el 25 de diciembre a las 23:59 (hora de Madrid).
+ * (localStorage) y solo hasta el 24 de diciembre (retirada el 25-dic, al pasar la web a Reyes).
  */
 const SHARE_URL = 'https://www.lineamagica.es/?utm_source=app&utm_medium=compartir&utm_campaign=familias';
 const SHARE_TEXT = '🎄 Papá Noel y los Reyes Magos pueden escribirle a tu peque por su nombre, en directo. Mira:';
@@ -25,7 +25,7 @@ export function NochebuenaShareCard() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     try {
-      if (madridToday() > 20251225) return;
+      if (madridToday() >= 20251225) return;
       if (localStorage.getItem(STORAGE_KEY)) return;
       setVisible(true);
       evento('compartir_nochebuena_vista');

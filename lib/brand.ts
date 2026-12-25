@@ -36,14 +36,14 @@ export function seasonPhase(now: Date = new Date()): SeasonPhase {
   const arrive = dayNumber(arrival);
   const nov1 = dayNumber({ y: arrival.y, m: 11, d: 1 });
   // Escaparate de temporada (decisión del dueño, 12-dic): Papá Noel protagonista del 12 al 25 de
-  // diciembre (el elfo sigue visible como secundario), Reyes del 26 de diciembre al 6 de enero y
+  // diciembre (el elfo sigue visible como secundario), Reyes del 25 de diciembre al 6 de enero y
   // Ratoncito Pérez como enfoque por defecto el resto del año.
   const dec12 = dayNumber({ y: arrival.y, m: 12, d: 12 });
-  const dec26 = dayNumber({ y: arrival.y, m: 12, d: 26 });
+  const dec25 = dayNumber({ y: arrival.y, m: 12, d: 25 });
   if (today >= nov1 && today < arrive) return 'elf-pre';
   if (today >= arrive && today < dec12) return 'elf';
-  if (today >= dec12 && today < dec26) return 'noel';
-  if (today >= dec26 || (t.m === 1 && t.d <= 6)) return 'reyes';
+  if (today >= dec12 && today < dec25) return 'noel';
+  if (today >= dec25 || (t.m === 1 && t.d <= 6)) return 'reyes';
   if (t.m === 10 && t.d >= 15) return 'noel';
   return 'raton';
 }
