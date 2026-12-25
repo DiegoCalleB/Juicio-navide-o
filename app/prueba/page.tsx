@@ -1,13 +1,18 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
-import { BRAND } from '@/lib/brand';
+import { BRAND, heroFor } from '@/lib/brand';
 import { billingInfo } from '@/lib/billing';
+import { siteNow } from '@/lib/clock';
 import { trackEntry } from '@/lib/metrics';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
 // Zona de mayores (detrás de la puerta): explica qué recibe el peque y por qué es privado. Nunca en el mundo público.
-export const metadata: Metadata = { title: 'Pruébalo gratis · Papá Noel para tu peque', robots: { index: false, follow: false } };
+export function generateMetadata(): Metadata {
+  // El protagonista sigue a la temporada: en fase de Reyes mandan los Reyes Magos.
+  const esReyes = heroFor(siteNow()).phase === 'reyes';
+  return { title: esReyes ? 'Pruébalo gratis · Los Reyes Magos para tu peque' : 'Pruébalo gratis · Papá Noel para tu peque', robots: { index: false, follow: false } };
+}
 
 const PASOS = [
   { n: '1', t: 'Abres su portal', d: 'En un minuto: solo el nombre de pila de tu peque y quién quieres que le escriba.' },
@@ -27,6 +32,9 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
   const { src } = await searchParams;
   await trackEntry('prueba_vista', src);
   const billing = billingInfo();
+  // En fase de Reyes, el protagonista de la página pasa a ser los Reyes Magos (Melchor y los suyos).
+  const esReyes = heroFor(siteNow()).phase === 'reyes';
+  const pasos = esReyes ? PASOS.map((p) => (p.n === '3' ? { ...p, t: 'Escribes lo que le cuentan los Reyes' } : p)) : PASOS;
   const cta = (
     <Link href="/crear" className="inline-flex min-h-14 w-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-6 text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]">
       {billing.enabled ? 'Pruébalo gratis 3 días' : 'Empieza gratis'}
@@ -47,7 +55,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
         </nav>
 
         <header className="text-center">
-          <h1 className="font-serif text-[30px] leading-tight text-[#fff6dc] lg:text-[44px]">Papá Noel le escribe a tu peque esta Navidad</h1>
+          <h1 className="font-serif text-[30px] leading-tight text-[#fff6dc] lg:text-[44px]">{esReyes ? 'Los Reyes Magos le escriben a tu peque' : 'Papá Noel le escribe a tu peque esta Navidad'}</h1>
           <p className="mx-auto mt-3 max-w-sm text-[15.5px] leading-snug text-[#fff6dc]/80">Un chat mágico, privado y 100 % personalizado: tú escribes lo que dice. {billing.enabled ? 'Pruébalo 3 días gratis.' : 'Empezar es gratis.'}</p>
           <div className="mx-auto mt-5 max-w-sm">{cta}</div>
         </header>
@@ -58,7 +66,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
           </div>
           <div>
             <h2 id="mira" className="font-serif text-[22px] text-[#f6d77a]">Esto es lo que recibe tu peque</h2>
-            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/80">Un chat con Papá Noel en su móvil o tablet: le saluda por su nombre, le escribe y le habla con su voz. Sin llamadas, sin vídeos, sin desconocidos.</p>
+            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/80">{esReyes ? 'Un chat con los Reyes Magos en su móvil o tablet: le saludan por su nombre, le escriben y le hablan con su voz. Sin llamadas, sin vídeos, sin desconocidos.' : 'Un chat con Papá Noel en su móvil o tablet: le saluda por su nombre, le escribe y le habla con su voz. Sin llamadas, sin vídeos, sin desconocidos.'}</p>
           </div>
         </section>
 
@@ -77,7 +85,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
         <section aria-labelledby="pasos" className="mt-10">
           <h2 id="pasos" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">Así de fácil</h2>
           <ol className="space-y-2.5">
-            {PASOS.map((p) => (
+            {pasos.map((p) => (
               <li key={p.n} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[.05] p-4">
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f6d77a] text-[18px] font-extrabold text-[#2a0f4a]">{p.n}</span>
                 <span>
