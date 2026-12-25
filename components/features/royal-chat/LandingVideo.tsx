@@ -8,6 +8,7 @@ import { trackClick } from '@/lib/clientEvents';
 export const REELS = [
   { id: 'Dg-QEnyON3w', label: 'Papá Noel le escribe a tu peque', poster: '/video/papa-noel-480.svg' },
   { id: 'DhJRl-3OQpE', label: 'Los Reyes Magos les mandan fotos a Alba y Emma', poster: '/video/reyes-magos-480.svg' },
+  { id: 'DhOHFjgwDid', label: 'Los Reyes Magos bailan el Jingle', poster: '/video/reyes-jingle-480.svg' },
   { id: 'DgYZrDuoFRF', label: 'El elfo travieso y Papá Noel hablan con tu peque', poster: '/video/elfo-travieso-480.webp' },
   { id: 'DgbRXMbo6N5', label: 'Mira lo que el elfo le escribe a tu peque', poster: '/video/reel-llave.jpg' },
 ] as const;
@@ -21,11 +22,12 @@ export function contar(ev: 'ver' | 'ig' | 'seguir' | 'wa') {
  * «Míralo en acción». Se deslizan de lado. No se carga nada de Instagram hasta pulsar un vídeo: la portada sigue
  * ligera y sin terceros. Si el primero no carga, queda el MP4 propio como respaldo.
  * Con `soloReyes` (la portada en fase 'reyes') el escaparate de vídeos es 100 % Reyes: solo
- * queda el reel de los Reyes Magos y los del elfo quedan aparcados hasta el año que viene
+ * quedan los dos reels de los Reyes Magos (el de las fotos a Alba y Emma y el del Jingle) y
+ * los del elfo quedan aparcados hasta el año que viene
  * (y sin el respaldo propio, que es un vídeo del elfo: el enlace pasa a ser el de Instagram).
  */
 export function LandingVideo({ soloReyes = false }: { soloReyes?: boolean }) {
-  const reels = soloReyes ? REELS.filter((r) => r.id === 'DhJRl-3OQpE') : REELS;
+  const reels = soloReyes ? REELS.filter((r) => r.id === 'DhJRl-3OQpE' || r.id === 'DhOHFjgwDid') : REELS;
   const [abiertos, setAbiertos] = useState<Record<string, 'reel' | 'propio'>>({});
   const abrir = (id: string) => {
     setAbiertos((a) => ({ ...a, [id]: 'reel' }));
