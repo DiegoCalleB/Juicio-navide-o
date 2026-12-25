@@ -30,7 +30,7 @@ export interface Guide {
 
 const FREE = '__FREE__';
 
-export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes' | 'escribir-reyes' | 'escribir-papa-noel' | 'audio-papa-noel' | 'alternativa-videollamada' | 'sobre-linea-magica' | 'mensaje-reyes' | 'mensajes-elfo';
+export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes' | 'escribir-reyes' | 'escribir-papa-noel' | 'audio-papa-noel' | 'alternativa-videollamada' | 'sobre-linea-magica' | 'mensaje-reyes' | 'hablar-reyes' | 'mensajes-elfo';
 
 export const GUIDES: Record<GuideId, Guide> = {
   'nombres-elfo': {
@@ -488,7 +488,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     id: 'mensaje-reyes',
     path: '/mensaje-reyes-magos-personalizado',
     short: 'Mensaje de los Reyes Magos personalizado',
-    title: 'Mensaje de los Reyes Magos personalizado',
+    title: 'Chat con los Reyes Magos: mensajes personalizados por su nombre',
     description: 'Los Reyes Magos le escriben a tu peque por su nombre: respuesta a su carta, víspera y mañana del 6 de enero, en un chat privado. Empezar es gratis.',
     h1: 'Un mensaje de los Reyes Magos con el nombre de tu peque',
     lead: 'Con Línea Mágica, Melchor, Gaspar y Baltasar —juntos o el Rey favorito de tu peque— le escriben por su nombre en un chat privado: acusan recibo de su carta, le preguntan cómo se ha portado y le hablan la víspera de Reyes. Los mensajes los escribes tú desde tu panel y pueden llevar la voz del Rey.',
@@ -516,10 +516,65 @@ export const GUIDES: Record<GuideId, Guide> = {
       { q: '¿Es gratis?', a: FREE },
     ],
     links: [
+      { href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat' },
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
       { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' },
       { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos' },
       { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' },
+    ],
+  },
+  'hablar-reyes': {
+    id: 'hablar-reyes',
+    path: '/hablar-con-los-reyes-magos',
+    short: 'Hablar con los Reyes Magos',
+    title: 'Hablar con los Reyes Magos por chat',
+    description: 'Hablar con los Reyes Magos es posible: Melchor, Gaspar y Baltasar escriben a tu peque por su nombre en un chat privado que controla la familia. Sin cuentas ni descargas. Empezar es gratis.',
+    h1: 'Hablar con los Reyes Magos por chat',
+    lead: 'Con Línea Mágica, tu peque puede hablar con los Reyes Magos en un chat privado: Melchor, Gaspar y Baltasar —juntos o su Rey favorito— le escriben por su nombre, acusan recibo de su carta y le acompañan hasta la noche del 5 de enero. Los mensajes los escribes tú desde tu panel, así que la magia la controla la familia. No es una llamada en directo.',
+    characterId: 'reyes_magos',
+    ctaLabel: 'Crear el portal de mi peque',
+    published: '2026-12-26',
+    publishedLabel: '26 de diciembre de 2026',
+    sections: [
+      {
+        h2: 'Cómo funciona el chat con los Reyes Magos',
+        paras: [
+          'Creas el portal con solo el nombre de pila de tu peque, eliges a los tres Reyes o a su favorito y le das su enlace privado, que se abre en el navegador sin descargar nada ni crear ninguna cuenta. Desde tu panel escribes los mensajes —con texto o con la voz del Rey— y decides cuándo llegan a su chat.',
+          'Tu peque lee los mensajes y puede contestar en el mismo chat. Ningún desconocido ni ninguna IA improvisa con tu hijo: cada palabra la escribe o la aprueba la familia.',
+        ],
+      },
+      {
+        h2: 'Los tres Reyes, o el favorito de tu peque',
+        list: [
+          { label: 'Melchor', text: 'El de la barba blanca. Según la tradición, su regalo es el oro. Puede acusar recibo de la carta de tu peque y contarle cómo va la travesía desde Oriente.' },
+          { label: 'Gaspar', text: 'Según la tradición, su regalo es el incienso. Puede preguntarle a tu peque cómo se ha portado este año y qué es lo que más ilusión le haría.' },
+          { label: 'Baltasar', text: 'Según la tradición, su regalo es la mirra. Es el que más sabe de camellos: puede contar cómo se preparan para la noche del 5 de enero.' },
+          { label: 'Los tres juntos', text: 'También puedes abrir un portal con los tres Reyes a la vez, que hablan en plural y firman juntos sus mensajes.' },
+        ],
+      },
+      {
+        h2: 'De qué pueden hablar los Reyes con tu peque',
+        list: [
+          { label: 'Respuesta a su carta', text: '«[Nombre], tu carta ha llegado a Oriente y la he leído con mucha atención. Cuéntame cuál es el regalo que más ilusión te haría y por qué.»' },
+          { label: 'Durante la espera', text: 'Le cuentan cómo van los camellos, qué hacen los pajes con las cartas y cuántas noches quedan para el 5 de enero.' },
+          { label: 'Víspera de Reyes (5 de enero)', text: '«Estamos preparando los camellos, [Nombre]. Esta noche deja los zapatos listos, un poco de agua para ellos y a dormir pronto.»' },
+          { label: 'Mañana del 6 de enero', text: '«¡Buenos días, [Nombre]! Hemos pasado por tu casa mientras dormías. ¿Has mirado ya junto a tus zapatos?»' },
+        ],
+      },
+      { h2: 'Un chat privado, no una llamada en directo', paras: ['Hablar con los Reyes Magos en Línea Mágica no es una videollamada ni una llamada en directo: es un chat privado donde los mensajes llegan cuando la familia decide, sin cámara y sin nadie improvisando. El portal funciona durante toda la época de Reyes y los mensajes se pueden programar para la víspera y la mañana del 6.'] },
+    ],
+    faq: [
+      { q: '¿Es gratis hablar con los Reyes Magos?', a: FREE },
+      { q: '¿Quién escribe los mensajes de los Reyes Magos?', a: 'La familia. Tú escribes los mensajes desde tu panel y eliges cuándo llegan al chat privado de tu peque, con texto o con la voz del Rey. Ningún desconocido ni ninguna IA improvisa con tu hijo.' },
+      { q: '¿Es seguro hablar con los Reyes Magos aquí?', a: 'Sí. Es un chat privado al que solo se entra con el enlace de tu peque, solo hace falta su nombre de pila para crear el portal y los mensajes los escribe y los controla la familia desde su panel.' },
+      { q: '¿Se puede hablar con Melchor, Gaspar o Baltasar por separado?', a: 'Sí. Cada Rey tiene su propio portal y su propia voz; también puedes abrir uno con los tres juntos.' },
+      { q: '¿Hasta cuándo se puede hablar con los Reyes Magos?', a: 'Durante toda la época de Reyes, hasta pasadas las fiestas. Lo ideal es abrir el portal cuando tu peque escriba su carta y programar el mensaje de la víspera del 5 de enero.' },
+    ],
+    links: [
+      { href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado' },
+      { href: '/audio-reyes-magos-personalizado', label: 'Audio de los Reyes Magos personalizado' },
+      { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
+      { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' },
     ],
   },
   'mensajes-elfo': {

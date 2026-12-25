@@ -258,6 +258,7 @@ export const KW_PAPA_NOEL_REYES: Record<string, Guide> = {
       { q: '¿Cuándo conviene enviarlo?', a: 'Al escribir su carta, la tarde del 5 tras la cabalgata o la mañana del 6. Puedes programarlo con antelación.' },
     ],
     links: [
+      { href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat' },
       { href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado' },
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
       { href: '/cuenta-atras-reyes-magos', label: 'Cuenta atrás para la llegada de los Reyes Magos' },
