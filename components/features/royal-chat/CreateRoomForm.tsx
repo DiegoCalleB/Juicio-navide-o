@@ -196,6 +196,35 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         </div>
         {error && <p role="alert" className="text-center text-sm text-[#ff8a8c]">{error}</p>}
 
+        <ul className="space-y-2.5" aria-label="Portales abiertos">
+          {created.map((room) => {
+            const c = resolveCharacter(CHARACTERS[room.characterId], { alias: room.alias, gender: room.gender, locale });
+            const childMsg = `${r(`Abre este enlace en el móvil de ${room.name}`)}: ${room.child}`;
+            return (
+              <li key={room.parent} data-child-link={room.child} className="rounded-2xl border border-white/10 bg-white/[.04] p-3.5">
+                <div className="flex items-center gap-3">
+                  <RoyalAvatar character={c} size={40} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[15px] font-semibold text-[#fff6dc]">{room.name}</p>
+                    <p className="truncate text-[12.5px] text-[#fff6dc]/60">con {c.name}</p>
+                  </div>
+                </div>
+                <a href={room.parent} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.99]">
+                  {multi ? `Abrir el panel de ${room.name}` : 'Abrir mi panel de los padres'}
+                </a>
+                <p className="mt-2.5 text-[12px] text-[#fff6dc]/60"><R>{`Enlace para el móvil de ${room.name}:`}</R></p>
+                <div className="mt-1 flex gap-2 text-[13px]">
+                  <a href={`https://wa.me/?text=${encodeURIComponent(childMsg)}`} target="_blank" rel="noopener noreferrer"
+                    className="grid min-h-10 flex-1 place-items-center rounded-xl bg-white/10 font-semibold text-[#fff6dc] active:scale-[0.98]">
+                    Enviar por WhatsApp
+                  </a>
+                  <CopyButton text={room.child} label="Copiar" />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
         <section data-family-link={familyLink} className="rounded-2xl border-2 border-[#f6d77a] bg-[#f6d77a]/[.09] p-4">
           <p className="text-[15.5px] font-extrabold text-[#f6d77a]">🔑 Guarda el enlace de tu familia ahora</p>
           <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/80">
@@ -229,34 +258,6 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
           />
         )}
 
-        <ul className="space-y-2.5" aria-label="Portales abiertos">
-          {created.map((room) => {
-            const c = resolveCharacter(CHARACTERS[room.characterId], { alias: room.alias, gender: room.gender, locale });
-            const childMsg = `${r(`Abre este enlace en el móvil de ${room.name}`)}: ${room.child}`;
-            return (
-              <li key={room.parent} data-child-link={room.child} className="rounded-2xl border border-white/10 bg-white/[.04] p-3.5">
-                <div className="flex items-center gap-3">
-                  <RoyalAvatar character={c} size={40} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[15px] font-semibold text-[#fff6dc]">{room.name}</p>
-                    <p className="truncate text-[12.5px] text-[#fff6dc]/60">con {c.name}</p>
-                  </div>
-                </div>
-                <a href={room.parent} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.99]">
-                  {multi ? `Abrir el panel de ${room.name}` : 'Abrir mi panel de los padres'}
-                </a>
-                <p className="mt-2.5 text-[12px] text-[#fff6dc]/60"><R>{`Enlace para el móvil de ${room.name}:`}</R></p>
-                <div className="mt-1 flex gap-2 text-[13px]">
-                  <a href={`https://wa.me/?text=${encodeURIComponent(childMsg)}`} target="_blank" rel="noopener noreferrer"
-                    className="grid min-h-10 flex-1 place-items-center rounded-xl bg-white/10 font-semibold text-[#fff6dc] active:scale-[0.98]">
-                    Enviar por WhatsApp
-                  </a>
-                  <CopyButton text={room.child} label="Copiar" />
-                </div>
-              </li>
-            );
-          })}
-        </ul>
 
         <InstallApp what="tus portales" tone="landing" />
         <InviteFamilies />

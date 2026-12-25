@@ -925,7 +925,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </div>
         ) : (
         <div role="log" aria-label="Conversación" className="flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
-          {messages.length === 0 && !presence?.openedAt && (
+          {messages.length === 0 && (
             <section aria-label="Para empezar" className="space-y-2.5 rounded-2xl border border-[#5eead4]/30 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
               <p className="text-[15px] font-bold text-[#5eead4]">👋 {L('Para empezar', 'To start')}</p>
               <ol className="list-decimal space-y-0.5 pl-5 text-[#e8f1ff]/80">

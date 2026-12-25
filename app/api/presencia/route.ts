@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { pequesActivosHoy } from '@/lib/metrics';
 import { conectadosAhora, idValido, latido } from '@/lib/presence';
 
 export const dynamic = 'force-dynamic';
@@ -7,17 +6,16 @@ export const dynamic = 'force-dynamic';
 const NO_CACHE = { 'Cache-Control': 'no-store' };
 
 /**
- * Estado que enseña la portada: cuántos navegadores hay ahora (`n`) y cuántos peques
- * distintos han usado Línea Mágica hoy (`hoy`: su portal se ha creado hoy o ha tenido
- * mensajes hoy — el acumulado real del día; por decisión del dueño del 24-dic se
- * cuentan peques, no familias).
+ * Estado que enseña la portada: cuántos navegadores hay ahora (`n`). El acumulado
+ * de peques de hoy (`hoy`) se retiró el 25-dic: la portada dejó de enseñarlo el
+ * 24-dic (PR #92) y calcularlo en cada latido era coste inútil.
  */
-async function estado(): Promise<{ n: number; hoy: number }> {
-  const [n, hoy] = await Promise.all([conectadosAhora().catch(() => 0), pequesActivosHoy().catch(() => 0)]);
-  return { n, hoy };
+async function estado(): Promise<{ n: number }> {
+  const n = await conectadosAhora().catch(() => 0);
+  return { n };
 }
 
-/** Latido de un navegador abierto en la portada o en el panel de los padres. Devuelve cuántos hay ahora (redondeado) y el acumulado de hoy. */
+/** Latido de un navegador abierto en la portada o en el panel de los padres. Devuelve cuántos hay ahora (redondeado). */
 export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => null)) as { id?: unknown } | null;
