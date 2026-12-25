@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { vibrate } from '@/lib/haptics';
+import { trackClick } from '@/lib/clientEvents';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 import { compressForChat } from '@/lib/image';
@@ -25,6 +26,8 @@ import { EmailLink } from './EmailLink';
 import { EmailNudge } from './EmailNudge';
 import { NochebuenaShareCard } from './NochebuenaShareCard';
 import { FirstMessageNudge } from './FirstMessageNudge';
+import { ShareMomentCard } from './ShareMomentCard';
+import { RecordPrepCard } from './RecordPrepCard';
 import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
@@ -33,12 +36,15 @@ import { loadRooms, saveRoom } from '@/lib/myRooms';
 import { RoyalAvatar } from './RoyalAvatar';
 import { SchedulePlanner } from './SchedulePlanner';
 import { useReactionRecorder } from './useReactionRecorder';
+import { useVoiceRecorder } from './useVoiceRecorder';
 import { useRoomEvents } from './useRoomEvents';
 import { VoiceNote } from './VoiceNote';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
 import { R, useChoose, useLocale, useRegional } from '@/components/LocaleProvider';
 
 const MAX_CHARS = 300;
+/** Tope del dictado del panel: un mensaje entero de padre, no una frase de demo. */
+const DICTADO_MAX_SEGUNDOS = 60;
 const COUNTDOWN_SECONDS = 5;
 const TYPING_SIGNAL_EVERY_MS = 2500;
 const DELAY_LABEL: Record<ReplyDelay, string> = { 0: 'Ahora', 2: '2 min', 10: '10 min', 30: '30 min' };
@@ -106,6 +112,85 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [messages, setMessages] = useState<RoomMessageDTO[]>([]);
   const [apoyoAviso, setApoyoAviso] = useState(false);
   const [text, setText] = useState('');
+  // Dictado por voz del compositor: grabar → transcribir (POST /api/transcribe, superficie
+  // «panel») → el texto cae en el campo, editable, y el padre lo envía con el botón de siempre.
+  // La voz real del padre nunca llega al portal del peque: el audio se descarta en el servidor.
+  // Solo en portales en castellano (la transcripción es en castellano, como la voz del personaje).
+  const { recording, elapsed, error: errorGrabacion, start, stop } = useVoiceRecorder();
+  const [soportaDictado, setSoportaDictado] = useState(false);
+  const [transcribiendo, setTranscribiendo] = useState(false);
+  const [errorDictado, setErrorDictado] = useState('');
+  const subiendoDictadoRef = useRef(false);
+  const dictadoCanceladoRef = useRef(false);
+  const dictadoDisponible = soportaDictado && (locale === 'es' || locale === 'es-419');
+
+  useEffect(() => {
+    setSoportaDictado(!!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined');
+  }, []);
+
+  // Los textos del hook están pensados para el chat del peque; aquí se traducen a un aviso propio.
+  useEffect(() => {
+    if (errorGrabacion) setErrorDictado(L('No he podido usar el micrófono. Puedes escribir el mensaje como siempre.', 'I could not use the microphone. You can type the message as usual.'));
+  }, [errorGrabacion, L]);
+
+  const pararYTranscribir = useCallback(async () => {
+    if (subiendoDictadoRef.current) return;
+    subiendoDictadoRef.current = true;
+    setTranscribiendo(true);
+    try {
+      const { blob } = await stop();
+      if (dictadoCanceladoRef.current) {
+        dictadoCanceladoRef.current = false;
+        return;
+      }
+      if (!blob || blob.size === 0) {
+        setErrorDictado(L('No se ha oído nada. Inténtalo otra vez o escribe el mensaje.', 'Nothing was heard. Try again or type the message.'));
+        return;
+      }
+      setErrorDictado('');
+      try {
+        const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm';
+        const form = new FormData();
+        form.set('audio', blob, `dictado.${ext}`);
+        form.set('surface', 'panel');
+        form.set('room', token);
+        const res = await fetch('/api/transcribe', { method: 'POST', body: form });
+        const data = (await res.json().catch(() => null)) as { text?: string; error?: { message?: string } } | null;
+        if (!res.ok || !data?.text) {
+          setErrorDictado(data?.error?.message ?? L('El dictado no está disponible ahora mismo. Puedes escribir el mensaje como siempre.', 'Dictation is not available right now. You can type the message as usual.'));
+          return;
+        }
+        const limpio = data.text.trim();
+        setText((prev) => {
+          const base = prev.trim() ? `${prev.replace(/\s+$/, '')} ${limpio}` : limpio;
+          return base.slice(0, MAX_CHARS);
+        });
+        signalTyping();
+        trackClick('panel_dictado');
+      } catch {
+        setErrorDictado(L('El dictado no está disponible ahora mismo. Puedes escribir el mensaje como siempre.', 'Dictation is not available right now. You can type the message as usual.'));
+      }
+    } finally {
+      setTranscribiendo(false);
+      subiendoDictadoRef.current = false;
+    }
+  }, [stop, token, L]);
+
+  // Parada automática al llegar al tope del dictado.
+  useEffect(() => {
+    if (recording && elapsed >= DICTADO_MAX_SEGUNDOS) void pararYTranscribir();
+  }, [recording, elapsed, pararYTranscribir]);
+
+  const empezarDictado = () => {
+    setErrorDictado('');
+    dictadoCanceladoRef.current = false;
+    void start();
+  };
+
+  const cancelarDictado = () => {
+    dictadoCanceladoRef.current = true;
+    void stop();
+  };
   const [delay, setDelay] = useState<ReplyDelay>(0);
   const [mode, setMode] = useState<'voice' | 'text'>('text'); // por defecto sin voz (decisión del dueño, 2-dic: ahorra ElevenLabs); la voz se elige a mano
   const [photo, setPhoto] = useState<{ blob: Blob; url: string } | null>(null);
@@ -886,6 +971,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               {childName} {L('está escribiendo…', 'is typing…')}
             </p>
           )}
+          {/* Tras el primer intercambio con este personaje: la tarjeta de compartir (ella sola decide si sale: una vez por portal y cada 7 días). */}
+          {messages.some((m) => m.from === 'king') && messages.some((m) => m.from === 'child') && (
+            <ShareMomentCard roomKey={token} characterId={character.id} />
+          )}
           <div ref={endRef} />
         </div>
         )}
@@ -1036,6 +1125,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         </footer>
         ) : (
         <footer className="space-y-2.5 border-t border-white/10 bg-[#121d33] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+          {/* Antes del primer mensaje del portal (el primer saludo): que tengan el móvil listo para grabar la reacción. */}
+          {!messages.some((m) => m.from === 'king') && <RecordPrepCard roomKey={token} />}
           {photoWaiting && (
             <div className="rounded-2xl border border-[#5eead4]/35 bg-[#5eead4]/[.08] p-2.5">
               <p className="px-1 text-[12px] font-bold text-[#5eead4]">📸 {childName} ha enviado una foto o dibujo. Responde con ilusión:</p>
@@ -1099,6 +1190,53 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
             <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] tabular-nums text-[#e8f1ff]/40">{text.length}/{MAX_CHARS}</span>
           </div>
+
+          {dictadoDisponible && (
+            <div>
+              <div className="flex min-h-8 flex-wrap items-center gap-2">
+                {recording ? (
+                  <>
+                    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#ff9d9d]">
+                      <span aria-hidden className="anim-dot inline-block size-2 rounded-full bg-[#ff9d9d]" />
+                      {L('Grabando', 'Recording')}… {Math.floor(elapsed)} s
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void pararYTranscribir()}
+                      className="rounded-full border border-[#ff9d9d]/70 bg-[#ff9d9d]/10 px-3 py-1 text-[12.5px] font-bold text-[#ff9d9d] transition active:scale-95 motion-reduce:transition-none"
+                    >
+                      ⏹ {L('Parar', 'Stop')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={cancelarDictado}
+                      className="rounded-full border border-white/20 px-3 py-1 text-[12.5px] font-semibold text-[#e8f1ff]/70 transition active:scale-95 motion-reduce:transition-none"
+                    >
+                      {L('Cancelar', 'Cancel')}
+                    </button>
+                  </>
+                ) : transcribiendo ? (
+                  <span className="text-[12.5px] font-semibold text-[#5eead4]">{L('Escribiéndolo…', 'Writing it down…')}</span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={empezarDictado}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#5eead4]/40 px-3 py-1 text-[12.5px] font-semibold text-[#5eead4] transition active:scale-95 motion-reduce:transition-none hover:bg-[#5eead4]/10"
+                  >
+                    <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+                      <rect x="9" y="2" width="6" height="12" rx="3" />
+                      <path d="M5 10a7 7 0 0 0 14 0" />
+                      <path d="M12 19v3" />
+                    </svg>
+                    {L('Díctalo en voz alta', 'Dictate it out loud')}
+                  </button>
+                )}
+              </div>
+              {errorDictado && (
+                <p role="alert" className="mt-1 text-[12.5px] font-semibold text-[#ff9d9d]">{errorDictado}</p>
+              )}
+            </div>
+          )}
 
           {assistant && !access.locked && (text.trim().length >= 5 || beforePolish !== null) && (
             <div className="flex flex-wrap items-center gap-2">
@@ -1265,6 +1403,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             character={character}
             childName={childName}
             mode={KING_VOICE_ENABLED ? mode : 'text'}
+            aviso={<RecordPrepCard roomKey={token} />}
             onClose={() => setPlanner(false)}
             onDone={(n) => {
               setPlanner(false);

@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { guarded, json } from '@/lib/http';
 import { track, type MetricEvent } from '@/lib/metrics';
+import { CHARACTER_IDS } from '@/lib/characters';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,14 +15,28 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   cta_crear: { ev: 'cta_crear', detail: ['arriba', 'abajo'] },
   red_clic: { ev: 'red_clic', detail: ['ig', 'fb', 'tt', 'yt', 'otra'] },
   compartir_red: { ev: 'compartir_red', detail: ['nativo', 'whatsapp', 'facebook', 'x', 'telegram', 'pinterest', 'copiar', 'imagen'] },
+  // Tarjeta «¿Has visto su cara?» del panel: la vista lleva el personaje; el clic, «canal:personaje».
+  compartir_vista: { ev: 'compartir_vista', detail: CHARACTER_IDS },
+  compartir_click: { ev: 'compartir_click', detail: CHARACTER_IDS.flatMap((id) => [`whatsapp:${id}`, `nativo:${id}`]) },
   enlace_guardar: { ev: 'enlace_guardar', detail: ['whatsapp', 'copiar'] },
   instalar: { ev: 'instalar', detail: ['clic', 'hecho'] },
   idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu', 'it', 'fr'] },
   video_reel: { ev: 'video_reel', detail: ['r1', 'r2'] },
   contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
+  prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'planazo_murcia', 'planazo_costablanca', 'ladiversiva', 'pequeplanes', 'sortirambnens'] },
+  trustpilot_clic: { ev: 'trustpilot_clic' },
+  prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador'] },
+  prueba_voz_embed: { ev: 'prueba_voz_embed', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador'] },
+  prueba_voz_muestra: { ev: 'prueba_voz_muestra', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador'] },
+  prueba_voz_dictado: { ev: 'prueba_voz_dictado' },
+  panel_dictado: { ev: 'panel_dictado' },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
   extra_pase_clic: { ev: 'extra_pase_clic' },
+  extra_pase_tarjeta_vista: { ev: 'extra_pase_tarjeta_vista' },
+  extra_pase_tarjeta_clic: { ev: 'extra_pase_tarjeta_clic' },
+  segundo_ser_tarjeta_vista: { ev: 'segundo_ser_tarjeta_vista' },
+  segundo_ser_tarjeta_clic: { ev: 'segundo_ser_tarjeta_clic' },
   apoyo_aviso_vista: { ev: 'apoyo_aviso_vista' },
   apoyo_aviso_cerrar: { ev: 'apoyo_aviso_cerrar' },
   compartir_nochebuena_vista: { ev: 'compartir_nochebuena_vista' },
