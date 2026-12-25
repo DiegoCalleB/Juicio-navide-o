@@ -227,7 +227,7 @@ export const LANDINGS: Record<LandingId, Landing> = {
         'Las cabalgatas, con sus carrozas y sus caramelos, vienen de esa misma costumbre: recibir en la calle a los Reyes que llegan de Oriente, siguiendo la estrella, para dejar los regalos mientras todos duermen.',
       ],
     },
-    links: [{ href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado con su nombre' }, { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
+    links: [{ href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat' }, { href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado con su nombre' }, { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' }, { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' }, { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' }],
     extra: {
       title: 'Melchor, Gaspar o Baltasar',
       text: 'Puedes abrir un portal con los tres Reyes a la vez, que hablan siempre en plural, o elegir al favorito de tu peque: cada Rey tiene su propio portal y su propia página. Funciona durante toda la época de Reyes, hasta pasadas las fiestas.',
@@ -954,3 +954,4 @@ export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
         : lang === 'eu'
           ? payments ? `${TRIAL_DAYS} egunez doan proba dezakezu, txartelik gabe.` : 'Zure txikiaren lehen bi izaki magikoak doan dira, eta ez da txartelik eskatzen. Izaki magiko guztiek idaztea nahi baduzu, ordainketa bakarreko Gabonetako Pasea dago, harpidetzarik gabe.'
           : freeAnswer(payments);
+
