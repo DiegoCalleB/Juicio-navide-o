@@ -81,10 +81,15 @@ const config: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=()' },
         ],
+      },
+      {
+        // X-Frame-Options en todo el sitio EXCEPTO /embed/*: el widget vive en iframes ajenos y allí
+        // manda el frame-ancestors de su CSP; un DENY también en esa ruta lo contradice.
+        source: '/((?!embed/).*)',
+        headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
       },
       {
         // El widget embebible (/embed/voz): puede cargarse en iframes de otros dominios y no se indexa.
@@ -99,9 +104,9 @@ const config: NextConfig = {
         ],
       },
       {
-        // Imágenes y vídeo estáticos: 7 días + revalidación en segundo plano (los archivos no llevan hash, así que no se marcan inmutables).
+        // Imágenes, vídeo y audio estáticos: 7 días + revalidación en segundo plano (los archivos no llevan hash, así que no se marcan inmutables).
         // Solo ficheros: /guia es también una página y no debe heredar esta caché.
-        source: '/:dir(elfo|video|brand|og|icons)/:file(.+\\.(?:webp|jpg|jpeg|png|svg|mp4|webm))',
+        source: '/:dir(elfo|video|brand|og|icons|voces)/:file(.+\\.(?:webp|jpg|jpeg|png|svg|mp4|webm|mp3))',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
       },
       {

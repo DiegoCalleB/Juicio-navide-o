@@ -24,7 +24,9 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  *
  * Con `embed` es la variante del widget para webs externas (/embed/voz): mismo comportamiento,
  * pero la escucha se cuenta como 'prueba_voz_embed' y el enlace final sale del iframe
- * (URL absoluta con target _top) en vez de navegar dentro de él.
+ * (URL absoluta con target _top) en vez de navegar dentro de él. Y los avatares de la rejilla
+ * van con loading="lazy" en esta variante: en SSR, React precarga las imágenes «eager» en la
+ * cabecera Link, y ~554 KB de PNG precargados penalizan a la web que incrusta el widget.
  *
  * Con `initialCharacter` (las landings de personaje, CharacterLanding) la demo abre con ese
  * personaje ya elegido —en la de los Reyes Magos, Melchor— en vez de con Papá Noel, que sigue
@@ -358,6 +360,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
                     height={56}
                     alt={`Avatar de ${c.label}`}
                     decoding="async"
+                    loading={embed ? 'lazy' : 'eager'}
                     className={`size-10 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)] sm:size-14 ${sel ? 'animate-pop' : ''}`}
                   />
                   <span className="text-[10px] font-bold leading-tight sm:text-[13px]">{c.label}</span>

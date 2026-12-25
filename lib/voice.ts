@@ -20,9 +20,9 @@ const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
   baltasar: 'LdvLRu0MKMGFvQ4uNHdR', // «Linea Magica - Rey Baltasar»: diseñada a medida, muy grave y aterciopelada (15-nov)
   duende_chispa: 'GaI7phBFmsSUxElvPx8l', // «Linea Magica - Elfo Chispa»: diseñada a medida, muy aguda y traviesa (15-nov)
   olentzero: 'auDDPsWoxtRXJEZQubmO', // «Linea Magica - Olentzero»: diseñada a medida, abuelo carbonero grave y pausado (2-dic); solo suena en castellano
-  tio_nadal: 'zzjcgdrd0P9BntWHmnjl', // default provisional (voz de Chispa): en producción manda ELEVENLABS_VOICE_TIO_NADAL, su voz propia catalana elegida el 24-dic; solo suena en castellano
-  apalpador: 'bMo6WuDxu4D3fT4cjxqr', // provisional (voz grave de Olentzero, abuelo de monte): hay que elegir una propia; solo suena en castellano
-  raton_perez: '2iFA85v46XiGllPaN1zF', // Sara Martín – castellana, joven (elegida el 15-nov)
+  tio_nadal: 'zzjcgdrd0P9BntWHmnjl', // «Linea Magica - Tió de Nadal»: su voz propia en catalán (elegida el 24-dic); solo suena en castellano
+  apalpador: 'bMo6WuDxu4D3fT4cjxqr', // «Linea Magica - Apalpador»: voz gallega grave (elegida el 24-dic); solo suena en castellano
+  raton_perez: '2iFA85v46XiGllPaN1zF', // «Linea Magica - Ratoncito Pérez»: voz aguda diseñada a medida (elegida el 24-dic)
   befana: 'EGuq18jUC3ilTnuBn2wj', // provisional (voz de Papá Noel): sin mensajes de voz en italiano; hay que elegir una propia
   tooth_fairy: 'gD1IexrzCvsXPHUuT0s3', // provisional (voz del Ratoncito): solo inglés, sin mensajes de voz; hay que elegir una propia
   san_nicolas: 'EGuq18jUC3ilTnuBn2wj', // provisional (voz de Papá Noel): sin mensajes de voz en francés; hay que elegir una propia
