@@ -25,6 +25,7 @@ import { InstallApp } from '@/components/features/InstallApp';
 import { EmailLink } from './EmailLink';
 import { EmailNudge } from './EmailNudge';
 import { NochebuenaShareCard } from './NochebuenaShareCard';
+import { ReyesShareCard } from './ReyesShareCard';
 import { FirstMessageNudge } from './FirstMessageNudge';
 import { ShareMomentCard } from './ShareMomentCard';
 import { RecordPrepCard } from './RecordPrepCard';
@@ -749,6 +750,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
 
         <EmailNudge token={token} />
         <NochebuenaShareCard />
+        <ReyesShareCard />
         {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
         {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
           <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />

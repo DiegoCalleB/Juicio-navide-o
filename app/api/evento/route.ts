@@ -41,6 +41,8 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   apoyo_aviso_cerrar: { ev: 'apoyo_aviso_cerrar' },
   compartir_nochebuena_vista: { ev: 'compartir_nochebuena_vista' },
   compartir_nochebuena_click: { ev: 'compartir_nochebuena_click' },
+  compartir_reyes_vista: { ev: 'compartir_reyes_vista' },
+  compartir_reyes_click: { ev: 'compartir_reyes_click' },
 };
 
 export async function POST(req: NextRequest) {

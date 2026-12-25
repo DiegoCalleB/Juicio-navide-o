@@ -72,6 +72,8 @@ export const EVENTS = [
   'compartir_wa_clic', // pulsa «Compartir por WhatsApp» en la portada
   'compartir_nochebuena_vista', // ve la tarjeta «La magia se comparte» en el panel de los padres (solo el 25 dic)
   'compartir_nochebuena_click', // pulsa «Reenviar por WhatsApp» en esa tarjeta
+  'compartir_reyes_vista', // ve la tarjeta «La magia se comparte» de Reyes en el panel de los padres (del 26 dic al 5 ene)
+  'compartir_reyes_click', // pulsa «Reenviar por WhatsApp» en esa tarjeta de Reyes
   'compartir_vista', // ve la tarjeta «¿Has visto su cara?» en el panel de los padres (origen = personaje)
   'compartir_click', // pulsa compartir en esa tarjeta (origen = «canal:personaje»: whatsapp o nativo)
   'primer_mensaje', // primer mensaje del personaje en un portal: el KPI «portal creado → primer mensaje» (origen = personaje)
@@ -407,7 +409,7 @@ let pequesCache: { n: number; at: number } | null = null;
 /**
  * Peques únicos con línea mágica: combinaciones distintas de familia y nombre en
  * `rooms` (un peque con tres seres cuenta una sola vez). Alimenta la tercera señal de
- * la portada, «Más de N peques ya tienen su línea mágica»: adopción, no contenido —
+ * la portada, «Más de N peques ya están hablando en directo con sus seres mágicos»: adopción, no contenido —
  * ningún contador público toca los mensajes de las familias. Se guarda 5 minutos en
  * memoria, como los demás contadores de la portada. Nunca rompe: si falla, 0 (y la
  * línea no se enseña).
