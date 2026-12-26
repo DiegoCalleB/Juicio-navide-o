@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
-import { billingInfo } from '@/lib/billing';
+import { annualPassActive, billingInfo } from '@/lib/billing';
 import { donarVariante } from '@/lib/ab';
 import { track, trackEntry } from '@/lib/metrics';
 import { DonateCard } from '@/components/features/royal-chat/DonateCard';
@@ -16,13 +16,21 @@ export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
 const PRECIOS_DESCRIPTION =
   'Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si quieres que le escriban todos, el Pase de Navidad cuesta 3,99 €, pago único.';
-export const metadata: Metadata = {
-  title: 'Precios · Prueba gratis y Pase de Navidad',
-  description: PRECIOS_DESCRIPTION,
-  alternates: { canonical: '/precios' },
-  openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES', title: 'Precios · Prueba gratis y Pase de Navidad', description: PRECIOS_DESCRIPTION, url: '/precios', images: ['/opengraph-image'] },
-  twitter: { card: 'summary_large_image', title: 'Precios · Prueba gratis y Pase de Navidad', description: PRECIOS_DESCRIPTION, images: ['/opengraph-image'] },
-};
+const PRECIOS_DESCRIPTION_ANUAL =
+  'Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. El Pase anual (4,99 €, pago único) abre todos los seres durante 12 meses, el Ratoncito Pérez todo el año incluido.';
+// Los textos públicos cambian con el modelo en vigor (puerta por fecha: Pase anual desde el 7-ene-2027).
+export async function generateMetadata(): Promise<Metadata> {
+  const annual = annualPassActive();
+  const title = annual ? 'Precios · Prueba gratis y Pase anual' : 'Precios · Prueba gratis y Pase de Navidad';
+  const description = annual ? PRECIOS_DESCRIPTION_ANUAL : PRECIOS_DESCRIPTION;
+  return {
+    title,
+    description,
+    alternates: { canonical: '/precios' },
+    openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES', title, description, url: '/precios', images: ['/opengraph-image'] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
+  };
+}
 
 export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string; src?: string; utm_source?: string }> }) {
   const sp = await searchParams;
@@ -32,7 +40,11 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
   if (!billing.enabled && billing.donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
-      <JsonLd data={graphLd({ '@type': 'Product', name: 'Pase de Navidad de Línea Mágica', description: 'El Pase de Navidad de Línea Mágica: pago único de 3,99 € que abre todos los seres mágicos para todos los peques de la familia. Sin suscripción.', offers: { '@type': 'Offer', url: absUrl('/precios'), price: '3.99', priceCurrency: 'EUR', priceValidUntil: '2027-01-20', availability: 'https://schema.org/InStock' } })} />
+      {billing.annual ? (
+        <JsonLd data={graphLd({ '@type': 'Product', name: 'Pase anual de Línea Mágica', description: 'El Pase anual de Línea Mágica: pago único de 4,99 € que abre todos los seres mágicos para todos los peques de la familia durante 12 meses. Sin suscripción.', offers: { '@type': 'Offer', url: absUrl('/precios'), price: '4.99', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' } })} />
+      ) : (
+        <JsonLd data={graphLd({ '@type': 'Product', name: 'Pase de Navidad de Línea Mágica', description: 'El Pase de Navidad de Línea Mágica: pago único de 3,99 € que abre todos los seres mágicos para todos los peques de la familia. Sin suscripción.', offers: { '@type': 'Offer', url: absUrl('/precios'), price: '3.99', priceCurrency: 'EUR', priceValidUntil: '2027-01-20', availability: 'https://schema.org/InStock' } })} />
+      )}
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 lg:max-w-5xl lg:pt-10">
         <nav className="mb-6 flex items-center justify-between">
@@ -62,7 +74,9 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
             </ul>
             {billing.extraPortals && (
               <p className="mx-auto mt-4 max-w-xs text-[12.5px] leading-snug text-[#fff6dc]/60">
-                Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. Si quieres que les escriban todos los seres mágicos, el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) los abre todos y ayuda a mantener la web. Y si ya tenéis portales abiertos, no cambia nada: siguen siendo vuestros y gratis.
+                {billing.annual
+                  ? <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. El portal del Ratoncito Pérez —que trabaja todo el año— y cualquier ser más se abren con el Pase anual ({billing.price}, pago único), que los incluye todos durante 12 meses y ayuda a mantener la web. Y si ya tenéis portales abiertos, no cambia nada: siguen siendo vuestros y gratis.</>
+                  : <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. Si quieres que les escriban todos los seres mágicos, el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) los abre todos y ayuda a mantener la web. Y si ya tenéis portales abiertos, no cambia nada: siguen siendo vuestros y gratis.</>}
               </p>
             )}
             <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
