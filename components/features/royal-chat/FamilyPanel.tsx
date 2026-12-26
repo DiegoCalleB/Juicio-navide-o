@@ -26,8 +26,8 @@ function timeLeft(iso: string): string {
   return d === 1 ? 'queda 1 día' : `quedan ${d} días`;
 }
 
-function accessLabel(a: FamilyView['rooms'][number]['access']): { text: string; tone: string } {
-  if (a.plan === 'pass') return { text: 'Con Pase de Navidad', tone: 'text-[#f6d77a]' };
+function accessLabel(a: FamilyView['rooms'][number]['access'], annual = false): { text: string; tone: string } {
+  if (a.plan === 'pass') return { text: annual ? 'Con Pase anual' : 'Con Pase de Navidad', tone: 'text-[#f6d77a]' };
   if (a.plan === 'trial' && a.trialEndsAt) {
     return a.locked
       ? { text: 'Prueba terminada', tone: 'text-[#ff8a8c]' }
@@ -128,11 +128,17 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
   const quotaBeings = quotaKid ? [...quotaKid.beings].map((id) => BEING_NAMES[id] ?? CHARACTERS[id].name) : [];
   const beingsText = quotaBeings.length > 1 ? `${quotaBeings.slice(0, -1).join(', ')} y ${quotaBeings[quotaBeings.length - 1]}` : quotaBeings[0] ?? '';
   // La sugerencia nombra un ser que el peque aún no tiene (si ya tiene al Ratoncito, se ofrece el elfo).
-  const pushSuggestion = quotaKid && !quotaKid.beings.has('raton_perez') && !quotaKid.beings.has('tooth_fairy')
-    ? 'Con el Pase de Navidad puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite hasta el 20 de enero.'
-    : quotaKid && !quotaKid.beings.has('duende_chispa')
-      ? 'Con el Pase de Navidad puede sumar al elfo travieso y a cualquier otro ser, sin límite hasta el 20 de enero.'
-      : 'Con el Pase de Navidad puede sumar a cualquier otro ser mágico, sin límite hasta el 20 de enero.';
+  const pushSuggestion = billing.annual
+    ? quotaKid && !quotaKid.beings.has('raton_perez') && !quotaKid.beings.has('tooth_fairy')
+      ? 'Con el Pase anual puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite durante 12 meses.'
+      : quotaKid && !quotaKid.beings.has('duende_chispa')
+        ? 'Con el Pase anual puede sumar al elfo travieso y a cualquier otro ser, sin límite durante 12 meses.'
+        : 'Con el Pase anual puede sumar a cualquier otro ser mágico, sin límite durante 12 meses.'
+    : quotaKid && !quotaKid.beings.has('raton_perez') && !quotaKid.beings.has('tooth_fairy')
+      ? 'Con el Pase de Navidad puede sumar al Ratoncito Pérez —que le escribe cada vez que se le cae un diente, todo el año— y a cualquier otro ser, sin límite hasta el 20 de enero.'
+      : quotaKid && !quotaKid.beings.has('duende_chispa')
+        ? 'Con el Pase de Navidad puede sumar al elfo travieso y a cualquier otro ser, sin límite hasta el 20 de enero.'
+        : 'Con el Pase de Navidad puede sumar a cualquier otro ser mágico, sin límite hasta el 20 de enero.';
   // Aviso a los que solo tienen UN ser (idea de Diego, 22-dic): la mayoría de las familias no sabe
   // que el segundo ser de su peque también es gratis. Se sugiere el ser de la fiesta que viene
   // (Papá Noel hasta el 25, Reyes hasta el 5, el Ratoncito el resto del año) y no compite con la
@@ -199,7 +205,7 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
         <ul className={`space-y-3 lg:col-span-2 lg:grid lg:gap-4 lg:space-y-0 ${family.rooms.length > 1 ? 'lg:grid-cols-2' : 'lg:mx-auto lg:w-full lg:max-w-md'}`} aria-label="Portales de la familia">
           {family.rooms.map((room) => {
             const c = resolveCharacter(CHARACTERS[room.character], { alias: room.characterAlias, gender: room.characterGender, locale });
-            const acc = accessLabel(room.access);
+            const acc = accessLabel(room.access, billing.annual);
             const childLink = openChildLink(room.childToken);
             return (
               <li key={room.parentToken} className="rounded-2xl border border-white/10 bg-white/[.04] p-3.5">
@@ -260,10 +266,10 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
         )}
 
         {billing.enabled && trialRoom && (offerOpen ? (
-          <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={trialRoom.parentToken} title="Pase de Navidad para toda la familia" tone="panel" /></div>
+          <div className="lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-md"><PassOffer billing={billing} roomToken={trialRoom.parentToken} title={billing.annual ? 'Pase anual para toda la familia' : 'Pase de Navidad para toda la familia'} tone="panel" /></div>
         ) : (
           <button type="button" onClick={() => setOfferOpen(true)} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl lg:col-span-2 border border-[#5eead4]/40 bg-[#5eead4]/[.06] px-4 text-[14px] font-semibold text-[#5eead4] active:scale-[0.99]">
-            Pase de Navidad para toda la familia · {billing.price}
+            {billing.annual ? 'Pase anual' : 'Pase de Navidad'} para toda la familia · {billing.price}
           </button>
         ))}
 
