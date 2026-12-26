@@ -2,6 +2,8 @@
  * Plantillas de correo. Van a la persona adulta que cuida de la cuenta: sin nombres de niños, sin explicar la magia
  * y sin nada que un peque pueda leer por encima del hombro en una notificación (asunto neutro).
  */
+import { annualPassActive } from '@/lib/billing';
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const shell = (title: string, body: string, footer: string) =>
@@ -37,16 +39,17 @@ export function savedLinkMail(link: string, unsubscribeUrl?: string) {
   };
 }
 
-/** Tras pagar: el enlace del pase. */
+/** Tras pagar: el enlace del pase. El nombre sigue el modelo en vigor (anual desde el 26-dic-2026). */
 export function passMail(passLink: string) {
+  const nombre = annualPassActive() ? 'Pase anual' : 'Pase de Navidad';
   return {
-    subject: 'Tu Pase de Navidad está activo',
+    subject: `Tu ${nombre} está activo`,
     html: shell(
-      'Tu Pase de Navidad está activo',
+      `Tu ${nombre} está activo`,
       `<p style="margin:0;font-size:15px;line-height:1.5">Gracias. Este es tu pase: guárdalo por si lo necesitas en otro móvil.</p>${button(passLink, 'Mi pase')}`,
       'Es un pago único, no una suscripción: no hay nada que cancelar. Si algo no funciona, responde a este correo.',
     ),
-    text: `Gracias. Tu Pase de Navidad está activo.\n\nTu pase: ${passLink}\n\nEs un pago único, no una suscripción: no hay nada que cancelar. Si algo no funciona, responde a este correo.`,
+    text: `Gracias. Tu ${nombre} está activo.\n\nTu pase: ${passLink}\n\nEs un pago único, no una suscripción: no hay nada que cancelar. Si algo no funciona, responde a este correo.`,
   };
 }
 
