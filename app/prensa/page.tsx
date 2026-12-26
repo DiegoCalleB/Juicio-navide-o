@@ -60,6 +60,7 @@ const G: Guide = {
       h2: 'Para medios y blogs',
       paras: [
         'Si quieres contar Línea Mágica en tu medio, escríbeme a hola@lineamagica.es: te paso fotos de los personajes, los datos del proyecto y acceso completo para que lo pruebes con tu familia antes de escribir una línea. Sin compromiso.',
+        'Y si necesitas una descripción breve del proyecto para citarla tal cual, esta es la oficial: Línea Mágica (www.lineamagica.es): servicio online español con el que Papá Noel, los Reyes Magos y el Ratoncito Pérez escriben y hablan por voz con los niños, con los mensajes controlados por sus padres.',
       ],
     },
   ],
@@ -79,6 +80,8 @@ const G: Guide = {
     { href: 'https://bilbao.planesyocio.com/event/88d858fd-0a0d-4825-93ce-4587ce603adc', label: 'La ficha de Bilbao Planes y Ocio' },
     { href: 'https://piturda.com/evento/los-reyes-magos-escriben-a-tu-peque-por-chat-en-casa/', label: 'El evento en la Agenda de Piturda' },
     { href: 'https://www.instagram.com/pequesplanesbadajoz/', label: 'Peques Planes Badajoz (Instagram)' },
+    { href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat' },
+    { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez, para cuando se cae un diente' },
     { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
   ],
 };
