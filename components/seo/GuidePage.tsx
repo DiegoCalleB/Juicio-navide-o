@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { MediosStrip } from '@/components/seo/MediosStrip';
 import { paymentsEnabled } from '@/lib/billing';
 import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, organizationLd, SITE_NAME, webSiteLd } from '@/lib/seo';
 import { UI, freeAnswerLang } from '@/lib/seoLandings';
@@ -50,6 +51,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <Link href={cta} className={BTN}>{guide.ctaLabel}</Link>
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
         </header>
+
+        {guide.mediosStrip && <MediosStrip />}
 
         {guide.sections.map((s, i) => (
           <section key={s.h2} aria-labelledby={`s${i}`} className="mt-9">
