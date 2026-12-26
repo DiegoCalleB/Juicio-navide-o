@@ -74,6 +74,7 @@ export const EVENTS = [
   'compartir_nochebuena_click', // pulsa «Reenviar por WhatsApp» en esa tarjeta
   'compartir_reyes_vista', // ve la tarjeta «La magia se comparte» de Reyes en el panel de los padres (del 26 dic al 5 ene)
   'compartir_reyes_click', // pulsa «Reenviar por WhatsApp» en esa tarjeta de Reyes
+  'compartir_portada_click', // pulsa compartir en la portada (origen = «posición:canal»: heroe/flotante + nativo/whatsapp/copiar)
   'compartir_vista', // ve la tarjeta «¿Has visto su cara?» en el panel de los padres (origen = personaje)
   'compartir_click', // pulsa compartir en esa tarjeta (origen = «canal:personaje»: whatsapp o nativo)
   'primer_mensaje', // primer mensaje del personaje en un portal: el KPI «portal creado → primer mensaje» (origen = personaje)
