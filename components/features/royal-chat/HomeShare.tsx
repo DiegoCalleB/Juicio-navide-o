@@ -23,7 +23,7 @@ function HomeShareButton({ text, label, posicion, className }: { text: string; l
     setCanNative(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
   }, []);
 
-  const contar = (canal: Canal) => trackClick('compartir_portada_click', `${posicion}:${canal}`);
+  const contar = (canal: Canal) => trackClick('compartir_portada_click', `${posicion}_${canal}`);
 
   const compartir = async () => {
     if (!canNative) {
