@@ -76,7 +76,7 @@ export const EVENTS = [
   'compartir_reyes_click', // pulsa «Reenviar por WhatsApp» en esa tarjeta de Reyes
   'compartir_portada_click', // pulsa compartir en la portada (origen = «posición_canal»: heroe/flotante + nativo/whatsapp/copiar (sin «:»: metrics_daily.src solo admite [a-z0-9_]))
   'compartir_vista', // ve la tarjeta «¿Has visto su cara?» en el panel de los padres (origen = personaje)
-  'compartir_click', // pulsa compartir en esa tarjeta (origen = «canal_personaje»: whatsapp o nativo, con «_»: metrics_daily.src no admite «:»)
+  'compartir_click', // pulsa compartir en esa tarjeta (origen = «canal_personaje» con «_»: whatsapp o nativo + personaje, y el elfo como «chispa»; sin «:» y máx. 20 caracteres, que metrics_daily.src no admite más)
   'invitar_clic', // pulsa «Contárselo a otra familia» en el panel de los padres (origen = canal: whatsapp o nativo)
   'primer_mensaje', // primer mensaje del personaje en un portal: el KPI «portal creado → primer mensaje» (origen = personaje)
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
