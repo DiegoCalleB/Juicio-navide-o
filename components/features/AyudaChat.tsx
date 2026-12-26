@@ -21,7 +21,7 @@ interface Faq {
   id: string;
   chip: string;
   respuesta: string;
-  /** Respuesta con el modelo del Pase anual (desde el 7-ene-2027); si falta, vale `respuesta`. */
+  /** Respuesta con el modelo del Pase anual (desde el 26-dic-2026); si falta, vale `respuesta`. */
   respuestaAnual?: string;
   cta?: { href: string; label: string; destino: CtaDestino };
   /** Palabras y frases (ya normalizadas: minúsculas y sin acentos) con su peso. */
@@ -212,8 +212,8 @@ function madridToday(): number {
   return (p[0] ?? 0) * 10000 + (p[1] ?? 0) * 100 + (p[2] ?? 0);
 }
 
-/** El modelo del Pase anual entra el 7-ene-2027 (hora de Madrid): las respuestas sobre precios lo siguen. */
-const esModeloAnual = () => madridToday() >= 20270107;
+/** El modelo del Pase anual entra el 26-dic-2026 (hora de Madrid): las respuestas sobre precios lo siguen. */
+const esModeloAnual = () => madridToday() >= 20261226;
 
 function normalizar(s: string): string {
   return s
