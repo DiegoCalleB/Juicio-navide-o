@@ -12,7 +12,7 @@ function madridToday(): number {
 
 /**
  * Tarjeta del Pase anual en el panel de padres (nunca en la vista del peque).
- * Solo desde el 7 de enero de 2027 (hora de Madrid) y solo si el modelo anual está
+ * Solo desde el 26 de diciembre de 2026 (hora de Madrid) y solo si el modelo anual está
  * activo en el servidor (billing.annual): antes de esa fecha no se pinta nada, ni
  * con el reloj del móvil adelantado. Si la familia ya tiene pase, tampoco sale
  * (lo decide quien la monta: solo se renderiza sin pase).
@@ -23,7 +23,7 @@ export function RatoncitoPassCard({ billing, roomToken }: { billing: BillingInfo
 
   useEffect(() => {
     if (!billing.annual) return;
-    if (madridToday() < 20270107) return;
+    if (madridToday() < 20261226) return;
     setVisible(true);
     trackClient('ratoncito_tarjeta_vista');
   }, [billing.annual]);
