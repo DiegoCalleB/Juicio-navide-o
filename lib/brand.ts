@@ -8,6 +8,8 @@ export interface Hero {
   tagline: string;
   title: string;
   subtitle: string;
+  /** Texto listo para compartir la portada según la fase. */
+  shareText: string;
   /** Cuenta atrás de la fase: llegada del elfo, Navidad o Reyes. */
   countdown: string | null;
   /** Personaje que sale preseleccionado en el formulario. */
@@ -59,6 +61,7 @@ export function heroFor(now: Date = new Date()): Hero {
         tagline: 'El elfo travieso ya llega',
         title: 'Un elfo travieso va a colarse en tu casa',
         subtitle: 'Llega el 1 de diciembre desde el Polo Norte. Cada noche, una trastada; cada mañana, un mensaje suyo al móvil de casa.',
+        shareText: '🧝 El elfo travieso está a punto de llegar: puede escribirle a tu peque por su nombre, en directo. Mira:',
         countdown: days <= 1 ? '¡Llega mañana!' : `Llega el 1 de diciembre · faltan ${days} días`,
         defaultCharacter: 'duende_chispa',
       };
@@ -69,6 +72,7 @@ export function heroFor(now: Date = new Date()): Hero {
         tagline: 'El elfo travieso ya está aquí',
         title: '¡El elfo travieso ya está en casa!',
         subtitle: 'Cada noche hace una trastada y cada mañana escribe un mensaje al móvil de casa. ¿Dónde se habrá escondido hoy?',
+        shareText: '🧝 El elfo travieso ya está en casa: puede escribirle a tu peque por su nombre, en directo. Mira:',
         countdown: null,
         defaultCharacter: 'duende_chispa',
       };
@@ -79,6 +83,7 @@ export function heroFor(now: Date = new Date()): Hero {
         tagline: 'Línea directa con el Polo Norte',
         title: 'Que antes de abrir los regalos, hable con Papá Noel',
         subtitle: 'Papá Noel tiene una línea mágica para escribirse con los peques. Sus mensajes llegan en directo al móvil de casa.',
+        shareText: '🎅 Papá Noel puede escribirle a tu peque por su nombre, en directo. Mira:',
         countdown: t.m !== 12 ? null : days > 1 ? `Faltan ${days} días para Navidad` : days === 1 ? '¡Mañana es Navidad!' : '¡Feliz Navidad!',
         defaultCharacter: 'papa_noel',
       };
@@ -89,6 +94,7 @@ export function heroFor(now: Date = new Date()): Hero {
         tagline: 'Línea directa con Oriente',
         title: 'Que los Reyes Magos le contesten en directo',
         subtitle: 'Melchor, Gaspar y Baltasar leen cada mensaje desde Oriente y contestan en directo al móvil de casa.',
+        shareText: '👑 Los Reyes Magos pueden escribirle a tu peque por su nombre, en directo. Mira:',
         countdown: (() => { const jan6 = dayNumber({ y: t.m === 1 ? t.y : t.y + 1, m: 1, d: 6 }); const days = jan6 - dayNumber(t); return days > 1 ? `Faltan ${days} días para Reyes` : days === 1 ? '¡Mañana vienen los Reyes!' : '¡Feliz día de Reyes!'; })(),
         defaultCharacter: 'melchor',
       };
@@ -99,6 +105,7 @@ export function heroFor(now: Date = new Date()): Hero {
         tagline: 'El Ratoncito Pérez escribe desde su castillo',
         title: 'Que el Ratoncito Pérez le escriba cuando se le caiga un diente',
         subtitle: 'Cuando se cae un diente, el Ratoncito Pérez escribe desde su castillo, en directo, al móvil de casa.',
+        shareText: '🐭 El Ratoncito Pérez puede escribirle a tu peque por su nombre, en directo. Mira:',
         countdown: null,
         defaultCharacter: 'raton_perez',
       };
