@@ -18,10 +18,11 @@ import { LocaleSwitch } from './LocaleSwitch';
 import { QuienEscribe } from './QuienEscribe';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
 import { VoiceDemo } from './VoiceDemo';
+import { HomeShareFloating, HomeShareHero } from './HomeShare';
 import { PersonajesOtrosPaises } from '@/components/seo/MasPersonajes';
 import { SrcKeeper } from '../SrcKeeper';
 import { TrackedLink } from '../TrackedLink';
-import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../ui';
+import { BTN_PRIMARY, BTN_SECONDARY, CARD, SECTION_TITLE } from '../ui';
 import type { BillingInfo } from './PassOffer';
 
 export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0, peques = 0, donarV = 'a', origen }: { billing?: BillingInfo; locale: Locale; now: Date; portales?: number; familias?: number; peques?: number; donarV?: 'a' | 'b'; origen?: string }) {
@@ -87,6 +88,11 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           )}
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
             <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
+            {(locale === 'es' || locale === 'es-419') && (
+              <div className="mt-3">
+                <HomeShareHero text={hero.shareText} label="Compártelo con otra familia" className={BTN_SECONDARY} />
+              </div>
+            )}
             <ul aria-label="Ventajas" className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px] text-[#fff6dc]/70 lg:justify-start">
               <li>✓ {billing?.enabled === false ? (billing?.extraPortals ? 'Sus dos seres mágicos, gratis' : 'Gratis por ahora') : '3 días gratis'}</li>
               <li>✓ Sin tarjeta</li>
@@ -275,6 +281,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <p>Con cariño, desde el Polo Norte.</p>
         </footer>
       </div>
+      {(locale === 'es' || locale === 'es-419') && <HomeShareFloating text={hero.shareText} />}
     </div>
   );
 }
