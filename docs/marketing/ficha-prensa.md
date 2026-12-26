@@ -1,6 +1,6 @@
 # Ficha de prensa · Línea Mágica España
 
-> Preparada el 2026-12-14. Cada dato sale de nuestras páginas publicadas (fuente entre paréntesis). Si algo no está en la web, no va en esta ficha. Lo que está marcado **[por confirmar]** no se publica hasta confirmarlo con el equipo.
+> Preparada el 2026-12-14 (actualizada el 2026-12-26 con los medios que ya han publicado). Cada dato sale de nuestras páginas publicadas (fuente entre paréntesis). Si algo no está en la web, no va en esta ficha. Lo que está marcado **[por confirmar]** no se publica hasta confirmarlo con el equipo.
 
 ## Qué es
 Línea Mágica España (lineamagica.es) es un servicio web en castellano: un chat privado en el que un personaje (Papá Noel, los Reyes Magos, el elfo travieso Chispa, el Ratoncito Pérez o los personajes regionales Olentzero, el Tió de Nadal y el Apalpador) escribe a un niño por su nombre. (`/sobre-linea-magica`)
@@ -37,6 +37,18 @@ Hoy es gratis, sin tarjeta, con apoyo económico voluntario. Si el modelo cambia
 - Guía paso a paso: https://www.lineamagica.es/guia
 - Privacidad: https://www.lineamagica.es/privacidad
 - Contacto: hola@lineamagica.es
+
+## Ya han hablado de Línea Mágica
+Estos medios han publicado sobre el proyecto. La página viva, con la franja de logos y el enlace a cada publicación, es https://www.lineamagica.es/prensa:
+
+- **Peque Plan Madrid** — reportaje «Chat gratis con Papá Noel y los Reyes Magos» (18 de diciembre de 2026): https://www.pequeplanmadrid.es/noticias/especial-navidad-chat-gratis-con-papa-noel-y-los-reyes-magos-descubre-la-magia-de-hablar-con-ellos-esta-navidad-9265.aspx
+- **La Diversiva** (Málaga) — artículo «Los Reyes Magos pueden escribirle a tu peque y tener una conversación» (21 de diciembre de 2026): https://ladiversiva.com/los-reyes-magos-pueden-escribirle-a-tu-peque-y-tener-una-conversacion/
+- **Planazo Murcia y Planazo Costa Blanca** — ficha en su agenda, con la demo de voz incrustada (20 de diciembre de 2026): https://planazomurcia.com/linea-magica-reyes/ · https://planazocostablanca.com/linea-magica-reyes/
+- **Sortir amb Nens** — post del chat del Tió de Nadal en su Instagram: https://sortirambnens.cat/
+- **Agenda Navarra** — ficha del chat del Olentzero: https://agendanavarra.com/eventos/olentzero-ya-puede-escribir-a-los-peques-por-chat-3095
+- **Bilbao Planes y Ocio** — ficha del chat del Olentzero: https://bilbao.planesyocio.com/event/88d858fd-0a0d-4825-93ce-4587ce603adc
+- **Peques Planes Badajoz** — post en su Instagram (24 de diciembre de 2026): https://www.instagram.com/pequesplanesbadajoz/
+- **Piturda** — ficha del evento «Los Reyes Magos escriben a tu peque por chat» para el 5 de enero: https://piturda.com/evento/los-reyes-magos-escriben-a-tu-peque-por-chat-en-casa/
 
 ## Preguntas frecuentes de prensa
 

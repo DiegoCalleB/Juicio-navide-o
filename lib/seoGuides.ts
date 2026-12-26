@@ -18,6 +18,8 @@ export interface Guide {
   /** Personaje con el que se abre /crear al pulsar el botón. */
   characterId: string;
   ctaLabel: string;
+  /** Si es true, la página pinta arriba la franja de medios que ya han publicado (solo /prensa). */
+  mediosStrip?: boolean;
   /** Fecha real de publicación/actualización si difiere de CONTENT_UPDATED. */
   published?: string;
   publishedLabel?: string;

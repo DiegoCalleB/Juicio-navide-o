@@ -12,6 +12,7 @@ const G: Guide = {
   lead: 'Línea Mágica es un proyecto personal: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben a cada peque por su nombre, con los mensajes que escribe y controla su familia. Estos medios han publicado sobre el proyecto; aquí está cada reportaje, con su enlace.',
   characterId: 'reyes_magos',
   ctaLabel: 'Crear el portal de mi peque',
+  mediosStrip: true,
   published: '2026-12-21',
   publishedLabel: '21 de diciembre de 2026',
   modified: '2026-12-26',
@@ -60,7 +61,7 @@ const G: Guide = {
     },
   ],
   faq: [
-    { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026), La Diversiva (21 de diciembre de 2026) y Peques Planes Badajoz (24 de diciembre de 2026). Cada reportaje está enlazado en esta página.' },
+    { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026), La Diversiva (21 de diciembre de 2026), Sortir amb Nens, Agenda Navarra, Bilbao Planes y Ocio, Peques Planes Badajoz (24 de diciembre de 2026) y la Agenda de Piturda. Cada publicación está enlazada en esta página.' },
     { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra y Bilbao Planes y Ocio publicaron la ficha del Olentzero gratis en sus agendas, y la Agenda de Piturda publicó gratis en la suya el evento de los Reyes Magos.' },
     { q: '¿Puedo publicar un reportaje sobre Línea Mágica?', a: 'Sí. Escribe a hola@lineamagica.es y te paso material, fotos y acceso completo para probarlo. Línea Mágica es un proyecto personal, sin empresa detrás.' },
   ],
