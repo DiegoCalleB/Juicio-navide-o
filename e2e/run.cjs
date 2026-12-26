@@ -8,6 +8,7 @@
  *   npm run test:e2e -- --voice   → incluye la prueba de voz (gasta créditos de ElevenLabs)
  *   npm run test:e2e -- --billing → prueba gratis y Pase de Navidad (Stripe simulado, servidor aparte)
  *   npm run test:e2e -- --now=2026-11-28T12:00:00+01:00 → campaña y precios según una fecha simulada
+ *   PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 npm run test:e2e -- --now=2027-01-08T12:00:00+01:00 paseanual → Pase anual y puerta del Ratoncito
  */
 const { spawn, spawnSync } = require('child_process');
 const path = require('path');
@@ -21,7 +22,8 @@ const PORT = Number(process.env.E2E_PORT || 3800);
 const BASE = `http://localhost:${PORT}`;
 
 const SPECS = ['seo', 'magia', 'gratis', 'videochat', 'avatar', 'compartir', 'compartir-app', 'english', 'hada', 'donar', 'videoportada', 'borrar', 'olentzero', 'apalpador', 'reyes', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', 'extras', ...(withVoice ? ['voice'] : [])];
-const selected = nowArg ? ['blackfriday'] : withBilling ? ['billing'] : SPECS.filter((s) => filters.length === 0 || filters.some((f) => s.includes(f)));
+// Con --now también puede lanzarse la del Pase anual (paseanual), que se comporta según la fecha simulada.
+const selected = nowArg ? (filters.length ? ['blackfriday', 'paseanual'].filter((s) => filters.some((f) => s.includes(f))) : ['blackfriday']) : withBilling ? ['billing'] : SPECS.filter((s) => filters.length === 0 || filters.some((f) => s.includes(f)));
 
 const env = {
   ...process.env,
