@@ -8,6 +8,9 @@ import { isMemoryStore } from '@/services/room-store';
  *  - Prueba gratis: 1 portal, texto y fotos durante 3 días.
  *  - Pase de Navidad: pago único (3,99 €; 2,99 € en Black Friday; se cambia con PASS_PRICE_CENTS), salas ilimitadas
  *    (tope suave de 10), válido hasta el 20 de enero.
+ *  - Pase anual (decidido el 26-dic): desde el 26 de diciembre de 2026 (hora de Madrid) el Pase pasa a ser anual:
+ *    pago único (4,99 € vía PASS_PRICE_CENTS), 12 meses rodantes desde la compra y todos los seres incluidos.
+ *    Los pases comprados antes de esa fecha conservan su caducidad de siempre (grandfathering).
  * Todo está apagado mientras no haya STRIPE_SECRET_KEY, o mientras PAYMENTS_OFF=1: la app es gratis y sin límites.
  */
 
@@ -85,6 +88,19 @@ export function billingNow(): Date {
   return siteNow();
 }
 
+/**
+ * Puerta por fecha del Pase anual: el modelo anual entra en vigor el 26 de diciembre de 2026
+ * a las 00:00 (hora de Madrid) y ni un minuto antes. Antes de esa fecha, todo sigue siendo
+ * el Pase de Navidad de siempre (nombre, textos y caducidad del 20 de enero). Es la ÚNICA
+ * fuente de verdad del cambio de modelo: textos, checkout y caducidad la consultan a ella.
+ */
+export const ANNUAL_PASS_FROM = Date.parse('2026-12-26T00:00:00+01:00');
+
+/** ¿Está ya en vigor el modelo del Pase anual? */
+export function annualPassActive(now: Date = billingNow()): boolean {
+  return now.getTime() >= ANNUAL_PASS_FROM;
+}
+
 /** Campaña de Black Friday: del 27 al 30 de noviembre (hora de España), a 2,99 € por defecto. Se apaga con BLACKFRIDAY=0. */
 export function blackFridayWindow(now: Date = billingNow()): { from: string; until: string; active: boolean } | null {
   if (process.env.BLACKFRIDAY === '0') return null;
@@ -127,8 +143,19 @@ function seasonYear(now: Date): number {
   return now.getUTCMonth() === 0 ? now.getUTCFullYear() - 1 : now.getUTCFullYear();
 }
 
-/** El pase vale hasta el 20 de enero de esta temporada (mínimo 7 días); fuera de temporada, 45 días. */
+/**
+ * Caducidad de un pase comprado en `now`:
+ *  - Bajo el modelo anual (desde el 26-dic-2026): 12 meses rodantes desde la compra.
+ *  - Bajo el modelo de Navidad: hasta el 20 de enero de esta temporada (mínimo 7 días);
+ *    fuera de temporada, 45 días. Los pases de Navidad ya vendidos NO se tocan: su
+ *    caducidad quedó fijada al comprarlos (grandfathering total).
+ */
 export function passExpiresAt(now: Date = billingNow()): Date {
+  if (annualPassActive(now)) {
+    const d = new Date(now.getTime());
+    d.setUTCFullYear(d.getUTCFullYear() + 1);
+    return d;
+  }
   const end = new Date(Date.UTC(seasonYear(now) + 1, 0, 20, 23, 59));
   const left = end.getTime() - now.getTime();
   if (left > 0 && left <= 130 * 86_400_000) return new Date(Math.max(end.getTime(), now.getTime() + 7 * 86_400_000));
@@ -149,7 +176,7 @@ export function derivePassTokens(stripeSessionId: string): { pass: string } {
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** Lo que necesitan las pantallas de los padres para mostrar la oferta. */
-export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean; extraPortals: boolean; freeGroups: number } {
+export function billingInfo(now: Date = billingNow()): { enabled: boolean; price: string; launchNote: string | null; campaign: { label: string; until: string } | null; donations: boolean; extraPortals: boolean; freeGroups: number; annual: boolean } {
   const p = currentPrice(now);
   let launchNote: string | null = null;
   let campaign: { label: string; until: string } | null = null;
@@ -164,5 +191,5 @@ export function billingInfo(now: Date = billingNow()): { enabled: boolean; price
     const last = new Date(Date.parse(`${p.launchUntil}T12:00:00Z`) - 86_400_000);
     launchNote = `hasta el ${last.getUTCDate()} de ${MONTHS[last.getUTCMonth()]}`;
   }
-  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid(), freeGroups: FREE_GROUPS_PER_KID };
+  return { enabled: paymentsEnabled(), price: formatEuros(p.cents), launchNote, campaign, donations: donationsEnabled(), extraPortals: extraPortalsPaid(), freeGroups: FREE_GROUPS_PER_KID, annual: annualPassActive(now) };
 }
