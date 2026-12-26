@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/i18n';
 import 'server-only';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { donationPassThresholdCents, formatEuros, isStripeFake } from '@/lib/billing';
+import { annualPassActive, donationPassThresholdCents, formatEuros, isStripeFake } from '@/lib/billing';
 
 /**
  * Cliente mínimo de Stripe Checkout (sin dependencias): crear la sesión de pago, consultarla
@@ -90,10 +90,15 @@ export async function createCheckoutSession(opts: {
   f.set('line_items[0][quantity]', '1');
   f.set('line_items[0][price_data][currency]', 'eur');
   f.set('line_items[0][price_data][unit_amount]', String(opts.amountCents));
-  f.set('line_items[0][price_data][product_data][name]', `Pase de Navidad · Línea Mágica${opts.blackFriday ? ' · Oferta Black Friday' : ''}`);
+  // Nombre y descripción del producto según el modelo en vigor (puerta por fecha de lib/billing):
+  // antes del 7-ene-2027, el Pase de Navidad de siempre; desde entonces, el Pase anual.
+  const annual = annualPassActive();
+  f.set('line_items[0][price_data][product_data][name]', annual ? 'Pase anual · Línea Mágica' : `Pase de Navidad · Línea Mágica${opts.blackFriday ? ' · Oferta Black Friday' : ''}`);
   f.set(
     'line_items[0][price_data][product_data][description]',
-    'Portales sin límite hasta el 20 de enero con Papá Noel, el elfo y los Reyes, para todos los hermanos.',
+    annual
+      ? 'Portales sin límite durante 12 meses con todos los seres mágicos, el Ratoncito Pérez todo el año incluido, para todos los hermanos.'
+      : 'Portales sin límite hasta el 20 de enero con Papá Noel, el elfo y los Reyes, para todos los hermanos.',
   );
   // Códigos promocionales creados en el panel de Stripe (p. ej. AMIGOS al 100 %).
   f.set('allow_promotion_codes', 'true');
@@ -126,7 +131,8 @@ export async function createDonationSession(opts: { amountCents: number; success
   f.set('line_items[0][price_data][product_data][name]', en ? 'Voluntary support · Línea Mágica' : 'Apoyo voluntario · Línea Mágica');
   f.set('line_items[0][price_data][product_data][description]', en ? 'Helps cover servers and the tools that keep Línea Mágica running.' : 'Ayuda a cubrir los servidores y las herramientas que mantienen Línea Mágica.');
   const umbral = formatEuros(donationPassThresholdCents());
-  f.set('custom_text[submit][message]', en ? `Thank you! This is voluntary support. If you are supporting from your family's panel with ${umbral} or more, your Christmas Pass switches on.` : `¡Gracias! Es un apoyo voluntario. Si apoyas desde el panel de tu familia con ${umbral} o más, tu Pase de Navidad se activa.`);
+  const donAnnual = annualPassActive();
+  f.set('custom_text[submit][message]', en ? `Thank you! This is voluntary support. If you are supporting from your family's panel with ${umbral} or more, your ${donAnnual ? 'Annual Pass' : 'Christmas Pass'} switches on.` : `¡Gracias! Es un apoyo voluntario. Si apoyas desde el panel de tu familia con ${umbral} o más, tu ${donAnnual ? 'Pase anual' : 'Pase de Navidad'} se activa.`);
   for (const [k, v] of Object.entries(metadata)) f.set(`metadata[${k}]`, v);
   return toSession(await stripeFetch('checkout/sessions', { method: 'POST', form: f }));
 }
