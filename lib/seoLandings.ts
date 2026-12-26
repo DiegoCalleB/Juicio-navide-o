@@ -115,10 +115,14 @@ export interface Landing {
 }
 
 /** Respuestas comunes. Los cobros están apagados de momento: el texto lo dice con honestidad y cambia solo si se encienden. */
-export const freeAnswer = (payments: boolean) =>
+export const freeAnswer = (payments: boolean, annual = false) =>
   payments
-    ? `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase de Navidad con el precio visible antes de pagar.`
-    : 'Los dos primeros seres mágicos de tu peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres mágicos, hay un Pase de Navidad de pago único (3,99 €), sin suscripción.';
+    ? annual
+      ? `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase anual con el precio visible antes de pagar.`
+      : `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase de Navidad con el precio visible antes de pagar.`
+    : annual
+      ? 'En Navidad, los dos primeros seres mágicos de cada peque son gratis. El resto del año manda el Ratoncito Pérez: su portal se abre con el Pase anual (4,99 €, pago único, sin suscripción), que incluye todos los seres durante 12 meses.'
+      : 'Los dos primeros seres mágicos de tu peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres mágicos, hay un Pase de Navidad de pago único (3,99 €), sin suscripción.';
 
 const SAFE_ANSWER = 'Solo pedimos el nombre de pila de tu peque: nunca apellidos, dirección ni teléfono. No hay cuentas ni contraseñas: el portal se abre con un enlace privado que solo tiene quien tú elijas. La conversación se borra sola a los 45 días, o pasadas las fiestas si eso es más tarde, y tú puedes borrarla antes.';
 const NOAPP_ANSWER = 'No. Todo funciona desde el navegador del móvil, la tablet o el ordenador, con un enlace. Si quieres, puedes añadirlo a la pantalla de inicio para abrirlo como una app.';
@@ -942,16 +946,16 @@ export const LANDINGS: Record<LandingId, Landing> = {
 /** Landings en español, en el orden en que se enlazan entre sí. */
 export const LANDING_ORDER: LandingId[] = ['papa-noel', 'reyes-magos', 'rey-melchor', 'rey-gaspar', 'rey-baltasar', 'ratoncito-perez', 'elfo-navidad', 'olentzero', 'tio-de-nadal', 'apalpador'];
 
-export const freeAnswerLang = (lang: LandingLang, payments: boolean) =>
+export const freeAnswerLang = (lang: LandingLang, payments: boolean, annual = false) =>
   lang === 'en'
-    ? payments ? `You can try it free for ${TRIAL_DAYS} days, no card needed.` : 'Your little one’s first two magical beings are free, and no card is needed. If you want every magical being to write to them, there is a one-off Christmas Pass — no subscription.'
+    ? payments ? `You can try it free for ${TRIAL_DAYS} days, no card needed.` : annual ? 'At Christmas, each child’s first two magical beings are free. The rest of the year belongs to the Tooth Fairy’s friend: the Annual Pass (one-off €4.99, no subscription) opens every being for 12 months.' : 'Your little one’s first two magical beings are free, and no card is needed. If you want every magical being to write to them, there is a one-off Christmas Pass — no subscription.'
     : lang === 'it'
-    ? payments ? `Può provarlo ${TRIAL_DAYS} giorni gratis, senza carta.` : 'I primi due esseri magici del tuo piccolo sono gratis, e non serve la carta. Se vuoi che gli scrivano tutti gli esseri magici, c’è un Pass di Natale con pagamento unico, senza abbonamento.'
+    ? payments ? `Può provarlo ${TRIAL_DAYS} giorni gratis, senza carta.` : annual ? 'A Natale, i primi due esseri magici di ogni piccolo sono gratis. Il resto dell’anno comanda il Topino dei denti: il suo portale si apre con il Pass annuale (pagamento unico, senza abbonamento), che include tutti gli esseri per 12 mesi.' : 'I primi due esseri magici del tuo piccolo sono gratis, e non serve la carta. Se vuoi che gli scrivano tutti gli esseri magici, c’è un Pass di Natale con pagamento unico, senza abbonamento.'
     : lang === 'fr'
-      ? payments ? `Vous pouvez l’essayer ${TRIAL_DAYS} jours gratuitement, sans carte.` : 'Les deux premiers êtres magiques de votre enfant sont gratuits, et sans carte bancaire. Si vous voulez que tous les êtres magiques lui écrivent, il existe un Pass de Noël en paiement unique, sans abonnement.'
+      ? payments ? `Vous pouvez l’essayer ${TRIAL_DAYS} jours gratuitement, sans carte.` : annual ? 'À Noël, les deux premiers êtres magiques de chaque enfant sont gratuits. Le reste de l’année, c’est la Petite Souris qui commande : son portail s’ouvre avec le Pass annuel (paiement unique, sans abonnement), qui inclut tous les êtres pendant 12 mois.' : 'Les deux premiers êtres magiques de votre enfant sont gratuits, et sans carte bancaire. Si vous voulez que tous les êtres magiques lui écrivent, il existe un Pass de Noël en paiement unique, sans abonnement.'
       : lang === 'ca'
-        ? payments ? `Pots provar-ho ${TRIAL_DAYS} dies gratis, sense targeta.` : 'Els dos primers éssers màgics del teu petit són gratis, i no demanen targeta. Si vols que li escriguin tots els éssers màgics, hi ha un Passi de Nadal de pagament únic, sense subscripció.'
+        ? payments ? `Pots provar-ho ${TRIAL_DAYS} dies gratis, sense targeta.` : annual ? 'Per Nadal, els dos primers éssers màgics de cada petit són gratis. La resta de l’any mana el Ratolí Pérez: el seu portal s’obre amb el Passi anual (pagament únic, sense subscripció), que inclou tots els éssers durant 12 mesos.' : 'Els dos primers éssers màgics del teu petit són gratis, i no demanen targeta. Si vols que li escriguin tots els éssers màgics, hi ha un Passi de Nadal de pagament únic, sense subscripció.'
         : lang === 'eu'
-          ? payments ? `${TRIAL_DAYS} egunez doan proba dezakezu, txartelik gabe.` : 'Zure txikiaren lehen bi izaki magikoak doan dira, eta ez da txartelik eskatzen. Izaki magiko guztiek idaztea nahi baduzu, ordainketa bakarreko Gabonetako Pasea dago, harpidetzarik gabe.'
-          : freeAnswer(payments);
+          ? payments ? `${TRIAL_DAYS} egunez doan proba dezakezu, txartelik gabe.` : annual ? 'Gabonetan, haur bakoitzaren lehen bi izaki magikoak doan dira. Urtearen gainerakoan Maritxu Teilatukoa da nagusi: bere ataria Urteko Pasearekin irekitzen da (ordainketa bakarra, harpidetzarik gabe), izaki guztiak 12 hilabetez barne.' : 'Zure txikiaren lehen bi izaki magikoak doan dira, eta ez da txartelik eskatzen. Izaki magiko guztiek idaztea nahi baduzu, ordainketa bakarreko Gabonetako Pasea dago, harpidetzarik gabe.'
+          : freeAnswer(payments, annual);
 
