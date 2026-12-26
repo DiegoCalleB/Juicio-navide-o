@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { GuidePage } from '@/components/seo/GuidePage';
+import { trackEntry } from '@/lib/metrics';
+
+export const dynamic = 'force-dynamic';
 import type { Guide } from '@/lib/seoGuides';
 
 const G: Guide = {
@@ -88,6 +91,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: G.title, description: G.description },
 };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ src?: string; utm_source?: string }> }) {
+  const sp = await searchParams;
+  await trackEntry('prensa_vista', sp.src, sp.utm_source);
   return <GuidePage guide={G} />;
 }
