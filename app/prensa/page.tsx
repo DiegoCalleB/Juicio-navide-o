@@ -14,8 +14,8 @@ const G: Guide = {
   ctaLabel: 'Crear el portal de mi peque',
   published: '2026-12-21',
   publishedLabel: '21 de diciembre de 2026',
-  modified: '2026-12-25',
-  modifiedLabel: '25 de diciembre de 2026',
+  modified: '2026-12-26',
+  modifiedLabel: '26 de diciembre de 2026',
   sections: [
     {
       h2: 'Peque Plan Madrid — 18 de diciembre de 2026',
@@ -49,6 +49,7 @@ const G: Guide = {
         'Sortir amb Nens: el medio catalán de planes en familia comparte el chat del Tió de Nadal en su Instagram, para que las familias catalanas lo descubran antes de la noche del 24.',
         'Agenda Navarra (Plan N): la agenda de planes de Navarra publicó la ficha del chat del Olentzero la víspera de Nochebuena, gratis, para que las familias navarras lo descubrieran justo a tiempo.',
         'Bilbao Planes y Ocio: la agenda de planes de Bilbao publicó la ficha del chat del Olentzero para la noche de Nochebuena, gratis, dentro de su agenda de planes con niños.',
+        'Piturda: la agenda de eventos y ocio de Jaén publicó el evento «Los Reyes Magos escriben a tu peque por chat» para el 5 de enero, gratis, dentro de su agenda de planes en familia.',
       ],
     },
     {
@@ -60,7 +61,7 @@ const G: Guide = {
   ],
   faq: [
     { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026), La Diversiva (21 de diciembre de 2026) y Peques Planes Badajoz (24 de diciembre de 2026). Cada reportaje está enlazado en esta página.' },
-    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra y Bilbao Planes y Ocio publicaron la ficha del Olentzero gratis en sus agendas.' },
+    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra y Bilbao Planes y Ocio publicaron la ficha del Olentzero gratis en sus agendas, y la Agenda de Piturda publicó gratis en la suya el evento de los Reyes Magos.' },
     { q: '¿Puedo publicar un reportaje sobre Línea Mágica?', a: 'Sí. Escribe a hola@lineamagica.es y te paso material, fotos y acceso completo para probarlo. Línea Mágica es un proyecto personal, sin empresa detrás.' },
   ],
   links: [
@@ -72,6 +73,7 @@ const G: Guide = {
     { href: 'https://sortirambnens.cat/', label: 'Sortir amb Nens' },
     { href: 'https://agendanavarra.com/eventos/olentzero-ya-puede-escribir-a-los-peques-por-chat-3095', label: 'La ficha de Agenda Navarra' },
     { href: 'https://bilbao.planesyocio.com/event/88d858fd-0a0d-4825-93ce-4587ce603adc', label: 'La ficha de Bilbao Planes y Ocio' },
+    { href: 'https://piturda.com/evento/los-reyes-magos-escriben-a-tu-peque-por-chat-en-casa/', label: 'El evento en la Agenda de Piturda' },
     { href: 'https://www.instagram.com/pequesplanesbadajoz/', label: 'Peques Planes Badajoz (Instagram)' },
     { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
   ],
