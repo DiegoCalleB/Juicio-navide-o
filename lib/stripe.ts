@@ -91,7 +91,7 @@ export async function createCheckoutSession(opts: {
   f.set('line_items[0][price_data][currency]', 'eur');
   f.set('line_items[0][price_data][unit_amount]', String(opts.amountCents));
   // Nombre y descripción del producto según el modelo en vigor (puerta por fecha de lib/billing):
-  // antes del 7-ene-2027, el Pase de Navidad de siempre; desde entonces, el Pase anual.
+  // antes del 26-dic-2026, el Pase de Navidad de siempre; desde entonces, el Pase anual.
   const annual = annualPassActive();
   f.set('line_items[0][price_data][product_data][name]', annual ? 'Pase anual · Línea Mágica' : `Pase de Navidad · Línea Mágica${opts.blackFriday ? ' · Oferta Black Friday' : ''}`);
   f.set(
