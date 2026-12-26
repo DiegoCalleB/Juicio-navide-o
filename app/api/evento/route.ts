@@ -40,6 +40,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   extra_pase_tarjeta_clic: { ev: 'extra_pase_tarjeta_clic' },
   segundo_ser_tarjeta_vista: { ev: 'segundo_ser_tarjeta_vista', detail: CHARACTER_IDS },
   segundo_ser_tarjeta_clic: { ev: 'segundo_ser_tarjeta_clic', detail: CHARACTER_IDS },
+  // Tarjeta del Ratoncito y el Pase anual en el panel de padres (desde el 26-dic-2026): sin detalle.
+  ratoncito_tarjeta_vista: { ev: 'ratoncito_tarjeta_vista' },
+  ratoncito_tarjeta_clic: { ev: 'ratoncito_tarjeta_clic' },
   apoyo_aviso_vista: { ev: 'apoyo_aviso_vista' },
   apoyo_aviso_cerrar: { ev: 'apoyo_aviso_cerrar' },
   compartir_nochebuena_vista: { ev: 'compartir_nochebuena_vista' },
