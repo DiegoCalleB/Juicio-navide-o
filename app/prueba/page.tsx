@@ -28,9 +28,9 @@ const CONFIANZA = [
   ['Tú mandas', 'Puedes cambiar su enlace cuando quieras y pedir que se borre una conversación en cualquier momento.'],
 ];
 
-export default async function PruebaPage({ searchParams }: { searchParams: Promise<{ src?: string }> }) {
-  const { src } = await searchParams;
-  await trackEntry('prueba_vista', src);
+export default async function PruebaPage({ searchParams }: { searchParams: Promise<{ src?: string; utm_source?: string }> }) {
+  const { src, utm_source } = await searchParams;
+  await trackEntry('prueba_vista', src, utm_source);
   const billing = billingInfo();
   // En fase de Reyes, el protagonista de la página pasa a ser los Reyes Magos (Melchor y los suyos).
   const esReyes = heroFor(siteNow()).phase === 'reyes';
