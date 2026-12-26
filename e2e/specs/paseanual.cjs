@@ -1,8 +1,8 @@
-// Pase anual y puerta del Ratoncito (decisión del 26-dic): todo cambia por fecha, nada antes del 7-ene-2027.
+// Pase anual y puerta del Ratoncito (decisión del 26-dic): todo cambia por fecha, nada antes del 26-dic-2026.
 // Se lanza con el lanzador en modo --now y el modo de cuota activo, p. ej.:
-//   PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 node e2e/run.cjs --now=2027-01-08T12:00:00+01:00 paseanual
-//   PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 node e2e/run.cjs --now=2026-12-28T12:00:00+01:00 paseanual
-// Con FAKE_NOW anterior al 7-ene-2027 comprueba que TODO sigue como en Navidad (textos, cuota y
+//   PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 node e2e/run.cjs --now=2026-12-27T12:00:00+01:00 paseanual
+//   PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 node e2e/run.cjs --now=2026-12-25T12:00:00+01:00 paseanual
+// Con FAKE_NOW anterior al 26-dic-2026 comprueba que TODO sigue como en Navidad (textos, cuota y
 // Ratoncito gratis dentro de la cuota). Con FAKE_NOW posterior comprueba el modelo anual: textos
 // nuevos, puerta del Ratoncito (opción (a): el primer portal nuevo ya pide el Pase), compra simulada
 // y que con el Pase el portal se abre. Sin EXTRA_PORTALS_PAID=1 no hace nada.
@@ -10,7 +10,7 @@ const { BASE, launch, ensureChar } = require('../_lib.cjs');
 if (process.env.EXTRA_PORTALS_PAID !== '1') { console.log('(omitida: solo con EXTRA_PORTALS_PAID=1)'); process.exit(0); }
 const results = [];
 const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
-const ANNUAL_FROM = Date.parse('2027-01-07T00:00:00+01:00');
+const ANNUAL_FROM = Date.parse('2026-12-26T00:00:00+01:00');
 const annual = Date.parse(process.env.FAKE_NOW || '') >= ANNUAL_FROM;
 
 (async () => {
@@ -45,15 +45,15 @@ const annual = Date.parse(process.env.FAKE_NOW || '') >= ANNUAL_FROM;
   };
 
   if (!annual) {
-    // Antes del 7-ene: el Ratoncito entra en la cuota gratis como cualquier ser.
-    check('antes del 7-ene: el primer portal del Ratoncito de un peque es gratis (cuota de Navidad)', await abrir('Lucía', 'raton_perez'));
+    // Antes del 26-dic: el Ratoncito entra en la cuota gratis como cualquier ser.
+    check('antes del 26-dic: el primer portal del Ratoncito de un peque es gratis (cuota de Navidad)', await abrir('Lucía', 'raton_perez'));
   } else {
     // Opción (a): el primer portal NUEVO del Ratoncito ya pide el Pase, aunque le quede cuota.
     const abierto = await abrir('Lucía', 'raton_perez');
     const body = (await p.locator('body').innerText()).replace(/\s+/g, ' ');
-    check('desde el 7-ene: el primer portal del Ratoncito NO se abre sin Pase y se ofrece la aventura', !abierto && /Seguir la aventura con todos los seres mágicos/.test(body) && /Conseguir el Pase/.test(body), body.slice(0, 200));
+    check('desde el 26-dic: el primer portal del Ratoncito NO se abre sin Pase y se ofrece la aventura', !abierto && /Seguir la aventura con todos los seres mágicos/.test(body) && /Conseguir el Pase/.test(body), body.slice(0, 200));
     // Otro ser cualquiera sí entra en la cuota gratis: la puerta es solo del Ratoncito.
-    check('desde el 7-ene: otro ser (Papá Noel) sigue siendo gratis para ese peque', await abrir('Lucía', 'papa_noel'));
+    check('desde el 26-dic: otro ser (Papá Noel) sigue siendo gratis para ese peque', await abrir('Lucía', 'papa_noel'));
 
     // Compra simulada desde el intento del Ratoncito → /pase/listo nombra el Pase anual.
     await p.goto(BASE + '/crear?personaje=raton_perez', { waitUntil: 'networkidle', timeout: 120000 });
