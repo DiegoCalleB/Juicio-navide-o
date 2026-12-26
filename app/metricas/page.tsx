@@ -193,13 +193,17 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
   ];
 
   // Compartir desde la app: la tarjeta del panel tras el primer mensaje de un personaje nuevo.
-  // La vista lleva el personaje; el clic, «canal:personaje». Las visitas y portales que trae se cuentan con el origen «app».
+  // La vista lleva el personaje; el clic, «canal_personaje». Las visitas y portales que trae se cuentan con el origen «app».
   const charName = (id: string) => CHARACTERS[id as CharacterId]?.name ?? id;
   const compartirVistas = detail('compartir_vista');
   const clickCanal = new Map<string, { total: number; uniq: number }>();
   const clickPersonaje = new Map<string, { total: number; uniq: number }>();
   for (const [k, v] of detail('compartir_click')) {
-    const [canal = 'web', personaje = ''] = k.split(':');
+    // El detalle es «canal_personaje»: el canal nunca lleva «_» y el personaje sí puede («papa_noel»…).
+    const corte = k.indexOf('_');
+    const canal = corte > 0 ? k.slice(0, corte) : 'web';
+    let personaje = corte > 0 ? k.slice(corte + 1) : '';
+    if (personaje === 'chispa') personaje = 'duende_chispa'; // en el detalle el elfo va como «chispa» (el largo no cabe en el origen)
     const c = clickCanal.get(canal) ?? { total: 0, uniq: 0 };
     c.total += v.total; c.uniq += v.uniq; clickCanal.set(canal, c);
     if (personaje) {

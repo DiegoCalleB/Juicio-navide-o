@@ -20,6 +20,14 @@ const KEY_PORTALES = 'lm_compartir_portales';
 const KEY_SESION = 'lm_compartir_sesion';
 const SIETE_DIAS = 7 * 86_400_000;
 
+/**
+ * El detalle del clic viaja como origen (metrics_daily.src): solo admite [a-z0-9_] y 20 caracteres.
+ * Con «canal:personaje» el apunte se rechazaba en silencio y no se grabó ni un clic desde que existe
+ * la tarjeta; va con «_» («whatsapp_melchor»). Y «whatsapp_duende_chispa» se pasaría de los 20: el
+ * elfo se apunta como «chispa». Debe coincidir con la lista de app/api/evento/route.ts.
+ */
+const detallePersonaje = (id: string): string => (id === 'duende_chispa' ? 'chispa' : id);
+
 export function ShareMomentCard({ roomKey, characterId }: { roomKey: string; characterId: string }) {
   const [visible, setVisible] = useState(false);
   const [canNative, setCanNative] = useState(false);
@@ -62,7 +70,7 @@ export function ShareMomentCard({ roomKey, characterId }: { roomKey: string; cha
     setVisible(false);
   };
   const compartirNativo = async () => {
-    trackClick('compartir_click', `nativo:${characterId}`);
+    trackClick('compartir_click', `nativo_${detallePersonaje(characterId)}`);
     try {
       await navigator.share({ title: 'Línea Mágica', text: WA_TEXT.replace(`: ${SHARE_URL}`, ':'), url: SHARE_URL });
     } catch {
@@ -82,7 +90,7 @@ export function ShareMomentCard({ roomKey, characterId }: { roomKey: string; cha
             href={`https://wa.me/?text=${encodeURIComponent(WA_TEXT)}`}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackClick('compartir_click', `whatsapp:${characterId}`)}
+            onClick={() => trackClick('compartir_click', `whatsapp_${detallePersonaje(characterId)}`)}
             className="grid min-h-11 flex-1 place-items-center rounded-xl bg-[#25d366] font-bold text-[#062b14] active:scale-[0.98]"
           >
             Compartir por WhatsApp

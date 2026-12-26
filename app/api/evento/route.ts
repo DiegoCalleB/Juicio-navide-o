@@ -15,9 +15,12 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   cta_crear: { ev: 'cta_crear', detail: ['arriba', 'abajo'] },
   red_clic: { ev: 'red_clic', detail: ['ig', 'fb', 'tt', 'yt', 'otra'] },
   compartir_red: { ev: 'compartir_red', detail: ['nativo', 'whatsapp', 'facebook', 'x', 'telegram', 'pinterest', 'copiar', 'imagen'] },
-  // Tarjeta «¿Has visto su cara?» del panel: la vista lleva el personaje; el clic, «canal:personaje».
+  // Tarjeta «¿Has visto su cara?» del panel: la vista lleva el personaje; el clic, «canal_personaje» con «_»
+  // (el detalle viaja como origen y metrics_daily.src no admite «:»: con «canal:personaje» el apunte se
+  // rechazaba en silencio y no se grabó ni un clic). El elfo va como «chispa»: «whatsapp_duende_chispa»
+  // supera los 20 caracteres del origen. Debe coincidir con ShareMomentCard.
   compartir_vista: { ev: 'compartir_vista', detail: CHARACTER_IDS },
-  compartir_click: { ev: 'compartir_click', detail: CHARACTER_IDS.flatMap((id) => [`whatsapp:${id}`, `nativo:${id}`]) },
+  compartir_click: { ev: 'compartir_click', detail: CHARACTER_IDS.flatMap((id) => { const p = id === 'duende_chispa' ? 'chispa' : id; return [`whatsapp_${p}`, `nativo_${p}`]; }) },
   enlace_guardar: { ev: 'enlace_guardar', detail: ['whatsapp', 'copiar'] },
   instalar: { ev: 'instalar', detail: ['clic', 'hecho'] },
   idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu', 'it', 'fr'] },
