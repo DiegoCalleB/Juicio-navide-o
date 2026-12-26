@@ -12,7 +12,7 @@ import { getRoomStore } from '@/services/room-store';
 import { noteRoomVisit } from '@/lib/roomVisit';
 import { track } from '@/lib/metrics';
 import type { MessageRecord, NewRoom } from '@/services/room-store/types';
-import { extraPortalsPaid, FREE_GROUPS_PER_KID, paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
+import { annualPassActive, extraPortalsPaid, FREE_GROUPS_PER_KID, paymentsEnabled, trialMs, TRIAL_WINDOW_DAYS, TRIALS_PER_CREATOR } from '@/lib/billing';
 import { checkPass, checkPassById } from '@/services/passes';
 import { isUnlocked, scopeOf } from '@/services/pin';
 
@@ -69,6 +69,32 @@ function assertOpen(room: Room): void {
 
 // ── Portales ────────────────────────────────────────────────────────────────
 
+/**
+ * ═══════════════════════════════════════════════════════════════════════════════
+ *  PUERTA DEL RATONCITO — ★ EL PUNTO QUE DEPENDE DE LA ELECCIÓN DE DIEGO ★
+ * ═══════════════════════════════════════════════════════════════════════════════
+ *  Con el Pase anual (desde el 26-dic-2026), el Ratoncito Pérez deja de entrar en la
+ *  cuota gratis de Navidad. Queda UNA decisión de Diego por cerrar:
+ *    (a) 'first'  → el PRIMER portal nuevo de Ratoncito ya pide el Pase anual.  ← ACTIVA
+ *    (b) 'second' → el primer portal de Ratoncito de la familia es gratis y el
+ *                   Pase se pide desde el segundo.
+ *  Cambiar de opción = cambiar SOLO el valor de RATONCITO_GATE_MODE aquí abajo
+ *  (y, si acaso, el texto de la tarjeta del panel). Nada más en el repo depende
+ *  de esta constante: toda la regla vive en esta función.
+ *
+ *  Grandfathering en ambas opciones: un peque que YA tiene su portal del Ratoncito
+ *  (creado en Navidad o con pase) no paga nada por él, nunca.
+ */
+const RATONCITO_GATE_MODE: 'first' | 'second' = 'first';
+
+function ratoncitoNeedsPass(characterId: CharacterId, kidBeings: ReadonlySet<CharacterId>, familyRatonPortals: number): boolean {
+  if (!annualPassActive()) return false; // Antes del 26-dic-2026 manda la cuota de Navidad de siempre.
+  if (characterId !== 'raton_perez') return false; // La puerta es solo del Ratoncito.
+  if (kidBeings.has('raton_perez')) return false; // Ya es suyo: grandfathering, no se pide nada.
+  if (RATONCITO_GATE_MODE === 'first') return true; // (a) El primer portal nuevo ya pide el Pase.
+  return familyRatonPortals >= 1; // (b) Gratis el primero de la familia; el Pase, desde el segundo.
+}
+
 export async function createRoom(
   input: { childName: string; characterId: CharacterId; characterAlias?: string; characterGender?: 'm' | 'f'; readingLevel?: ReadingLevel; passToken?: string; locale?: Locale; familyToken?: string; familyName?: string; visit?: NewRoom['visit'] },
   creatorHash: string,
@@ -83,12 +109,14 @@ export async function createRoom(
   // Cada ser cuenta por sí mismo (Melchor, Gaspar y Baltasar son tres seres; el chat con los tres juntos es un solo ser).
   const kidKey = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   const kidBeings = new Set<CharacterId>();
+  let familyRatonPortals = 0; // Portales del Ratoncito que ya tiene la familia (para la puerta, ver ratoncitoNeedsPass).
   const thisKid = kidKey(input.childName);
   if (input.familyToken && TOKEN_REGEX.test(input.familyToken)) {
     const existing = await store.listRoomsByFamilyHash(hashToken(input.familyToken));
     for (const x of existing) {
       if (kidKey(x.childName) === thisKid && isCharacterId(x.characterId)) kidBeings.add(x.characterId);
     }
+    familyRatonPortals = existing.filter((x) => x.characterId === 'raton_perez').length;
     if (existing.length > 0) {
       familyToken = input.familyToken;
       familyName = familyName ?? existing.find((x) => x.familyName)?.familyName ?? null;
@@ -109,11 +137,13 @@ export async function createRoom(
       if ((await store.countTrialRoomsByCreatorSince(creatorHash, since)) >= TRIALS_PER_CREATOR) throw new RoomError('TRIAL_USED');
       trialEndsAt = new Date(Date.now() + trialMs()).toISOString();
     }
-  } else if (extraPortalsPaid() && kidBeings.size >= FREE_GROUPS_PER_KID && !kidBeings.has(input.characterId)) {
+  } else if (extraPortalsPaid() && ((kidBeings.size >= FREE_GROUPS_PER_KID && !kidBeings.has(input.characterId)) || ratoncitoNeedsPass(input.characterId, kidBeings, familyRatonPortals))) {
     // Cada peque tiene gratis hasta FREE_GROUPS_PER_KID seres mágicos; un ser más para ese mismo peque pide el Pase
     // (el de la familia o el de este móvil). Lo ya creado queda gratis: si el ser ya es suyo, no se pide nada,
     // aunque ya tenga más seres de los de la cuota (creados antes de esta regla).
     // Un peque nuevo en la familia empieza con kidBeings vacío: su cuota también es gratis.
+    // Y desde el 26-dic-2026, un portal NUEVO del Ratoncito pide el Pase aunque le quede cuota
+    // (regla aislada en ratoncitoNeedsPass, arriba: es la decisión pendiente de Diego).
     const pass = input.passToken ? await checkPass(input.passToken) : null;
     if (pass?.state === 'ok' && pass.pass) passId = pass.pass.id;
     else if (familyPassId && (await checkPassById(familyPassId))) passId = familyPassId;
