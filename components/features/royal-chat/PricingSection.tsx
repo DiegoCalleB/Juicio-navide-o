@@ -7,7 +7,8 @@ import type { BillingInfo } from './PassOffer';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 
 /**
- * "Elige cómo empezar": la prueba gratis y el Pase de Navidad, uno al lado del otro, explicados.
+ * "Elige cómo empezar": la prueba gratis y el Pase (de Navidad; anual desde el 7-ene-2027,
+ * según billing.annual), uno al lado del otro, explicados.
  * Quien prefiere comprar antes de crear nada (o regalarlo) puede hacerlo desde aquí.
  * Solo se muestra si los cobros están activos y este móvil aún no tiene un pase.
  */
@@ -21,7 +22,7 @@ export function PricingSection({ billing }: { billing: BillingInfo }) {
   if (hasPass) {
     return (
       <section aria-label="Pase guardado" className="mb-8 rounded-2xl border border-white/15 bg-white/[.05] p-4 text-center text-[13.5px] leading-relaxed text-[#fff6dc]/85">
-        <p>En este móvil ya hay un Pase de Navidad guardado, por eso no se ofrece comprar otro.</p>
+        <p>En este móvil ya hay un {billing.annual ? 'Pase anual' : 'Pase de Navidad'} guardado, por eso no se ofrece comprar otro.</p>
         <button
           type="button"
           onClick={() => {
@@ -73,7 +74,7 @@ export function PricingSection({ billing }: { billing: BillingInfo }) {
         <article className="relative rounded-3xl lg:p-7 border-2 border-[#f6d77a] bg-gradient-to-b from-[#f6d77a]/[.13] to-[#f6d77a]/[.04] p-4 shadow-lg">
           <p className="absolute -top-3 left-4 rounded-full bg-[#f6d77a] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#2a0f4a]">{billing.campaign ? `🖤 ${billing.campaign.label}` : 'Recomendado'}</p>
           <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-[17px] font-bold text-[#f6d77a]">Pase de Navidad</h3>
+            <h3 className="text-[17px] font-bold text-[#f6d77a]">{billing.annual ? 'Pase anual' : 'Pase de Navidad'}</h3>
             <p className="text-[18px] font-extrabold text-[#fff6dc]">{billing.price}</p>
           </div>
           <p className="text-right text-[11.5px] text-[#fff6dc]/55">
@@ -81,7 +82,7 @@ export function PricingSection({ billing }: { billing: BillingInfo }) {
             {billing.campaign ? ` · hasta el ${billing.campaign.until}` : billing.launchNote ? ` · lanzamiento ${billing.launchNote}` : ''}
           </p>
           <ul className="mt-2 space-y-1 text-[13.5px] leading-snug text-[#fff6dc]/85">
-            <li>✓ La magia sigue hasta el 20 de enero</li>
+            <li>✓ {billing.annual ? 'La magia sigue durante 12 meses, todo el año' : 'La magia sigue hasta el 20 de enero'}</li>
             {KING_VOICE_ENABLED && <li>✓ 🎙️ El personaje le habla con su voz en cada mensaje</li>}
             <li>✓ Todos los peques y todos los personajes (hasta 10 portales)</li>
             <li>✓ Se activa al momento, sin esperas</li>
