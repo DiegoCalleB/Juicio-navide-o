@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ContactLine, LegalPage, LegalSection } from '@/components/features/LegalPage';
-import { extraPortalsPaid } from '@/lib/billing';
+import { annualPassActive, currentPrice, extraPortalsPaid, formatEuros } from '@/lib/billing';
 import { regionalize } from '@/lib/i18n';
 import { getRequestLocale } from '@/lib/i18n.server';
 
@@ -32,6 +32,18 @@ export default async function TerminosPage() {
         <p>Puedo limitar o cerrar portales que incumplan estas reglas.</p>
       </LegalSection>
 
+      {annualPassActive() ? (
+      <LegalSection id="pase" title="El Pase anual">
+        <p>El Pase anual es un <strong>pago único</strong> (no es una suscripción y no se renueva solo), con el IVA incluido en el precio que se muestra antes de pagar. Incluye portales sin límite durante <strong>12 meses desde el día de la compra</strong> con todos los seres mágicos —el Ratoncito Pérez todo el año incluido—, mensajes con la voz del personaje (con un límite diario razonable por sala), para los hermanos de la familia (hasta 10 portales). El pago lo gestiona Stripe; no veo ni guardo los datos de tu tarjeta.</p>
+        <p>Como es contenido digital que se activa en el momento, al comprarlo pides expresamente que se active ya y aceptas que pierdes el derecho de desistimiento de 14 días. Si algo no funciona por un fallo mío, escríbeme y lo soluciono o te devuelvo el dinero.</p>
+        {extraPortalsPaid() && (annualPassActive() ? (
+          <p>Mientras el servicio sea gratis, cada peque puede abrir sin pagar los portales de sus dos primeros seres mágicos (cada Rey Mago cuenta como un ser; el chat con los tres Reyes juntos cuenta como un solo ser), sin límite de peques por familia. El portal del Ratoncito Pérez y cualquier ser más para un mismo peque se abren con el Pase anual, que incluye todos los seres para todos los peques durante 12 meses y ayuda a mantener la web. Los portales que ya estén abiertos siguen funcionando igual, y los Pases de Navidad comprados antes conservan su validez hasta el 20 de enero.</p>
+        ) : (
+          <p>Mientras el servicio sea gratis, cada peque puede abrir sin pagar los portales de sus dos primeros seres mágicos (cada Rey Mago cuenta como un ser; el chat con los tres Reyes juntos cuenta como un solo ser), sin límite de peques por familia. Para que a un mismo peque le escriba un tercer ser mágico hace falta el Pase de Navidad, que abre todos los seres para todos los peques y ayuda a mantener la web. Los portales que ya estén abiertos siguen funcionando igual.</p>
+        ))}
+        <p>El pase y sus enlaces son personales: no se pueden revender. Los enlaces de pase son secretos y quien los tenga puede usarlos, así que guárdalos bien.</p>
+      </LegalSection>
+      ) : (
       <LegalSection id="pase" title="El Pase de Navidad">
         <p>El Pase de Navidad es un <strong>pago único</strong> (no es una suscripción), con el IVA incluido en el precio que se muestra antes de pagar. Incluye portales sin límite de tiempo hasta el 20 de enero con todos los personajes navideños, mensajes con la voz del personaje (con un límite diario razonable por sala), para los hermanos de la familia (hasta 10 portales). El pago lo gestiona Stripe; no veo ni guardo los datos de tu tarjeta.</p>
         <p>Como es contenido digital que se activa en el momento, al comprarlo pides expresamente que se active ya y aceptas que pierdes el derecho de desistimiento de 14 días. Si algo no funciona por un fallo mío, escríbeme y lo soluciono o te devuelvo el dinero.</p>
@@ -40,9 +52,10 @@ export default async function TerminosPage() {
         )}
         <p>El pase y sus enlaces son personales: no se pueden revender. Los enlaces de pase son secretos y quien los tenga puede usarlos, así que guárdalos bien.</p>
       </LegalSection>
+      )}
 
       <LegalSection title="Apoyo voluntario">
-        <p>Si ofrezco la opción de apoyar el proyecto con una aportación económica, es voluntaria y sirve para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio: es una ayuda aparte. Solo una cosa más: si la haces desde el panel de tu familia y es de 3,99 € o más, tu Pase de Navidad queda activo para tu familia. El pago lo gestiona Stripe; yo no veo ni guardo los datos de tu tarjeta.</p>
+        <p>Si ofrezco la opción de apoyar el proyecto con una aportación económica, es voluntaria y sirve para ayudar a cubrir los costes (servidores, voces y otras herramientas). No es un pago por el servicio: es una ayuda aparte. Solo una cosa más: si la haces desde el panel de tu familia y es de {formatEuros(currentPrice().cents)} o más, tu {annualPassActive() ? 'Pase anual' : 'Pase de Navidad'} queda activo para tu familia. El pago lo gestiona Stripe; yo no veo ni guardo los datos de tu tarjeta.</p>
       </LegalSection>
 
       <LegalSection title="Disponibilidad">
