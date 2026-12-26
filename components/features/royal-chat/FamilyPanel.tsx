@@ -161,7 +161,7 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
     try { localStorage.setItem(`lm_segundo_fuera_${familyToken}`, '1'); } catch { /* sin almacenamiento: volverá a salir */ }
   };
   useEffect(() => {
-    if (showSecondCard) trackClient('segundo_ser_tarjeta_vista');
+    if (showSecondCard) trackClient('segundo_ser_tarjeta_vista', secondSuggestion);
   }, [showSecondCard]);
 
   const dismissPush = () => {
@@ -253,7 +253,7 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
             <button type="button" onClick={dismissSecond} aria-label="Ahora no" className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/10 text-[13px] active:scale-95">✕</button>
             <p className="text-[15px] font-extrabold text-[#5eead4]">¿Sabías que {secondKid.name} puede tener más seres mágicos?</p>
             <p className="text-[13.5px] leading-snug opacity-85"><R>De momento solo le escribe {secondBeingName}, pero su segundo ser también es gratis: crea su portal con {secondSuggestionName} y {secondKid.name} tendrá a los dos.</R></p>
-            <Link href={`/crear?personaje=${secondSuggestion}&src=familia_segundo`} onClick={() => trackClick('segundo_ser_tarjeta_clic')} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-[#5eead4] font-bold text-[#04302b] active:scale-[0.98]">
+            <Link href={`/crear?personaje=${secondSuggestion}&src=familia_segundo`} onClick={() => trackClick('segundo_ser_tarjeta_clic', secondSuggestion)} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-[#5eead4] font-bold text-[#04302b] active:scale-[0.98]">
               Crear el portal con {secondSuggestionName} · gratis
             </Link>
           </section>
@@ -275,10 +275,10 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
           <p className="text-[15px] font-extrabold text-[#f6d77a]">⭐ Guarda este enlace</p>
           <p className="opacity-85"><R>Con él recuperáis todos los portales desde cualquier móvil, aunque borréis el navegador. Mandáoslo por WhatsApp o por correo y no lo compartáis con los peques.</R></p>
           <div className="flex gap-2">
-            <button type="button" onClick={() => copy('family', familyLink)} className="min-h-10 flex-1 rounded-xl bg-white/10 font-semibold active:scale-[0.98]">
+            <button type="button" onClick={() => { trackClick('enlace_guardar', 'copiar'); copy('family', familyLink); }} className="min-h-10 flex-1 rounded-xl bg-white/10 font-semibold active:scale-[0.98]">
               {copied === 'family' ? '¡Copiado!' : 'Copiar enlace'}
             </button>
-            <a href={`https://wa.me/?text=${encodeURIComponent(`${mailSubject}: ${familyLink}`)}`} target="_blank" rel="noopener noreferrer" className="grid min-h-10 flex-1 place-items-center rounded-xl bg-[#25d366] font-bold text-[#062b14] active:scale-[0.98]">
+            <a href={`https://wa.me/?text=${encodeURIComponent(`${mailSubject}: ${familyLink}`)}`} target="_blank" rel="noopener noreferrer" onClick={() => trackClick('enlace_guardar', 'whatsapp')} className="grid min-h-10 flex-1 place-items-center rounded-xl bg-[#25d366] font-bold text-[#062b14] active:scale-[0.98]">
               Por WhatsApp
             </a>
           </div>

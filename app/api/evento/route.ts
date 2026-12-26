@@ -13,7 +13,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   correo_ver: { ev: 'correo_ver' },
   comentarios_abrir: { ev: 'comentarios_abrir' },
   cta_crear: { ev: 'cta_crear', detail: ['arriba', 'abajo'] },
-  red_clic: { ev: 'red_clic', detail: ['ig', 'fb', 'tt', 'yt', 'otra'] },
+  red_clic: { ev: 'red_clic', detail: ['ig', 'fb', 'tt', 'yt', 'pin', 'otra'] },
   compartir_red: { ev: 'compartir_red', detail: ['nativo', 'whatsapp', 'facebook', 'x', 'telegram', 'pinterest', 'copiar', 'imagen'] },
   // Tarjeta «¿Has visto su cara?» del panel: la vista lleva el personaje; el clic, «canal_personaje» con «_»
   // (el detalle viaja como origen y metrics_daily.src no admite «:»: con «canal:personaje» el apunte se
@@ -24,9 +24,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   enlace_guardar: { ev: 'enlace_guardar', detail: ['whatsapp', 'copiar'] },
   instalar: { ev: 'instalar', detail: ['clic', 'hecho'] },
   idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu', 'it', 'fr'] },
-  video_reel: { ev: 'video_reel', detail: ['r1', 'r2'] },
+  video_reel: { ev: 'video_reel', detail: ['r1', 'r2', 'r3', 'r4', 'r5'] },
   contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
-  prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'planazo_murcia', 'planazo_costablanca', 'ladiversiva', 'pequeplanes', 'sortirambnens'] },
+  prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'ladiversiva', 'planazo_murcia', 'planazo_costablanca', 'pequesbadajoz', 'pequeplanes', 'sortirambnens', 'agendanavarra', 'bilbaoplanes', 'piturda'] },
   trustpilot_clic: { ev: 'trustpilot_clic' },
   prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
   prueba_voz_embed: { ev: 'prueba_voz_embed', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
@@ -38,8 +38,8 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   extra_pase_clic: { ev: 'extra_pase_clic' },
   extra_pase_tarjeta_vista: { ev: 'extra_pase_tarjeta_vista' },
   extra_pase_tarjeta_clic: { ev: 'extra_pase_tarjeta_clic' },
-  segundo_ser_tarjeta_vista: { ev: 'segundo_ser_tarjeta_vista' },
-  segundo_ser_tarjeta_clic: { ev: 'segundo_ser_tarjeta_clic' },
+  segundo_ser_tarjeta_vista: { ev: 'segundo_ser_tarjeta_vista', detail: CHARACTER_IDS },
+  segundo_ser_tarjeta_clic: { ev: 'segundo_ser_tarjeta_clic', detail: CHARACTER_IDS },
   apoyo_aviso_vista: { ev: 'apoyo_aviso_vista' },
   apoyo_aviso_cerrar: { ev: 'apoyo_aviso_cerrar' },
   compartir_nochebuena_vista: { ev: 'compartir_nochebuena_vista' },
@@ -47,6 +47,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   compartir_reyes_vista: { ev: 'compartir_reyes_vista' },
   compartir_reyes_click: { ev: 'compartir_reyes_click' },
   compartir_portada_click: { ev: 'compartir_portada_click', detail: ['heroe_nativo', 'heroe_whatsapp', 'heroe_copiar', 'flotante_nativo', 'flotante_whatsapp', 'flotante_copiar'] },
+  invitar_clic: { ev: 'invitar_clic', detail: ['whatsapp', 'nativo'] },
 };
 
 export async function POST(req: NextRequest) {

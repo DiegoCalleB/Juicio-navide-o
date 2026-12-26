@@ -32,7 +32,7 @@ export function LandingVideo({ soloReyes = false }: { soloReyes?: boolean }) {
   const abrir = (id: string) => {
     setAbiertos((a) => ({ ...a, [id]: 'reel' }));
     contar('ver');
-    trackClick('video_reel', REELS[0].id === id ? 'r1' : 'r2');
+    trackClick('video_reel', `r${reels.findIndex((r) => r.id === id) + 1}`);
   };
   return (
     <section aria-labelledby="video-title" className="text-center">

@@ -9,7 +9,7 @@ import { REELS, REEL_URL, contar } from './LandingVideo';
 import { trackClick } from '@/lib/clientEvents';
 import { ShareBar } from '@/components/features/ShareBar';
 
-const RED: Record<string, string> = { instagram: 'ig', facebook: 'fb', tiktok: 'tt', youtube: 'yt' };
+const RED: Record<string, string> = { instagram: 'ig', facebook: 'fb', tiktok: 'tt', youtube: 'yt', pinterest: 'pin' };
 
 /**
  * Un solo bloque para pedir apoyo: comentar el vídeo en Instagram, seguir el perfil y el donativo (si está encendido).

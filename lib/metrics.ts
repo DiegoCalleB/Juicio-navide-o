@@ -37,8 +37,8 @@ export const EVENTS = [
   'apoyo_aviso_cerrar', // lo cierra con «Ahora no» o la ✕
   'extra_pase_tarjeta_vista', // ve la tarjeta del empujón al siguiente ser en el panel de su familia (una vez por pestaña)
   'extra_pase_tarjeta_clic', // pulsa «Ver el Pase» en esa tarjeta
-  'segundo_ser_tarjeta_vista', // ve la tarjeta «puedes tener más» (peque con un solo ser) en el panel de su familia
-  'segundo_ser_tarjeta_clic', // pulsa «Crear su portal» en esa tarjeta
+  'segundo_ser_tarjeta_vista', // ve la tarjeta «puedes tener más» (peque con un solo ser) en el panel de su familia (origen = ser sugerido)
+  'segundo_ser_tarjeta_clic', // pulsa «Crear su portal» en esa tarjeta (origen = ser sugerido)
   'extra_pase_bloqueo', // intenta abrir un portal por encima de los gratis de su familia y se le ofrece el Pase (EXTRA_PORTALS_PAID=1)
   'extra_pase_clic', // pulsa «Conseguir el Pase» en esa oferta
   'extra_pase_pagado', // paga ese Pase (una vez por pago)
@@ -55,9 +55,9 @@ export const EVENTS = [
   'portal_creado', // se abre un portal (alimenta el contador público de la portada; con sus etiquetas pc_*)
   'familia_nueva', // llega una familia nueva (el primer portal de su enlace de familia; alimenta el contador público de familias)
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
-  'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt)
+  'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt, pin; otra = red sin código propio)
   'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
-  'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, planazo_murcia, planazo_costablanca, ladiversiva, pequeplanes, sortirambnens)
+  'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, ladiversiva, planazo_murcia, planazo_costablanca, pequesbadajoz, pequeplanes, sortirambnens, agendanavarra, bilbaoplanes, piturda)
   'trustpilot_clic', // pulsa «Contarlo en Trustpilot» en la tarjeta del panel de la familia
   'prueba_voz', // escucha la prueba de voz de la portada (origen = personaje: papa_noel, melchor, gaspar, baltasar, duende_chispa, raton_perez)
   'prueba_voz_embed', // escucha la prueba de voz desde el widget embebido en una web externa (origen = personaje, igual que prueba_voz)
@@ -67,7 +67,7 @@ export const EVENTS = [
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)
-  'video_reel', // abre un vídeo de la portada (origen = r1 o r2)
+  'video_reel', // abre un vídeo de la portada (origen = posición en la tira tal como se pinta: r1…r5)
   'contacto_clic', // pulsa «Contacto» en el pie
   'compartir_wa_clic', // pulsa «Compartir por WhatsApp» en la portada
   'compartir_nochebuena_vista', // ve la tarjeta «La magia se comparte» en el panel de los padres (solo el 25 dic)
@@ -77,6 +77,7 @@ export const EVENTS = [
   'compartir_portada_click', // pulsa compartir en la portada (origen = «posición_canal»: heroe/flotante + nativo/whatsapp/copiar (sin «:»: metrics_daily.src solo admite [a-z0-9_]))
   'compartir_vista', // ve la tarjeta «¿Has visto su cara?» en el panel de los padres (origen = personaje)
   'compartir_click', // pulsa compartir en esa tarjeta (origen = «canal_personaje» con «_»: whatsapp o nativo + personaje, y el elfo como «chispa»; sin «:» y máx. 20 caracteres, que metrics_daily.src no admite más)
+  'invitar_clic', // pulsa «Contárselo a otra familia» en el panel de los padres (origen = canal: whatsapp o nativo)
   'primer_mensaje', // primer mensaje del personaje en un portal: el KPI «portal creado → primer mensaje» (origen = personaje)
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
   'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)

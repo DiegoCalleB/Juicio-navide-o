@@ -1,18 +1,18 @@
 /** Contadores propios desde el navegador (sin datos personales). Nunca rompen nada. */
 
 /** Eventos de «vista» que se cuentan una vez por pestaña. */
-export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase_tarjeta_vista' | 'segundo_ser_tarjeta_vista' | 'compartir_nochebuena_vista' | 'compartir_reyes_vista'): void {
+export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase_tarjeta_vista' | 'segundo_ser_tarjeta_vista' | 'compartir_nochebuena_vista' | 'compartir_reyes_vista', detail?: string): void {
   try {
-    const key = `lm_ev_${ev}`;
+    const key = `lm_ev_${ev}${detail ? `_${detail}` : ''}`;
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, '1');
-    send(ev);
+    send(ev, detail);
   } catch {
     /* sin almacenamiento: no se cuenta */
   }
 }
 
-export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'compartir_click' | 'compartir_vista' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'video_reel' | 'contacto_clic' | 'extra_pase_clic' | 'prensa_clic' | 'prueba_voz' | 'prueba_voz_embed' | 'prueba_voz_muestra' | 'prueba_voz_dictado' | 'panel_dictado' | 'extra_pase_tarjeta_clic' | 'segundo_ser_tarjeta_clic' | 'trustpilot_clic' | 'compartir_nochebuena_click' | 'compartir_reyes_click' | 'compartir_portada_click';
+export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'compartir_click' | 'compartir_vista' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'video_reel' | 'contacto_clic' | 'extra_pase_clic' | 'prensa_clic' | 'prueba_voz' | 'prueba_voz_embed' | 'prueba_voz_muestra' | 'prueba_voz_dictado' | 'panel_dictado' | 'extra_pase_tarjeta_clic' | 'segundo_ser_tarjeta_clic' | 'trustpilot_clic' | 'compartir_nochebuena_click' | 'compartir_reyes_click' | 'compartir_portada_click' | 'invitar_clic';
 
 /** Pulsaciones de botones: cada pulsación cuenta. `detail` dice cuál (posición, red, canal…); el servidor solo acepta valores de su lista. */
 export function trackClick(ev: ClickEvent, detail?: string): void {
