@@ -47,7 +47,7 @@ export default async function MayoresPage({ searchParams }: { searchParams: Prom
     ...(billing.enabled
       ? [{
           href: '/precios',
-          title: billing.campaign ? `${billing.campaign.label} · Pase de Navidad ${billing.price}` : `Precios · Pase de Navidad ${billing.price}`,
+          title: billing.campaign ? `${billing.campaign.label} · ${billing.annual ? 'Pase anual' : 'Pase de Navidad'} ${billing.price}` : `Precios · ${billing.annual ? 'Pase anual' : 'Pase de Navidad'} ${billing.price}`,
           text: billing.campaign ? `Hasta el ${billing.campaign.until}. Prueba gratis 3 días.` : 'Prueba gratis 3 días.',
         }]
       : []),

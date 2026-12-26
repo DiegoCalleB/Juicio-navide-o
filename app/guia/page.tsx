@@ -68,12 +68,12 @@ const CONFIANZA = [
   ['Se borra solo', 'Las conversaciones, con sus fotos y audios, se eliminan a los 45 días o pasadas las fiestas.'],
 ];
 
-const preguntas = (pagos: boolean) => [
+const preguntas = (pagos: boolean, anual = false) => [
   ['¿Quién escribe los mensajes?', 'Tú. Lo haces desde tu panel, con tu estilo, y los dice el personaje. Solo lee el chat quien tenga su enlace privado.'],
   ['¿Tengo que estar delante todo el tiempo?', 'No. Puedes preparar mensajes, programarlos y contestar cuando puedas.'],
   ['¿Qué pasa si mi peque me pregunta algo difícil?', 'Tú lo ves antes de contestar. Tienes todo el tiempo que necesites para pensar la respuesta.'],
   ['¿Hace falta tarjeta para probarlo?', pagos ? 'No. La prueba es de 3 días y no se paga nada. Solo si quieres seguir después, eliges el Pase.' : 'No. Los dos primeros seres mágicos de tu peque son gratis y no hace falta tarjeta.'],
-  ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : 'No. Solo pagas si quieres que a tu peque le escriban más seres mágicos: un pago único (el Pase de Navidad), sin nada que cancelar.'],
+  ['¿Es una suscripción?', pagos ? 'No. Es un pago único y no hay nada que cancelar.' : anual ? 'No. Solo pagas si quieres que a tu peque le escriban más seres mágicos o abrirle el portal del Ratoncito Pérez: un pago único (el Pase anual, 12 meses), sin nada que cancelar.' : 'No. Solo pagas si quieres que a tu peque le escriban más seres mágicos: un pago único (el Pase de Navidad), sin nada que cancelar.'],
   ['¿Línea Mágica es una app?', 'No. Línea Mágica España (www.lineamagica.es) funciona en el navegador, sin descargas ni cuentas: tu peque entra con su enlace privado y tú escribes los mensajes desde tu panel. No es una llamada con IA.'],
   ['¿Para qué edades?', 'Pensado para peques que aún creen en la magia de la Navidad y de los Reyes. Tú conoces mejor que nadie qué le va a hacer ilusión a tu peque.'],
 ];
@@ -91,7 +91,7 @@ export default async function GuiaPage() {
         { '@type': 'HowTo', '@id': `${absUrl('/guia')}#howto`, name: 'Cómo funciona Línea Mágica', description: DESCRIPTION, inLanguage: 'es-ES', step: PASOS.map((p, i) => ({ '@type': 'HowToStep', position: i + 1, name: p.t, text: `${p.d}${p.extra ? ` ${p.extra}` : ''}` })) },
         organizationLd(),
         webSiteLd(),
-        faqLd('/guia', preguntas(billing.enabled).map(([q, a]) => ({ q: q ?? '', a: a ?? '' }))),
+        faqLd('/guia', preguntas(billing.enabled, billing.annual).map(([q, a]) => ({ q: q ?? '', a: a ?? '' }))),
         breadcrumbLd('/guia', [{ name: SITE_NAME, path: '/' }, { name: 'Cómo funciona', path: '/guia' }]),
       )} />
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
@@ -185,7 +185,7 @@ export default async function GuiaPage() {
 <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
           <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Primero pruébalo gratis</h2>
           <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">
-            3 días sin pagar nada, sin tarjeta. Si te gusta, sigues hasta el 20 de enero con el Pase de Navidad
+            {billing.annual ? '3 días sin pagar nada, sin tarjeta. Si te gusta, sigues durante 12 meses con el Pase anual' : '3 días sin pagar nada, sin tarjeta. Si te gusta, sigues hasta el 20 de enero con el Pase de Navidad'}
             {billing.enabled ? <> por <strong className="text-[#fff6dc]">{billing.price}</strong>, pago único</> : ', ahora mismo gratis'}.
             {billing.enabled && billing.campaign ? <> <span className="font-semibold text-[#f6d77a]">{billing.campaign.label}</span> hasta el {billing.campaign.until}.</> : null}
           </p>
@@ -194,7 +194,7 @@ export default async function GuiaPage() {
         ) : (
           <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
             <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Sus dos primeros seres mágicos, gratis</h2>
-            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. Si más adelante quieres que le escriban todos los seres mágicos, podrás seguir la aventura con el Pase de Navidad, un pago único.</p>
+            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">{billing.annual ? 'Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. El portal del Ratoncito Pérez —que trabaja todo el año— y cualquier ser más se abren con el Pase anual, un pago único para 12 meses.' : 'Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. Si más adelante quieres que le escriban todos los seres mágicos, podrás seguir la aventura con el Pase de Navidad, un pago único.'}</p>
             <div className="mx-auto mt-4 max-w-sm">{cta}</div>
           </section>
         )}
@@ -202,7 +202,7 @@ export default async function GuiaPage() {
         <section aria-labelledby="faq" className="mt-10">
           <h2 id="faq" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">Preguntas rápidas</h2>
           <div className="space-y-2">
-            {preguntas(billing.enabled).map(([q, a]) => (
+            {preguntas(billing.enabled, billing.annual).map(([q, a]) => (
               <details key={q} className="group rounded-2xl border border-white/10 bg-white/[.04] px-4 py-3">
                 <summary className="cursor-pointer list-none text-[15px] font-semibold marker:content-none">{q}</summary>
                 <p className="mt-2 text-[13.5px] leading-snug text-[#fff6dc]/75">{a}</p>

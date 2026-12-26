@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { getCheckoutReturn, savePass, setCheckoutReturn } from '@/lib/myPass';
 import { R } from '@/components/LocaleProvider';
 
-export function PassReady({ passToken, passLink }: { passToken: string | null; passLink: string | null }) {
+export function PassReady({ passToken, passLink, annual = false }: { passToken: string | null; passLink: string | null; annual?: boolean }) {
   const [back, setBack] = useState<string | null>(null);
 
   useEffect(() => {
@@ -30,9 +30,9 @@ export function PassReady({ passToken, passLink }: { passToken: string | null; p
     <main className="fixed inset-0 z-40 overflow-y-auto bg-[#0a1220] text-[#e8f1ff]">
       <div className="mx-auto max-w-md space-y-4 px-4 pb-10 pt-10">
         <p className="text-center text-4xl" aria-hidden>🎁</p>
-        <h1 className="text-center text-2xl font-bold">¡Ya tienes tu Pase de Navidad!</h1>
+        <h1 className="text-center text-2xl font-bold">{annual ? '¡Ya tienes tu Pase anual!' : '¡Ya tienes tu Pase de Navidad!'}</h1>
         <p className="text-center text-[14px] opacity-75">
-          <R>{back ? 'Tu portal ya no tiene límite. ' : ''}Los portales que crees desde este móvil tampoco tendrán límite hasta el 20 de enero.</R>
+          <R>{back ? 'Tu portal ya no tiene límite. ' : ''}{annual ? 'Los portales que crees desde este móvil tampoco tendrán límite durante 12 meses.' : 'Los portales que crees desde este móvil tampoco tendrán límite hasta el 20 de enero.'}</R>
         </p>
 
         {back && (
@@ -50,7 +50,7 @@ export function PassReady({ passToken, passLink }: { passToken: string | null; p
           <p className="font-semibold">Guarda tu pase</p>
           <p className="opacity-70"><R>Ya está guardado en este móvil. Si quieres usarlo en otro, mándatelo:</R></p>
           <a
-            href={`mailto:?subject=${encodeURIComponent('Mi Pase de Navidad')}&body=${encodeURIComponent(passLink)}`}
+            href={`mailto:?subject=${encodeURIComponent(annual ? 'Mi Pase anual' : 'Mi Pase de Navidad')}&body=${encodeURIComponent(passLink)}`}
             className="flex min-h-10 items-center justify-center rounded-xl border border-[#5eead4]/40 font-semibold text-[#5eead4]"
           >
             Enviármelo por correo

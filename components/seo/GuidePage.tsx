@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { MediosStrip } from '@/components/seo/MediosStrip';
 import { AyudaChat } from '@/components/features/AyudaChat';
-import { paymentsEnabled } from '@/lib/billing';
+import { annualPassActive, paymentsEnabled } from '@/lib/billing';
 import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, organizationLd, SITE_NAME, webSiteLd } from '@/lib/seo';
 import { UI, freeAnswerLang } from '@/lib/seoLandings';
 import type { Guide } from '@/lib/seoGuides';
@@ -18,7 +18,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
   const lang = guide.lang ?? 'es';
   const ui = UI[lang];
   const pay = paymentsEnabled();
-  const faqs = guide.faq.map((f) => ({ ...f, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay)) }));
+  const faqs = guide.faq.map((f) => ({ ...f, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay, annualPassActive())) }));
   const homePath = lang === 'en' ? '/en' : '/';
   const updatedLabel = lang === 'en' ? 'Updated on' : 'Actualizado el';
   const moreLabel = lang === 'en' ? 'You may also like' : 'Te puede interesar';
