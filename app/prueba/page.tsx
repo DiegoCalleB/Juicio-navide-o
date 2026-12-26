@@ -117,7 +117,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
 <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
           <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Primero pruébalo gratis</h2>
           <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">
-            3 días sin pagar nada, sin tarjeta. Si te gusta, sigues hasta el 20 de enero con el Pase de Navidad
+            {billing.annual ? '3 días sin pagar nada, sin tarjeta. Si te gusta, sigues durante 12 meses con el Pase anual' : '3 días sin pagar nada, sin tarjeta. Si te gusta, sigues hasta el 20 de enero con el Pase de Navidad'}
             {billing.enabled ? <> por <strong className="text-[#fff6dc]">{billing.price}</strong>, pago único</> : ', ahora mismo gratis'}.
             {billing.enabled && billing.campaign ? <> <span className="font-semibold text-[#f6d77a]">{billing.campaign.label}</span> hasta el {billing.campaign.until}.</> : null}
             {billing.enabled && billing.launchNote ? <> <span className="font-semibold text-[#f6d77a]">Oferta de lanzamiento {billing.launchNote}.</span></> : null}
@@ -127,7 +127,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
         ) : (
           <section aria-labelledby="coste" className="mt-10 rounded-3xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.07] p-5 text-center">
             <h2 id="coste" className="font-serif text-[22px] text-[#f6d77a]">Sus dos primeros seres mágicos, gratis</h2>
-            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. Si más adelante quieres que le escriban todos los seres mágicos, podrás seguir la aventura con el Pase de Navidad, un pago único.</p>
+            <p className="mt-2 text-[14.5px] leading-snug text-[#fff6dc]/85">{billing.annual ? 'Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. El portal del Ratoncito Pérez —que trabaja todo el año— y cualquier ser más se abren con el Pase anual, un pago único para 12 meses.' : 'Sin pagar nada y sin tarjeta: elige hasta dos seres mágicos para tu peque y abre sus portales cuando quieras. Si más adelante quieres que le escriban todos los seres mágicos, podrás seguir la aventura con el Pase de Navidad, un pago único.'}</p>
             <div className="mx-auto mt-4 max-w-sm">{cta}</div>
           </section>
         )}
