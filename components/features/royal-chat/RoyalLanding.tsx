@@ -19,6 +19,7 @@ import { QuienEscribe } from './QuienEscribe';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
 import { VoiceDemo } from './VoiceDemo';
 import { HomeShareFloating, HomeShareHero } from './HomeShare';
+import { AyudaChat } from '../AyudaChat';
 import { PersonajesOtrosPaises } from '@/components/seo/MasPersonajes';
 import { SrcKeeper } from '../SrcKeeper';
 import { TrackedLink } from '../TrackedLink';
@@ -282,6 +283,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         </footer>
       </div>
       {(locale === 'es' || locale === 'es-419') && <HomeShareFloating text={hero.shareText} />}
+      {(locale === 'es' || locale === 'es-419') && <AyudaChat superficie="portada" sobreCompartir />}
     </div>
   );
 }
