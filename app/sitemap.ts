@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/audio-papa-noel-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/alternativa-videollamada-papa-noel`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/sobre-linea-magica`, lastModified: dic12, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/prensa`, lastModified: dic25, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${base}/prensa`, lastModified: dic26, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${base}/precios`, lastModified: dic25, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/mensaje-reyes-magos-personalizado`, lastModified: dic12, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/hablar-con-los-reyes-magos`, lastModified: dic26, changeFrequency: 'weekly', priority: 0.9 },
