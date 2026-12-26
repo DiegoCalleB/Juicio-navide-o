@@ -8,7 +8,7 @@ import { isMemoryStore } from '@/services/room-store';
  *  - Prueba gratis: 1 portal, texto y fotos durante 3 días.
  *  - Pase de Navidad: pago único (3,99 €; 2,99 € en Black Friday; se cambia con PASS_PRICE_CENTS), salas ilimitadas
  *    (tope suave de 10), válido hasta el 20 de enero.
- *  - Pase anual (decidido el 26-dic): desde el 7 de enero de 2027 (hora de Madrid) el Pase pasa a ser anual:
+ *  - Pase anual (decidido el 26-dic): desde el 26 de diciembre de 2026 (hora de Madrid) el Pase pasa a ser anual:
  *    pago único (4,99 € vía PASS_PRICE_CENTS), 12 meses rodantes desde la compra y todos los seres incluidos.
  *    Los pases comprados antes de esa fecha conservan su caducidad de siempre (grandfathering).
  * Todo está apagado mientras no haya STRIPE_SECRET_KEY, o mientras PAYMENTS_OFF=1: la app es gratis y sin límites.
@@ -89,12 +89,12 @@ export function billingNow(): Date {
 }
 
 /**
- * Puerta por fecha del Pase anual: el modelo anual entra en vigor el 7 de enero de 2027
+ * Puerta por fecha del Pase anual: el modelo anual entra en vigor el 26 de diciembre de 2026
  * a las 00:00 (hora de Madrid) y ni un minuto antes. Antes de esa fecha, todo sigue siendo
  * el Pase de Navidad de siempre (nombre, textos y caducidad del 20 de enero). Es la ÚNICA
  * fuente de verdad del cambio de modelo: textos, checkout y caducidad la consultan a ella.
  */
-export const ANNUAL_PASS_FROM = Date.parse('2027-01-07T00:00:00+01:00');
+export const ANNUAL_PASS_FROM = Date.parse('2026-12-26T00:00:00+01:00');
 
 /** ¿Está ya en vigor el modelo del Pase anual? */
 export function annualPassActive(now: Date = billingNow()): boolean {
@@ -145,7 +145,7 @@ function seasonYear(now: Date): number {
 
 /**
  * Caducidad de un pase comprado en `now`:
- *  - Bajo el modelo anual (desde el 7-ene-2027): 12 meses rodantes desde la compra.
+ *  - Bajo el modelo anual (desde el 26-dic-2026): 12 meses rodantes desde la compra.
  *  - Bajo el modelo de Navidad: hasta el 20 de enero de esta temporada (mínimo 7 días);
  *    fuera de temporada, 45 días. Los pases de Navidad ya vendidos NO se tocan: su
  *    caducidad quedó fijada al comprarlos (grandfathering total).
