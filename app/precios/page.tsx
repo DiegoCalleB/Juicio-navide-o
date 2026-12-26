@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { BRAND } from '@/lib/brand';
 import { billingInfo } from '@/lib/billing';
 import { donarVariante } from '@/lib/ab';
-import { track } from '@/lib/metrics';
+import { track, trackEntry } from '@/lib/metrics';
 import { DonateCard } from '@/components/features/royal-chat/DonateCard';
 import { BTN_PRIMARY } from '@/components/features/ui';
 import { PricingSection } from '@/components/features/royal-chat/PricingSection';
@@ -23,10 +23,11 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: 'Precios · Prueba gratis y Pase de Navidad', description: PRECIOS_DESCRIPTION, images: ['/opengraph-image'] },
 };
 
-export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string }> }) {
-  await track('precios_vista', { src: 'web' });
+export default async function PreciosPage({ searchParams }: { searchParams: Promise<{ donar?: string; src?: string; utm_source?: string }> }) {
+  const sp = await searchParams;
+  await trackEntry('precios_vista', sp.src, sp.utm_source);
   const billing = billingInfo();
-  const donarV = await donarVariante((await searchParams).donar);
+  const donarV = await donarVariante(sp.donar);
   if (!billing.enabled && billing.donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
   return (
     <div data-scroll-root className="fixed inset-0 z-40 overflow-y-auto bg-[#120822]">
