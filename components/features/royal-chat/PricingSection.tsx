@@ -7,7 +7,7 @@ import type { BillingInfo } from './PassOffer';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 
 /**
- * "Elige cómo empezar": la prueba gratis y el Pase (de Navidad; anual desde el 7-ene-2027,
+ * "Elige cómo empezar": la prueba gratis y el Pase (de Navidad; anual desde el 26-dic-2026,
  * según billing.annual), uno al lado del otro, explicados.
  * Quien prefiere comprar antes de crear nada (o regalarlo) puede hacerlo desde aquí.
  * Solo se muestra si los cobros están activos y este móvil aún no tiene un pase.
