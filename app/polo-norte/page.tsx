@@ -20,8 +20,9 @@ const NAV = [
 ] as const;
 
 /** Página pública para los curiosos: pura magia, sin formularios ni datos (AGENTS.md). */
-export default async function PoloNortePage({ searchParams }: { searchParams: Promise<{ src?: string }> }) {
-  await trackEntry('polo_norte_vista', (await searchParams).src);
+export default async function PoloNortePage({ searchParams }: { searchParams: Promise<{ src?: string; utm_source?: string }> }) {
+  const sp = await searchParams;
+  await trackEntry('polo_norte_vista', sp.src, sp.utm_source);
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-[#0d2b3a] text-[#fff6dc]">
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
