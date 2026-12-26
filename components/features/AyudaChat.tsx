@@ -28,6 +28,10 @@ interface Faq {
 
 const CORREO = 'hola@lineamagica.es';
 
+/** Retrato de la mascota de la casa: el mismo del chat y de la demo de voz (public/icons/characters). */
+const MASCOTA_SRC = '/icons/characters/raton_perez-192.png';
+const MASCOTA_ALT = 'Ratoncito Pérez, mascota de Línea Mágica';
+
 const FAQS: readonly Faq[] = [
   {
     id: 'como_funciona',
@@ -194,7 +198,7 @@ const SIN_RESPUESTA =
   'Esa no la tengo entre mis respuestas preparadas, y no quiero inventarme nada. Escríbeme y te contesto yo en persona; de paso, la añado aquí para la próxima familia. Y si tu duda era por dónde empezar: el portal se crea en un minuto.';
 
 const SALUDO =
-  'Hola, soy la ayuda de Línea Mágica. Contesto con respuestas preparadas a las dudas de siempre: cómo funciona, precios, seguridad… Toca una pregunta o escríbeme la tuya.';
+  '¡Hola! Soy el Ratoncito Pérez, la mascota de Línea Mágica. A los peques les dejo sorpresas bajo la almohada; a las familias os resuelvo las dudas de siempre con respuestas preparadas: cómo funciona, precios, seguridad… Toca una pregunta o escríbeme la tuya.';
 
 function normalizar(s: string): string {
   return s
@@ -292,7 +296,21 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
           }}
         >
           <header className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-            <p className="font-serif text-[16px] text-[#f6d77a]">Ayuda de Línea Mágica</p>
+            <div className="flex min-w-0 items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={MASCOTA_SRC}
+                width={40}
+                height={40}
+                alt={MASCOTA_ALT}
+                decoding="async"
+                className="size-10 shrink-0 rounded-full border-2 border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)]"
+              />
+              <div className="min-w-0">
+                <p className="font-serif text-[16px] leading-tight text-[#f6d77a]">Ratoncito Pérez</p>
+                <p className="text-[12px] leading-tight text-[#fff6dc]/70">Ayuda de Línea Mágica</p>
+              </div>
+            </div>
             <button
               type="button"
               onClick={() => setAbierto(false)}
@@ -372,8 +390,17 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
           type="button"
           onClick={abrir}
           aria-expanded={abierto}
-          className="flex min-h-12 items-center justify-center rounded-full border border-[#f6d77a]/60 bg-[#2a0f4a]/95 px-5 text-[15px] font-bold text-[#f6d77a] shadow-[0_10px_30px_rgba(0,0,0,.5)] backdrop-blur transition hover:bg-[#2a0f4a] active:scale-[0.99]"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#f6d77a]/60 bg-[#2a0f4a]/95 py-1.5 pl-2 pr-5 text-[15px] font-bold text-[#f6d77a] shadow-[0_10px_30px_rgba(0,0,0,.5)] backdrop-blur transition hover:bg-[#2a0f4a] active:scale-[0.99]"
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={MASCOTA_SRC}
+            width={36}
+            height={36}
+            alt={MASCOTA_ALT}
+            decoding="async"
+            className="size-9 shrink-0 rounded-full border-2 border-[#f2c94c] bg-[#1a0830] object-cover"
+          />
           ¿Dudas? Te ayudo
         </button>
       )}
