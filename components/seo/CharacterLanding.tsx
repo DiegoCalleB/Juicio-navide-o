@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Countdown } from '@/components/seo/Countdown';
 import { CopyButton } from '@/components/seo/CopyButton';
-import { paymentsEnabled } from '@/lib/billing';
+import { annualPassActive, paymentsEnabled } from '@/lib/billing';
 import { LANDINGS, LANDING_ORDER, UI, freeAnswerLang, type Landing } from '@/lib/seoLandings';
 import { breadcrumbLd, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
 import { VoiceDemo } from '@/components/features/royal-chat/VoiceDemo';
@@ -37,7 +37,7 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
   const lang = landing.lang ?? 'es';
   const ui = UI[lang];
   const pay = paymentsEnabled();
-  const faqs = landing.faq.map((f) => ({ ...f, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay)) }));
+  const faqs = landing.faq.map((f) => ({ ...f, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay, annualPassActive())) }));
   const cta = landing.ctaHref ?? `/crear?personaje=${landing.characterId}&src=${landing.id}`;
   const demoCharacter = demoCharacterFor(landing);
   // Solo existen portadas propias en /en, /it y /fr: el catalán y el euskera cuelgan de la portada principal (antes enlazaban a /ca y /eu, que dan 404).
