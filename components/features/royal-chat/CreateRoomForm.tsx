@@ -193,7 +193,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
           <p className="mt-1 text-[13.5px] text-[#fff6dc]/70">
             {multi ? `${created.map((x) => x.name).join(', ')} ya pueden escribir.` : `${first?.name} ya puede escribir a ${firstChar?.shortName}.`}
             {plan === 'trial' && ' Prueba gratis de 3 días.'}
-            {plan === 'pass' && ' Con tu Pase de Navidad.'}
+            {plan === 'pass' && (billing.annual ? ' Con tu Pase anual.' : ' Con tu Pase de Navidad.')}
           </p>
         </div>
         {error && <p role="alert" className="text-center text-sm text-[#ff8a8c]">{error}</p>}
@@ -378,7 +378,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       <p className="mt-1 text-[13.5px] text-[#fff6dc]/60">{step === 1 ? 'Esta Navidad podrá hablar con sus seres mágicos. Sin registrarte, en un minuto.' : `Elige al ser mágico que le escribirá a ${childName.trim() || 'tu peque'}.`}</p>
     </div>
     <form onSubmit={submit} noValidate className={`${CARD} relative space-y-5`}>
-      {hasPass && <p className="text-center text-xs text-[#f6d77a]/80"><R>Tienes un Pase de Navidad en este móvil: tu portal no tendrá límite.</R></p>}
+      {hasPass && <p className="text-center text-xs text-[#f6d77a]/80"><R>{billing.annual ? 'Tienes un Pase anual en este móvil: tu portal no tendrá límite.' : 'Tienes un Pase de Navidad en este móvil: tu portal no tendrá límite.'}</R></p>}
       {step === 1 && (<>
       <div className="space-y-1.5">
         {savedKids.length > 0 && (
@@ -581,7 +581,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
 
       <Honeypot value={trap} onChange={setTrap} />
       {error && <p role="alert" className="text-sm text-[#ff8a8c]">{error}</p>}
-      {trialUsed && billing.enabled && <PassOffer billing={billing} title="Pase de Navidad" tone="landing" />}
+      {trialUsed && billing.enabled && <PassOffer billing={billing} title={billing.annual ? 'Pase anual' : 'Pase de Navidad'} tone="landing" />}
       {passRequired && billing.extraPortals && <PassOffer billing={billing} title="Seguir la aventura con todos los seres mágicos" tone="landing" extra noTrack={isTestName(childName) || isTestName(alias) || extras.some((x) => isTestName(x.name))} />}
 
       <button type="submit" disabled={pending}
@@ -589,11 +589,13 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         {pending ? 'Abriendo el portal…' : extras.length > 0 ? `Abrir los ${extras.length + 1} portales` : 'Abrir el portal'}
       </button>
       {billing.enabled && !hasPass && (
-        <p className="text-center text-xs text-[#fff6dc]/50">Gratis 3 días · después, Pase de Navidad {billing.price} (pago único)</p>
+        <p className="text-center text-xs text-[#fff6dc]/50">Gratis 3 días · después, {billing.annual ? 'Pase anual' : 'Pase de Navidad'} {billing.price} (pago único)</p>
       )}
       {!billing.enabled && billing.extraPortals && !hasPass && (
         <p data-extra-note className="text-center text-xs text-[#fff6dc]/50">
-          Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si la aventura sigue con más seres, el Pase de Navidad ({billing.price}, pago único) los abre todos para todos tus peques, hasta el 20 de enero, y ayuda a mantener la web.
+          {billing.annual
+            ? <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. El portal del Ratoncito Pérez y cualquier ser más se abren con el Pase anual ({billing.price}, pago único), que los incluye todos para todos tus peques durante 12 meses y ayuda a mantener la web.</>
+            : <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si la aventura sigue con más seres, el Pase de Navidad ({billing.price}, pago único) los abre todos para todos tus peques, hasta el 20 de enero, y ayuda a mantener la web.</>}
         </p>
       )}
       <button type="button" onClick={() => goStep(1)} className="mx-auto block text-[13px] text-[#fff6dc]/60 underline underline-offset-2">
