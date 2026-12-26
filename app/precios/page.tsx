@@ -18,7 +18,7 @@ const PRECIOS_DESCRIPTION =
   'Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si quieres que le escriban todos, el Pase de Navidad cuesta 3,99 €, pago único.';
 const PRECIOS_DESCRIPTION_ANUAL =
   'Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. El Pase anual (4,99 €, pago único) abre todos los seres durante 12 meses, el Ratoncito Pérez todo el año incluido.';
-// Los textos públicos cambian con el modelo en vigor (puerta por fecha: Pase anual desde el 7-ene-2027).
+// Los textos públicos cambian con el modelo en vigor (puerta por fecha: Pase anual desde el 26-dic-2026).
 export async function generateMetadata(): Promise<Metadata> {
   const annual = annualPassActive();
   const title = annual ? 'Precios · Prueba gratis y Pase anual' : 'Precios · Prueba gratis y Pase de Navidad';
