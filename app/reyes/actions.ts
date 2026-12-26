@@ -14,10 +14,13 @@ import type { ActionResult } from '@/types';
 export async function createRoomAction(raw: unknown): Promise<ActionResult<{ childToken: string; parentToken: string; familyToken: string; plan: 'free' | 'trial' | 'pass'; familyPin?: 'none' | 'open' | 'locked' }>> {
   // Portales de pruebas (nombre del peque o del personaje con «test», «prueba»…): se crean pero no entran en las métricas.
   let esPrueba = false;
+  // Ser que se intentaba crear: vive fuera del try para poder apuntarlo en el catch del bloqueo del Pase.
+  let intentoSer: string | null = null;
   try {
     const parsed = createRoomSchema.safeParse(raw);
     if (!parsed.success) return { ok: false, error: appError('VALIDATION', parsed.error.flatten().fieldErrors) };
     esPrueba = isTestName(parsed.data.childName) || isTestName(parsed.data.characterAlias);
+    intentoSer = parsed.data.characterId;
     if (parsed.data.website) return { ok: false, error: appError('SPAM') };
 
     const fp = await getClientFingerprint();
@@ -50,7 +53,7 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
       return { ok: false, error: appError('TRIAL_USED') };
     }
     if (err instanceof RoomError && err.code === 'PASS_REQUIRED') {
-      if (!esPrueba) await track('extra_pase_bloqueo', { src: parsed.data.characterId }).catch(() => {});
+      if (!esPrueba) await track('extra_pase_bloqueo', { src: intentoSer ?? 'web' }).catch(() => {});
       return { ok: false, error: appError('PASS_REQUIRED') };
     }
     console.error('[createRoomAction]', err);
