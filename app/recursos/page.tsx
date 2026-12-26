@@ -65,6 +65,7 @@ const GRUPOS: { h: string; items: [string, string][] }[] = [
       ['/historia-reyes-magos', 'La historia de los Reyes Magos contada para niños'],
       ['/mensaje-reyes-magos-personalizado', 'Mensaje de los Reyes Magos personalizado con su nombre'],
       ['/audio-reyes-magos-personalizado', 'Audio de los Reyes Magos personalizado con su nombre'],
+      ['/alternativa-videollamada-reyes-magos', '¿Videollamada con los Reyes Magos o chat controlado por la familia?'],
       ['/cuando-vienen-los-reyes-magos', 'Cuándo vienen los Reyes Magos y qué dejarles'],
       ['/frases-reyes-magos-para-ninos', 'Frases de los Reyes Magos para niños, para copiar'],
       ['/carbon-de-reyes', 'El carbón de Reyes: qué significa y cómo contarlo'],
