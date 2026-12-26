@@ -73,7 +73,7 @@ function assertOpen(room: Room): void {
  * ═══════════════════════════════════════════════════════════════════════════════
  *  PUERTA DEL RATONCITO — ★ EL PUNTO QUE DEPENDE DE LA ELECCIÓN DE DIEGO ★
  * ═══════════════════════════════════════════════════════════════════════════════
- *  Con el Pase anual (desde el 7-ene-2027), el Ratoncito Pérez deja de entrar en la
+ *  Con el Pase anual (desde el 26-dic-2026), el Ratoncito Pérez deja de entrar en la
  *  cuota gratis de Navidad. Queda UNA decisión de Diego por cerrar:
  *    (a) 'first'  → el PRIMER portal nuevo de Ratoncito ya pide el Pase anual.  ← ACTIVA
  *    (b) 'second' → el primer portal de Ratoncito de la familia es gratis y el
@@ -88,7 +88,7 @@ function assertOpen(room: Room): void {
 const RATONCITO_GATE_MODE: 'first' | 'second' = 'first';
 
 function ratoncitoNeedsPass(characterId: CharacterId, kidBeings: ReadonlySet<CharacterId>, familyRatonPortals: number): boolean {
-  if (!annualPassActive()) return false; // Antes del 7-ene-2027 manda la cuota de Navidad de siempre.
+  if (!annualPassActive()) return false; // Antes del 26-dic-2026 manda la cuota de Navidad de siempre.
   if (characterId !== 'raton_perez') return false; // La puerta es solo del Ratoncito.
   if (kidBeings.has('raton_perez')) return false; // Ya es suyo: grandfathering, no se pide nada.
   if (RATONCITO_GATE_MODE === 'first') return true; // (a) El primer portal nuevo ya pide el Pase.
@@ -142,7 +142,7 @@ export async function createRoom(
     // (el de la familia o el de este móvil). Lo ya creado queda gratis: si el ser ya es suyo, no se pide nada,
     // aunque ya tenga más seres de los de la cuota (creados antes de esta regla).
     // Un peque nuevo en la familia empieza con kidBeings vacío: su cuota también es gratis.
-    // Y desde el 7-ene-2027, un portal NUEVO del Ratoncito pide el Pase aunque le quede cuota
+    // Y desde el 26-dic-2026, un portal NUEVO del Ratoncito pide el Pase aunque le quede cuota
     // (regla aislada en ratoncitoNeedsPass, arriba: es la decisión pendiente de Diego).
     const pass = input.passToken ? await checkPass(input.passToken) : null;
     if (pass?.state === 'ok' && pass.pass) passId = pass.pass.id;
