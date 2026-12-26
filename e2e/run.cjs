@@ -8,7 +8,7 @@
  *   npm run test:e2e -- --voice   → incluye la prueba de voz (gasta créditos de ElevenLabs)
  *   npm run test:e2e -- --billing → prueba gratis y Pase de Navidad (Stripe simulado, servidor aparte)
  *   npm run test:e2e -- --now=2026-11-28T12:00:00+01:00 → campaña y precios según una fecha simulada
- *   PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 npm run test:e2e -- --now=2027-01-08T12:00:00+01:00 paseanual → Pase anual y puerta del Ratoncito
+ *   PAYMENTS_OFF=1 EXTRA_PORTALS_PAID=1 npm run test:e2e -- --now=2026-12-27T12:00:00+01:00 paseanual → Pase anual y puerta del Ratoncito
  */
 const { spawn, spawnSync } = require('child_process');
 const path = require('path');
