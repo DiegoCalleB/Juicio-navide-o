@@ -4,6 +4,7 @@ import { BRAND, heroFor } from '@/lib/brand';
 import { billingInfo } from '@/lib/billing';
 import { siteNow } from '@/lib/clock';
 import { trackEntry } from '@/lib/metrics';
+import { AyudaChat } from '@/components/features/AyudaChat';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
@@ -137,6 +138,7 @@ export default async function PruebaPage({ searchParams }: { searchParams: Promi
           <Link href="/mayores" className="text-[13px] text-[#fff6dc]/55 underline underline-offset-2">Volver a mi cuenta</Link>
         </p>
       </div>
+      <AyudaChat superficie="prueba" />
     </div>
   );
 }

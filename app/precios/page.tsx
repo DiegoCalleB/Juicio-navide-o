@@ -8,6 +8,7 @@ import { DonateCard } from '@/components/features/royal-chat/DonateCard';
 import { BTN_PRIMARY } from '@/components/features/ui';
 import { PricingSection } from '@/components/features/royal-chat/PricingSection';
 import { ShareBar } from '@/components/features/ShareBar';
+import { AyudaChat } from '@/components/features/AyudaChat';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { absUrl, graphLd } from '@/lib/seo';
 
@@ -76,6 +77,7 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
         </section>
         <p className="mt-6 text-center text-[13.5px]"><Link href="/prueba" className="text-[#f6d77a] underline underline-offset-2">¿Cómo funciona y qué recibe mi peque?</Link></p>
       </div>
+      <AyudaChat superficie="precios" />
     </div>
   );
 }

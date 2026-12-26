@@ -48,6 +48,11 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   compartir_reyes_click: { ev: 'compartir_reyes_click' },
   compartir_portada_click: { ev: 'compartir_portada_click', detail: ['heroe_nativo', 'heroe_whatsapp', 'heroe_copiar', 'flotante_nativo', 'flotante_whatsapp', 'flotante_copiar'] },
   invitar_clic: { ev: 'invitar_clic', detail: ['whatsapp', 'nativo'] },
+  // Chat de ayuda para padres (superficies públicas): el detalle es la superficie, el id de la
+  // respuesta curada o el destino del botón; todos cortos y con «_» (metrics_daily.src: [a-z0-9_], máx. 20).
+  ayuda_abrir: { ev: 'ayuda_abrir', detail: ['portada', 'landing', 'precios', 'prueba'] },
+  ayuda_pregunta: { ev: 'ayuda_pregunta', detail: ['como_funciona', 'es_gratis', 'seguridad', 'seres', 'crear_portal', 'voz_no_funciona', 'coles_ampas', 'pase', 'sin_respuesta'] },
+  ayuda_cta: { ev: 'ayuda_cta', detail: ['crear', 'prueba', 'precios', 'prensa', 'contacto'] },
 };
 
 export async function POST(req: NextRequest) {

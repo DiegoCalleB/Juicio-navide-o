@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { MediosStrip } from '@/components/seo/MediosStrip';
+import { AyudaChat } from '@/components/features/AyudaChat';
 import { paymentsEnabled } from '@/lib/billing';
 import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, organizationLd, SITE_NAME, webSiteLd } from '@/lib/seo';
 import { UI, freeAnswerLang } from '@/lib/seoLandings';
@@ -108,6 +109,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </nav>
         </footer>
       </div>
+      {lang === 'es' && <AyudaChat superficie="landing" />}
     </div>
   );
 }
