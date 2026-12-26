@@ -21,12 +21,18 @@ interface Faq {
   id: string;
   chip: string;
   respuesta: string;
+  /** Respuesta con el modelo del Pase anual (desde el 7-ene-2027); si falta, vale `respuesta`. */
+  respuestaAnual?: string;
   cta?: { href: string; label: string; destino: CtaDestino };
   /** Palabras y frases (ya normalizadas: minúsculas y sin acentos) con su peso. */
   claves: readonly (readonly [string, number])[];
 }
 
 const CORREO = 'hola@lineamagica.es';
+
+/** Retrato de la mascota de la casa: el mismo del chat y de la demo de voz (public/icons/characters). */
+const MASCOTA_SRC = '/icons/characters/raton_perez-192.png';
+const MASCOTA_ALT = 'Ratoncito Pérez, mascota de Línea Mágica';
 
 const FAQS: readonly Faq[] = [
   {
@@ -50,6 +56,8 @@ const FAQS: readonly Faq[] = [
     chip: '¿Es gratis?',
     respuesta:
       'Empezar, sí: los dos primeros seres mágicos de cada peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres, hay un Pase de Navidad de pago único (3,99 €), sin suscripción. Y lo que ya hayas creado se queda como está: tuyo y gratis.',
+    respuestaAnual:
+      'Empezar, sí: los dos primeros seres mágicos de cada peque son gratis y no piden tarjeta. El portal del Ratoncito Pérez y todos los demás seres se abren con el Pase anual (4,99 €, pago único, sin suscripción), que dura 12 meses. Y lo que ya hayas creado se queda como está: tuyo y gratis.',
     cta: { href: '/crear', label: 'Empezar gratis', destino: 'crear' },
     claves: [
       ['es gratis', 3],
@@ -176,6 +184,8 @@ const FAQS: readonly Faq[] = [
     chip: '¿Qué es el Pase? ¿Dónde se compra?',
     respuesta:
       'El Pase de Navidad (3,99 €, un solo pago, sin suscripción) abre todos los seres mágicos para todos tus peques hasta el 20 de enero. No se compra en la parte pública: se ofrece dentro del panel de padres, que es la zona solo vuestra. Empezar con dos seres por peque sigue siendo gratis, sin tarjeta.',
+    respuestaAnual:
+      'El Pase anual (4,99 €, un solo pago, sin suscripción) abre todos los seres mágicos para todos tus peques durante 12 meses, el Ratoncito Pérez todo el año incluido. No se compra en la parte pública: se ofrece dentro del panel de padres, que es la zona solo vuestra. Empezar con dos seres por peque sigue siendo gratis, sin tarjeta.',
     cta: { href: '/precios', label: 'Ver precios', destino: 'precios' },
     claves: [
       ['que es el pase', 3],
@@ -194,7 +204,16 @@ const SIN_RESPUESTA =
   'Esa no la tengo entre mis respuestas preparadas, y no quiero inventarme nada. Escríbeme y te contesto yo en persona; de paso, la añado aquí para la próxima familia. Y si tu duda era por dónde empezar: el portal se crea en un minuto.';
 
 const SALUDO =
-  'Hola, soy la ayuda de Línea Mágica. Contesto con respuestas preparadas a las dudas de siempre: cómo funciona, precios, seguridad… Toca una pregunta o escríbeme la tuya.';
+  '¡Hola! Soy el Ratoncito Pérez, la mascota de Línea Mágica. A los peques les dejo sorpresas bajo la almohada; a las familias os resuelvo las dudas de siempre con respuestas preparadas: cómo funciona, precios, seguridad… Toca una pregunta o escríbeme la tuya.';
+
+/** Día de hoy en España como número AAAAMMDD (mismo enfoque que lib/brand.ts). */
+function madridToday(): number {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+  return (p[0] ?? 0) * 10000 + (p[1] ?? 0) * 100 + (p[2] ?? 0);
+}
+
+/** El modelo del Pase anual entra el 7-ene-2027 (hora de Madrid): las respuestas sobre precios lo siguen. */
+const esModeloAnual = () => madridToday() >= 20270107;
 
 function normalizar(s: string): string {
   return s
@@ -257,7 +276,7 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
     setMensajes((m) => [
       ...m,
       faq
-        ? { de: 'casa', texto: faq.respuesta, cta: faq.cta }
+        ? { de: 'casa', texto: esModeloAnual() && faq.respuestaAnual ? faq.respuestaAnual : faq.respuesta, cta: faq.cta }
         : { de: 'casa', texto: SIN_RESPUESTA, cta: { href: `mailto:${CORREO}`, label: `Escribir a ${CORREO}`, destino: 'contacto' } },
     ]);
   };
@@ -292,7 +311,21 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
           }}
         >
           <header className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
-            <p className="font-serif text-[16px] text-[#f6d77a]">Ayuda de Línea Mágica</p>
+            <div className="flex min-w-0 items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={MASCOTA_SRC}
+                width={40}
+                height={40}
+                alt={MASCOTA_ALT}
+                decoding="async"
+                className="size-10 shrink-0 rounded-full border-2 border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)]"
+              />
+              <div className="min-w-0">
+                <p className="font-serif text-[16px] leading-tight text-[#f6d77a]">Ratoncito Pérez</p>
+                <p className="text-[12px] leading-tight text-[#fff6dc]/70">Ayuda de Línea Mágica</p>
+              </div>
+            </div>
             <button
               type="button"
               onClick={() => setAbierto(false)}
@@ -372,8 +405,17 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
           type="button"
           onClick={abrir}
           aria-expanded={abierto}
-          className="flex min-h-12 items-center justify-center rounded-full border border-[#f6d77a]/60 bg-[#2a0f4a]/95 px-5 text-[15px] font-bold text-[#f6d77a] shadow-[0_10px_30px_rgba(0,0,0,.5)] backdrop-blur transition hover:bg-[#2a0f4a] active:scale-[0.99]"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#f6d77a]/60 bg-[#2a0f4a]/95 py-1.5 pl-2 pr-5 text-[15px] font-bold text-[#f6d77a] shadow-[0_10px_30px_rgba(0,0,0,.5)] backdrop-blur transition hover:bg-[#2a0f4a] active:scale-[0.99]"
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={MASCOTA_SRC}
+            width={36}
+            height={36}
+            alt={MASCOTA_ALT}
+            decoding="async"
+            className="size-9 shrink-0 rounded-full border-2 border-[#f2c94c] bg-[#1a0830] object-cover"
+          />
           ¿Dudas? Te ayudo
         </button>
       )}
