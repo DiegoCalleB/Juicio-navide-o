@@ -20,12 +20,12 @@ export interface BillingInfo {
   extraPortals?: boolean | null;
   /** Seres mágicos gratis por peque en el modo de cuota (FREE_GROUPS_PER_KID). */
   freeGroups?: number;
-  /** Modelo del Pase anual en vigor (desde el 7-ene-2027): cambian el nombre y la duración en los textos. */
+  /** Modelo del Pase anual en vigor (desde el 26-dic-2026): cambian el nombre y la duración en los textos. */
   annual?: boolean;
 }
 
 /**
- * Oferta del Pase (solo para los padres): de Navidad hasta el 6-ene-2027 y anual desde el 7
+ * Oferta del Pase (solo para los padres): de Navidad hasta el 25-dic-2026 y anual desde el 26
  * (billing.annual manda en los textos). Sencilla: qué incluye, una casilla legal y un botón.
  * Si en este móvil ya hay un pase, ofrece usarlo con un toque.
  */
