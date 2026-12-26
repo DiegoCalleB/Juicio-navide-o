@@ -50,7 +50,7 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
       return { ok: false, error: appError('TRIAL_USED') };
     }
     if (err instanceof RoomError && err.code === 'PASS_REQUIRED') {
-      if (!esPrueba) await track('extra_pase_bloqueo', { src: 'web' }).catch(() => {});
+      if (!esPrueba) await track('extra_pase_bloqueo', { src: parsed.data.characterId }).catch(() => {});
       return { ok: false, error: appError('PASS_REQUIRED') };
     }
     console.error('[createRoomAction]', err);
