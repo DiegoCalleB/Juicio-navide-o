@@ -230,9 +230,12 @@ export const normalizeVideoType = (mime: string) => (baseMime(mime) in VIDEO_TYP
 const voiceOn = (room: Room): boolean => KING_VOICE_ENABLED && (room.locale === 'es' || room.locale === 'es-419');
 
 /** Notifica a los conectados y deja constancia del retraso si lo hay. */
-function notify(room: Room, rec: MessageRecord): void {
+async function notify(room: Room, rec: MessageRecord): Promise<void> {
   publishRefresh(room.id, rec.deliverAt);
-  if (rec.sender === 'king') void noteFirstKingMessage(room);
+  // La comprobación del primer mensaje se ESPERA dentro de la petición: lanzada sin esperar (void),
+  // track() perdía el contexto de la petición (cabeceras y after) y «primer_mensaje» no se grabó
+  // ni una sola vez desde que se creó el evento (24-dic, auditoría de medición del 26-dic).
+  if (rec.sender === 'king') await noteFirstKingMessage(room);
 }
 
 /**
@@ -251,7 +254,7 @@ async function noteFirstKingMessage(room: Room): Promise<void> {
 export async function addChildText(room: Room, text: string): Promise<void> {
   assertOpen(room);
   const rec = await getRoomStore().insertMessage({ roomId: room.id, sender: 'child', kind: 'text', body: text });
-  notify(room, rec);
+  await notify(room, rec);
 }
 
 export async function addPhoto(
@@ -280,7 +283,7 @@ export async function addPhoto(
     deliverAt:
       role === 'parent' ? (scheduledAt ?? (delayMinutes > 0 ? new Date(Date.now() + delayMinutes * 60_000).toISOString() : undefined)) : undefined,
   });
-  notify(room, rec);
+  await notify(room, rec);
 }
 
 // ── Foto de perfil propia del personaje ──────────────────────────────────
@@ -349,7 +352,7 @@ export async function addVideo(
     body: caption,
     deliverAt: scheduledAt ?? (delayMinutes > 0 ? new Date(Date.now() + delayMinutes * 60_000).toISOString() : undefined),
   });
-  notify(room, rec);
+  await notify(room, rec);
 }
 
 export async function addChildVoice(room: Room, audio: Buffer, mime: string, seconds: number): Promise<void> {
@@ -363,7 +366,7 @@ export async function addChildVoice(room: Room, audio: Buffer, mime: string, sec
   const store = getRoomStore();
   await store.uploadFile('voices', path, audio, type);
   const rec = await store.insertMessage({ roomId: room.id, sender: 'child', kind: 'voice', audioPath: path, durationS: seconds });
-  notify(room, rec);
+  await notify(room, rec);
 }
 
 export interface ReplyOutcome {
@@ -435,7 +438,7 @@ export async function addKingReply(
 
   const sendText = async (fallback?: ReplyOutcome['fallback']): Promise<ReplyOutcome> => {
     const rec = await store.insertMessage({ roomId: room.id, sender: 'king', kind: 'text', body: text, effect: effect ?? null, deliverAt });
-    notify(room, rec);
+    await notify(room, rec);
     return fallback ? { delivered: 'text', fallback } : { delivered: 'text' };
   };
 
@@ -472,7 +475,7 @@ export async function addKingReply(
     durationS: Math.min(120, seconds),
     deliverAt,
   });
-  notify(room, rec);
+  await notify(room, rec);
   return { delivered: 'voice' };
 }
 
