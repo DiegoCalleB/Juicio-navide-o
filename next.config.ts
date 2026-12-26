@@ -19,18 +19,18 @@ const csp = [
   `media-src 'self' blob: ${supabaseHost}`,
   "font-src 'self'",
   "frame-src https://www.instagram.com",
-  "frame-ancestors 'none'",
+  "frame-ancestors https://diegodelacalle.vercel.app",
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
   ...(isDev ? [] : ['upgrade-insecure-requests']),
 ].join('; ');
 
-// La única ruta que puede vivir en un iframe ajeno es la prueba de voz embebible (/embed/voz):
-// la misma CSP que el resto de la web, pero con frame-ancestors abierto. Los navegadores
-// actuales dan prioridad a frame-ancestors sobre el X-Frame-Options global cuando la CSP
-// trae esa directiva, así que basta con sustituir la CSP en esa ruta (ver headers()).
-const cspEmbed = csp.replace("frame-ancestors 'none'", 'frame-ancestors *');
+// El único iframe ajeno autorizado para el resto de la web es el portfolio de Diego
+// (diegodelacalle.vercel.app), que incrusta las demos en vivo de sus proyectos. La prueba
+// de voz embebible (/embed/voz) sigue abierta a cualquier iframe: la misma CSP que el resto
+// de la web, pero con frame-ancestors abierto (ver headers()).
+const cspEmbed = csp.replace('frame-ancestors https://diegodelacalle.vercel.app', 'frame-ancestors *');
 
 // Con dominio fijo, el redirect a HTTPS va siempre a él (nunca a lo que diga la cabecera Host).
 const siteOrigin = (() => {
@@ -84,12 +84,6 @@ const config: NextConfig = {
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Permissions-Policy', value: 'camera=(self), microphone=(self), geolocation=()' },
         ],
-      },
-      {
-        // X-Frame-Options en todo el sitio EXCEPTO /embed/*: el widget vive en iframes ajenos y allí
-        // manda el frame-ancestors de su CSP; un DENY también en esa ruta lo contradice.
-        source: '/((?!embed/).*)',
-        headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
       },
       {
         // El widget embebible (/embed/voz): puede cargarse en iframes de otros dominios y no se indexa.
