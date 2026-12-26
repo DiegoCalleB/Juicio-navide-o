@@ -20,10 +20,13 @@ export interface BillingInfo {
   extraPortals?: boolean | null;
   /** Seres mágicos gratis por peque en el modo de cuota (FREE_GROUPS_PER_KID). */
   freeGroups?: number;
+  /** Modelo del Pase anual en vigor (desde el 7-ene-2027): cambian el nombre y la duración en los textos. */
+  annual?: boolean;
 }
 
 /**
- * Oferta del Pase de Navidad (solo para los padres). Sencilla: qué incluye, una casilla legal y un botón.
+ * Oferta del Pase (solo para los padres): de Navidad hasta el 6-ene-2027 y anual desde el 7
+ * (billing.annual manda en los textos). Sencilla: qué incluye, una casilla legal y un botón.
  * Si en este móvil ya hay un pase, ofrece usarlo con un toque.
  */
 export function PassOffer({
@@ -96,11 +99,11 @@ export function PassOffer({
   };
 
   return (
-    <section aria-label="Pase de Navidad" className={`space-y-3 rounded-2xl border border-white/15 bg-white/[.05] p-4 text-[13px] leading-relaxed ${text}`}>
+    <section aria-label={billing.annual ? 'Pase anual' : 'Pase de Navidad'} className={`space-y-3 rounded-2xl border border-white/15 bg-white/[.05] p-4 text-[13px] leading-relaxed ${text}`}>
       <p className={`text-[15px] font-bold ${accent}`}>{title}</p>
       {savedPass && roomToken ? (
         <>
-          <p className="opacity-80"><R>En este móvil ya tienes un Pase de Navidad.</R></p>
+          <p className="opacity-80"><R>{billing.annual ? 'En este móvil ya tienes un Pase anual.' : 'En este móvil ya tienes un Pase de Navidad.'}</R></p>
           <button type="button" onClick={useSaved} disabled={busy} className={`min-h-12 w-full rounded-2xl font-bold disabled:opacity-60 ${btn}`}>
             {busy ? 'Activando…' : 'Usar mi pase en este portal'}
           </button>
@@ -108,7 +111,9 @@ export function PassOffer({
       ) : (
         <>
           <ul className="space-y-1 opacity-85">
-            {extra ? <li>✓ Todos los seres mágicos para todos tus peques, hasta el 20 de enero</li> : <li><R>✓ {childName ? `${childName} sigue` : 'Seguís'} escribiéndose hasta el 20 de enero</R></li>}
+            {billing.annual
+              ? (extra ? <li>✓ Todos los seres mágicos para todos tus peques, durante 12 meses</li> : <li><R>✓ {childName ? `${childName} sigue` : 'Seguís'} escribiéndose durante 12 meses</R></li>)
+              : (extra ? <li>✓ Todos los seres mágicos para todos tus peques, hasta el 20 de enero</li> : <li><R>✓ {childName ? `${childName} sigue` : 'Seguís'} escribiéndose hasta el 20 de enero</R></li>)}
             <li>✓ Papá Noel, los Reyes, el elfo travieso, el Ratoncito Pérez y los seres de cada tierra</li>
             <li>✓ Pago único, sin suscripción</li>
           </ul>
