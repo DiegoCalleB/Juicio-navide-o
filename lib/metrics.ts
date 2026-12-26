@@ -40,6 +40,8 @@ export const EVENTS = [
   'extra_pase_tarjeta_clic', // pulsa «Ver el Pase» en esa tarjeta
   'segundo_ser_tarjeta_vista', // ve la tarjeta «puedes tener más» (peque con un solo ser) en el panel de su familia (origen = ser sugerido)
   'segundo_ser_tarjeta_clic', // pulsa «Crear su portal» en esa tarjeta (origen = ser sugerido)
+  'ratoncito_tarjeta_vista', // ve la tarjeta «El Ratoncito Pérez trabaja todo el año» (Pase anual) en el panel de padres (desde el 26-dic-2026)
+  'ratoncito_tarjeta_clic', // pulsa «Quiero el Pase anual» en esa tarjeta
   'extra_pase_bloqueo', // intenta abrir un portal por encima de los gratis de su familia y se le ofrece el Pase (EXTRA_PORTALS_PAID=1) (origen = ser que se intentaba crear)
   'extra_pase_clic', // pulsa «Conseguir el Pase» en esa oferta
   'extra_pase_pagado', // paga ese Pase (una vez por pago)
