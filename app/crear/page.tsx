@@ -14,12 +14,12 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export const metadata: Metadata = { title: 'Abre el portal mágico de tu peque', robots: { index: false, follow: true } };
 
 /** Abrir el portal, paso a paso (1: el peque · 2: el personaje). /crear?personaje=duende_chispa deja elegido al personaje. */
-export default async function CrearPage({ searchParams }: { searchParams: Promise<{ personaje?: string; src?: string }> }) {
-  const { personaje, src } = await searchParams;
+export default async function CrearPage({ searchParams }: { searchParams: Promise<{ personaje?: string; src?: string; utm_source?: string }> }) {
+  const { personaje, src, utm_source } = await searchParams;
   // El mismo origen se apunta en «ven Abre el portal» y, más tarde, en el portal creado (si viene de dentro de la web, se arrastra el de la sesión).
-  const visita = await entrySource(src);
+  const visita = await entrySource(src, utm_source);
   const origen = visita === 'web' ? undefined : visita;
-  await trackEntry('crear_vista', src);
+  await trackEntry('crear_vista', src, utm_source);
   const initialCharacter = personaje && isCharacterId(personaje) ? personaje : undefined;
   const billing = billingInfo();
   const hero = heroFor(siteNow());
