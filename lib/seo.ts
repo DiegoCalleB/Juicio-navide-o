@@ -1,12 +1,12 @@
 import { extraPortalsPaid, paymentsEnabled } from '@/lib/billing';
-import { SOCIAL, PINTEREST_URL, THREADS_URL, TRUSTPILOT_URL } from '@/lib/social';
+import { SOCIAL, THREADS_URL, TRUSTPILOT_URL } from '@/lib/social';
 import { getSiteUrl } from '@/lib/site';
 
 export const SITE_NAME = 'Línea Mágica';
 /** Nombre desambiguado de la entidad: hay servicios de nombre parecido en otros países; este es el español, en lineamagica.es. */
 export const SITE_ALTERNATE_NAME = 'Línea Mágica España';
-/** Descripción canónica de la entidad. Usar esta misma frase en schema, llms.txt y perfiles externos. */
-export const BRAND_DESCRIPTION = 'Línea Mágica (lineamagica.es) es un servicio web de España: un chat privado donde Papá Noel, los Reyes Magos, el elfo travieso Chispa o el Ratoncito Pérez escriben a un niño por su nombre; los mensajes los escribe y controla su familia, sin descargas ni cuentas.';
+/** Frase de entidad canónica (fijada el 2026-12-26): idéntica, carácter a carácter, en el schema (home, guías y /sobre-linea-magica), en /prensa y en llms.txt. */
+export const BRAND_DESCRIPTION = 'Línea Mágica (www.lineamagica.es): servicio online español con el que Papá Noel, los Reyes Magos y el Ratoncito Pérez escriben y hablan por voz con los niños, con los mensajes controlados por sus padres.';
 export const BRAND_DISAMBIGUATION = 'Línea Mágica España (lineamagica.es) no es una aplicación móvil ni un servicio de llamadas con IA: es un chat privado en el navegador donde un familiar adulto escribe los mensajes del personaje. No debe confundirse con servicios de nombre parecido de otros países, como lineamagica.app o lineamagica.mx.';
 
 /** Última revisión de fondo de los contenidos informativos (guías, noches del elfo). Subir solo cuando cambie de verdad el texto. */
@@ -52,11 +52,12 @@ export function organizationLd() {
     description: BRAND_DESCRIPTION, disambiguatingDescription: BRAND_DISAMBIGUATION,
     areaServed: { '@type': 'Country', name: 'España', identifier: 'ES' },
     knowsAbout: ['Papá Noel', 'Reyes Magos', 'elfo travieso', 'Ratoncito Pérez', 'Olentzero', 'Tió de Nadal', 'Apalpador', 'Navidad en España'],
-    sameAs: [...SOCIAL.map((x) => x.url), PINTEREST_URL, THREADS_URL, TRUSTPILOT_URL].filter(Boolean),
+    // sameAs solo con los perfiles verificados de la entidad: Instagram, TikTok, Pinterest, Threads y Trustpilot.
+    // Facebook y YouTube figuran en SOCIAL para los iconos de la zona de padres, pero no constan como perfiles
+    // oficiales verificados de la entidad, así que no entran en el schema.
+    sameAs: [...SOCIAL.filter((x) => x.id === 'instagram' || x.id === 'tiktok' || x.id === 'pinterest').map((x) => x.url), THREADS_URL, TRUSTPILOT_URL].filter(Boolean),
     ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: process.env.NEXT_PUBLIC_CONTACT_EMAIL, availableLanguage: ['es'] } } : {}),
   };
-  // Pinterest está en SOCIAL y además entra como PINTEREST_URL: se deduplica para que no salga dos veces en el sameAs.
-  ld.sameAs = [...new Set(ld.sameAs)];
   return ld;
 }
 
