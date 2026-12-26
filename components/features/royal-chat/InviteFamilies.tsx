@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { trackClick } from '@/lib/clientEvents';
 
 /**
  * «Contárselo a otra familia»: un toque y se abre WhatsApp con un texto que solo cuenta la magia (nada de cómo se monta).
@@ -17,6 +18,7 @@ export function InviteFamilies({ className = '' }: { className?: string }) {
   const text = '🧝 Esta Navidad el elfo travieso y Papá Noel pueden escribirle a tu peque. Gratis por ahora:';
   const url = `${origin || 'https://www.lineamagica.es'}/?src=wa`;
   const share = async () => {
+    trackClick('invitar_clic', 'nativo');
     try {
       await navigator.share({ title: 'Línea Mágica', text, url });
     } catch {
@@ -33,6 +35,7 @@ export function InviteFamilies({ className = '' }: { className?: string }) {
           href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackClick('invitar_clic', 'whatsapp')}
           className="grid min-h-11 flex-1 place-items-center rounded-xl bg-[#25d366] font-bold text-[#062b14] active:scale-[0.98]"
         >
           Contárselo por WhatsApp
