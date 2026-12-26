@@ -238,6 +238,8 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
   const [abierto, setAbierto] = useState(false);
   const [mensajes, setMensajes] = useState<Mensaje[]>([]);
   const [texto, setTexto] = useState('');
+  // Tras la primera pregunta, los chips se pliegan a una fila: la conversación manda.
+  const haPreguntado = mensajes.length > 1;
   const listaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -290,12 +292,12 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
         <section
           role="dialog"
           aria-label="Ayuda de Línea Mágica"
-          className="flex max-h-[min(70vh,34rem)] w-[min(92vw,22rem)] flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#1d0b3a] shadow-[0_18px_50px_rgba(0,0,0,.55)]"
+          className="flex h-[min(88dvh,640px)] w-[min(92vw,22rem)] flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#1d0b3a] shadow-[0_18px_50px_rgba(0,0,0,.55)]"
           onKeyDown={(e) => {
             if (e.key === 'Escape') setAbierto(false);
           }}
         >
-          <header className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
+          <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -321,9 +323,9 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
             </button>
           </header>
 
-          <div ref={listaRef} className="flex-1 space-y-2.5 overflow-y-auto px-3.5 py-3" aria-live="polite">
+          <div ref={listaRef} className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-3.5 py-3" aria-live="polite">
             {mensajes.map((m, i) => (
-              <div key={i} className={m.de === 'casa' ? 'mr-8' : 'ml-8'}>
+              <div key={i} className={m.de === 'casa' ? 'mr-4' : 'ml-4'}>
                 <div
                   className={
                     m.de === 'casa'
@@ -346,20 +348,27 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
             ))}
           </div>
 
-          <div className="border-t border-white/10 px-3.5 pb-3 pt-2.5">
-            <ul aria-label="Preguntas frecuentes" className="flex flex-wrap gap-1.5">
-              {FAQS.map((f) => (
-                <li key={f.id}>
-                  <button
-                    type="button"
-                    onClick={() => pulsarChip(f)}
-                    className="min-h-10 rounded-full border border-[#f6d77a]/40 bg-[#f6d77a]/[.07] px-3 text-[12.5px] font-semibold text-[#fff6dc] active:scale-95"
-                  >
-                    {f.chip}
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <div className="shrink-0 border-t border-white/10 px-3.5 pb-3 pt-2.5">
+            <div className={haPreguntado ? undefined : 'max-h-[26dvh] overflow-y-auto'}>
+              <ul
+                aria-label="Preguntas frecuentes"
+                className={haPreguntado ? 'flex flex-nowrap gap-1.5 overflow-x-auto pb-1' : 'flex flex-wrap gap-1.5'}
+              >
+                {FAQS.map((f) => (
+                  <li key={f.id} className={haPreguntado ? 'shrink-0' : undefined}>
+                    <button
+                      type="button"
+                      onClick={() => pulsarChip(f)}
+                      className={`min-h-10 rounded-full border border-[#f6d77a]/40 bg-[#f6d77a]/[.07] px-3 text-[12.5px] font-semibold text-[#fff6dc] active:scale-95 ${
+                        haPreguntado ? 'whitespace-nowrap' : ''
+                      }`}
+                    >
+                      {f.chip}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <form onSubmit={enviar} className="mt-2.5 flex gap-2">
               <label className="sr-only" htmlFor={`ayuda-texto-${superficie}`}>
                 Escribe tu duda
