@@ -26,6 +26,7 @@ import { EmailLink } from './EmailLink';
 import { EmailNudge } from './EmailNudge';
 import { NochebuenaShareCard } from './NochebuenaShareCard';
 import { ReyesShareCard } from './ReyesShareCard';
+import { RatoncitoPassCard } from './RatoncitoPassCard';
 import { FirstMessageNudge } from './FirstMessageNudge';
 import { ShareMomentCard } from './ShareMomentCard';
 import { RecordPrepCard } from './RecordPrepCard';
@@ -751,6 +752,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         <EmailNudge token={token} />
         <NochebuenaShareCard />
         <ReyesShareCard />
+        {billing && access.plan !== 'pass' && <RatoncitoPassCard billing={billing} roomToken={token} />}
         {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
         {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
           <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />
@@ -768,7 +770,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         )}
         {offerOpen && !access.locked && billing?.enabled && access.plan === 'trial' && (
           <div className="border-b border-white/10 bg-[#0d1628] p-3">
-            <PassOffer billing={billing} roomToken={token} childName={childName} title="Pase de Navidad" onUnlocked={() => { setOfferOpen(false); versionRef.current = ''; void refresh(); }} />
+            <PassOffer billing={billing} roomToken={token} childName={childName} title={billing.annual ? 'Pase anual' : 'Pase de Navidad'} onUnlocked={() => { setOfferOpen(false); versionRef.current = ''; void refresh(); }} />
           </div>
         )}
 
