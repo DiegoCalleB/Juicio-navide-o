@@ -41,6 +41,14 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * los demás seres esperan a que pase la fase. Quien pasa `soloReyes` pasa también
  * `initialCharacter` con uno de los tres (Melchor), para que el elegido esté en la rejilla.
  *
+ * Con `personajesLimitados` + `secundaria` (solo la portada en fase 'reyes', justo tras la
+ * demo principal) la misma tarjeta es el hueco del Ratoncito Pérez y el Apalpador —los dos
+ * que no salen en la foto de Reyes—: rejilla solo con esos dos (en el orden del catálogo
+ * compartido, que no se toca), titular propio (`titulo`), una línea por personaje
+ * (`lineasIntro`), sin enlace a /crear tras la escucha (`sinCta`) y presentación más
+ * pequeña, para no competir con la demo principal. Como convive con ella en la misma
+ * página, sus ids cuelgan de `idBase` para no duplicarlos.
+ *
  * La frase también se puede dictar: el botón de micrófono graba con `useVoiceRecorder`, sube el
  * audio a POST /api/transcribe y la transcripción cae en el mismo campo de texto, editable,
  * antes de escucharla. Escribir sigue siendo el camino por defecto; el micrófono es un atajo.
@@ -201,7 +209,7 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
   );
 }
 
-export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter, reyesPrimero = false, soloReyes = false }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId; reyesPrimero?: boolean; soloReyes?: boolean }) {
+export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter, reyesPrimero = false, soloReyes = false, personajesLimitados, secundaria = false, titulo, lineasIntro, sinCta = false, idBase = 'prueba-voz' }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId; reyesPrimero?: boolean; soloReyes?: boolean; personajesLimitados?: readonly VoiceDemoCharacterId[]; secundaria?: boolean; titulo?: string; lineasIntro?: readonly { nombre: string; texto: string }[]; sinCta?: boolean; idBase?: string }) {
   const [character, setCharacter] = useState<VoiceDemoCharacterId>(initialCharacter);
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
@@ -326,16 +334,20 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
 
   // En fase de Reyes (solo la portada), los tres Reyes abren la rejilla; el resto sigue en su orden.
   // Con `soloReyes` (portada y embed en fase 'reyes') el escaparate es solo de Reyes: se filtra.
+  // Con `personajesLimitados` (la tarjeta secundaria de la portada en fase 'reyes') la rejilla
+  // muestra solo esos personajes, en el orden del catálogo compartido, que no se toca.
   const esRey = (id: VoiceDemoCharacterId) => id === 'melchor' || id === 'gaspar' || id === 'baltasar';
-  const personajes = soloReyes
-    ? VOICE_DEMO_CHARACTERS.filter((c) => esRey(c.id))
-    : reyesPrimero
-      ? [...VOICE_DEMO_CHARACTERS.filter((c) => esRey(c.id)), ...VOICE_DEMO_CHARACTERS.filter((c) => !esRey(c.id))]
-      : VOICE_DEMO_CHARACTERS;
+  const personajes = personajesLimitados
+    ? VOICE_DEMO_CHARACTERS.filter((c) => personajesLimitados.includes(c.id))
+    : soloReyes
+      ? VOICE_DEMO_CHARACTERS.filter((c) => esRey(c.id))
+      : reyesPrimero
+        ? [...VOICE_DEMO_CHARACTERS.filter((c) => esRey(c.id)), ...VOICE_DEMO_CHARACTERS.filter((c) => !esRey(c.id))]
+        : VOICE_DEMO_CHARACTERS;
 
   return (
-    <section aria-labelledby="prueba-voz-title" className={embed ? 'w-full' : 'mx-auto max-w-md lg:max-w-3xl'}>
-      <div className="royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] p-4 pb-6 shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] sm:p-6 sm:pb-10">
+    <section aria-labelledby={`${idBase}-title`} className={embed ? 'w-full' : secundaria ? 'mx-auto w-full max-w-md' : 'mx-auto max-w-md lg:max-w-3xl'}>
+      <div className={`royal-sky relative overflow-hidden rounded-3xl border border-[#f6d77a]/30 bg-white/[.05] shadow-[0_12px_44px_rgba(0,0,0,.45),0_0_34px_rgba(246,215,122,.12)] ${secundaria ? 'p-4 pb-5 sm:p-5 sm:pb-6' : 'p-4 pb-6 sm:p-6 sm:pb-10'}`}>
         {/* Halo cálido y destellos: solo decoración, sin imágenes nuevas */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(246,215,122,.16),transparent_62%)]" />
         <span aria-hidden className="anim-twinkle absolute left-4 top-4 text-[13px] text-[#f6d77a]">✦</span>
@@ -344,19 +356,29 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
         <span aria-hidden className="anim-twinkle absolute bottom-9 right-4 text-[13px] text-[#f6d77a]/90" style={{ animationDelay: '.4s' }}>✦</span>
 
         <div className="relative">
-          <p className="text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#f6d77a]/85">✦ Su voz, de verdad ✦</p>
-          <h2 id="prueba-voz-title" className="mb-2 mt-1.5 text-center font-serif text-[26px] leading-tight text-[#f6d77a] sm:text-[28px]">Pruébalo: escucha su voz</h2>
-          <p className="mx-auto max-w-2xl text-center text-[15.5px] leading-relaxed text-[#fff6dc]/85">
-            Escribe un mensaje cortito —o díctalo en voz alta—, elige quién lo dice y escúchalo con su voz de verdad.
-            Así le llega a tu peque cuando tú escribes desde tu móvil. Sin crear ningún portal: es solo una prueba.
-          </p>
+          {!secundaria && <p className="text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#f6d77a]/85">✦ Su voz, de verdad ✦</p>}
+          <h2 id={`${idBase}-title`} className={`mb-2 text-center font-serif leading-tight text-[#f6d77a] ${secundaria ? 'mt-0 text-[22px] sm:text-[24px]' : 'mt-1.5 text-[26px] sm:text-[28px]'}`}>{titulo ?? 'Pruébalo: escucha su voz'}</h2>
+          {lineasIntro ? (
+            <div className="mx-auto max-w-2xl space-y-1.5 text-center">
+              {lineasIntro.map((l) => (
+                <p key={l.nombre} className="text-[14.5px] leading-snug text-[#fff6dc]/85">
+                  <strong className="font-bold text-[#f6d77a]">{l.nombre}.</strong> {l.texto}
+                </p>
+              ))}
+            </div>
+          ) : (
+            <p className="mx-auto max-w-2xl text-center text-[15.5px] leading-relaxed text-[#fff6dc]/85">
+              Escribe un mensaje cortito —o díctalo en voz alta—, elige quién lo dice y escúchalo con su voz de verdad.
+              Así le llega a tu peque cuando tú escribes desde tu móvil. Sin crear ningún portal: es solo una prueba.
+            </p>
+          )}
 
           {sampleCharacter && <MuestraDeVoz character={sampleCharacter} />}
           {sampleCharacter && (
             <p className="mt-6 text-center text-[11.5px] font-bold uppercase tracking-[.18em] text-[#fff6dc]/50">O escribe tú el mensaje</p>
           )}
 
-          <div className={`mt-3 grid gap-1 sm:mt-5 sm:gap-2.5 ${soloReyes ? 'grid-cols-3' : 'grid-cols-5 sm:grid-cols-3'}`} role="group" aria-label="Elige quién lo dice">
+          <div className={`mt-3 grid gap-1 sm:mt-5 sm:gap-2.5 ${personajesLimitados ? 'mx-auto max-w-sm grid-cols-2' : soloReyes ? 'grid-cols-3' : 'grid-cols-5 sm:grid-cols-3'}`} role="group" aria-label="Elige quién lo dice">
             {personajes.map((c) => {
               const sel = character === c.id;
               return (
@@ -388,9 +410,9 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
           </div>
 
           <div className="mx-auto mt-3 max-w-xl">
-            <label htmlFor="prueba-voz-texto" className="sr-only">Tu mensaje</label>
+            <label htmlFor={`${idBase}-texto`} className="sr-only">Tu mensaje</label>
             <textarea
-              id="prueba-voz-texto"
+              id={`${idBase}-texto`}
               value={text}
               onChange={(e) => setText(e.target.value)}
               maxLength={VOICE_DEMO_MAX_CHARS}
@@ -523,11 +545,12 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
               </p>
               <p className="mt-1 text-center text-[13.5px] text-[#fff6dc]/75">
                 ¿Te imaginas su cara al oírlo?{' '}
-                {embed ? (
-                  <a href="https://www.lineamagica.es/crear" target="_top" rel="noreferrer" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</a>
-                ) : (
-                  <Link href="/crear" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</Link>
-                )}
+                {!sinCta &&
+                  (embed ? (
+                    <a href="https://www.lineamagica.es/crear" target="_top" rel="noreferrer" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</a>
+                  ) : (
+                    <Link href="/crear" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</Link>
+                  ))}
               </p>
             </div>
           )}

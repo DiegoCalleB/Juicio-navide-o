@@ -102,6 +102,26 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         </div>
         </div>
 
+        {/* En fase de Reyes, hueco tras la demo para los dos que no salen en la foto: el
+            Ratoncito (trabaja todo el año) y el Apalpador (también baja en Nochevieja).
+            Solo probar su voz en una tarjeta secundaria, sin competir con la demo principal. */}
+        {hero.phase === 'reyes' && (locale === 'es' || locale === 'es-419') && (
+          <div className="mb-10">
+            <VoiceDemo
+              secundaria
+              idBase="prueba-voz-otros"
+              personajesLimitados={['raton_perez', 'apalpador']}
+              initialCharacter="raton_perez"
+              titulo="Dos que no salen en la foto… pero también trabajan"
+              lineasIntro={[
+                { nombre: 'Ratoncito Pérez', texto: 'Él no tiene temporada: si se cae un diente, aparece. Todo el año.' },
+                { nombre: 'El Apalpador', texto: 'En Galicia baja también en Nochevieja, a ver si los peques han comido bien.' },
+              ]}
+              sinCta
+            />
+          </div>
+        )}
+
         {locale === 'es' && (
           <section aria-labelledby="reportajes" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
             <h2 id="reportajes" className={SECTION_TITLE}>Reportajes y menciones</h2>
