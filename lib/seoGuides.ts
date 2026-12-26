@@ -30,7 +30,7 @@ export interface Guide {
 
 const FREE = '__FREE__';
 
-export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes' | 'escribir-reyes' | 'escribir-papa-noel' | 'audio-papa-noel' | 'alternativa-videollamada' | 'sobre-linea-magica' | 'mensaje-reyes' | 'hablar-reyes' | 'mensajes-elfo';
+export type GuideId = 'nombres-elfo' | 'renos-papa-noel' | 'cuento-ratoncito' | 'historia-reyes' | 'escribir-reyes' | 'escribir-papa-noel' | 'audio-papa-noel' | 'alternativa-videollamada' | 'alternativa-videollamada-reyes' | 'sobre-linea-magica' | 'mensaje-reyes' | 'hablar-reyes' | 'mensajes-elfo';
 
 export const GUIDES: Record<GuideId, Guide> = {
   'nombres-elfo': {
@@ -415,6 +415,54 @@ export const GUIDES: Record<GuideId, Guide> = {
       { href: '/guia', label: 'Guía para padres: cómo funciona y qué datos se guardan' },
     ],
   },
+  'alternativa-videollamada-reyes': {
+    id: 'alternativa-videollamada-reyes',
+    path: '/alternativa-videollamada-reyes-magos',
+    short: 'Alternativa a la videollamada con los Reyes Magos',
+    title: '¿Videollamada con los Reyes Magos o chat familiar?',
+    description: 'Comparativa honesta: videollamada con los Reyes Magos (Iberia, el 012 de Madrid o una IA de pago) frente a un chat privado donde la familia escribe sus mensajes. Sin cita previa ni cámara.',
+    h1: '¿Videollamada con los Reyes Magos o chat controlado por la familia?',
+    lead: 'Hay dos formas de que los Reyes Magos «hablen» con tu peque: una videollamada en directo —las que organizan Iberia o el 012 de la Comunidad de Madrid, o un personaje de IA que improvisa y se paga por minutos— o un chat privado donde los mensajes los escribe la familia. Línea Mágica es lo segundo: ningún desconocido ni ninguna IA habla con tu hijo; Melchor, Gaspar y Baltasar dicen exactamente lo que tú escribes, por su nombre y, si quieres, con su voz. Sin cita previa y a cualquier hora, hasta la misma noche del 5 de enero.',
+    characterId: 'reyes_magos',
+    ctaLabel: 'Crear el portal de mi peque',
+    published: '2026-12-26',
+    publishedLabel: '26 de diciembre de 2026',
+    sections: [
+      {
+        h2: 'Comparativa de formatos',
+        list: [
+          { label: 'Quién habla con tu peque', text: 'Videollamada: un actor o un personaje de IA en directo. Línea Mágica: la familia, desde un panel privado.' },
+          { label: 'Cita previa y plazas', text: 'Las videollamadas son a una hora cerrada y con plazas limitadas: las del 012 de Madrid o las de Iberia se agotan en días. El chat no necesita cita: funciona a cualquier hora, también la tarde del 5 de enero.' },
+          { label: 'Cámara y micrófono', text: 'Videollamada: sí, tu peque se ve y se oye. Línea Mágica: no se usa la cámara ni se graba vídeo suyo.' },
+          { label: 'Datos que se piden', text: 'Según el servicio: correo, cuenta, reserva y datos del niño. Línea Mágica: solo el nombre de pila, sin cuentas ni contraseñas.' },
+          { label: 'Control del contenido', text: 'En directo no puedes revisar lo que se dirá. Aquí cada mensaje lo escribes o lo apruebas tú antes de que llegue.' },
+          { label: 'Cuánto dura la magia', text: 'La llamada dura unos minutos y se acaba. El chat acompaña toda la espera: respuesta a su carta, mensajes durante los días previos, la víspera y la mañana del 6.' },
+          { label: 'Precio', text: 'Las institucionales son gratis, pero con cita y plazas contadas; las de IA se cobran por minutos. En Línea Mágica empezar es gratis y sin tarjeta: cada peque tiene gratis a dos seres mágicos.' },
+        ],
+      },
+      {
+        h2: 'Qué videollamadas con los Reyes Magos hay',
+        paras: ['Cada Navidad hay varias: Iberia ofrece vídeos personalizados con videollamada final; el 012 Reyes Magos de la Comunidad de Madrid hace videollamadas gratuitas por WhatsApp, con cita previa y plazas limitadas (prevé atender a unos 8.700 niños); y servicios como PapaNoel.chat venden videollamadas con un Rey de IA en tiempo real, pagadas por minutos. Son opciones reales si buscas la llamada en directo: esta página existe porque no todo el mundo la consigue —o no la quiere— y hay una alternativa.'],
+      },
+      { h2: 'Cuándo puede encajar una videollamada', paras: ['Si tu peque es mayor, le hace ilusión ver a un Rey en pantalla y la familia está presente durante toda la llamada, una videollamada puede ser un momento bonito. Revisa antes qué datos piden, si graban la conversación, con cuánta antelación hay que reservar y cuánto cuesta en total.'] },
+      { h2: 'Cuándo encaja mejor el chat de la familia', paras: ['Si tu peque es pequeño, si te has quedado sin cita, si prefieres que ningún desconocido ni ninguna IA improvise con él, o si quieres que los Reyes sepan cosas concretas de su semana —su carta, su cole, lo que ha hecho bien—, el chat controlado por la familia es más seguro y más personal. Y no dura dos minutos: dura toda la espera hasta la noche del 5 de enero.'] },
+    ],
+    faq: [
+      { q: '¿Línea Mágica es una videollamada con los Reyes Magos?', a: 'No. Es un chat privado con enlace: los mensajes de Melchor, Gaspar y Baltasar los escribe la familia y pueden llevar su voz en audio. No hay cámara, ni cita previa, ni nadie improvisando con tu hijo.' },
+      { q: '¿Cómo consigo una videollamada con los Reyes Magos?', a: 'Cada Navidad las ofrecen Iberia (vídeo personalizado con videollamada), el 012 Reyes Magos de la Comunidad de Madrid (gratuita, por WhatsApp y con cita previa) y servicios de IA pagados por minutos como PapaNoel.chat. Las plazas son limitadas y se agotan: si te quedas sin cita, la alternativa es el chat privado de Línea Mágica.' },
+      { q: '¿Los Reyes Magos pueden hablarle por audio sin llamada?', a: 'Sí: escribes el texto y llega como audio con la voz del Rey a su chat, ahora o programado para la víspera o la mañana del 6. Tienes guiones listos en la página del audio personalizado.' },
+      { q: '¿Hasta cuándo puedo hablar con los Reyes Magos por chat?', a: 'Durante toda la época de Reyes, hasta pasadas las fiestas. Puedes abrir el portal hoy mismo y programar el mensaje de la víspera del 5 de enero.' },
+      { q: '¿Cuánto cuesta Línea Mágica?', a: FREE },
+    ],
+    links: [
+      { href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat' },
+      { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
+      { href: '/audio-reyes-magos-personalizado', label: 'Audio de los Reyes Magos personalizado' },
+      { href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado' },
+      { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
+      { href: '/guia', label: 'Guía para padres: cómo funciona y qué datos se guardan' },
+    ],
+  },
   'sobre-linea-magica': {
     id: 'sobre-linea-magica',
     path: '/sobre-linea-magica',
@@ -488,7 +536,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     id: 'mensaje-reyes',
     path: '/mensaje-reyes-magos-personalizado',
     short: 'Mensaje de los Reyes Magos personalizado',
-    title: 'Chat con los Reyes Magos: mensajes personalizados por su nombre',
+    title: 'Mensaje de los Reyes Magos personalizado',
     description: 'Los Reyes Magos le escriben a tu peque por su nombre: respuesta a su carta, víspera y mañana del 6 de enero, en un chat privado. Empezar es gratis.',
     h1: 'Un mensaje de los Reyes Magos con el nombre de tu peque',
     lead: 'Con Línea Mágica, Melchor, Gaspar y Baltasar —juntos o el Rey favorito de tu peque— le escriben por su nombre en un chat privado: acusan recibo de su carta, le preguntan cómo se ha portado y le hablan la víspera de Reyes. Los mensajes los escribes tú desde tu panel y pueden llevar la voz del Rey.',
@@ -574,6 +622,7 @@ export const GUIDES: Record<GuideId, Guide> = {
       { href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado' },
       { href: '/audio-reyes-magos-personalizado', label: 'Audio de los Reyes Magos personalizado' },
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
+      { href: '/alternativa-videollamada-reyes-magos', label: '¿Videollamada con los Reyes Magos o chat controlado por la familia?' },
       { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' },
     ],
   },
