@@ -231,8 +231,8 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
               Línea Mágica la sostiene una familia como la vuestra, y quiero que la magia siga llegando a más casas.
               Empezar sigue siendo gratis y sin tarjeta: cada peque tiene gratis a sus dos primeros seres mágicos.
-              Si queréis que os escriban todos, el Pase de Navidad ({billing.price}, un solo pago, sin suscripción)
-              los abre para todos vuestros peques hasta el 20 de enero.
+              Si queréis que os escriban todos, el {billing.annual ? 'Pase anual' : 'Pase de Navidad'} ({billing.price}, un solo pago, sin suscripción)
+              los abre para todos vuestros peques {billing.annual ? 'durante 12 meses' : 'hasta el 20 de enero'}.
             </p>
             <p className="mx-auto mt-3 max-w-2xl text-[15px] font-semibold leading-relaxed text-[#fff6dc]">
               Y tranquilos: lo que ya tengáis creado sigue siendo vuestro y gratis, sin cambios.
