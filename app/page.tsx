@@ -6,10 +6,9 @@ import { isCharacterId } from '@/lib/characters';
 import { billingInfo } from '@/lib/billing';
 import { siteNow } from '@/lib/clock';
 import { getRequestLocale } from '@/lib/i18n.server';
-import { donarVariante } from '@/lib/ab';
 import { getSiteUrl } from '@/lib/site';
 import { organizationLd, webApplicationLd, webSiteLd } from '@/lib/seo';
-import { entrySource, familiasAbiertas, pequesUnicos, portalesAbiertos, track, trackEntry } from '@/lib/metrics';
+import { entrySource, familiasAbiertas, pequesUnicos, portalesAbiertos, trackEntry } from '@/lib/metrics';
 
 /** Dinámica: el precio de lanzamiento cambia por fecha y los pagos se activan por variable de entorno. */
 export const dynamic = 'force-dynamic';
@@ -31,17 +30,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ personaje?: string; pase?: string; src?: string; utm_source?: string; donar?: string }> }) {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ personaje?: string; pase?: string; src?: string; utm_source?: string }> }) {
   // Enlaces antiguos /?personaje=duende_chispa (campañas, trastadas): van directos a crear el portal con ese personaje.
-  const { personaje, pase, src, utm_source: utm, donar } = await searchParams;
+  const { personaje, pase, src, utm_source: utm } = await searchParams;
   // Enlaces de pase (/?pase=…): el pase se activa en la zona de mayores, nunca en la portada pública.
   if (pase && /^[A-Za-z0-9_-]{20,80}$/.test(pase)) redirect(`/crear?pase=${pase}`);
   if (personaje && isCharacterId(personaje)) redirect(`/crear?personaje=${personaje}`);
   // El origen de esta visita se apunta aquí y se arrastra (?src= en los botones y en la sesión) hasta el portal que se cree.
   const origen = await entrySource(src, utm);
   await trackEntry('landing', src, utm);
-  const donarV = await donarVariante(donar);
-  if (billingInfo().donations) await track(donarV === 'b' ? 'donar_vista_b' : 'donar_vista_a', { src: 'web' });
   const url = getSiteUrl();
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -54,7 +51,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <RoyalLanding origen={origen} donarV={donarV} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} familias={await familiasAbiertas()} peques={await pequesUnicos()} />
+      <RoyalLanding origen={origen} billing={billingInfo()} locale={await getRequestLocale()} now={siteNow()} portales={await portalesAbiertos()} familias={await familiasAbiertas()} peques={await pequesUnicos()} />
     </>
   );
 }
