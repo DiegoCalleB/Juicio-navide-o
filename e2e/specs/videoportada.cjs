@@ -1,4 +1,4 @@
-// Vídeo de la portada: arriba (antes del chat), no conecta con Instagram hasta pulsar, y al pulsar carga el reel y cuenta.
+// Vídeo de la portada: tras «Así de fácil» (orden «Marie Kondo», dic-2026), no conecta con Instagram hasta pulsar, y al pulsar carga el reel y cuenta.
 const { OUT: S, BASE, launch } = require('../_lib.cjs');
 const results = []; const check = (n, ok, x = '') => { results.push(!!ok); console.log((ok ? 'PASS ' : 'FAIL ') + n + (x ? '  → ' + x : '')); };
 (async () => {
@@ -11,7 +11,7 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const sec = p.getByRole('region', { name: 'Míralo en acción' });
   check('la portada tiene «Míralo en acción»', await sec.isVisible());
   const yVideo = (await sec.boundingBox()).y; const yChat = (await p.getByRole('region', { name: 'Así de fácil' }).boundingBox()).y;
-  check('el vídeo va antes de «Así de fácil»', yVideo < yChat, `${Math.round(yVideo)} < ${Math.round(yChat)}`);
+  check('«Así de fácil» va antes del vídeo (orden «Marie Kondo»)', yChat < yVideo, `${Math.round(yChat)} < ${Math.round(yVideo)}`);
   check('sin pulsar, no hay conexión con Instagram ni iframe', ext.length === 0 && (await p.locator('iframe').count()) === 0);
   const poster = await p.locator('section[aria-labelledby="video-title"] img').first().getAttribute('src');
   const imgs = await p.locator('section[aria-labelledby="video-title"] img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
@@ -27,9 +27,9 @@ const results = []; const check = (n, ok, x = '') => { results.push(!!ok); conso
   const srcs = await p.locator('iframe').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
   check('el segundo vídeo también carga su reel', srcs.includes('https://www.instagram.com/reel/DgbRXMbo6N5/embed/'), JSON.stringify(srcs));
   const com = p.getByRole('link', { name: 'Comentar en Instagram' });
-  check('hay enlace para comentar en el reel de Instagram', (await com.getAttribute('href')) === 'https://www.instagram.com/reel/DgYZrDuoFRF/' && (await com.getAttribute('target')) === '_blank');
-  const redes = await p.locator('ul[aria-label="Nuestras redes"] a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-  check('la tarjeta de apoyo lleva las 4 redes (Instagram, Facebook, TikTok y YouTube)', redes.length === 4 && redes[0] === 'https://www.instagram.com/lineamagica.es/', JSON.stringify(redes));
+  check('la tarjeta de «Comentar en Instagram» ya no está en la portada («Marie Kondo»)', (await com.count()) === 0);
+  const redes = await p.locator('ul[aria-label="Mis redes"] a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  check('el pie lleva la fila pequeña con las 5 redes', redes.length === 5 && redes[0] === 'https://www.instagram.com/lineamagica.es/', JSON.stringify(redes));
   await p.screenshot({ path: S + '/vp1.png' });
   await p.getByRole('button', { name: 'Míralo aquí' }).click();
   check('queda el vídeo propio de respaldo', (await p.locator('video source').getAttribute('src')) === '/video/elfo-travieso.mp4');

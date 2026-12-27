@@ -21,6 +21,8 @@ export function contar(ev: 'ver' | 'ig' | 'seguir' | 'wa') {
 /**
  * «Míralo en acción». Se deslizan de lado. No se carga nada de Instagram hasta pulsar un vídeo: la portada sigue
  * ligera y sin terceros. Si el primero no carga, queda el MP4 propio como respaldo.
+ * Tarjetas estrechas (11,5rem) desde la limpieza «Marie Kondo» de la portada (dic-2026):
+ * un vídeo protagonista y el segundo en el carril, sin comerse media pantalla extra.
  * Con `soloReyes` (la portada en fase 'reyes') el escaparate de vídeos es 100 % Reyes: solo
  * quedan los dos reels de los Reyes Magos (el de las fotos a Alba y Emma y el del Jingle) y
  * los del elfo quedan aparcados hasta el año que viene
@@ -41,7 +43,7 @@ export function LandingVideo({ soloReyes = false }: { soloReyes?: boolean }) {
         {reels.map((r, i) => {
           const modo = abiertos[r.id];
           return (
-            <li key={r.id} className="w-[15.5rem] shrink-0 snap-center">
+            <li key={r.id} className="w-[11.5rem] shrink-0 snap-center">
               <div className="overflow-hidden rounded-3xl border-2 border-[#f6d77a]/60 bg-black shadow-[0_10px_40px_rgba(0,0,0,.5)]">
                 {!modo && (
                   <button type="button" onClick={() => abrir(r.id)} aria-label={`Ver el vídeo: ${r.label}`} className="relative block aspect-[9/16] w-full bg-gradient-to-b from-[#3b1466] to-[#120822]">
