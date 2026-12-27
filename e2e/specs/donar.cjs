@@ -13,18 +13,21 @@ const ON = process.env.DONATIONS_ON === '1';
   const home = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   await home.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 120000 });
   const hc = home.getByRole('region', { name: 'Apoyo voluntario' });
-  check(ON ? 'la portada muestra el donativo y el enlace «Apoyar» arriba' : 'apagado: la portada no ofrece donar', ON ? (await hc.isVisible()) && (await home.getByRole('link', { name: /Apoyar/ }).isVisible()) : (await hc.count()) === 0);
+  // «Marie Kondo» (dic-2026): el bloque del donativo sale de la portada; la tarjeta vive en
+  // /precios y en «Mi cuenta», y el enlace «Apoyar» de la barra sigue arriba (lleva a «Mi cuenta»).
+  check(ON ? 'la portada ya no muestra el donativo y el enlace «Apoyar» sigue arriba' : 'apagado: la portada no ofrece donar', (await hc.count()) === 0 && (ON ? await home.getByRole('link', { name: /Apoyar/ }).isVisible() : true));
   if (ON) {
+    // El experimento A/B del titular sigue vivo donde vive ahora la tarjeta: /precios.
     const ab = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
     const bodies = []; await ab.route('**/api/donar', (r) => { bodies.push(r.request().postData() || ''); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, data: { url: '/precios' } }) }); });
-    await ab.goto(BASE + '/?donar=b', { waitUntil: 'networkidle', timeout: 120000 });
+    await ab.goto(BASE + '/precios?donar=b', { waitUntil: 'networkidle', timeout: 120000 });
     check('experimento: con ?donar=b sale el titular B', await ab.getByText('Para tu peque es gratis. Mantenerlo, no.').isVisible());
     await ab.getByRole('button', { name: /Apoyar con/ }).click(); await ab.waitForTimeout(800);
     check('experimento: el clic lleva la versión B', bodies.some((x) => x.includes('"variant":"b"')), bodies[0]);
-    await ab.goto(BASE + '/?donar=a', { waitUntil: 'networkidle' });
+    await ab.goto(BASE + '/precios?donar=a', { waitUntil: 'networkidle' });
     check('experimento: con ?donar=a sale el titular A', await ab.getByText('¿Cuánto vale la ilusión de tu peque?').first().isVisible());
-    const t = await hc.innerText();
-    check('el texto de la portada no menciona voces ni nada técnico', !/\b(voz|voces|IA|servidores)\b/i.test(t), t.slice(0, 120));
+    const t = await ab.getByRole('region', { name: 'Apoyo voluntario' }).innerText();
+    check('el texto del donativo no menciona voces ni nada técnico', !/\b(voz|voces|IA|servidores)\b/i.test(t), t.slice(0, 120));
   }
   await p.goto(BASE + '/crear', { waitUntil: 'networkidle', timeout: 120000 });
   await p.fill('#child', 'Lucía'); await p.getByRole('checkbox').check();
