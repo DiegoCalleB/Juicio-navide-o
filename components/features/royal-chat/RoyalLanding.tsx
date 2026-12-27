@@ -171,7 +171,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
                 <img src={AGENDA_NAVARRA_LOGO_SRC} alt="" width={192} height={192} className="h-8 w-8 rounded-md" />
                 <span className="text-[15px] font-extrabold text-[#1c1917]">Agenda Navarra</span>
               </TrackedLink>
-              <TrackedLink href="https://bilbao.planesyocio.com/event/88d858fd-0a0d-4825-93ce-4587ce603adc" external ev="prensa_clic" detail="bilbaoplanes" ariaLabel="Bilbao Planes y Ocio" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
+              <TrackedLink href="https://bilbao.planesyocio.com/event/53ad1561-9852-492f-af14-146760285333" external ev="prensa_clic" detail="bilbaoplanes" ariaLabel="Bilbao Planes y Ocio" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95">
                 <img src={BILBAO_PLANES_LOGO_SRC} alt="" width={64} height={64} className="h-8 w-8 rounded-md" />
                 <span className="text-[15px] font-extrabold text-[#1c1917]">Bilbao Planes y Ocio</span>
               </TrackedLink>
