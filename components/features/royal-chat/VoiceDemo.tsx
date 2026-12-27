@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
 import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, type VoiceDemoCharacterId } from '@/lib/voice-demo';
-import { VOICE_DEMO_SHARE_URL, voiceDemoShareFileName, voiceDemoShareMethod, voiceDemoShareText } from '@/lib/voice-demo-share';
+import { VOICE_DEMO_SHARE_URL, voiceDemoShareCopyText, voiceDemoShareFileName, voiceDemoShareImageFileName, voiceDemoShareImagePath, voiceDemoShareMethod, voiceDemoShareText } from '@/lib/voice-demo-share';
 import { BTN_PRIMARY } from '../ui';
 import { useVoiceRecorder } from './useVoiceRecorder';
 
@@ -216,42 +216,104 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
 }
 
 /**
- * «Compartir este audio»: tras una generación con éxito, el visitante puede llevarse el
- * audio que acaba de oír. El camino bueno es la Web Share API con FICHERO —el blob que
- * ya está en memoria, sin volver a pedir nada— más el texto y el enlace de
- * lib/voice-demo-share.ts, que apunta siempre a la portada con su UTM (también dentro
- * del iframe del embed: quien comparte desde la web de un medio reparte nuestro enlace).
- * Si el navegador no comparte ficheros, el mismo botón abre dos salidas en el sitio:
- * descargar el audio y copiar el enlace, con su «Enlace copiado» visible. Cada salida
- * se cuenta como 'prueba_voz_compartir' con el método como detalle (nativo/descarga/copiar).
+ * «Compartir este audio»: tras una generación con éxito, el visitante puede llevarse LA
+ * PUBLI COMPLETA que acaba de oír, no un archivo de voz suelto: el audio (con la marca
+ * en el nombre), el retrato oficial del personaje como pieza visual, el texto
+ * promocional entero y el enlace de lib/voice-demo-share.ts, que apunta siempre a la
+ * portada con su UTM (también dentro del iframe del embed: quien comparte desde la web
+ * de un medio reparte nuestra publi entera, no la suya).
+ * El camino bueno es la Web Share API con los DOS ficheros —el blob del audio, ya en
+ * memoria, y el retrato, que se pide al compartir— más el texto y el enlace. Si el
+ * navegador no comparte ficheros, el mismo botón abre las alternativas en el sitio: el
+ * panel enseña la pieza tal y como circulará (retrato + texto + enlace) y ofrece
+ * descargar el audio (el retrato baja en el mismo gesto y la publi queda copiada al
+ * portapapeles), guardar el retrato suelto y copiar la publi entera, con su «Texto y
+ * enlace copiados» visible. Cada salida se cuenta como 'prueba_voz_compartir' con el
+ * método como detalle (nativo/descarga/copiar).
  */
 function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoCharacterId }) {
   const datos = VOICE_DEMO_CHARACTERS.find((c) => c.id === character);
   const [alternativas, setAlternativas] = useState(false);
   const [copiado, setCopiado] = useState(false);
+  const [avisoDescarga, setAvisoDescarga] = useState<'copiado' | 'a-mano' | null>(null);
   const copiadoRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const avisoRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const imagenRef = useRef<Promise<Blob | null> | null>(null);
 
-  useEffect(() => () => { if (copiadoRef.current) clearTimeout(copiadoRef.current); }, []);
+  useEffect(() => () => {
+    if (copiadoRef.current) clearTimeout(copiadoRef.current);
+    if (avisoRef.current) clearTimeout(avisoRef.current);
+  }, []);
 
   if (!datos) return null;
   const etiqueta = datos.label;
+
+  /** El retrato del personaje como blob, pedido una sola vez por montaje. */
+  const pedirImagen = (): Promise<Blob | null> => {
+    if (!imagenRef.current) {
+      imagenRef.current = fetch(voiceDemoShareImagePath(character))
+        .then((r) => (r.ok ? r.blob() : null))
+        .catch(() => null);
+    }
+    return imagenRef.current;
+  };
+
+  /** Copia un texto al portapapeles (API moderna o textarea de respaldo). */
+  const copiarTexto = async (texto: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = texto;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+  };
+
+  /** Descarga un blob con el nombre dado. */
+  const bajarBlob = (b: Blob, nombre: string) => {
+    const url = URL.createObjectURL(b);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
 
   const compartir = async () => {
     const tipo = blob.type || 'audio/mpeg';
     const file = new File([blob], voiceDemoShareFileName(character, tipo), { type: tipo });
     const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
-    let puedeFicheros = false;
-    try {
-      puedeFicheros = typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [file] });
-    } catch {
-      puedeFicheros = false;
-    }
-    if (voiceDemoShareMethod(puedeFicheros) === 'alternativas') {
+    const puede = (files: File[]): boolean => {
+      try {
+        return typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files });
+      } catch {
+        return false;
+      }
+    };
+    // La publi entera de una vez: audio + retrato. Si el navegador no acepta los dos
+    // ficheros juntos, se intenta solo con el audio antes de pasar a las alternativas.
+    const imagen = await pedirImagen();
+    const fileImagen = imagen ? new File([imagen], voiceDemoShareImageFileName(character), { type: imagen.type || 'image/png' }) : null;
+    const files = fileImagen && puede([file, fileImagen]) ? [file, fileImagen] : [file];
+    if (voiceDemoShareMethod(puede(files)) === 'alternativas') {
       setAlternativas(true);
       return;
     }
     try {
-      await nav.share({ files: [file], text: voiceDemoShareText(etiqueta), url: VOICE_DEMO_SHARE_URL });
+      await nav.share({ files, text: voiceDemoShareText(etiqueta), url: VOICE_DEMO_SHARE_URL });
       trackClick('prueba_voz_compartir', 'nativo');
     } catch (err) {
       // Si la persona cancela la hoja de compartir, no pasa nada; cualquier otro fallo
@@ -261,43 +323,35 @@ function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoC
     }
   };
 
-  const descargar = () => {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = voiceDemoShareFileName(character, blob.type || 'audio/mpeg');
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  const descargar = async () => {
+    bajarBlob(blob, voiceDemoShareFileName(character, blob.type || 'audio/mpeg'));
     trackClick('prueba_voz_compartir', 'descarga');
+    // La publi no se queda en casa: el retrato baja en el mismo gesto y el texto con el
+    // enlace queda copiado, listo para pegarlo junto al audio al reenviarlo. Si el
+    // navegador bloquea el copiado, el aviso remite al panel, donde la publi se ve entera.
+    const imagen = await pedirImagen();
+    if (imagen) bajarBlob(imagen, voiceDemoShareImageFileName(character));
+    const ok = await copiarTexto(voiceDemoShareCopyText(etiqueta));
+    setAvisoDescarga(ok ? 'copiado' : 'a-mano');
+    if (avisoRef.current) clearTimeout(avisoRef.current);
+    avisoRef.current = setTimeout(() => setAvisoDescarga(null), 5000);
+  };
+
+  const guardarImagen = async () => {
+    const imagen = await pedirImagen();
+    if (imagen) bajarBlob(imagen, voiceDemoShareImageFileName(character));
   };
 
   const copiar = async () => {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(VOICE_DEMO_SHARE_URL);
-      ok = true;
-    } catch {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = VOICE_DEMO_SHARE_URL;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        ta.remove();
-      } catch {
-        ok = false;
-      }
-    }
+    const ok = await copiarTexto(voiceDemoShareCopyText(etiqueta));
     if (!ok) return;
     trackClick('prueba_voz_compartir', 'copiar');
     setCopiado(true);
     if (copiadoRef.current) clearTimeout(copiadoRef.current);
     copiadoRef.current = setTimeout(() => setCopiado(false), 2600);
   };
+
+  const btnAlt = 'inline-flex items-center rounded-full border border-white/20 px-3.5 py-1.5 text-[13px] font-semibold text-[#fff6dc]/85 transition hover:bg-white/[.08] active:scale-95 motion-reduce:transition-none';
 
   return (
     <div className="mt-3 text-center">
@@ -315,25 +369,38 @@ function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoC
         Compartir este audio
       </button>
       {alternativas && (
-        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={descargar}
-            className="inline-flex items-center rounded-full border border-white/20 px-3.5 py-1.5 text-[13px] font-semibold text-[#fff6dc]/85 transition hover:bg-white/[.08] active:scale-95 motion-reduce:transition-none"
-          >
-            Descargar el audio
-          </button>
-          <button
-            type="button"
-            onClick={() => void copiar()}
-            className="inline-flex items-center rounded-full border border-white/20 px-3.5 py-1.5 text-[13px] font-semibold text-[#fff6dc]/85 transition hover:bg-white/[.08] active:scale-95 motion-reduce:transition-none"
-          >
-            Copiar el enlace
-          </button>
+        <div className="mx-auto mt-3 max-w-[430px] rounded-2xl border border-white/10 bg-white/[.04] p-3 text-left">
+          <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#f6d77a]/80">Esto es lo que se comparte</p>
+          <div className="mt-2 flex items-start gap-2.5">
+            {/* La pieza visual de la publi: el retrato oficial del personaje que ha hablado. */}
+            <img src={voiceDemoShareImagePath(character)} alt={`Retrato de ${etiqueta}`} width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-xl object-cover" />
+            <p className="min-w-0 text-[12.5px] leading-relaxed text-[#fff6dc]/85">
+              {voiceDemoShareText(etiqueta)}{' '}
+              <span className="break-all font-semibold text-[#f6d77a]">{VOICE_DEMO_SHARE_URL}</span>
+            </p>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onClick={() => void descargar()} className={btnAlt}>
+              Descargar el audio
+            </button>
+            <button type="button" onClick={() => void guardarImagen()} className={btnAlt}>
+              Guardar el retrato
+            </button>
+            <button type="button" onClick={() => void copiar()} className={btnAlt}>
+              Copiar texto y enlace
+            </button>
+          </div>
         </div>
       )}
       {copiado && (
-        <p aria-live="polite" className="mt-2 text-[12.5px] font-semibold text-[#7ee2a8]">Enlace copiado ✓</p>
+        <p aria-live="polite" className="mt-2 text-[12.5px] font-semibold text-[#7ee2a8]">Texto y enlace copiados ✓</p>
+      )}
+      {avisoDescarga && (
+        <p aria-live="polite" className="mt-2 text-[12.5px] font-semibold text-[#7ee2a8]">
+          {avisoDescarga === 'copiado'
+            ? 'Descargado ✓ La publi va copiada: pégala junto al audio al reenviarlo'
+            : 'Descargado ✓ La publi está en el panel, lista para copiar'}
+        </p>
       )}
     </div>
   );
