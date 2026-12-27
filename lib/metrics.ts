@@ -66,6 +66,7 @@ export const EVENTS = [
   'prueba_voz_embed', // escucha la prueba de voz desde el widget embebido en una web externa (origen = personaje, igual que prueba_voz)
   'prueba_voz_muestra', // escucha la muestra ya escrita del personaje de temporada en el hero, con un solo toque (origen = personaje)
   'prueba_voz_dictado', // dicta la frase de la prueba de voz con el micrófono en vez de escribirla (portada y embed)
+  'prueba_voz_compartir', // comparte el audio generado en la prueba de voz (origen = método: nativo, descarga o copiar)
   'panel_dictado', // dicta el mensaje en el panel de padres en vez de escribirlo (una por transcripción completada)
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
