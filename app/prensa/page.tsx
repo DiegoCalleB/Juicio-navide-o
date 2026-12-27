@@ -18,8 +18,8 @@ const G: Guide = {
   mediosStrip: true,
   published: '2026-12-21',
   publishedLabel: '21 de diciembre de 2026',
-  modified: '2026-12-26',
-  modifiedLabel: '26 de diciembre de 2026',
+  modified: '2026-12-27',
+  modifiedLabel: '27 de diciembre de 2026',
   sections: [
     {
       h2: 'Peque Plan Madrid — 18 de diciembre de 2026',
@@ -52,7 +52,7 @@ const G: Guide = {
         'Pequeplanes: prueba comercial por clics. Su banner de Reyes lleva a esta web y solo pago por las visitas reales que llegan desde España, con un tope acordado; ni es un reportaje ni pretende parecerlo.',
         'Sortir amb Nens: el medio catalán de planes en familia comparte el chat del Tió de Nadal en su Instagram, para que las familias catalanas lo descubran antes de la noche del 24.',
         'Agenda Navarra (Plan N): la agenda de planes de Navarra publicó la ficha del chat del Olentzero la víspera de Nochebuena, gratis, para que las familias navarras lo descubrieran justo a tiempo.',
-        'Bilbao Planes y Ocio: la agenda de planes de Bilbao publicó la ficha del chat del Olentzero para la noche de Nochebuena, gratis, dentro de su agenda de planes con niños.',
+        'Bilbao Planes y Ocio: la agenda de planes de Bilbao publicó la ficha del chat del Olentzero para la noche de Nochebuena, gratis, dentro de su agenda de planes con niños, y el 26 de diciembre sumó el evento de los Reyes Magos, que queda en su agenda hasta el 6 de enero.',
         'Piturda: la agenda de eventos y ocio de Jaén publicó el evento «Los Reyes Magos escriben a tu peque por chat» para el 5 de enero, gratis, dentro de su agenda de planes en familia.',
       ],
     },
@@ -66,7 +66,7 @@ const G: Guide = {
   ],
   faq: [
     { q: '¿Qué medios han hablado de Línea Mágica?', a: 'Peque Plan Madrid (18 de diciembre de 2026), Planazo Murcia y Planazo Costa Blanca (20 de diciembre de 2026), La Diversiva (21 de diciembre de 2026), Sortir amb Nens, Agenda Navarra, Bilbao Planes y Ocio, Peques Planes Badajoz (24 de diciembre de 2026) y la Agenda de Piturda. Cada publicación está enlazada en esta página.' },
-    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra y Bilbao Planes y Ocio publicaron la ficha del Olentzero gratis en sus agendas, y la Agenda de Piturda publicó gratis en la suya el evento de los Reyes Magos.' },
+    { q: '¿Los reportajes son publicidad pagada?', a: 'Peque Plan Madrid y La Diversiva son colaboraciones comerciales y así consta en sus páginas. La ficha de Planazo es una colaboración gratuita entre los dos proyectos. Pequeplanes es una prueba comercial por clics, Sortir amb Nens comparte el Tió de forma gratuita y Agenda Navarra publicó gratis la ficha del Olentzero en su agenda; Bilbao Planes y Ocio, también gratis, la del Olentzero y el evento de los Reyes Magos en la suya; y la Agenda de Piturda publicó gratis en la suya el evento de los Reyes Magos.' },
     { q: '¿Puedo publicar un reportaje sobre Línea Mágica?', a: 'Sí. Escribe a hola@lineamagica.es y te paso material, fotos y acceso completo para probarlo. Línea Mágica es un proyecto personal, sin empresa detrás.' },
   ],
   links: [
@@ -78,6 +78,7 @@ const G: Guide = {
     { href: 'https://sortirambnens.cat/', label: 'Sortir amb Nens' },
     { href: 'https://agendanavarra.com/eventos/olentzero-ya-puede-escribir-a-los-peques-por-chat-3095', label: 'La ficha de Agenda Navarra' },
     { href: 'https://bilbao.planesyocio.com/event/88d858fd-0a0d-4825-93ce-4587ce603adc', label: 'La ficha de Bilbao Planes y Ocio' },
+    { href: 'https://bilbao.planesyocio.com/event/53ad1561-9852-492f-af14-146760285333', label: 'El evento de los Reyes Magos en Bilbao Planes y Ocio' },
     { href: 'https://piturda.com/evento/los-reyes-magos-escriben-a-tu-peque-por-chat-en-casa/', label: 'El evento en la Agenda de Piturda' },
     { href: 'https://www.instagram.com/pequesplanesbadajoz/', label: 'Peques Planes Badajoz (Instagram)' },
     { href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat' },
