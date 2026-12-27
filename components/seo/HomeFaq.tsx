@@ -1,5 +1,5 @@
 import { JsonLd } from '@/components/seo/JsonLd';
-import { paymentsEnabled } from '@/lib/billing';
+import { annualPassActive, paymentsEnabled } from '@/lib/billing';
 import { faqLd, graphLd } from '@/lib/seo';
 import { freeAnswerLang } from '@/lib/seoLandings';
 
@@ -44,7 +44,7 @@ const FAQS: Record<HomeLang, { title: string; items: { q: string; a: string }[] 
 /** Bloque de preguntas frecuentes de la portada, con FAQPage en JSON-LD. `path` es la URL de la portada en ese idioma. */
 export function HomeFaq({ lang, path }: { lang: HomeLang; path: string }) {
   const pay = paymentsEnabled();
-  const faqs = FAQS[lang].items.map((f) => ({ q: f.q, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay)) }));
+  const faqs = FAQS[lang].items.map((f) => ({ q: f.q, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay, annualPassActive())) }));
   return (
     <section aria-labelledby="home-faq" lang={lang} className="mt-10">
       <JsonLd data={graphLd(faqLd(path, faqs, lang))} />
