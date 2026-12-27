@@ -14,10 +14,19 @@ npm test      # = npm run test:unit → vitest run
 
 - Runner: **Vitest** (el que encaja en el stack Next.js/TypeScript).
 - Ficheros: `tests/unit/*.test.ts`; configuración en `vitest.config.ts`.
-- El paso está enganchado en el workflow `seguridad-y-pruebas` tras el
-  `typecheck`. El workflow sigue en rojo desde el 25-dic por un fallo
-  preexistente ajeno a esta suite, y su resurrección es un frente de enero ya
-  decidido: esta PR no lo toca salvo añadir el paso.
+- **El paso en CI queda pendiente de una línea manual**: el conector de
+  GitHub no puede escribir ficheros de workflow (la App devuelve 403 tanto
+  por la API de árboles como por la de contenidos), así que el paso no va en
+  esta PR. La línea a añadir en `.github/workflows/ci.yml`, tras el
+  `typecheck`, es:
+
+  ```yaml
+      - run: npm run test:unit
+  ```
+
+  Puede entrar en el frente de enero de resurrección del CI (el workflow
+  sigue en rojo desde el 25-dic por un fallo preexistente ajeno a esta
+  suite) o en cualquier edición manual del workflow.
 - **Nota del `package-lock.json`:** Vitest entra como `devDependency` en
   `package.json`, pero el lockfile no se regenera en esta PR (es un fichero
   generado y enorme; no se edita a mano). Antes de que `npm ci` vuelva a pasar
