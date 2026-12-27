@@ -75,6 +75,11 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           <p className="mx-auto mt-4 max-w-[21rem] text-balance text-[15.5px] leading-snug text-[#fff6dc]/75 lg:mx-0 lg:mt-5 lg:max-w-lg lg:text-[19px]">
             {r('Tú escribes el texto y a tu peque le llega con la voz del personaje, en directo.')}
           </p>
+          {hero.cabalgata && (
+            <p className="mx-auto mt-3 max-w-[21rem] text-balance text-[15.5px] font-semibold leading-snug text-[#f6d77a] lg:mx-0 lg:max-w-lg lg:text-[19px]">
+              {hero.subtitle}
+            </p>
+          )}
           <PresenciaEnVivo />
           {portales >= 100 && (
             <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
@@ -88,7 +93,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             </div>
           )}
           <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8">
-            <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>Abre el portal de tu peque</TrackedLink>
+            <TrackedLink href={crearHref} ev="cta_crear" detail="arriba" className={BTN_PRIMARY}>{hero.cabalgata === 'noche' ? 'Abre el portal de tu peque antes de que lleguen' : 'Abre el portal de tu peque'}</TrackedLink>
             {(locale === 'es' || locale === 'es-419') && (
               <div className="mt-3">
                 <HomeShareHero text={hero.shareText} label="Compártelo con otra familia" className={BTN_SECONDARY} />

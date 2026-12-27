@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { heroFor, seasonPhase } from '@/lib/brand';
+import { cabalgataFor, heroFor, seasonPhase } from '@/lib/brand';
 
 /**
  * Fases de temporada de la portada (lib/brand): los bordes se fijan con la
@@ -66,7 +66,7 @@ describe('heroFor — personaje preseleccionado y cuentas atrás', () => {
 
   it('cuenta atrás de Reyes: días, víspera y día de Reyes', () => {
     expect(heroFor(mad('2026-12-26T12:00:00+01:00')).countdown).toBe('Faltan 11 días para Reyes');
-    expect(heroFor(mad('2027-01-05T12:00:00+01:00')).countdown).toBe('¡Mañana vienen los Reyes!');
+    expect(heroFor(mad('2027-01-05T12:00:00+01:00')).countdown).toBe('Esta noche vienen los Reyes'); // 5-ene: modo cabalgata de día
     expect(heroFor(mad('2027-01-06T12:00:00+01:00')).countdown).toBe('¡Feliz día de Reyes!');
   });
 
@@ -79,5 +79,61 @@ describe('heroFor — personaje preseleccionado y cuentas atrás', () => {
 
   it('en el escaparate anticipado de octubre no hay cuenta atrás de Navidad', () => {
     expect(heroFor(mad('2026-10-20T12:00:00+02:00')).countdown).toBeNull();
+  });
+});
+
+describe('cabalgataFor — subfase del 5 de enero', () => {
+  it('fuera del 5 de enero no hay modo cabalgata', () => {
+    expect(cabalgataFor(mad('2027-01-04T23:59:59+01:00'))).toBeNull();
+    expect(cabalgataFor(mad('2027-01-06T00:00:00+01:00'))).toBeNull();
+    expect(cabalgataFor(mad('2026-12-25T12:00:00+01:00'))).toBeNull();
+    expect(cabalgataFor(mad('2027-01-07T12:00:00+01:00'))).toBeNull();
+  });
+
+  it('el 5 de enero: día hasta las 16:59 y noche desde las 17:00 (hora de Madrid)', () => {
+    expect(cabalgataFor(mad('2027-01-05T00:00:00+01:00'))).toBe('dia');
+    expect(cabalgataFor(mad('2027-01-05T16:59:59+01:00'))).toBe('dia');
+    expect(cabalgataFor(mad('2027-01-05T17:00:00+01:00'))).toBe('noche');
+    expect(cabalgataFor(mad('2027-01-05T23:59:59+01:00'))).toBe('noche');
+    // Los mismos bordes vistos en UTC: el cambio de día es a las 16:00Z y el de noche a las 23:00Z del día 4.
+    expect(cabalgataFor(new Date('2027-01-05T15:59:59Z'))).toBe('dia'); // 16:59:59 en Madrid
+    expect(cabalgataFor(new Date('2027-01-05T16:00:00Z'))).toBe('noche'); // 17:00 en Madrid
+    expect(cabalgataFor(new Date('2027-01-04T23:00:00Z'))).toBe('dia'); // 5-ene 00:00 en Madrid
+  });
+});
+
+describe('heroFor — modo cabalgata el 5 de enero', () => {
+  it('de día el héroe habla de la cabalgata y de dejar el portal listo', () => {
+    const hero = heroFor(mad('2027-01-05T10:00:00+01:00'));
+    expect(hero.phase).toBe('reyes');
+    expect(hero.cabalgata).toBe('dia');
+    expect(hero.title).toBe('¡Hoy es la cabalgata! Esta noche los Reyes pasan por tu casa');
+    expect(hero.subtitle).toContain('antes de ir a verlos');
+    expect(hero.defaultCharacter).toBe('melchor');
+  });
+
+  it('de tarde-noche los Reyes ya están en la calle', () => {
+    const hero = heroFor(mad('2027-01-05T19:30:00+01:00'));
+    expect(hero.phase).toBe('reyes');
+    expect(hero.cabalgata).toBe('noche');
+    expect(hero.title).toBe('Los Reyes ya recorren las calles… esta noche entran en tu casa');
+    expect(hero.subtitle).toContain('antes de que lleguen');
+    expect(hero.countdown).toBe('¡Esta noche entran en tu casa!');
+  });
+
+  it('el 4 y el 6 de enero el héroe de Reyes es el normal, sin señal de cabalgata', () => {
+    const antes = heroFor(mad('2027-01-04T23:59:59+01:00'));
+    expect(antes.cabalgata).toBeNull();
+    expect(antes.title).toBe('Que los Reyes Magos le contesten en directo');
+    const despues = heroFor(mad('2027-01-06T00:00:00+01:00'));
+    expect(despues.cabalgata).toBeNull();
+    expect(despues.title).toBe('Que los Reyes Magos le contesten en directo');
+    expect(despues.countdown).toBe('¡Feliz día de Reyes!');
+  });
+
+  it('fuera de Reyes la señal de cabalgata siempre es null', () => {
+    for (const iso of ['2026-11-15T12:00:00+01:00', '2026-12-20T12:00:00+01:00', '2027-02-10T12:00:00+01:00']) {
+      expect(heroFor(mad(iso)).cabalgata).toBeNull();
+    }
   });
 });
