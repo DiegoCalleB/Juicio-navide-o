@@ -53,7 +53,7 @@ export function organizationLd() {
     areaServed: { '@type': 'Country', name: 'España', identifier: 'ES' },
     knowsAbout: ['Papá Noel', 'Reyes Magos', 'elfo travieso', 'Ratoncito Pérez', 'Olentzero', 'Tió de Nadal', 'Apalpador', 'Navidad en España'],
     // sameAs solo con los perfiles verificados de la entidad: Instagram, TikTok, Pinterest, Threads, Trustpilot
-    // y YouTube (canal @lineamagicaes, activado y verificado el 2026-12-27). Facebook figura en SOCIAL para los
+    // y YouTube (canal @linea_magica, el canal real de Línea Mágica, verificado el 2026-12-27). Facebook figura en SOCIAL para los
     // iconos de la zona de padres, pero no consta como perfil oficial verificado de la entidad, así que no entra.
     sameAs: [...SOCIAL.filter((x) => x.id === 'instagram' || x.id === 'tiktok' || x.id === 'pinterest' || x.id === 'youtube').map((x) => x.url), THREADS_URL, TRUSTPILOT_URL].filter(Boolean),
     ...(process.env.NEXT_PUBLIC_CONTACT_EMAIL ? { contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: process.env.NEXT_PUBLIC_CONTACT_EMAIL, availableLanguage: ['es'] } } : {}),
