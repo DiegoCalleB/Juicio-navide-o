@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
 import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, type VoiceDemoCharacterId } from '@/lib/voice-demo';
+import { VOICE_DEMO_SHARE_URL, voiceDemoShareFileName, voiceDemoShareMethod, voiceDemoShareText } from '@/lib/voice-demo-share';
 import { BTN_PRIMARY } from '../ui';
 import { useVoiceRecorder } from './useVoiceRecorder';
 
@@ -79,6 +80,8 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
   const [error, setError] = useState('');
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  // El blob en memoria, además de la URL: es el fichero que se comparte (CompartirAudio).
+  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
   const [sonando, setSonando] = useState(false);
   const urlRef = useRef<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -111,7 +114,9 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
         setEstado('error');
         return;
       }
-      const url = URL.createObjectURL(await res.blob());
+      const blob = await res.blob();
+      setAudioBlob(blob);
+      const url = URL.createObjectURL(blob);
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       urlRef.current = url;
       setAudioUrl(url);
@@ -202,8 +207,133 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
           />
         </>
       )}
+      {audioBlob && <CompartirAudio blob={audioBlob} character={character} />}
       {estado === 'error' && (
         <p role="alert" className="mt-2 text-left text-[13px] font-semibold text-[#ff9d9d]">{error}</p>
+      )}
+    </div>
+  );
+}
+
+/**
+ * «Compartir este audio»: tras una generación con éxito, el visitante puede llevarse el
+ * audio que acaba de oír. El camino bueno es la Web Share API con FICHERO —el blob que
+ * ya está en memoria, sin volver a pedir nada— más el texto y el enlace de
+ * lib/voice-demo-share.ts, que apunta siempre a la portada con su UTM (también dentro
+ * del iframe del embed: quien comparte desde la web de un medio reparte nuestro enlace).
+ * Si el navegador no comparte ficheros, el mismo botón abre dos salidas en el sitio:
+ * descargar el audio y copiar el enlace, con su «Enlace copiado» visible. Cada salida
+ * se cuenta como 'prueba_voz_compartir' con el método como detalle (nativo/descarga/copiar).
+ */
+function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoCharacterId }) {
+  const datos = VOICE_DEMO_CHARACTERS.find((c) => c.id === character);
+  const [alternativas, setAlternativas] = useState(false);
+  const [copiado, setCopiado] = useState(false);
+  const copiadoRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => { if (copiadoRef.current) clearTimeout(copiadoRef.current); }, []);
+
+  if (!datos) return null;
+  const etiqueta = datos.label;
+
+  const compartir = async () => {
+    const tipo = blob.type || 'audio/mpeg';
+    const file = new File([blob], voiceDemoShareFileName(character, tipo), { type: tipo });
+    const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
+    let puedeFicheros = false;
+    try {
+      puedeFicheros = typeof nav.share === 'function' && typeof nav.canShare === 'function' && nav.canShare({ files: [file] });
+    } catch {
+      puedeFicheros = false;
+    }
+    if (voiceDemoShareMethod(puedeFicheros) === 'alternativas') {
+      setAlternativas(true);
+      return;
+    }
+    try {
+      await nav.share({ files: [file], text: voiceDemoShareText(etiqueta), url: VOICE_DEMO_SHARE_URL });
+      trackClick('prueba_voz_compartir', 'nativo');
+    } catch (err) {
+      // Si la persona cancela la hoja de compartir, no pasa nada; cualquier otro fallo
+      // (p. ej. un iframe sin permiso de compartir) abre las alternativas.
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      setAlternativas(true);
+    }
+  };
+
+  const descargar = () => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = voiceDemoShareFileName(character, blob.type || 'audio/mpeg');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    trackClick('prueba_voz_compartir', 'descarga');
+  };
+
+  const copiar = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(VOICE_DEMO_SHARE_URL);
+      ok = true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = VOICE_DEMO_SHARE_URL;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        ta.remove();
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok) return;
+    trackClick('prueba_voz_compartir', 'copiar');
+    setCopiado(true);
+    if (copiadoRef.current) clearTimeout(copiadoRef.current);
+    copiadoRef.current = setTimeout(() => setCopiado(false), 2600);
+  };
+
+  return (
+    <div className="mt-3 text-center">
+      <button
+        type="button"
+        onClick={() => void compartir()}
+        aria-expanded={alternativas}
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#f6d77a]/40 px-4 py-2 text-[13.5px] font-semibold text-[#f6d77a] transition hover:bg-[#f6d77a]/10 active:scale-95 motion-reduce:transition-none"
+      >
+        <svg aria-hidden width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+          <path d="M12 15V4" />
+          <path d="m7.5 8.5 4.5-4.5 4.5 4.5" />
+          <path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6" />
+        </svg>
+        Compartir este audio
+      </button>
+      {alternativas && (
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={descargar}
+            className="inline-flex items-center rounded-full border border-white/20 px-3.5 py-1.5 text-[13px] font-semibold text-[#fff6dc]/85 transition hover:bg-white/[.08] active:scale-95 motion-reduce:transition-none"
+          >
+            Descargar el audio
+          </button>
+          <button
+            type="button"
+            onClick={() => void copiar()}
+            className="inline-flex items-center rounded-full border border-white/20 px-3.5 py-1.5 text-[13px] font-semibold text-[#fff6dc]/85 transition hover:bg-white/[.08] active:scale-95 motion-reduce:transition-none"
+          >
+            Copiar el enlace
+          </button>
+        </div>
+      )}
+      {copiado && (
+        <p aria-live="polite" className="mt-2 text-[12.5px] font-semibold text-[#7ee2a8]">Enlace copiado ✓</p>
       )}
     </div>
   );
@@ -215,6 +345,10 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
   const [error, setError] = useState('');
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  // El blob en memoria y el personaje que lo generó (puede cambiar el elegido después):
+  // son el fichero y el nombre que se comparten con «Compartir este audio».
+  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
+  const [audioDe, setAudioDe] = useState<VoiceDemoCharacterId>(initialCharacter);
   const [sonando, setSonando] = useState(false);
   const urlRef = useRef<string | null>(null);
   // Reproductor propio y mínimo (botón redondo + progreso fino), sin los controles nativos
@@ -320,7 +454,10 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
         setEstado('error');
         return;
       }
-      const url = URL.createObjectURL(await res.blob());
+      const blob = await res.blob();
+      setAudioBlob(blob);
+      setAudioDe(character);
+      const url = URL.createObjectURL(blob);
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       urlRef.current = url;
       setAudioUrl(url);
@@ -552,6 +689,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
                     <Link href="/crear" className="font-semibold text-[#f6d77a] underline underline-offset-2">Abre el portal de tu peque</Link>
                   ))}
               </p>
+              {audioBlob && <CompartirAudio blob={audioBlob} character={audioDe} />}
             </div>
           )}
         </div>

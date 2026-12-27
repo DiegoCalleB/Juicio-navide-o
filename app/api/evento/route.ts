@@ -32,6 +32,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   prueba_voz_embed: { ev: 'prueba_voz_embed', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
   prueba_voz_muestra: { ev: 'prueba_voz_muestra', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
   prueba_voz_dictado: { ev: 'prueba_voz_dictado' },
+  // Compartir el audio generado en la prueba de voz: el detalle es el método (hoja nativa,
+  // descarga del fichero o enlace copiado); cortos y con «_», como exige metrics_daily.src.
+  prueba_voz_compartir: { ev: 'prueba_voz_compartir', detail: ['nativo', 'descarga', 'copiar'] },
   panel_dictado: { ev: 'panel_dictado' },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
