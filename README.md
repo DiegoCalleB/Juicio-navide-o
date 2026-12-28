@@ -1,6 +1,25 @@
 # Línea Mágica
 
-Los padres crean un portal, eligen quién contesta (Papá Noel o un Rey Mago) y desde su móvil responden **como el personaje** al chat del niño, en tiempo real. El niño escribe, manda fotos o **audios**; los padres contestan con texto, fotos o **la voz del personaje**, y pueden **grabar su reacción** con el propio móvil.
+**En vivo: [www.lineamagica.es](https://www.lineamagica.es)**
+
+Chat privado para que los peques hablen con Papá Noel, los Reyes Magos, el Ratoncito Pérez y otros seres mágicos de su tierra. La familia crea un portal con un enlace privado por peque y contesta **como el personaje**, con texto, fotos y la voz del personaje. Sin cuentas, sin descargas y sin que el peque vea nunca el truco.
+
+## Qué hace
+
+- Portal privado por peque: el niño entra con su enlace y chatea con el personaje elegido.
+- Los padres responden desde su panel con texto, fotos o la voz del personaje (ElevenLabs), con ayudante de redacción (Gemini) y escucha previa antes de enviar.
+- Puerta de mayores que separa el mundo mágico público de la zona de gestión: nada de lo que ve un peque delata la magia.
+- Personajes de temporada y regionales con su propio chat, y medición propia sin cookies ni terceros.
+
+## Stack
+
+Next.js (App Router) · React · TypeScript · Supabase (Postgres y Storage) · ElevenLabs (voz) · Gemini (ayudante de mensajes) · Tailwind CSS · Vitest y Playwright · Despliegue en Railway.
+
+## Estado
+
+En producción, con familias reales usándolo. A partir de aquí, este README es la documentación técnica de la casa: pantallas, variables de entorno, voz, métricas y pruebas.
+
+---
 
 ## Pantallas
 Regla de oro (ver `AGENTS.md`): nada de lo que pueda ver un peque delata la magia. La web se divide en un
