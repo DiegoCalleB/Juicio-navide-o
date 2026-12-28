@@ -34,6 +34,11 @@ describe('keepSrc / readSrc', () => {
     expect(readSrc()).toBe('piturda');
   });
 
+  it('arrastra «web_compartir» (el botón de compartir del héroe) igual que cualquier origen real', () => {
+    keepSrc('web_compartir');
+    expect(readSrc()).toBe('web_compartir');
+  });
+
   it('no guarda «web» (navegación interna), ni formatos inválidos, ni vacíos', () => {
     keepSrc('web');
     expect(readSrc()).toBeUndefined();
