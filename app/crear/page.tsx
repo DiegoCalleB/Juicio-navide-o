@@ -11,7 +11,11 @@ import { PassWelcome } from '@/components/features/royal-chat/PassWelcome';
 
 export const dynamic = 'force-dynamic';
 export const viewport: Viewport = { themeColor: '#1d0b3a' };
-export const metadata: Metadata = { title: 'Abre el portal mágico de tu peque', robots: { index: false, follow: true } };
+export const metadata: Metadata = {
+  title: 'Abre el portal mágico de tu peque',
+  description: 'Abre el portal de tu peque en un minuto: elige quién le escribe —Papá Noel, los Reyes Magos, el Ratoncito Pérez y más seres mágicos— y dale su enlace privado. Sin cuentas ni descargas, y lo borras cuando quieras.',
+  robots: { index: false, follow: true },
+};
 
 /** Abrir el portal, paso a paso (1: el peque · 2: el personaje). /crear?personaje=duende_chispa deja elegido al personaje. */
 export default async function CrearPage({ searchParams }: { searchParams: Promise<{ personaje?: string; src?: string; utm_source?: string }> }) {

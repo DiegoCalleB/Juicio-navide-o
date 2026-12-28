@@ -121,7 +121,7 @@ export const freeAnswer = (payments: boolean, annual = false) =>
       ? `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase anual con el precio visible antes de pagar.`
       : `Puedes probarlo ${TRIAL_DAYS} días gratis, sin tarjeta. Después hay un pase de Navidad con el precio visible antes de pagar.`
     : annual
-      ? 'En Navidad, los dos primeros seres mágicos de cada peque son gratis. El resto del año manda el Ratoncito Pérez: su portal se abre con el Pase anual (4,99 €, pago único, sin suscripción), que incluye todos los seres durante 12 meses.'
+      ? 'En Navidad, los dos primeros seres mágicos de cada peque son gratis. La excepción es el Ratoncito Pérez, que trabaja todo el año: su portal no entra en esos dos gratis y se abre siempre con el Pase anual (4,99 €, pago único, sin suscripción), que incluye todos los seres durante 12 meses.'
       : 'Los dos primeros seres mágicos de tu peque son gratis y no piden tarjeta. Si quieres que le escriban todos los seres mágicos, hay un Pase de Navidad de pago único (3,99 €), sin suscripción.';
 
 const SAFE_ANSWER = 'Solo pedimos el nombre de pila de tu peque: nunca apellidos, dirección ni teléfono. No hay cuentas ni contraseñas: el portal se abre con un enlace privado que solo tiene quien tú elijas. La conversación se borra sola a los 45 días, o pasadas las fiestas si eso es más tarde, y tú puedes borrarla antes.';
