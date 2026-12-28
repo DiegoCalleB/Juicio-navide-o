@@ -124,10 +124,10 @@ describe('heroFor — modo cabalgata el 5 de enero', () => {
   it('el 4 y el 6 de enero el héroe de Reyes es el normal, sin señal de cabalgata', () => {
     const antes = heroFor(mad('2027-01-04T23:59:59+01:00'));
     expect(antes.cabalgata).toBeNull();
-    expect(antes.title).toBe('Que los Reyes Magos le contesten en directo');
+    expect(antes.title).toBe('Que los Reyes Magos le contesten a tu peque');
     const despues = heroFor(mad('2027-01-06T00:00:00+01:00'));
     expect(despues.cabalgata).toBeNull();
-    expect(despues.title).toBe('Que los Reyes Magos le contesten en directo');
+    expect(despues.title).toBe('Que los Reyes Magos le contesten a tu peque');
     expect(despues.countdown).toBe('¡Feliz día de Reyes!');
   });
 
