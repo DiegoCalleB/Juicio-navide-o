@@ -12,6 +12,11 @@ describe('sourceOf — ?src= manda, con su formato estricto', () => {
     expect(sourceOf('tt_c19', null)).toBe('tt_c19');
   });
 
+  it('el botón de compartir del héroe (?src=web_compartir) se atribuye tal cual', () => {
+    expect(sourceOf('web_compartir', null)).toBe('web_compartir');
+    expect(sourceOf('Web_Compartir', null)).toBe('web_compartir');
+  });
+
   it('un ?src= con «:» o demasiado largo NO se acepta: cae al resto de señales', () => {
     expect(sourceOf('whatsapp:melchor', null, null)).toBe('directo');
     expect(sourceOf('a'.repeat(21), null, null)).toBe('directo');
