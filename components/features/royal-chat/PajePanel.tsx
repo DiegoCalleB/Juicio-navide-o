@@ -264,6 +264,28 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const esPlural = esPersonajePlural(character.id);
   /** La primera carga de mensajes ya volvió: antes de eso el historial enseña «Cargando…», no la guía de empezar (CLS). */
   const [cargado, setCargado] = useState(false);
+  // Reserva de hueco (CLS): si en este navegador el portal ya tuvo un mensaje del personaje,
+  // el aviso de correo (y la tarjeta del Pase, si no hay Pase) van a aparecer en cuanto carguen
+  // los mensajes. Se les guarda el sitio desde el primer pintado con su altura real para que
+  // al entrar no empujen la conversación ni el compositor (la auditoría midió CLS 0,495).
+  const claveTrasMensaje = `lm-panel-tras-mensaje:${token}`;
+  const [reservaTrasMensaje] = useState<'no' | 'tarjetas' | 'solo-correo'>(() => {
+    try {
+      if (typeof window === 'undefined') return 'no';
+      const v = window.localStorage.getItem(claveTrasMensaje);
+      return v === '1' ? 'tarjetas' : v === 'pase' ? 'solo-correo' : 'no';
+    } catch {
+      return 'no';
+    }
+  });
+  useEffect(() => {
+    if (!cargado || !hayMensajeDelPersonaje) return;
+    try {
+      window.localStorage.setItem(claveTrasMensaje, access.plan === 'pass' ? 'pase' : '1');
+    } catch {
+      /* almacenamiento no disponible: sin reserva, las tarjetas entran como antes */
+    }
+  }, [cargado, hayMensajeDelPersonaje, access.plan, claveTrasMensaje]);
 
   const refresh = useCallback(async () => {
     const res = await fetch(`/api/rooms/${token}/messages?v=${encodeURIComponent(versionRef.current)}`, { cache: 'no-store' });
@@ -707,7 +729,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <RoyalAvatar character={character} size={40} />
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-[#5eead4]">
-              <IconSeal className="size-3.5" /> {L('Panel de los padres', "Parents' panel")} · {childName} {L('no lo ve', 'cannot see this')}
+              <IconSeal className="size-3.5 shrink-0" />
+              <span className="min-w-0 truncate" title={`${L('Panel de los padres', "Parents' panel")} · ${childName} ${L('no lo ve', 'cannot see this')}`}>{L('Panel de los padres', "Parents' panel")} · {childName} {L('no lo ve', 'cannot see this')}</span>
             </p>
             <p className="text-[15px] font-semibold leading-snug">{L('Contestas como', 'You reply as')} {character.name} {L('a', 'to')} {childName}</p>
           </div>
@@ -750,7 +773,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               🔒
             </button>
           )}
-          {!connected && <span className="text-[11px] font-semibold text-[#5eead4]">{L('Reconectando…', 'Reconnecting…')}</span>}
           <span
             title={connected ? L('Conectado en tiempo real', 'Connected in real time') : L('Reconectando…', 'Reconnecting…')}
             className={`size-2.5 shrink-0 rounded-full ${connected ? 'bg-[#7ee2a8]' : 'animate-pulse bg-[#5eead4]'}`}
@@ -762,9 +784,15 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         {/* Primera visita (aún sin mensaje del personaje): nada de venta ni de correo sobre el compositor.
             El aviso de correo y la tarjeta del Pase llegan tras el primer mensaje, cuando ya se ha visto la magia. */}
         {hayMensajeDelPersonaje && <EmailNudge token={token} />}
+        {!hayMensajeDelPersonaje && reservaTrasMensaje !== 'no' && (
+          <div aria-hidden className="min-h-[73px] border-b border-white/10 bg-[#5eead4]/[.07]" />
+        )}
         <NochebuenaShareCard />
         <ReyesShareCard />
         {billing && access.plan !== 'pass' && hayMensajeDelPersonaje && <RatoncitoPassCard billing={billing} roomToken={token} />}
+        {billing && access.plan !== 'pass' && !hayMensajeDelPersonaje && reservaTrasMensaje === 'tarjetas' && (
+          <section aria-hidden className="min-h-[188px] border-b border-[#f6d77a]/25 bg-[#f6d77a]/[.06] px-4 py-3" />
+        )}
         {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
         {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
           <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />
@@ -786,6 +814,11 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </div>
         )}
 
+        {!presence && (
+          <div aria-hidden className="flex min-h-[30px] items-center gap-2.5 border-b border-white/10 bg-white/[.03] px-4 py-1.5 text-[12.5px]">
+            {!connected && <span className="font-semibold text-[#5eead4]">{L('Reconectando…', 'Reconnecting…')}</span>}
+          </div>
+        )}
         {presence && (
           <div role="status" aria-live="polite" className={`flex items-center gap-2.5 border-b border-white/10 px-4 py-1.5 text-[12.5px] ${presence.openedAt ? 'bg-[#7ee2a8]/10' : 'bg-white/[.03]'}`}>
             <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${presence.online ? 'bg-[#7ee2a8] shadow-[0_0_8px_#7ee2a8]' : 'bg-white/25'}`} />
@@ -980,6 +1013,11 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               {L('Aún no hay mensajes. Cuando', 'No messages yet. When')} {childName} {L('escriba, lo verás aquí al instante.', 'writes, you will see it here straight away.')}
             </p>
           )}
+
+          {/* Antes del primer mensaje del personaje: el consejo de grabar la reacción vive en la
+              conversación, tras la guía. En el pie, bajo el compositor, quedaba cortado en pantallas
+              de 740 px y empujaba la vista; aquí se lee entero y no mueve el compositor. */}
+          {!hayMensajeDelPersonaje && <RecordPrepCard roomKey={token} />}
 
           {messages.map((m, i) => (
             <PanelMessage key={m.id} m={m} token={token} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
@@ -1431,9 +1469,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               ? voiceNow ? `${L('Grabando la voz de', 'Recording the voice of')} ${short}…` : L('Enviando…', 'Sending…')
               : video ? `${L('Enviar vídeo como', 'Send video as')} ${short}` : photo ? `${L('Enviar foto como', 'Send photo as')} ${short}` : voiceNow ? `${L('Enviar con la voz de', 'Send with the voice of')} ${short}` : `${L('Enviar como', 'Send as')} ${short}`}
           </button>
-          {/* Antes del primer mensaje del portal (el primer saludo): que tengan el móvil listo para grabar la reacción.
-              Va DEBAJO del compositor: el consejo no empuja nunca al campo de texto ni al botón de enviar. */}
-          {!hayMensajeDelPersonaje && <RecordPrepCard roomKey={token} />}
         </footer>
         ))}
 
