@@ -12,6 +12,12 @@ interface Props {
   image?: string;
   /** Etiquetas para redes (#ElfoTravieso…). */
   hashtags?: string;
+  /** 'single': un solo botón secundario (el héroe de la portada): menú nativo si lo hay y, si no, copiar el enlace. La URL va tal cual, con su ?src= y sin utm añadidos. */
+  variant?: 'bar' | 'single';
+  /** Texto del botón en variant 'single'. */
+  label?: string;
+  /** En variant 'single', el clic se cuenta como compartir de la portada (heroe_nativo / heroe_copiar) en vez de por red. */
+  portada?: boolean;
 }
 
 /**
@@ -19,7 +25,7 @@ interface Props {
  * Facebook, X, Telegram, copiar enlace y guardar la imagen.
  * Los enlaces compartidos llevan utm_source para poder medir de dónde llegan las visitas.
  */
-export function ShareBar({ path, text, title, compact = false, image, hashtags }: Props) {
+export function ShareBar({ path, text, title, compact = false, image, hashtags, variant = 'bar', label, portada = false }: Props) {
   const [origin, setOrigin] = useState('');
   const [canNative, setCanNative] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -62,6 +68,50 @@ export function ShareBar({ path, text, title, compact = false, image, hashtags }
       /* sin permisos */
     }
   };
+
+  /** variant 'single': la URL se comparte tal cual (su ?src= ya mide el origen; sin utm encima). */
+  const shareSingle = async () => {
+    if (portada) trackClick('compartir_portada_click', 'heroe_nativo');
+    else trackClick('compartir_red', 'nativo');
+    try {
+      await navigator.share({ title, text, url });
+    } catch {
+      /* la persona cerró el menú */
+    }
+  };
+  const copySingle = async () => {
+    if (portada) trackClick('compartir_portada_click', 'heroe_copiar');
+    else trackClick('compartir_red', 'copiar');
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* sin permisos */
+    }
+  };
+
+  if (variant === 'single') {
+    const cls = 'flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/25 px-5 text-[14.5px] font-semibold text-[#fff6dc] transition hover:bg-white/5 active:scale-[0.99]';
+    const icon = (
+      <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+        <path d="M12 15V4" />
+        <path d="m7 8 5-5 5 5" />
+        <path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6" />
+      </svg>
+    );
+    return canNative ? (
+      <button type="button" onClick={shareSingle} className={cls}>
+        {icon}
+        {label}
+      </button>
+    ) : (
+      <button type="button" onClick={copySingle} className={cls}>
+        {icon}
+        {copied ? '¡Enlace copiado!' : label}
+      </button>
+    );
+  }
 
   const base = compact ? 'min-h-9 px-3 text-[12.5px]' : 'min-h-11 px-4 text-[14px]';
   const ghost = `grid place-items-center rounded-xl border border-white/25 font-semibold text-[#fff6dc] hover:bg-white/5 active:scale-95 ${base}`;
