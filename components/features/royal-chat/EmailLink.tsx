@@ -9,7 +9,7 @@ import { hasSavedEmail, markEmailSaved } from '@/lib/myEmail';
  * El correo es opcional y solo sirve, por defecto, para no perder el acceso. Las novedades son un consentimiento
  * aparte, con la casilla SIN marcar. El correo nunca se une al nombre del niño.
  */
-export function EmailLink({ token, onSaved, tone = 'panel' }: { token: string; onSaved?: () => void; tone?: 'panel' | 'landing' }) {
+export function EmailLink({ token, onSaved, tone = 'panel', embedded = false }: { token: string; onSaved?: () => void; tone?: 'panel' | 'landing'; embedded?: boolean }) {
   const [enabled, setEnabled] = useState(false);
   const [email, setEmail] = useState('');
   const [marketing, setMarketing] = useState(false);
@@ -57,9 +57,9 @@ export function EmailLink({ token, onSaved, tone = 'panel' }: { token: string; o
   const btn = tone === 'landing' ? 'bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[#2a0f4a]' : 'bg-[#5eead4] text-[#04302b]';
   const validEmail = /^\S+@\S+\.\S+$/.test(email);
 
-  return (
-    <section aria-label="Enlace por correo" className="rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13.5px] leading-snug text-[#e8f1ff]">
-      <p className={`font-bold ${accent}`}>✉️ Guarda tu enlace en el correo</p>
+  const body = (
+    <>
+      <p className={`font-bold ${accent}`}>{embedded ? '✉️ ¿Prefieres recibirlo por correo?' : '✉️ Guarda tu enlace en el correo'}</p>
       {state === 'done' ? (
         <div role="status" className="mt-1.5 space-y-1 opacity-90">
           <p>¡Enviado! Mira tu bandeja de entrada (y la carpeta de spam). Con ese correo podrás entrar desde otro móvil o compartirlo con tu pareja.</p>
@@ -67,10 +67,15 @@ export function EmailLink({ token, onSaved, tone = 'panel' }: { token: string; o
         </div>
       ) : (
         <>
-          <p className="mt-1 opacity-80">
-            No hay cuenta ni contraseña: <strong className="font-semibold">el enlace es la única llave de vuestros portales</strong>. Si cambias de móvil o lo pierdes, lo pierdes todo. Recíbelo en tu correo y estará siempre a mano.
-            {already && <span className="opacity-70"> (Ya lo guardaste en este móvil; puedes mandarlo a otro correo.)</span>}
-          </p>
+          {!embedded && (
+            <p className="mt-1 opacity-80">
+              No hay cuenta ni contraseña: <strong className="font-semibold">el enlace es la única llave de vuestros portales</strong>. Si cambias de móvil o lo pierdes, lo pierdes todo. Recíbelo en tu correo y estará siempre a mano.
+              {already && <span className="opacity-70"> (Ya lo guardaste en este móvil; puedes mandarlo a otro correo.)</span>}
+            </p>
+          )}
+          {embedded && already && (
+            <p className="mt-1 opacity-80">Ya lo guardaste en este móvil; puedes mandarlo a otro correo.</p>
+          )}
           <label htmlFor={id} className="mt-2.5 block text-[12.5px] opacity-80">Tu correo</label>
           <input
             id={id}
@@ -95,6 +100,13 @@ export function EmailLink({ token, onSaved, tone = 'panel' }: { token: string; o
           {error && <p role="alert" className="mt-2 text-[#ff8a8c]">{error}</p>}
         </>
       )}
+    </>
+  );
+
+  if (embedded) return <div className="text-[13.5px] leading-snug text-[#e8f1ff]">{body}</div>;
+  return (
+    <section aria-label="Enlace por correo" className="rounded-2xl border border-white/15 bg-white/[.04] p-3.5 text-[13.5px] leading-snug text-[#e8f1ff]">
+      {body}
     </section>
   );
 }
