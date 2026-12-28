@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
+import { dictadoExtForMime } from '@/lib/dictado';
 import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, type VoiceDemoCharacterId } from '@/lib/voice-demo';
 import { VOICE_DEMO_SHARE_URL, voiceDemoShareCopyText, voiceDemoShareFileName, voiceDemoShareImageFileName, voiceDemoShareImagePath, voiceDemoShareMethod, voiceDemoShareText } from '@/lib/voice-demo-share';
 import { BTN_PRIMARY } from '../ui';
@@ -454,7 +455,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
       setTranscribiendo(true);
       setErrorDictado('');
       try {
-        const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm';
+        const ext = dictadoExtForMime(blob.type);
         const form = new FormData();
         form.set('audio', blob, `dictado.${ext}`);
         const res = await fetch('/api/transcribe', { method: 'POST', body: form });

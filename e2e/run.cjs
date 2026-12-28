@@ -21,7 +21,7 @@ const filters = args.filter((a) => !a.startsWith('--'));
 const PORT = Number(process.env.E2E_PORT || 3800);
 const BASE = `http://localhost:${PORT}`;
 
-const SPECS = ['seo', 'magia', 'gratis', 'videochat', 'avatar', 'compartir', 'compartir-app', 'english', 'hada', 'donar', 'videoportada', 'borrar', 'olentzero', 'apalpador', 'reyes', 'landing', 'audio', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', 'extras', ...(withVoice ? ['voice'] : [])];
+const SPECS = ['seo', 'magia', 'gratis', 'videochat', 'avatar', 'compartir', 'compartir-app', 'english', 'hada', 'donar', 'videoportada', 'borrar', 'olentzero', 'apalpador', 'reyes', 'landing', 'audio', 'dictado', 'surprise', 'video', 'polish', 'presence', 'caps', 'erase', 'edit', 'raton', 'duende', 'rooms', 'link', 'family', 'ideas', 'pwa', 'pin', 'desktop', 'locale', 'media', 'plan', 'assistant', 'phase1', 'metricas', 'correo', 'comentarios', 'botones', 'prueba', 'extras', ...(withVoice ? ['voice'] : [])];
 // Con --now también puede lanzarse la del Pase anual (paseanual), que se comporta según la fecha simulada.
 const selected = nowArg ? (filters.length ? ['blackfriday', 'paseanual'].filter((s) => filters.some((f) => s.includes(f))) : ['blackfriday']) : withBilling ? ['billing'] : SPECS.filter((s) => filters.length === 0 || filters.some((f) => s.includes(f)));
 

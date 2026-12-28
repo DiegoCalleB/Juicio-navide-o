@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { vibrate } from '@/lib/haptics';
 import { trackClick } from '@/lib/clientEvents';
+import { appendDictado, dictadoExtForMime, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 import { compressForChat } from '@/lib/image';
@@ -45,8 +46,6 @@ import { PresenciaEnVivo } from './PresenciaEnVivo';
 import { R, useChoose, useLocale, useRegional } from '@/components/LocaleProvider';
 
 const MAX_CHARS = 300;
-/** Tope del dictado del panel: un mensaje entero de padre, no una frase de demo. */
-const DICTADO_MAX_SEGUNDOS = 60;
 const COUNTDOWN_SECONDS = 5;
 const TYPING_SIGNAL_EVERY_MS = 2500;
 const DELAY_LABEL: Record<ReplyDelay, string> = { 0: 'Ahora', 2: '2 min', 10: '10 min', 30: '30 min' };
@@ -151,7 +150,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
       }
       setErrorDictado('');
       try {
-        const ext = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm';
+        const ext = dictadoExtForMime(blob.type);
         const form = new FormData();
         form.set('audio', blob, `dictado.${ext}`);
         form.set('surface', 'panel');
@@ -162,11 +161,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           setErrorDictado(data?.error?.message ?? L('El dictado no está disponible ahora mismo. Puedes escribir el mensaje como siempre.', 'Dictation is not available right now. You can type the message as usual.'));
           return;
         }
-        const limpio = data.text.trim();
-        setText((prev) => {
-          const base = prev.trim() ? `${prev.replace(/\s+$/, '')} ${limpio}` : limpio;
-          return base.slice(0, MAX_CHARS);
-        });
+        const limpio = data.text;
+        setText((prev) => appendDictado(prev, limpio, MAX_CHARS));
         signalTyping();
         trackClick('panel_dictado');
       } catch {
@@ -180,7 +176,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
 
   // Parada automática al llegar al tope del dictado.
   useEffect(() => {
-    if (recording && elapsed >= DICTADO_MAX_SEGUNDOS) void pararYTranscribir();
+    if (recording && elapsed >= DICTADO_PANEL_MAX_SEGUNDOS) void pararYTranscribir();
   }, [recording, elapsed, pararYTranscribir]);
 
   const empezarDictado = () => {
