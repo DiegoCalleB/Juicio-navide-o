@@ -41,7 +41,7 @@ export function LocaleSwitch({ className = '' }: { className?: string }) {
           aria-label={l.label}
           title={l.label}
           onClick={() => { trackClick('idioma_cambio', l.id.replace('-', '_')); choose(l.id); }}
-          className={`inline-flex min-h-8 items-center gap-1 whitespace-nowrap rounded-full px-1.5 font-bold transition-colors ${current === l.id ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'text-[#fff6dc]/75'}`}
+          className={`inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-1.5 font-bold transition-colors ${current === l.id ? 'bg-[#f6d77a] text-[#2a0f4a]' : 'text-[#fff6dc]/75'}`}
         >
           <span aria-hidden>{l.flag}</span> {SHORT[l.id]}
         </button>
