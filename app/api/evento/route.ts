@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
  * Solo estos eventos pueden venir del navegador (contadores propios, sin datos personales).
  * `d` es el detalle (qué botón, qué red…): solo valen los valores de la lista; si no, se cuenta sin detalle.
  */
-const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> = {
+const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; detailPattern?: RegExp }> = {
   correo_ver: { ev: 'correo_ver' },
   comentarios_abrir: { ev: 'comentarios_abrir' },
   cta_crear: { ev: 'cta_crear', detail: ['arriba', 'abajo'] },
@@ -62,6 +62,13 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   ayuda_abrir: { ev: 'ayuda_abrir', detail: ['portada', 'landing', 'precios', 'prueba'] },
   ayuda_pregunta: { ev: 'ayuda_pregunta', detail: ['como_funciona', 'es_gratis', 'seguridad', 'seres', 'crear_portal', 'voz_no_funciona', 'coles_ampas', 'pase', 'sin_respuesta'] },
   ayuda_cta: { ev: 'ayuda_cta', detail: ['crear', 'prueba', 'precios', 'prensa', 'contacto'] },
+  // Visitas a las superficies SEO (VistaTracker en landings y guías): el detalle es
+  // dinámico — la página vista o el origen de entrada — y no cabe en una lista
+  // cerrada, así que se valida por formato: el mismo que exige metrics_daily.src.
+  // El cliente ya lo sanea (lib/vistaSeo); esto es la segunda barrera.
+  landing_vista: { ev: 'landing_vista', detailPattern: /^[a-z0-9_]{1,20}$/ },
+  guia_vista: { ev: 'guia_vista', detailPattern: /^[a-z0-9_]{1,20}$/ },
+  seo_origen: { ev: 'seo_origen', detailPattern: /^[a-z0-9_]{1,20}$/ },
 };
 
 export async function POST(req: NextRequest) {
@@ -70,7 +77,8 @@ export async function POST(req: NextRequest) {
     const rule = typeof b?.ev === 'string' ? ALLOWED[b.ev] : undefined;
     if (rule) {
       const d = typeof b?.d === 'string' ? b.d : '';
-      await track(rule.ev, { src: rule.detail?.includes(d) ? d : 'web' });
+      const ok = rule.detail ? rule.detail.includes(d) : rule.detailPattern ? rule.detailPattern.test(d) : false;
+      await track(rule.ev, { src: ok ? d : 'web' });
     }
     return json({ ok: true });
   });

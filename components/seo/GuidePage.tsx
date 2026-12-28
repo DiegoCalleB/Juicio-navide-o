@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { VistaTracker } from '@/components/seo/VistaTracker';
 import { MediosStrip } from '@/components/seo/MediosStrip';
 import { AyudaChat } from '@/components/features/AyudaChat';
 import { annualPassActive, paymentsEnabled } from '@/lib/billing';
@@ -8,6 +9,9 @@ import { UI, freeAnswerLang } from '@/lib/seoLandings';
 import type { Guide } from '@/lib/seoGuides';
 
 const BTN = 'mx-auto mt-5 flex min-h-14 w-full max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-4 text-center text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]';
+
+/** Guías que ya apuntan su visita en el servidor con evento propio: no se duplican en `guia_vista`. */
+const GUIAS_CON_EVENTO_PROPIO = new Set(['prensa']);
 const CARD = 'rounded-2xl border border-white/10 bg-white/[.05] p-4';
 
 /**
@@ -39,6 +43,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           breadcrumbLd(guide.path, [{ name: SITE_NAME, path: homePath }, { name: guide.short, path: guide.path }]),
         )}
       />
+      {!GUIAS_CON_EVENTO_PROPIO.has(guide.id) && <VistaTracker tipo="guia" pagina={guide.id} />}
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-6 lg:max-w-3xl lg:pt-12">
         <nav aria-label={ui.crumbsAria} className="mb-4 text-[13px] text-[#fff6dc]/60">

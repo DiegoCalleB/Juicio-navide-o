@@ -1,7 +1,7 @@
 /** Contadores propios desde el navegador (sin datos personales). Nunca rompen nada. */
 
 /** Eventos de «vista» que se cuentan una vez por pestaña. */
-export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase_tarjeta_vista' | 'segundo_ser_tarjeta_vista' | 'compartir_nochebuena_vista' | 'compartir_reyes_vista' | 'ratoncito_tarjeta_vista', detail?: string): void {
+export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase_tarjeta_vista' | 'segundo_ser_tarjeta_vista' | 'compartir_nochebuena_vista' | 'compartir_reyes_vista' | 'ratoncito_tarjeta_vista' | 'landing_vista' | 'guia_vista' | 'seo_origen', detail?: string): void {
   try {
     const key = `lm_ev_${ev}${detail ? `_${detail}` : ''}`;
     if (sessionStorage.getItem(key)) return;

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { VistaTracker } from '@/components/seo/VistaTracker';
 import { Countdown } from '@/components/seo/Countdown';
 import { CopyButton } from '@/components/seo/CopyButton';
 import { annualPassActive, paymentsEnabled } from '@/lib/billing';
@@ -46,6 +47,7 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
   return (
     <div data-scroll-root lang={lang} className="fixed inset-0 z-40 overflow-y-auto bg-[#120822] text-[#fff6dc]">
       <JsonLd data={graphLd(faqLd(landing.path, faqs, lang), breadcrumbLd(landing.path, [{ name: SITE_NAME, path: homePath }, { name: landing.short, path: landing.path }]))} />
+      <VistaTracker tipo="landing" pagina={landing.id} />
       <div aria-hidden className="royal-sky pointer-events-none fixed inset-0" />
       <div className="relative mx-auto w-full max-w-md px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-6 lg:max-w-3xl lg:pt-12">
         <nav aria-label={ui.crumbsAria} className="mb-4 text-[13px] text-[#fff6dc]/60">

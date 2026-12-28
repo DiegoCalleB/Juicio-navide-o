@@ -31,6 +31,9 @@ export const EVENTS = [
   'prueba_vista', // ve «Pruébalo gratis» (qué recibe el peque, por qué es privado)
   'diario_vista', // diario de Chispa
   'polo_norte_vista', // rincón del Polo Norte
+  'landing_vista', // ve una landing de personaje (origen = la página saneada: reyes_magos, carta_reyes…)
+  'guia_vista', // ve una guía (origen = la página saneada; /prensa no: ya tiene su prensa_vista)
+  'seo_origen', // de dónde viene la visita a una landing o guía (mismo vocabulario que entrySource: ?src=, utm traducido, buscador, directo…)
   'portal_nino', // un peque abre su portal (con sus etiquetas pa_*: con qué y desde dónde)
   'aviso_primero_vista', // ve el aviso «espera tu primer mensaje» (portal de más de 24 h sin mensajes de los padres)
   'aviso_primero_clic', // pulsa «Escribirle» en ese aviso
