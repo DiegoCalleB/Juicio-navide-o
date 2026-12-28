@@ -1,12 +1,5 @@
 import { TrackedLink } from '@/components/features/TrackedLink';
-import { PLANAZO_LOGO_SRC } from '@/lib/planazo-logo';
-import { PEQUEPLAN_ICON_SRC } from '@/lib/pequeplan-logo';
-import { LADIVERSIVA_LOGO_SRC } from '@/lib/ladiversiva-logo';
-import { SORTIRAMBNENS_LOGO_SRC } from '@/lib/sortirambnens-logo';
-import { AGENDA_NAVARRA_LOGO_SRC } from '@/lib/agendanavarra-logo';
-import { BILBAO_PLANES_LOGO_SRC } from '@/lib/bilbaoplanes-logo';
-import { PEQUESBADAJOZ_LOGO_SRC } from '@/lib/pequesbadajoz-logo';
-import { PITURDA_LOGO_SRC } from '@/lib/piturda-logo';
+import { PLANAZO_LOGO_SRC, PEQUEPLAN_ICON_SRC, LADIVERSIVA_LOGO_SRC, SORTIRAMBNENS_LOGO_SRC, AGENDA_NAVARRA_LOGO_SRC, BILBAO_PLANES_LOGO_SRC, PEQUESBADAJOZ_LOGO_SRC, PITURDA_LOGO_SRC } from '@/lib/mediosLogos';
 
 const PILL = 'inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 active:scale-95';
 const PILL_GAP = 'inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95';
