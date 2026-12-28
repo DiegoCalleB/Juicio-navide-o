@@ -41,7 +41,21 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
   const faqs = landing.faq.map((f) => ({ ...f, a: f.a.replace('__FREE__', freeAnswerLang(lang, pay, annualPassActive())) }));
   const cta = landing.ctaHref ?? `/crear?personaje=${landing.characterId}&src=${landing.id}`;
   const demoCharacter = demoCharacterFor(landing);
+  // El Ratoncito es la mascota de la marca y su landing es la del estreno de enero:
+  // abre con su retrato y su CTA en el primer pantallazo, y su ejemplo de chat va
+  // justo tras la demo de voz. El resto de landings conserva su orden de siempre.
+  const esRaton = landing.characterId === 'raton_perez';
   // Solo existen portadas propias en /en, /it y /fr: el catalán y el euskera cuelgan de la portada principal (antes enlazaban a /ca y /eu, que dan 404).
+  const ejemplo = (
+    <section aria-labelledby="ejemplo" className="mt-9">
+      <h2 id="ejemplo" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.chatTitle}</h2>
+      <div className={`space-y-2 ${CARD}`}>
+        {landing.chat.map((m, i) => (
+          <p key={i} className={`max-w-[88%] rounded-2xl px-3 py-2 text-[14.5px] leading-snug ${m.from === 'personaje' ? 'bg-white/10' : 'ml-auto bg-[#1d3a5c]'}`}>{m.text}</p>
+        ))}
+      </div>
+    </section>
+  );
   const homePath = lang === 'en' || lang === 'it' || lang === 'fr' ? `/${lang}` : '/';
   const others = (landing.related ?? LANDING_ORDER.filter((id) => id !== landing.id)).map((id) => LANDINGS[id]);
   return (
@@ -55,9 +69,12 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
         </nav>
 
         <header className="text-center">
+          {esRaton && (
+            <img src="/icons/characters/raton_perez-192.png" alt="El Ratoncito Pérez" width={112} height={112} className="mx-auto mb-4 size-28 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_10px_36px_rgba(242,201,76,.35)]" />
+          )}
           <h1 className="font-serif text-[31px] leading-tight lg:text-[42px]">{landing.h1}</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{landing.lead}</p>
-          {landing.story && (
+          {landing.story && !esRaton && (
             <section aria-labelledby="historia" className="mt-9">
               <h2 id="historia" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.story.title}</h2>
               {landing.story.paragraphs.map((x) => (
@@ -77,6 +94,8 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           </div>
         )}
 
+        {esRaton && ejemplo}
+
         <section aria-labelledby="pasos" className="mt-9">
           <h2 id="pasos" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.stepsTitle}</h2>
           <ol className="grid gap-2.5 lg:grid-cols-3">
@@ -92,14 +111,16 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           </ol>
         </section>
 
-        <section aria-labelledby="ejemplo" className="mt-9">
-          <h2 id="ejemplo" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.chatTitle}</h2>
-          <div className={`space-y-2 ${CARD}`}>
-            {landing.chat.map((m, i) => (
-              <p key={i} className={`max-w-[88%] rounded-2xl px-3 py-2 text-[14.5px] leading-snug ${m.from === 'personaje' ? 'bg-white/10' : 'ml-auto bg-[#1d3a5c]'}`}>{m.text}</p>
+        {!esRaton && ejemplo}
+
+        {esRaton && landing.story && (
+          <section aria-labelledby="historia" className="mt-9 text-center">
+            <h2 id="historia" className="mb-2 font-serif text-[24px] text-[#f6d77a]">{landing.story.title}</h2>
+            {landing.story.paragraphs.map((x) => (
+              <p key={x} className="mb-3 text-[15px] leading-relaxed text-[#fff6dc]/80">{x}</p>
             ))}
-          </div>
-        </section>
+          </section>
+        )}
 
         <section aria-labelledby="ideas" className="mt-9">
           <h2 id="ideas" className="mb-1 text-center font-serif text-[24px] text-[#f6d77a]">{landing.ideasTitle ?? ui.ideasTitle}</h2>
