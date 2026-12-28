@@ -36,6 +36,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[] }> =
   // descarga del fichero o enlace copiado); cortos y con «_», como exige metrics_daily.src.
   prueba_voz_compartir: { ev: 'prueba_voz_compartir', detail: ['nativo', 'descarga', 'copiar'] },
   panel_dictado: { ev: 'panel_dictado' },
+  // Frases de apertura en un toque del panel (P2): el detalle es el personaje de la sala,
+  // con el mismo formato seguro que el resto de detalles de personaje (CHARACTER_IDS).
+  panel_frase: { ev: 'panel_frase', detail: CHARACTER_IDS },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
   extra_pase_clic: { ev: 'extra_pase_clic' },

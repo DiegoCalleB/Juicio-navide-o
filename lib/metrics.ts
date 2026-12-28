@@ -68,6 +68,7 @@ export const EVENTS = [
   'prueba_voz_dictado', // dicta la frase de la prueba de voz con el micrófono en vez de escribirla (portada y embed)
   'prueba_voz_compartir', // comparte el audio generado en la prueba de voz (origen = método: nativo, descarga o copiar)
   'panel_dictado', // dicta el mensaje en el panel de padres en vez de escribirlo (una por transcripción completada)
+  'panel_frase', // toca una frase de apertura en el panel de padres y la inserta en el compositor (origen = personaje de la sala)
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)
