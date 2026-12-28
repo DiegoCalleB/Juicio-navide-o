@@ -105,7 +105,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <p className="mt-3 text-[13.5px] font-bold text-[#f6d77a]">Ya hay más de {Math.floor(portales / 10) * 10} portales mágicos abiertos</p>
           )}
           {peques >= 100 && (
-            <p className={portales >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13px] font-semibold text-[#f6d77a]'}>Más de {Math.floor((peques - 1) / 10) * 10} peques ya están hablando en directo con sus seres mágicos</p>
+            <p className={portales >= 100 ? 'mt-1 text-[13px] font-semibold text-[#f6d77a]/80' : 'mt-3 text-[13px] font-semibold text-[#f6d77a]'}>Más de {Math.floor((peques - 1) / 10) * 10} peques ya están hablando con sus seres mágicos</p>
           )}
           {/* Marie Kondo: el primer pantallazo lleva ya su botón de crear, bajo la prueba social. */}
           <div className="mx-auto mt-5 max-w-sm lg:mx-0 lg:mt-7">
@@ -255,7 +255,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <h2 id="nota-familias" className={SECTION_TITLE}>Una nota para las familias 💛</h2>
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
               Línea Mágica la sostiene una familia como la vuestra, y quiero que la magia siga llegando a más casas.
-              Empezar sigue siendo gratis y sin tarjeta: cada peque tiene gratis a sus dos primeros seres mágicos.
+              Empezar sigue siendo gratis y sin tarjeta: cada peque tiene gratis a sus dos primeros seres mágicos{billing.annual ? ', con una sola excepción: el Ratoncito Pérez, que trabaja todo el año, se abre con el Pase anual desde el primer día, también en Navidad' : ''}.
               Si queréis que os escriban todos, el {billing.annual ? 'Pase anual' : 'Pase de Navidad'} ({billing.price}, un solo pago, sin suscripción)
               los abre para todos vuestros peques {billing.annual ? 'durante 12 meses' : 'hasta el 20 de enero'}.
             </p>
