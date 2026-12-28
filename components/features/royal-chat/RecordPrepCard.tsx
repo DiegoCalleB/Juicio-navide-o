@@ -26,7 +26,7 @@ export function RecordPrepCard({ roomKey }: { roomKey: string }) {
   }, [roomKey]);
 
   if (visible === null) {
-    return <section aria-hidden className="min-h-[168px] rounded-2xl border border-white/12 bg-white/[.04]" />;
+    return <section aria-hidden className="min-h-[161px] rounded-2xl border border-white/12 bg-white/[.04]" />;
   }
   if (!visible) return null;
 
