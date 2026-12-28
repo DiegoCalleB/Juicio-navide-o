@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { headers } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { LocaleProvider } from '@/components/LocaleProvider';
 import { PajePanel } from '@/components/features/royal-chat/PajePanel';
@@ -53,6 +53,11 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
       </LocaleProvider>
     );
   }
+  // Reserva de huecos del panel (CLS): si este navegador ya vio un mensaje del personaje,
+  // la cookie lo dice y el panel pinta desde el servidor el sitio del aviso de correo y de
+  // la tarjeta del Pase, para que al cargar los mensajes nada empuje la conversación.
+  const reservaCookie = (await cookies()).get(`lm-reserva-${token}`)?.value;
+  const reservaTrasMensaje = reservaCookie === '1' ? 'tarjetas' : reservaCookie === 'pase' ? 'solo-correo' : 'no';
   // El panel de los padres se queda en español aunque el personaje hable en euskera o catalán.
   return (
     <LocaleProvider locale={found.room.locale === 'ca' || found.room.locale === 'eu' ? 'es' : found.room.locale}>
@@ -67,6 +72,7 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
       hasPin={found.room.hasPin}
       billing={billingInfo()}
       assistant={assistantEnabled()}
+      reservaTrasMensaje={reservaTrasMensaje}
     />
     </LocaleProvider>
   );
