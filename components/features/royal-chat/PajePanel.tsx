@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { vibrate } from '@/lib/haptics';
 import { trackClick } from '@/lib/clientEvents';
 import { appendDictado, dictadoExtForMime, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
@@ -269,15 +269,18 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   // los mensajes. Se les guarda el sitio desde el primer pintado con su altura real para que
   // al entrar no empujen la conversación ni el compositor (la auditoría midió CLS 0,495).
   const claveTrasMensaje = `lm-panel-tras-mensaje:${token}`;
-  const [reservaTrasMensaje] = useState<'no' | 'tarjetas' | 'solo-correo'>(() => {
-    try {
-      if (typeof window === 'undefined') return 'no';
-      const v = window.localStorage.getItem(claveTrasMensaje);
-      return v === '1' ? 'tarjetas' : v === 'pase' ? 'solo-correo' : 'no';
-    } catch {
-      return 'no';
-    }
-  });
+  const reservaTrasMensaje = useSyncExternalStore(
+    () => () => {},
+    (): 'no' | 'tarjetas' | 'solo-correo' => {
+      try {
+        const v = window.localStorage.getItem(claveTrasMensaje);
+        return v === '1' ? 'tarjetas' : v === 'pase' ? 'solo-correo' : 'no';
+      } catch {
+        return 'no';
+      }
+    },
+    (): 'no' | 'tarjetas' | 'solo-correo' => 'no',
+  );
   useEffect(() => {
     if (!cargado || !hayMensajeDelPersonaje) return;
     try {
