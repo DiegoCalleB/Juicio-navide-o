@@ -9,7 +9,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: { default: 'Línea Mágica · Mensajes mágicos de Navidad', template: '%s · Línea Mágica' },
-  description: 'Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben en directo a los peques desde el Polo Norte, Oriente y su castillo.',
+  description: 'Papá Noel, los Reyes Magos, el elfo travieso y el Ratoncito Pérez escriben a tu peque por su nombre, con el texto que prepara su familia. Chat privado, sin cuentas ni descargas.',
   // Permite imágenes grandes y fragmentos completos en los resultados (y Discover). Las páginas privadas definen su propio noindex y no heredan esto.
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   openGraph: { type: 'website', siteName: 'Línea Mágica', locale: 'es_ES' },
