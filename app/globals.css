@@ -93,3 +93,20 @@ input:focus-visible, textarea:focus-visible { outline-offset: 0; }
   .anim-twinkle, .anim-aurora, .anim-bulb, .anim-dot, .anim-spark, .anim-shoot, .anim-seal-pulse, .anim-float, .anim-spin-slow, .anim-sleigh { animation: none !important; }
   .anim-arrive, .anim-intro-out, .anim-tap-line { animation-duration: .01ms !important; }
 }
+
+/* ── Fallback vh para las alturas dvh (auditoría B4) ──
+   Safari < 15.4 y Samsung Internet antiguo no conocen dvh: sin la línea vh
+   previa, la carcasa pierde su altura. Este bloque va al final de la hoja
+   (tras las utilities de Tailwind), así que cada regla redeclara la clase con
+   vh primero y dvh después: el navegador que conoce dvh usa dvh, y el que no,
+   se queda con vh. No quitar el dvh: en móvil moderno es el bueno. */
+.h-\[min\(88dvh\2c 640px\)\] { height: min(88vh, 640px); height: min(88dvh, 640px); }
+.h-dvh { height: 100vh; height: 100dvh; }
+.max-h-\[26dvh\] { max-height: 26vh; max-height: 26dvh; }
+.max-h-\[52dvh\] { max-height: 52vh; max-height: 52dvh; }
+.max-h-\[92dvh\] { max-height: 92vh; max-height: 92dvh; }
+.min-h-dvh { min-height: 100vh; min-height: 100dvh; }
+@media (min-width: 1024px) {
+  .lg\:h-\[min\(calc\(100dvh-3rem\)\2c 52rem\)\] { height: min(calc(100vh - 3rem), 52rem); height: min(calc(100dvh - 3rem), 52rem); }
+  .lg\:h-\[min\(calc\(100dvh-3rem\)\2c 58rem\)\] { height: min(calc(100vh - 3rem), 58rem); height: min(calc(100dvh - 3rem), 58rem); }
+}
