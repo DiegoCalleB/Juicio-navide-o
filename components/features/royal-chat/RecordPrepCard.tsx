@@ -12,7 +12,9 @@ import { useEffect, useState } from 'react';
 const KEY_PORTALES = 'lm_grabar_portales';
 
 export function RecordPrepCard({ roomKey }: { roomKey: string }) {
-  const [visible, setVisible] = useState(false);
+  // null = aún sin decidir (leyendo el navegador): se reserva el hueco de la tarjeta con
+  // un marcador de su altura para que al aparecer no empuje lo que la rodea (CLS).
+  const [visible, setVisible] = useState<boolean | null>(null);
 
   useEffect(() => {
     try {
@@ -23,6 +25,9 @@ export function RecordPrepCard({ roomKey }: { roomKey: string }) {
     }
   }, [roomKey]);
 
+  if (visible === null) {
+    return <section aria-hidden className="min-h-[168px] rounded-2xl border border-white/12 bg-white/[.04]" />;
+  }
   if (!visible) return null;
 
   const cerrar = () => {
@@ -40,10 +45,10 @@ export function RecordPrepCard({ roomKey }: { roomKey: string }) {
         Cuando le enseñes el mensaje, ten el móvil a mano y grábale la reacción. Esos 10 segundos valen oro… y son el recuerdo que te quedará cuando crezca.
       </p>
       <div className="mt-2 flex items-center gap-4">
-        <button type="button" onClick={cerrar} className="min-h-9 rounded-xl bg-[#5eead4] px-3.5 text-[12.5px] font-bold text-[#04302b] active:scale-[0.98]">
+        <button type="button" onClick={cerrar} className="min-h-11 rounded-xl bg-[#5eead4] px-3.5 text-[12.5px] font-bold text-[#04302b] active:scale-[0.98]">
           Entendido
         </button>
-        <button type="button" onClick={cerrar} className="text-[12.5px] font-semibold text-[#e8f1ff]/60 underline-offset-2 active:scale-95">
+        <button type="button" onClick={cerrar} className="inline-flex min-h-11 items-center px-1 text-[12.5px] font-semibold text-[#e8f1ff]/60 underline-offset-2 active:scale-95">
           Ahora no
         </button>
       </div>

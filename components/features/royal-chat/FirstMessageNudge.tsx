@@ -22,7 +22,7 @@ export function FirstMessageNudge({ short, onWrite }: { short: string; onWrite: 
           fetch('/api/evento', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev: 'aviso_primero_clic' }) }).catch(() => {});
           onWrite();
         }}
-        className="shrink-0 rounded-full bg-[#f6d77a] px-3 py-1 text-[12px] font-bold text-[#2a1d00] active:scale-95"
+        className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#f6d77a] px-3.5 text-[12px] font-bold text-[#2a1d00] active:scale-95"
       >
         Escribirle
       </button>

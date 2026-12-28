@@ -18,15 +18,15 @@ function madridToday(): number {
  * (lo decide quien la monta: solo se renderiza sin pase).
  */
 export function RatoncitoPassCard({ billing, roomToken }: { billing: BillingInfo; roomToken?: string }) {
-  const [visible, setVisible] = useState(false);
+  // La visibilidad se decide en el primer render (modelo anual + fecha): son datos que ya
+  // están al montar, y así la tarjeta nace en su sitio en vez de insertarse a los 2-3 s
+  // empujando el compositor (CLS). El conteo de la vista sigue yendo en un efecto.
+  const [visible] = useState(() => !!billing.annual && madridToday() >= 20261226);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!billing.annual) return;
-    if (madridToday() < 20261226) return;
-    setVisible(true);
-    trackClient('ratoncito_tarjeta_vista');
-  }, [billing.annual]);
+    if (visible) trackClient('ratoncito_tarjeta_vista');
+  }, [visible]);
 
   if (!visible) return null;
   return (

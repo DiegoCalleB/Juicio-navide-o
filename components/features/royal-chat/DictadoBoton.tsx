@@ -99,7 +99,7 @@ export function DictadoBoton({ token, onText }: DictadoBotonProps) {
 
   return (
     <div>
-      <div className="flex min-h-7 flex-wrap items-center gap-2">
+      <div className="flex min-h-11 flex-wrap items-center gap-2">
         {recording ? (
           <>
             <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#ff9d9d]">
@@ -109,14 +109,14 @@ export function DictadoBoton({ token, onText }: DictadoBotonProps) {
             <button
               type="button"
               onClick={() => void pararYTranscribir()}
-              className="rounded-full border border-[#ff9d9d]/70 bg-[#ff9d9d]/10 px-3 py-1 text-[12px] font-bold text-[#ff9d9d] transition active:scale-95 motion-reduce:transition-none"
+              className="inline-flex min-h-11 items-center rounded-full border border-[#ff9d9d]/70 bg-[#ff9d9d]/10 px-3.5 text-[12px] font-bold text-[#ff9d9d] transition active:scale-95 motion-reduce:transition-none"
             >
               ⏹ {L('Parar', 'Stop')}
             </button>
             <button
               type="button"
               onClick={cancelarDictado}
-              className="rounded-full border border-white/20 px-3 py-1 text-[12px] font-semibold text-[#e8f1ff]/70 transition active:scale-95 motion-reduce:transition-none"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-3.5 text-[12px] font-semibold text-[#e8f1ff]/70 transition active:scale-95 motion-reduce:transition-none"
             >
               {L('Cancelar', 'Cancel')}
             </button>
@@ -127,7 +127,7 @@ export function DictadoBoton({ token, onText }: DictadoBotonProps) {
           <button
             type="button"
             onClick={empezarDictado}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#5eead4]/40 px-3 py-1 text-[12px] font-semibold text-[#5eead4] transition active:scale-95 motion-reduce:transition-none hover:bg-[#5eead4]/10"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#5eead4]/40 px-3.5 text-[12px] font-semibold text-[#5eead4] transition active:scale-95 motion-reduce:transition-none hover:bg-[#5eead4]/10"
           >
             <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
               <rect x="9" y="2" width="6" height="12" rx="3" />
