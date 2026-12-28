@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { vibrate } from '@/lib/haptics';
 import { trackClick } from '@/lib/clientEvents';
 import { appendDictado, dictadoExtForMime, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
@@ -69,6 +69,8 @@ interface PajePanelProps {
   billing?: BillingInfo;
   /** El portal tiene PIN de padres (bloqueo). */
   hasPin?: boolean;
+  /** Reserva de huecos (CLS): qué tarjetas saldrán tras el primer mensaje, leído en el servidor de la cookie del panel. */
+  reservaTrasMensaje?: 'no' | 'tarjetas' | 'solo-correo';
 }
 
 interface Access {
@@ -93,7 +95,7 @@ function timeLeft(iso: string, en = false): string {
 }
 
 /** Panel secreto de los padres: ven lo que escribe el niño y contestan como el personaje. */
-export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false }: PajePanelProps) {
+export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false, reservaTrasMensaje = 'no' }: PajePanelProps) {
   const locale = useLocale();
   useAutoLock(hasPin, token);
   const r = useRegional();
@@ -264,31 +266,17 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const esPlural = esPersonajePlural(character.id);
   /** La primera carga de mensajes ya volvió: antes de eso el historial enseña «Cargando…», no la guía de empezar (CLS). */
   const [cargado, setCargado] = useState(false);
-  // Reserva de hueco (CLS): si en este navegador el portal ya tuvo un mensaje del personaje,
+  // Reserva de hueco (CLS): si este navegador ya vio un mensaje del personaje en el portal,
   // el aviso de correo (y la tarjeta del Pase, si no hay Pase) van a aparecer en cuanto carguen
-  // los mensajes. Se les guarda el sitio desde el primer pintado con su altura real para que
-  // al entrar no empujen la conversación ni el compositor (la auditoría midió CLS 0,495).
-  const claveTrasMensaje = `lm-panel-tras-mensaje:${token}`;
-  const reservaTrasMensaje = useSyncExternalStore(
-    () => () => {},
-    (): 'no' | 'tarjetas' | 'solo-correo' => {
-      try {
-        const v = window.localStorage.getItem(claveTrasMensaje);
-        return v === '1' ? 'tarjetas' : v === 'pase' ? 'solo-correo' : 'no';
-      } catch {
-        return 'no';
-      }
-    },
-    (): 'no' | 'tarjetas' | 'solo-correo' => 'no',
-  );
+  // los mensajes. La página lo lee de la cookie `lm-reserva-<token>` y lo pasa por prop: el
+  // servidor ya pinta los huecos con su altura real y al entrar las tarjetas nada se mueve
+  // (la auditoría midió CLS 0,495 en este panel). La cookie se escribe aquí abajo en cuanto
+  // se sabe que el portal ya tuvo un mensaje del personaje.
   useEffect(() => {
     if (!cargado || !hayMensajeDelPersonaje) return;
-    try {
-      window.localStorage.setItem(claveTrasMensaje, access.plan === 'pass' ? 'pase' : '1');
-    } catch {
-      /* almacenamiento no disponible: sin reserva, las tarjetas entran como antes */
-    }
-  }, [cargado, hayMensajeDelPersonaje, access.plan, claveTrasMensaje]);
+    const v = access.plan === 'pass' ? 'pase' : '1';
+    document.cookie = `lm-reserva-${token}=${v}; path=/; max-age=31536000; samesite=lax; secure`;
+  }, [cargado, hayMensajeDelPersonaje, access.plan, token]);
 
   const refresh = useCallback(async () => {
     const res = await fetch(`/api/rooms/${token}/messages?v=${encodeURIComponent(versionRef.current)}`, { cache: 'no-store' });
