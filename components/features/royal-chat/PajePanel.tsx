@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { vibrate } from '@/lib/haptics';
 import { trackClick } from '@/lib/clientEvents';
 import { appendDictado, dictadoExtForMime, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
+import { seasonPhase } from '@/lib/brand';
+import { frasesApertura } from '@/lib/frases-apertura';
+import { DictadoBoton } from './DictadoBoton';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
 import { compressForChat } from '@/lib/image';
@@ -124,6 +127,11 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const subiendoDictadoRef = useRef(false);
   const dictadoCanceladoRef = useRef(false);
   const dictadoDisponible = soportaDictado && (locale === 'es' || locale === 'es-419');
+  // Frases de apertura en un toque (P2: la página en blanco del primer mensaje): solo antes
+  // del primer mensaje del personaje y solo en portales en castellano, como el dictado.
+  // Tocar una la inserta en el compositor con el mismo pegado del dictado y queda editable.
+  const frasesDisponibles = (locale === 'es' || locale === 'es-419') && !messages.some((m) => m.from === 'king');
+  const frases = frasesDisponibles ? frasesApertura(character.id, childName, seasonPhase()) : [];
 
   useEffect(() => {
     setSoportaDictado(!!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined');
@@ -963,7 +971,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           )}
 
           {messages.map((m, i) => (
-            <PanelMessage key={m.id} m={m} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
+            <PanelMessage key={m.id} m={m} token={token} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
           ))}
 
           {childTyping && (
@@ -1165,6 +1173,28 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </div>
           )}
 
+
+          {frases.length > 0 && !photo && !video && !access.locked && (
+            <div>
+              <p className="px-1 text-[12px] font-semibold text-[#e8f1ff]/60">Toca una frase y adáptala: el texto es tuyo</p>
+              <div className="-mx-1 mt-1.5 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
+                {frases.map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => {
+                      setText((prev) => appendDictado(prev, f, MAX_CHARS));
+                      signalTyping();
+                      trackClick('panel_frase', character.id);
+                    }}
+                    className="max-w-[16rem] shrink-0 truncate rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[12.5px] text-[#e8f1ff] active:bg-white/10"
+                  >
+                    {f}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="relative">
             <label htmlFor="reply" className="sr-only">Mensaje de {character.name}</label>
@@ -1462,6 +1492,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
 
 function PanelMessage({
   m,
+  token,
   character,
   childName,
   onOpenPhoto,
@@ -1471,6 +1502,7 @@ function PanelMessage({
   followUps,
 }: {
   m: RoomMessageDTO;
+  token: string;
   character: CharacterProfile;
   childName: string;
   onOpenPhoto: (src: string) => void;
@@ -1525,6 +1557,9 @@ function PanelMessage({
               onChange={(e) => setDraft(e.target.value)}
               className="w-full resize-none rounded-lg border border-black/20 bg-white px-2 py-1.5 text-[14px] text-[#2b1b0e]"
             />
+            <div className="rounded-lg bg-[#121d33] px-2 py-0.5">
+              <DictadoBoton token={token} onText={(t) => setDraft((prev) => appendDictado(prev, t, 300))} />
+            </div>
             <div className="flex gap-2">
               <button
                 type="button"
