@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { vibrate } from '@/lib/haptics';
 import { trackClick } from '@/lib/clientEvents';
 import { appendDictado, dictadoExtForMime, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
+import { enPlural, esPersonajePlural } from '@/lib/plural';
 import { seasonPhase } from '@/lib/brand';
 import { frasesApertura } from '@/lib/frases-apertura';
 import { DictadoBoton } from './DictadoBoton';
@@ -130,7 +131,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   // Frases de apertura en un toque (P2: la página en blanco del primer mensaje): solo antes
   // del primer mensaje del personaje y solo en portales en castellano, como el dictado.
   // Tocar una la inserta en el compositor con el mismo pegado del dictado y queda editable.
-  const frasesDisponibles = (locale === 'es' || locale === 'es-419') && !messages.some((m) => m.from === 'king');
+  const hayMensajeDelPersonaje = messages.some((m) => m.from === 'king');
+  const frasesDisponibles = (locale === 'es' || locale === 'es-419') && !hayMensajeDelPersonaje;
   const frases = frasesDisponibles ? frasesApertura(character.id, childName, seasonPhase()) : [];
 
   useEffect(() => {
@@ -259,6 +261,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastSignalAt = useRef(0);
   const short = character.shortName;
+  const esPlural = esPersonajePlural(character.id);
+  /** La primera carga de mensajes ya volvió: antes de eso el historial enseña «Cargando…», no la guía de empezar (CLS). */
+  const [cargado, setCargado] = useState(false);
 
   const refresh = useCallback(async () => {
     const res = await fetch(`/api/rooms/${token}/messages?v=${encodeURIComponent(versionRef.current)}`, { cache: 'no-store' });
@@ -269,6 +274,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     }
     const body = (await res.json()) as ApiResult<{ version: string; unchanged?: boolean; messages?: RoomMessageDTO[]; access?: Access; roomCreatedAt?: string | null }>;
     if (!body.ok || !body.data) return;
+    setCargado(true);
     if (body.data.roomCreatedAt !== undefined) setRoomCreatedAt(body.data.roomCreatedAt);
     if (body.data.access) {
       const a = body.data.access;
@@ -482,10 +488,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
       setWhenCustom(false);
       setWhenValue('');
       const when = scheduledAt
-        ? `${short} lo enviará ${fmtWhen(scheduledAt)}.`
+        ? `${short} lo ${enPlural(character.id, 'enviará', 'enviarán')} ${fmtWhen(scheduledAt)}.`
         : delay === 0
-          ? `${short} ya ha contestado.`
-          : `${short} contestará en ${delay} min.`;
+          ? `${short} ya ${enPlural(character.id, 'ha', 'han')} contestado.`
+          : `${short} ${enPlural(character.id, 'contestará', 'contestarán')} en ${delay} min.`;
       const fb = json.data?.fallback;
       if (fb) {
         setNotice({
@@ -703,7 +709,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-[#5eead4]">
               <IconSeal className="size-3.5" /> {L('Panel de los padres', "Parents' panel")} · {childName} {L('no lo ve', 'cannot see this')}
             </p>
-            <p className="truncate text-[15px] font-semibold">{L('Contestas como', 'You reply as')} {character.name} {L('a', 'to')} {childName}</p>
+            <p className="text-[15px] font-semibold leading-snug">{L('Contestas como', 'You reply as')} {character.name} {L('a', 'to')} {childName}</p>
           </div>
           <button
             type="button"
@@ -714,7 +720,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               setHelpOpen(true);
               setTimeout(() => document.getElementById('panel-ayuda')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
             }}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f6d77a]/20 text-[16px] active:scale-90"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-[#f6d77a]/20 text-[16px] active:scale-90"
           >
             💛
           </button>
@@ -725,7 +731,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             aria-controls="panel-setup"
             title={L('Ajustes', 'Settings')}
             onClick={() => setSettingsOpen((v) => !v)}
-            className={`relative grid size-9 shrink-0 place-items-center rounded-full text-[16px] active:scale-90 ${settingsOpen ? 'bg-[#5eead4] text-[#04302b]' : 'bg-white/10'}`}
+            className={`relative grid size-11 shrink-0 place-items-center rounded-full text-[16px] active:scale-90 ${settingsOpen ? 'bg-[#5eead4] text-[#04302b]' : 'bg-white/10'}`}
           >
             ⚙️
             {!hasPin && !settingsOpen && <span aria-hidden className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[#ff8a8c] ring-2 ring-[#121d33]" />}
@@ -739,7 +745,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 await fetch(`/api/rooms/${token}/pin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'lock' }) });
                 window.location.reload();
               }}
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-[#5eead4]/15 text-[16px] active:scale-90"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-[#5eead4]/15 text-[16px] active:scale-90"
             >
               🔒
             </button>
@@ -753,10 +759,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           />
         </header>
 
-        <EmailNudge token={token} />
+        {/* Primera visita (aún sin mensaje del personaje): nada de venta ni de correo sobre el compositor.
+            El aviso de correo y la tarjeta del Pase llegan tras el primer mensaje, cuando ya se ha visto la magia. */}
+        {hayMensajeDelPersonaje && <EmailNudge token={token} />}
         <NochebuenaShareCard />
         <ReyesShareCard />
-        {billing && access.plan !== 'pass' && <RatoncitoPassCard billing={billing} roomToken={token} />}
+        {billing && access.plan !== 'pass' && hayMensajeDelPersonaje && <RatoncitoPassCard billing={billing} roomToken={token} />}
         {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
         {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
           <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />
@@ -767,7 +775,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <p className="min-w-0 flex-1 text-[#e8f1ff]/80">
               {L('Prueba gratis', 'Free trial')} · {timeLeft(access.trialEndsAt, locale === 'en')}
             </p>
-            <button type="button" onClick={() => setOfferOpen((v) => !v)} className="shrink-0 rounded-full border border-[#f6d77a]/60 px-3 py-0.5 text-[12px] font-bold text-[#f6d77a]">
+            <button type="button" onClick={() => setOfferOpen((v) => !v)} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#f6d77a]/60 px-3.5 text-[12px] font-bold text-[#f6d77a]">
               {offerOpen ? L('Cerrar', 'Close') : `${L('Pase', 'Pass')} ${billing.price}`}
             </button>
           </div>
@@ -789,7 +797,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                   : <>{childName} aún no ha abierto el enlace</>}
             </p>
             {presence.openedAt && messages.length === 0 && (
-              <button type="button" onClick={() => setMomentId('primero')} className="shrink-0 rounded-full bg-[#5eead4] px-3 py-1 text-[12px] font-bold text-[#04302b] active:scale-95">
+              <button type="button" onClick={() => setMomentId('primero')} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#5eead4] px-3.5 text-[12px] font-bold text-[#04302b] active:scale-95">
                 Primer saludo
               </button>
             )}
@@ -797,7 +805,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         )}
 
         {settingsOpen ? (
-          <div id="panel-setup" className="flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
+          <div id="panel-setup" className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
             <div className="flex items-center gap-3">
               <button type="button" onClick={() => setSettingsOpen(false)} aria-label="Volver al chat" className="min-h-10 rounded-full border border-white/20 px-3.5 text-[13px] font-bold text-[#e8f1ff]/85 active:scale-95">← Chat</button>
               <h2 className="font-serif text-[22px] leading-tight">Ajustes</h2>
@@ -930,8 +938,11 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </details>
           </div>
         ) : (
-        <div role="log" aria-label="Conversación" className="flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
-          {messages.length === 0 && (
+        <div role="log" aria-label="Conversación" className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
+          {!cargado && messages.length === 0 && (
+            <p className="py-8 text-center text-[14px] text-[#e8f1ff]/50">{L('Cargando…', 'Loading…')}</p>
+          )}
+          {cargado && messages.length === 0 && (
             <section aria-label="Para empezar" className="space-y-2.5 rounded-2xl border border-[#5eead4]/30 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
               <p className="text-[15px] font-bold text-[#5eead4]">👋 {L('Para empezar', 'To start')}</p>
               <ol className="list-decimal space-y-0.5 pl-5 text-[#e8f1ff]/80">
@@ -964,7 +975,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </section>
           )}
 
-          {messages.length === 0 && (
+          {cargado && messages.length === 0 && (
             <p className="py-8 text-center text-[14px] text-[#e8f1ff]/60">
               {L('Aún no hay mensajes. Cuando', 'No messages yet. When')} {childName} {L('escriba, lo verás aquí al instante.', 'writes, you will see it here straight away.')}
             </p>
@@ -1129,12 +1140,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               void refresh();
             }}
           />
-          <p className="text-center text-[11.5px] text-[#e8f1ff]/55">{childName} {L('puede seguir leyendo todo lo que ya le habéis escrito. Ve que', 'can keep reading everything you have already written. They see that')} {short} {L('«ha ido a preparar la magia».', '«has gone to prepare the magic».')}</p>
+          <p className="text-center text-[11.5px] text-[#e8f1ff]/55">{childName} {L('puede seguir leyendo todo lo que ya le habéis escrito. Ve que', 'can keep reading everything you have already written. They see that')} {short} {L(esPlural ? '«han ido a preparar la magia».' : '«ha ido a preparar la magia».', esPlural ? '«have gone to prepare the magic».' : '«has gone to prepare the magic».')}</p>
         </footer>
         ) : (
         <footer className="space-y-2.5 border-t border-white/10 bg-[#121d33] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
-          {/* Antes del primer mensaje del portal (el primer saludo): que tengan el móvil listo para grabar la reacción. */}
-          {!messages.some((m) => m.from === 'king') && <RecordPrepCard roomKey={token} />}
           {photoWaiting && (
             <div className="rounded-2xl border border-[#5eead4]/35 bg-[#5eead4]/[.08] p-2.5">
               <p className="px-1 text-[12px] font-bold text-[#5eead4]">📸 {childName} ha enviado una foto o dibujo. Responde con ilusión:</p>
@@ -1156,7 +1165,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-2">
               <video src={video.url} muted playsInline preload="metadata" className="size-14 rounded-xl bg-black object-cover" />
               <p className="flex-1 text-[13px] text-[#e8f1ff]/80">Vídeo listo. El texto de abajo irá como pie del vídeo.</p>
-              <button type="button" aria-label="Quitar el vídeo" onClick={() => setVideo(null)} className="grid size-9 place-items-center rounded-full bg-white/10">
+              <button type="button" aria-label="Quitar el vídeo" onClick={() => setVideo(null)} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10">
                 <IconClose className="size-5" />
               </button>
             </div>
@@ -1167,7 +1176,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo.url} alt="Foto adjunta" className="size-14 rounded-xl object-cover" />
               <p className="flex-1 text-[13px] text-[#e8f1ff]/80">Foto lista. El texto de abajo irá como pie de foto.</p>
-              <button type="button" aria-label="Quitar la foto" onClick={() => setPhoto(null)} className="grid size-9 place-items-center rounded-full bg-white/10">
+              <button type="button" aria-label="Quitar la foto" onClick={() => setPhoto(null)} className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10">
                 <IconClose className="size-5" />
               </button>
             </div>
@@ -1208,14 +1217,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 signalTyping();
               }}
               placeholder={video ? L('Pie del vídeo (opcional)…', 'Video caption (optional)…') : photo ? L('Pie de foto (opcional)…', 'Photo caption (optional)…') : L(`Escribe el mensaje de ${short}…`, `Write ${short}'s message…`)}
-              className="w-full resize-none rounded-2xl border border-white/15 bg-[#0a1220] px-3.5 py-3 pr-12 text-[15px] text-[#e8f1ff] placeholder:text-[#e8f1ff]/35 focus:border-[#5eead4] focus:outline-none"
+              className="w-full resize-none rounded-2xl border border-white/15 bg-[#0a1220] px-3.5 py-3 pr-14 text-[15px] text-[#e8f1ff] placeholder:text-[#e8f1ff]/35 focus:border-[#5eead4] focus:outline-none"
             />
-            <div className="absolute right-2 top-2">
+            <div className="absolute right-1.5 top-1.5">
               <PhotoPicker
                 onPick={pickPhotoFile}
                 onPickVideo={pickVideoFile}
                 label={L('Adjuntar una foto o un vídeo', 'Attach a photo or video')}
-                className="grid size-9 place-items-center rounded-full text-[#5eead4] active:bg-white/10"
+                className="grid size-11 place-items-center rounded-full text-[#5eead4] active:bg-white/10"
               />
             </div>
             <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] tabular-nums text-[#e8f1ff]/40">{text.length}/{MAX_CHARS}</span>
@@ -1223,7 +1232,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
 
           {dictadoDisponible && (
             <div>
-              <div className="flex min-h-8 flex-wrap items-center gap-2">
+              <div className="flex min-h-11 flex-wrap items-center gap-2">
                 {recording ? (
                   <>
                     <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#ff9d9d]">
@@ -1233,14 +1242,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                     <button
                       type="button"
                       onClick={() => void pararYTranscribir()}
-                      className="rounded-full border border-[#ff9d9d]/70 bg-[#ff9d9d]/10 px-3 py-1 text-[12.5px] font-bold text-[#ff9d9d] transition active:scale-95 motion-reduce:transition-none"
+                      className="inline-flex min-h-11 items-center rounded-full border border-[#ff9d9d]/70 bg-[#ff9d9d]/10 px-3.5 text-[12.5px] font-bold text-[#ff9d9d] transition active:scale-95 motion-reduce:transition-none"
                     >
                       ⏹ {L('Parar', 'Stop')}
                     </button>
                     <button
                       type="button"
                       onClick={cancelarDictado}
-                      className="rounded-full border border-white/20 px-3 py-1 text-[12.5px] font-semibold text-[#e8f1ff]/70 transition active:scale-95 motion-reduce:transition-none"
+                      className="inline-flex min-h-11 items-center rounded-full border border-white/20 px-3.5 text-[12.5px] font-semibold text-[#e8f1ff]/70 transition active:scale-95 motion-reduce:transition-none"
                     >
                       {L('Cancelar', 'Cancel')}
                     </button>
@@ -1251,7 +1260,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                   <button
                     type="button"
                     onClick={empezarDictado}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#5eead4]/40 px-3 py-1 text-[12.5px] font-semibold text-[#5eead4] transition active:scale-95 motion-reduce:transition-none hover:bg-[#5eead4]/10"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#5eead4]/40 px-3.5 text-[12.5px] font-semibold text-[#5eead4] transition active:scale-95 motion-reduce:transition-none hover:bg-[#5eead4]/10"
                   >
                     <svg aria-hidden width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
                       <rect x="9" y="2" width="6" height="12" rx="3" />
@@ -1271,12 +1280,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           {assistant && !access.locked && (text.trim().length >= 5 || beforePolish !== null) && (
             <div className="flex flex-wrap items-center gap-2">
               {text.trim().length >= 5 && (
-                <button type="button" onClick={polish} disabled={polishing} className="rounded-full border border-[#f6d77a]/60 px-3 py-1 text-[12.5px] font-bold text-[#f6d77a] disabled:opacity-50 active:bg-white/5">
+                <button type="button" onClick={polish} disabled={polishing} className="inline-flex min-h-11 items-center rounded-full border border-[#f6d77a]/60 px-3.5 text-[12.5px] font-bold text-[#f6d77a] disabled:opacity-50 active:bg-white/5">
                   {polishing ? L('Poniendo magia…', 'Adding magic…') : L('Mejorar con magia', 'Improve with magic')}
                 </button>
               )}
               {beforePolish !== null && (
-                <button type="button" onClick={() => { setText(beforePolish); setBeforePolish(null); }} className="text-[12px] text-[#e8f1ff]/60 underline underline-offset-2">
+                <button type="button" onClick={() => { setText(beforePolish); setBeforePolish(null); }} className="inline-flex min-h-11 items-center px-1 text-[12px] text-[#e8f1ff]/60 underline underline-offset-2">
                   {L('Deshacer', 'Undo')}
                 </button>
               )}
@@ -1309,7 +1318,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                         role="radio"
                         aria-checked={mode === m}
                         onClick={() => setMode(m)}
-                        className={`flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold transition-colors ${mode === m ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
+                        className={`flex min-h-11 flex-1 items-center justify-center rounded-lg text-[12.5px] font-semibold transition-colors ${mode === m ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
                       >
                         {m === 'voice' ? L('🎙️ Con voz', '🎙️ With voice') : L('✏️ Solo texto', '✏️ Text only')}
                       </button>
@@ -1320,7 +1329,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                       type="button"
                       onClick={preview}
                       disabled={!text.trim() || previewing}
-                      className="shrink-0 rounded-xl border border-[#5eead4]/50 px-2.5 py-1.5 text-[12px] font-bold text-[#5eead4] disabled:opacity-40"
+                      className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-[#5eead4]/50 px-3 text-[12px] font-bold text-[#5eead4] disabled:opacity-40"
                     >
                       {previewing ? L('Preparando…', 'Preparing…') : L('▶ Escuchar', '▶ Listen')}
                     </button>
@@ -1337,7 +1346,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             aria-expanded={optsOpen}
             aria-controls="send-opts"
             onClick={() => setOptsOpen((v) => !v)}
-            className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white/5 px-3 text-left text-[12.5px] font-semibold text-[#e8f1ff]/80"
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl bg-white/5 px-3 text-left text-[12.5px] font-semibold text-[#e8f1ff]/80"
           >
             <span className="flex-1 truncate">
               🕐 {L('Cuándo llega', 'Arrives')} · {delayText}
@@ -1348,7 +1357,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             type="button"
             aria-expanded={ideasSheet}
             onClick={() => setIdeasSheet(true)}
-            className="min-h-10 shrink-0 rounded-xl border border-[#f6d77a]/50 bg-[#f6d77a]/10 px-3.5 text-[12.5px] font-bold text-[#f6d77a] active:scale-95"
+            className="min-h-11 shrink-0 rounded-xl border border-[#f6d77a]/50 bg-[#f6d77a]/10 px-3.5 text-[12.5px] font-bold text-[#f6d77a] active:scale-95"
           >
             💡 Ideas
           </button>
@@ -1367,7 +1376,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                     setDelay(d);
                     setWhenCustom(false);
                   }}
-                  className={`flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold transition-colors ${!whenCustom && delay === d ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
+                  className={`flex min-h-11 flex-1 items-center justify-center rounded-lg text-[12.5px] font-semibold transition-colors ${!whenCustom && delay === d ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
                 >
                   {DELAY_LABEL[d]}
                 </button>
@@ -1377,7 +1386,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                 role="radio"
                 aria-checked={whenCustom}
                 onClick={() => setWhenCustom(true)}
-                className={`flex-1 rounded-lg py-1.5 text-[12.5px] font-semibold transition-colors ${whenCustom ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
+                className={`flex min-h-11 flex-1 items-center justify-center rounded-lg text-[12.5px] font-semibold transition-colors ${whenCustom ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
               >
                 Otro día
               </button>
@@ -1402,7 +1411,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                   const pad = (n: number) => String(n).padStart(2, '0');
                   setWhenValue(`${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}T08:00`);
                 }}
-                className="rounded-full border border-[#5eead4]/50 px-3 py-1 text-[12px] font-bold text-[#5eead4]"
+                className="inline-flex min-h-11 items-center rounded-full border border-[#5eead4]/50 px-3.5 text-[12px] font-bold text-[#5eead4]"
               >
                 Mañana a las 8:00
               </button>
@@ -1422,6 +1431,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               ? voiceNow ? `${L('Grabando la voz de', 'Recording the voice of')} ${short}…` : L('Enviando…', 'Sending…')
               : video ? `${L('Enviar vídeo como', 'Send video as')} ${short}` : photo ? `${L('Enviar foto como', 'Send photo as')} ${short}` : voiceNow ? `${L('Enviar con la voz de', 'Send with the voice of')} ${short}` : `${L('Enviar como', 'Send as')} ${short}`}
           </button>
+          {/* Antes del primer mensaje del portal (el primer saludo): que tengan el móvil listo para grabar la reacción.
+              Va DEBAJO del compositor: el consejo no empuja nunca al campo de texto ni al botón de enviar. */}
+          {!hayMensajeDelPersonaje && <RecordPrepCard roomKey={token} />}
         </footer>
         ))}
 
@@ -1437,7 +1449,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             onClose={() => setPlanner(false)}
             onDone={(n) => {
               setPlanner(false);
-              setNotice({ tone: 'ok', msg: `${n} mensaje${n === 1 ? '' : 's'} programado${n === 1 ? '' : 's'}. ${short} los enviará a su hora.` });
+              setNotice({ tone: 'ok', msg: `${n} mensaje${n === 1 ? '' : 's'} programado${n === 1 ? '' : 's'}. ${short} los ${enPlural(character.id, 'enviará', 'enviarán')} a su hora.` });
               void refresh();
             }}
           />
@@ -1537,12 +1549,12 @@ function PanelMessage({
         {m.kind === 'voice' && !child && m.text && <p className="mt-1.5 border-t border-black/10 pt-1.5 text-[13px] leading-snug text-[#5b3a1e]">“{m.text}”</p>}
         <p className="mt-1 text-right text-[10.5px] opacity-60">{m.pending ? `Se entregará ${fmtWhen(m.at)}` : fmtTime(m.at)}</p>
         {m.pending && !child && (
-          <button type="button" onClick={() => onCancel(m.id)} className="mt-1.5 w-full rounded-lg border border-black/15 py-1 text-[12px] font-semibold text-[#8a1a1f] active:bg-black/5">
+          <button type="button" onClick={() => onCancel(m.id)} className="mt-1.5 flex min-h-11 w-full items-center justify-center rounded-lg border border-black/15 text-[12px] font-semibold text-[#8a1a1f] active:bg-black/5">
             Cancelar este mensaje
           </button>
         )}
         {editable && !editing && (
-          <button type="button" onClick={() => { setDraft(m.text ?? ''); setEditing(true); }} className="mt-1.5 w-full rounded-lg py-1 text-[11.5px] font-semibold text-[#5b3a1e]/80 underline-offset-2 hover:underline">
+          <button type="button" onClick={() => { setDraft(m.text ?? ''); setEditing(true); }} className="mt-1.5 flex min-h-11 w-full items-center justify-center rounded-lg text-[11.5px] font-semibold text-[#5b3a1e]/80 underline-offset-2 hover:underline">
             Corregir texto
           </button>
         )}
@@ -1565,11 +1577,11 @@ function PanelMessage({
                 type="button"
                 disabled={m.kind === 'text' && draft.trim().length === 0}
                 onClick={async () => { if (await onEdit(m.id, draft.trim())) setEditing(false); }}
-                className="flex-1 rounded-md bg-[#8a1a1f] py-1 text-[12px] font-bold text-white disabled:opacity-40"
+                className="min-h-11 flex-1 rounded-md bg-[#8a1a1f] text-[12px] font-bold text-white disabled:opacity-40"
               >
                 Guardar corrección
               </button>
-              <button type="button" onClick={() => setEditing(false)} className="rounded-md border border-black/15 px-2.5 py-1 text-[12px] font-semibold">Cancelar</button>
+              <button type="button" onClick={() => setEditing(false)} className="min-h-11 rounded-md border border-black/15 px-3 text-[12px] font-semibold">Cancelar</button>
             </div>
           </div>
         )}
@@ -1577,11 +1589,11 @@ function PanelMessage({
           asking ? (
             <div role="alertdialog" aria-label="Confirmar borrado" className="mt-1.5 flex items-center gap-2 rounded-lg bg-black/5 px-2 py-1.5 text-[12px] text-[#8a1a1f]">
               <span className="flex-1 font-semibold">¿Borrar este mensaje para los dos?</span>
-              <button type="button" onClick={() => { setAsking(false); onErase(m.id); }} className="rounded-md bg-[#8a1a1f] px-2.5 py-1 font-bold text-white">Sí, borrar</button>
-              <button type="button" onClick={() => setAsking(false)} className="rounded-md border border-black/15 px-2.5 py-1 font-semibold">No</button>
+              <button type="button" onClick={() => { setAsking(false); onErase(m.id); }} className="inline-flex min-h-11 items-center rounded-md bg-[#8a1a1f] px-3 font-bold text-white">Sí, borrar</button>
+              <button type="button" onClick={() => setAsking(false)} className="inline-flex min-h-11 items-center rounded-md border border-black/15 px-3 font-semibold">No</button>
             </div>
           ) : (
-            <button type="button" onClick={() => setAsking(true)} className="mt-1.5 w-full rounded-lg py-1 text-[11.5px] font-semibold text-[#5b3a1e]/70 underline-offset-2 hover:underline">
+            <button type="button" onClick={() => setAsking(true)} className="mt-1.5 flex min-h-11 w-full items-center justify-center rounded-lg text-[11.5px] font-semibold text-[#5b3a1e]/70 underline-offset-2 hover:underline">
               Borrar mensaje
             </button>
           )
