@@ -14,6 +14,7 @@ import { PITURDA_LOGO_SRC } from '@/lib/piturda-logo';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { CompartirPortada } from './CompartirPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
+import { InocentadaReyes } from './InocentadaReyes';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
@@ -161,6 +162,15 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         <div className="mb-10">
           <LandingVideo soloReyes={hero.phase === 'reyes'} />
         </div>
+
+        {/* La inocentada a los Reyes (28-dic), junto a «Míralo en acción»: bloque estacional
+            que solo sale en fase 'reyes'. El 7 de enero, al pasar la portada a 'raton',
+            desaparece solo, sin tocar código. */}
+        {hero.phase === 'reyes' && (locale === 'es' || locale === 'es-419') && (
+          <div className="mb-10">
+            <InocentadaReyes />
+          </div>
+        )}
 
         {/* En fase de Reyes, los dos que no salen en la foto quedan en una tarjeta mínima
             (sin segunda demo completa): el Ratoncito (trabaja todo el año) y el Apalpador
