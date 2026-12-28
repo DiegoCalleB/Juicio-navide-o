@@ -359,6 +359,9 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
                 <span className="block text-[14px] font-bold text-[#fff6dc]">{group.ids.length === 1 ? c.name : c.shortName}</span>
                 <span className="block text-[11px] leading-tight text-[#fff6dc]/55">{c.tagline}</span>
               </span>
+              {id === 'raton_perez' && billing.extraPortals && billing.annual && !hasPass && (
+                <span className="shrink-0 rounded-full bg-[#f6d77a] px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-[#2a0f4a]">Pase anual</span>
+              )}
             </label>
           );
         })}
@@ -454,7 +457,12 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
             <div className="flex items-center gap-3 rounded-2xl border border-[#f6d77a] bg-[#f6d77a]/10 p-3">
               <RoyalAvatar character={picked} size={52} />
               <div className="min-w-0 flex-1">
-                <p className="text-[15px] font-bold text-[#fff6dc]">{characterId === 'duende_chispa' ? 'Elfo travieso' : picked.name}</p>
+                <p className="flex flex-wrap items-center gap-2 text-[15px] font-bold text-[#fff6dc]">
+                  <span>{characterId === 'duende_chispa' ? 'Elfo travieso' : picked.name}</span>
+                  {characterId === 'raton_perez' && billing.extraPortals && billing.annual && !hasPass && (
+                    <span className="rounded-full bg-[#f6d77a] px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-[#2a0f4a]">Pase anual</span>
+                  )}
+                </p>
                 <p className="text-[12px] leading-tight text-[#fff6dc]/60">{picked.tagline}</p>
               </div>
               <button type="button" onClick={() => setPickerOpen(true)} aria-label="Cambiar de personaje" className="shrink-0 rounded-full border border-white/25 px-3 py-1.5 text-[13px] font-semibold text-[#fff6dc] active:scale-95">
@@ -584,19 +592,19 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
       {trialUsed && billing.enabled && <PassOffer billing={billing} title={billing.annual ? 'Pase anual' : 'Pase de Navidad'} tone="landing" />}
       {passRequired && billing.extraPortals && <PassOffer billing={billing} title="Seguir la aventura con todos los seres mágicos" tone="landing" extra noTrack={isTestName(childName) || isTestName(alias) || extras.some((x) => isTestName(x.name))} />}
 
+      {!billing.enabled && billing.extraPortals && !hasPass && (
+        <p data-extra-note className="rounded-2xl border border-[#f6d77a]/25 bg-[#f6d77a]/[.05] p-3 text-center text-[13px] leading-snug text-[#fff6dc]/80">
+          {billing.annual
+            ? <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. El portal del Ratoncito Pérez y cualquier ser más se abren con el Pase anual ({billing.price}, pago único), que los incluye todos para todos tus peques durante 12 meses y ayuda a mantener la web.</>
+            : <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si la aventura sigue con más seres, el Pase de Navidad ({billing.price}, pago único) los abre todos para todos tus peques, hasta el 20 de enero, y ayuda a mantener la web.</>}
+        </p>
+      )}
       <button type="submit" disabled={pending}
         className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] shadow-lg disabled:opacity-60">
         {pending ? 'Abriendo el portal…' : extras.length > 0 ? `Abrir los ${extras.length + 1} portales` : 'Abrir el portal'}
       </button>
       {billing.enabled && !hasPass && (
         <p className="text-center text-xs text-[#fff6dc]/50">Gratis 3 días · después, {billing.annual ? 'Pase anual' : 'Pase de Navidad'} {billing.price} (pago único)</p>
-      )}
-      {!billing.enabled && billing.extraPortals && !hasPass && (
-        <p data-extra-note className="text-center text-xs text-[#fff6dc]/50">
-          {billing.annual
-            ? <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. El portal del Ratoncito Pérez y cualquier ser más se abren con el Pase anual ({billing.price}, pago único), que los incluye todos para todos tus peques durante 12 meses y ayuda a mantener la web.</>
-            : <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta. Si la aventura sigue con más seres, el Pase de Navidad ({billing.price}, pago único) los abre todos para todos tus peques, hasta el 20 de enero, y ayuda a mantener la web.</>}
-        </p>
       )}
       <button type="button" onClick={() => goStep(1)} className="mx-auto block text-[13px] text-[#fff6dc]/60 underline underline-offset-2">
         ← Volver
