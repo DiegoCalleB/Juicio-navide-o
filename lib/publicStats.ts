@@ -55,7 +55,7 @@ export function ultimosSeguidores(filas: FilaSeguidores[], respaldo: SeguidoresR
   return {
     tiktok: tt?.followers ?? respaldo.tiktok,
     instagram: ig?.followers ?? respaldo.instagram,
-    actualizadoEl: dias.length ? dias[dias.length - 1] : respaldo.actualizadoEl,
+    actualizadoEl: dias[dias.length - 1] ?? respaldo.actualizadoEl,
   };
 }
 
