@@ -12,7 +12,11 @@ export const viewport: Viewport = { themeColor: '#1d0b3a' };
 export function generateMetadata(): Metadata {
   // El protagonista sigue a la temporada: en fase de Reyes mandan los Reyes Magos.
   const esReyes = heroFor(siteNow()).phase === 'reyes';
-  return { title: esReyes ? 'Pruébalo gratis · Los Reyes Magos para tu peque' : 'Pruébalo gratis · Papá Noel para tu peque', robots: { index: false, follow: false } };
+  return {
+    title: esReyes ? 'Pruébalo gratis · Los Reyes Magos para tu peque' : 'Pruébalo gratis · Papá Noel para tu peque',
+    description: 'Esto es lo que recibe tu peque: un chat privado donde el personaje le saluda por su nombre y le escribe con el texto que preparas tú. Sin cuentas, sin cámara y sin desconocidos: entra solo quien tú elijas, y se borra cuando quieras.',
+    robots: { index: false, follow: false },
+  };
 }
 
 const PASOS = [
