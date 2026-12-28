@@ -10,15 +10,18 @@ const supabaseHost = (() => {
 
 const isDev = process.env.NODE_ENV !== 'production';
 
+// YouTube solo aparece en el bloque estacional de la inocentada (portada, fase 'reyes'):
+// i.ytimg.com sirve la miniatura de la fachada y el embed (youtube-nocookie/youtube.com)
+// carga al pulsar; sin estos dos huecos la CSP dejaba el vídeo bloqueado en silencio.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${supabaseHost}`,
+  `img-src 'self' data: blob: ${supabaseHost} https://i.ytimg.com`,
   `connect-src 'self' ${supabaseHost}${isDev ? ' ws:' : ''}`,
   `media-src 'self' blob: ${supabaseHost}`,
   "font-src 'self'",
-  "frame-src https://www.instagram.com",
+  "frame-src https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com",
   "frame-ancestors https://diegodelacalle.vercel.app",
   "base-uri 'self'",
   "form-action 'self'",
