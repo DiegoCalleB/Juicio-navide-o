@@ -52,7 +52,6 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
           <p className="font-serif text-[17px] text-[#f6d77a]">{BRAND}</p>
           <span className="w-16" />
         </nav>
-        {!billing.enabled && billing.donations && <DonateCard variante={donarV} className="mx-auto mb-8 max-w-md" />}
         {billing.enabled ? (
           <>
             <PricingSection billing={billing} />
@@ -73,15 +72,33 @@ export default async function PreciosPage({ searchParams }: { searchParams: Prom
               <li>✓ Lo borras cuando quieras</li>
             </ul>
             {billing.extraPortals && (
-              <p className="mx-auto mt-4 max-w-xs text-[12.5px] leading-snug text-[#fff6dc]/60">
+              <p className="mx-auto mt-4 max-w-xs text-[13px] leading-snug text-[#fff6dc]/70">
                 {billing.annual
-                  ? <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. El portal del Ratoncito Pérez —que trabaja todo el año— y cualquier ser más se abren con el Pase anual ({billing.price}, pago único), que los incluye todos durante 12 meses y ayuda a mantener la web. Y si ya tenéis portales abiertos, no cambia nada: siguen siendo vuestros y gratis.</>
-                  : <>Los dos primeros seres mágicos de cada peque son gratis, sin tarjeta, para todos los peques de tu familia. Si quieres que les escriban todos los seres mágicos, el Pase de Navidad ({billing.price}, pago único, hasta el 20 de enero) los abre todos y ayuda a mantener la web. Y si ya tenéis portales abiertos, no cambia nada: siguen siendo vuestros y gratis.</>}
+                  ? 'Los dos primeros seres mágicos de cada peque son gratis. El Ratoncito Pérez y cualquier ser más se abren con el Pase anual: te lo cuento justo aquí debajo.'
+                  : 'Los dos primeros seres mágicos de cada peque son gratis. Si quieres que les escriban todos, el Pase de Navidad te espera justo aquí debajo.'}
               </p>
             )}
             <div className="mt-6"><Link href="/crear" className={BTN_PRIMARY}>Abrir el portal de mi peque</Link></div>
           </section>
         )}
+        {!billing.enabled && billing.extraPortals && (
+          <section aria-labelledby="pase-titulo" className="mx-auto mt-6 max-w-md rounded-3xl border-2 border-[#f6d77a]/50 bg-[#1d0b3a]/85 px-4 py-6 text-center shadow-2xl">
+            <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#f6d77a]/80">{billing.annual ? 'Pase anual' : 'Pase de Navidad'}</p>
+            <h2 id="pase-titulo" className="mt-1 font-serif text-[26px] leading-tight text-[#fff6dc]">{billing.annual ? 'Todos los seres mágicos, todo el año' : 'Todos los seres mágicos, toda la Navidad'}</h2>
+            <p className="mt-3 font-serif text-[46px] leading-none text-[#f6d77a]">{billing.price}</p>
+            <p className="mt-1.5 text-[13px] font-semibold text-[#fff6dc]/75">Pago único · Sin suscripción · Sin nada que cancelar</p>
+            <ul className="mx-auto mt-4 max-w-xs space-y-1 text-left text-[13.5px] leading-snug text-[#fff6dc]/85">
+              <li>✓ Todos los seres mágicos, el Ratoncito Pérez incluido</li>
+              <li>✓ Para todos los peques de tu familia</li>
+              <li>✓ {billing.annual ? 'Vale durante 12 meses desde que lo activas' : 'Vale hasta el 20 de enero'}</li>
+              <li>✓ Ayuda a mantener la web</li>
+            </ul>
+            <p className="mx-auto mt-4 max-w-xs text-[13px] leading-snug text-[#fff6dc]/70">
+              Se compra desde el panel de padres de tu portal, en un minuto y sin crear ninguna cuenta. Y si ya tenéis portales abiertos, no cambia nada: siguen siendo vuestros y gratis.
+            </p>
+          </section>
+        )}
+        {!billing.enabled && billing.donations && <DonateCard variante={donarV} className="mx-auto mt-8 max-w-md" />}
         <section aria-labelledby="compartir-precios" className="mx-auto mt-8 max-w-md rounded-2xl border border-white/10 bg-white/[.04] p-4 text-center">
           <h2 id="compartir-precios" className="font-serif text-[18px] leading-snug text-[#fff6dc]">Si no puedes apoyar con dinero, compártelo con tus amigos</h2>
           <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/70">Mándalo por WhatsApp o en tus redes a las familias que conozcas. Empezar es gratis.</p>
