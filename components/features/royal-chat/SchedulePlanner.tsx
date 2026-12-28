@@ -3,6 +3,8 @@
 import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { useMemo, useState, type ReactNode } from 'react';
 import { fillChild, type CharacterPlan, type CharacterProfile } from '@/lib/characters';
+import { appendDictado } from '@/lib/dictado';
+import { DictadoBoton } from './DictadoBoton';
 import { IconClose } from './icons';
 import type { ApiResult } from './mapping';
 
@@ -162,6 +164,9 @@ export function SchedulePlanner({ token, character, childName, mode, aviso, onCl
                 aria-label={L(`Texto del mensaje de las ${r.time}`, `Text of the ${r.time} message`)}
                 className="mt-2.5 w-full resize-none rounded-xl border border-white/15 bg-[#0a1220] px-3 py-2 text-[14px] leading-snug text-[#e8f1ff] focus:border-[#5eead4] focus:outline-none"
               />
+              <div className="mt-2">
+                <DictadoBoton token={token} onText={(t) => setRow(i, { text: appendDictado(r.text, t, MAX_CHARS) })} />
+              </div>
             </div>
           ))}
 
