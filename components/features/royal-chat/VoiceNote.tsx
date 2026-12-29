@@ -34,10 +34,16 @@ interface VoiceNoteProps {
   src?: string;
   /** Vista del peque: botón grande, retrato que respira al hablar y onda viva. El panel de los padres no lo usa. */
   kid?: boolean;
+  /** La cadena de voz pide que esta nota simulada suene (borde de subida) o pare (borde de bajada). */
+  autoStart?: boolean;
+  /** Avisa de que esta nota ha empezado a sonar, real o simulada (para marcarla como escuchada). */
+  onPlayStart?: (id: string) => void;
+  /** Avisa de que la reproducción simulada ha llegado al final (la cadena decide cuál sigue). */
+  onSimEnd?: (id: string) => void;
 }
 
 /** Nota de voz: onda determinista; con `src` reproduce audio real (progreso vía rAF). */
-export function VoiceNote({ id, followUps, duration, seed, mine, character, src, kid = false }: VoiceNoteProps) {
+export function VoiceNote({ id, followUps, duration, seed, mine, character, src, kid = false, autoStart = false, onPlayStart, onSimEnd }: VoiceNoteProps) {
   const L = useChoose();
   const bars = useMemo(() => waveform(seed), [seed]);
   const real = Boolean(src && id);
@@ -46,6 +52,10 @@ export function VoiceNote({ id, followUps, duration, seed, mine, character, src,
   const [, force] = useState(0);
   const startRef = useRef(0);
   const rafRef = useRef(0);
+  const playStartRef = useRef(onPlayStart);
+  playStartRef.current = onPlayStart;
+  const simEndRef = useRef(onSimEnd);
+  simEndRef.current = onSimEnd;
 
   // Con audio real, el estado vive en el reproductor compartido.
   useEffect(() => (real ? player.subscribe(() => force((n) => n + 1)) : undefined), [real]);
@@ -57,6 +67,25 @@ export function VoiceNote({ id, followUps, duration, seed, mine, character, src,
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
+  // Al empezar a sonar (real o simulada), quien escucha la marca como oída.
+  useEffect(() => {
+    if (playing && id) playStartRef.current?.(id);
+  }, [playing, id]);
+
+  // La cadena con notas simuladas: arranca en el borde de subida de
+  // `autoStart` y para en el de bajada (el toque manual no pelea con la cadena).
+  const prevAutoRef = useRef(false);
+  useEffect(() => {
+    if (real) return;
+    const was = prevAutoRef.current;
+    prevAutoRef.current = autoStart;
+    if (autoStart && !was) setSimPlaying(true);
+    else if (!autoStart && was) {
+      setSimPlaying(false);
+      setProgress(0);
+    }
+  }, [autoStart, real]);
+
   useEffect(() => {
     if (!playing) return;
     startRef.current = performance.now() - progress * duration * 1000;
@@ -65,6 +94,7 @@ export function VoiceNote({ id, followUps, duration, seed, mine, character, src,
       setProgress(p);
       if (!real && p >= 1) {
         setSimPlaying(false);
+        if (id) simEndRef.current?.(id);
         setTimeout(() => setProgress(0), 400);
         return;
       }

@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CHILD_AUDIO_ENABLED } from '@/lib/features';
 import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { ARRIVAL, COUNTDOWN_WINDOW, daysUntil } from '@/lib/daysUntil';
 import { playChime } from '@/lib/chime';
 import { vibrate } from '@/lib/haptics';
+import { chainFrom, nextChainId } from '@/lib/listenAll';
 import { MAX_VOICE_SECONDS } from '@/lib/royal';
 import { IconBack, IconCamera, IconClose, IconMic, IconSeal, IconSend, IconStar } from './icons';
 import { Garland, MagicScene } from './MagicScene';
-import { voiceFollowUps } from './mapping';
 import { OrientPhoto } from './OrientPhoto';
 import { PhotoPicker } from './PhotoPicker';
 import { RoyalAvatar } from './RoyalAvatar';
@@ -46,6 +46,8 @@ interface RoyalChatProps {
   closedNote?: string | null;
   /** Enseña «faltan N días para…» (solo en el portal real del peque, en castellano o inglés). */
   countdown?: boolean;
+  /** Clave local para recordar qué notas ya se han escuchado en este dispositivo (portal real). Sin ella, solo memoria (demo). */
+  heardKey?: string;
 }
 
 export type KingActivity = 'recording' | 'typing' | null;
@@ -71,6 +73,7 @@ export function RoyalChat({
   onToggleCaps,
   closedNote = null,
   countdown = false,
+  heardKey,
 }: RoyalChatProps) {
   const L = useChoose();
   const locale = useLocale();
@@ -99,6 +102,78 @@ export function RoyalChat({
     el?.scrollTo({ top: el.scrollHeight, behavior: firstScroll.current ? 'auto' : 'smooth' });
     firstScroll.current = false;
   }, [messages.length, busy]);
+
+  // ── Cadena de voz estilo WhatsApp: al sonar una nota del personaje, al
+  // terminar suena la siguiente suya de la conversación, y así hasta la última.
+  // Con audio real la encadena el reproductor compartido (los `followUps` de
+  // cada nota ya son toda la cadena); aquí solo se conduce la cadena simulada
+  // de la demo y se marca cada nota como escuchada al empezar a sonar. ──
+  const heardRef = useRef<Set<string>>(new Set());
+  const [chainIds, setChainIds] = useState<string[] | null>(null);
+  const [simCurrent, setSimCurrent] = useState<string | null>(null);
+  const chainRef = useRef<string[] | null>(null);
+  chainRef.current = chainIds;
+  const simRef = useRef<string | null>(null);
+  simRef.current = simCurrent;
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
+
+  // Lo ya escuchado se recuerda en este dispositivo (el mismo patrón que la
+  // sorpresa o las mayúsculas): al volver, una nota ya oída no cuenta como nueva.
+  useEffect(() => {
+    if (!heardKey) return;
+    try {
+      const raw = window.localStorage.getItem(heardKey);
+      if (raw) heardRef.current = new Set(JSON.parse(raw) as string[]);
+    } catch {
+      /* sin almacenamiento: todo cuenta como nuevo */
+    }
+  }, [heardKey]);
+
+  const markHeard = useCallback(
+    (id: string) => {
+      if (heardRef.current.has(id)) return;
+      heardRef.current.add(id);
+      if (!heardKey) return;
+      try {
+        window.localStorage.setItem(heardKey, JSON.stringify([...heardRef.current].slice(-80)));
+      } catch {
+        /* sin almacenamiento */
+      }
+    },
+    [heardKey],
+  );
+
+  // Una nota ha empezado a sonar: se marca como escuchada. Si es simulada y
+  // no es la continuación automática de la cadena, es un toque del peque:
+  // la cadena (re)nace desde esa nota. Con audio real no hay nada que
+  // conducir: el reproductor ya lleva la cadena en su cola.
+  const handlePlayStart = useCallback(
+    (id: string) => {
+      const m = messagesRef.current.find((x) => x.id === id);
+      if (!m || m.kind !== 'voice' || m.from !== 'king') return;
+      markHeard(id);
+      if (m.src) return;
+      if (simRef.current === id) return;
+      setSimCurrent(null);
+      setChainIds(chainFrom(messagesRef.current, id).map((n) => n.id));
+    },
+    [markHeard],
+  );
+
+  // Una nota simulada ha terminado: la cadena sigue con la siguiente del
+  // personaje o se acaba (y no suena nada más hasta el próximo toque).
+  const handleSimEnd = useCallback((id: string) => {
+    const ids = chainRef.current;
+    if (!ids || !ids.includes(id)) return;
+    if (simRef.current !== null && simRef.current !== id) return;
+    const next = nextChainId(ids, id);
+    if (next) setSimCurrent(next);
+    else {
+      setSimCurrent(null);
+      setChainIds(null);
+    }
+  }, []);
 
   const finish = async () => {
     const rec = await stop();
@@ -206,7 +281,10 @@ export function RoyalChat({
               character={character}
               onOpenPhoto={setLightbox}
               onOpenVideo={setVideoBox}
-              followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.src : undefined })) : undefined}
+              followUps={m.kind === 'voice' ? chainFrom(messages, m.id).slice(1).filter((n): n is { id: string; src: string } => typeof n.src === 'string') : undefined}
+              onPlayStart={handlePlayStart}
+              simAutoStart={simCurrent === m.id}
+              onSimEnd={handleSimEnd}
             />
           ))}
 
@@ -351,7 +429,7 @@ export function RoyalChat({
   );
 }
 
-function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[] }) {
+function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps, onPlayStart, simAutoStart, onSimEnd }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[]; onPlayStart?: (id: string) => void; simAutoStart?: boolean; onSimEnd?: (id: string) => void }) {
   const L = useChoose();
   if (message.from === 'system' && message.kind === 'text') {
     return (
@@ -373,7 +451,7 @@ function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { m
       <div className={`relative max-w-[82%] shadow-md ${shell} ${message.kind === 'photo' || message.kind === 'video' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}>
         {!mine && (message.kind === 'text' || message.kind === 'voice') && <Sparkles />}
         {message.kind === 'text' && <p className={`whitespace-pre-line leading-snug ${mine ? 'text-[15px]' : 'text-[17.5px]'}`}>{message.text}</p>}
-        {message.kind === 'voice' && <VoiceNote kid id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={character} src={message.src} />}
+        {message.kind === 'voice' && <VoiceNote kid id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={character} src={message.src} autoStart={simAutoStart} onPlayStart={onPlayStart} onSimEnd={onSimEnd} />}
         {message.kind === 'photo' && (
           <figure className="w-64">
             {message.src ? (
