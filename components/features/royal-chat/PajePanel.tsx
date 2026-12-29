@@ -5,7 +5,8 @@ import { vibrate } from '@/lib/haptics';
 import { trackClick } from '@/lib/clientEvents';
 import { appendDictado, dictadoExtForMime, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
 import { enPlural, esPersonajePlural } from '@/lib/plural';
-import { seasonPhase } from '@/lib/brand';
+import { heroFor, seasonPhase } from '@/lib/brand';
+import { estadoPresencia } from '@/lib/presencia';
 import { frasesApertura } from '@/lib/frases-apertura';
 import { DictadoBoton } from './DictadoBoton';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
@@ -216,7 +217,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [shared, setShared] = useState(false);
   const [recordHere, setRecordHere] = useState(false);
   const [minimized, setMinimized] = useState(false);
-  const [presence, setPresence] = useState<{ online: boolean; openedAt?: string } | null>(null);
+  const [presence, setPresence] = useState<{ online: boolean; openedAt?: string; visitedAt?: string } | null>(null);
   const openedSeen = useRef<string | undefined>(undefined);
   const [planner, setPlanner] = useState(false);
   const [ideasOpen, setIdeasOpen] = useState<boolean | 'quick'>(false);
@@ -313,7 +314,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   }, []);
 
   const onPresence = useCallback(
-    (p: { online: boolean; openedAt?: string }) => {
+    (p: { online: boolean; openedAt?: string; visitedAt?: string }) => {
       setPresence(p);
       if (p.openedAt && p.openedAt !== openedSeen.current) {
         const first = openedSeen.current === undefined;
@@ -706,6 +707,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   };
 
   const activeMoment = character.moments.find((m) => m.id === momentId) ?? character.moments[0];
+  // La espera también se vive en el panel (V8): la cuenta atrás de la temporada que ya ve
+  // el peque en su portal, en la misma línea de presencia y sin añadir ni un bloque.
+  const cuentaAtras = heroFor().countdown;
+  const estadoPres = presence ? estadoPresencia(presence) : null;
   // Prueba gratis: unos pocos mensajes con voz (el servidor también lo comprueba).
   const voiceUsed = messages.filter((m) => m.from === 'king' && m.kind === 'voice').length;
   const trialVoiceLeft = access.plan === 'trial' ? Math.max(0, TRIAL_VOICE_MESSAGES - voiceUsed) : null;
@@ -814,11 +819,14 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <div role="status" aria-live="polite" className={`flex items-center gap-2.5 border-b border-white/10 px-4 py-1.5 text-[12.5px] ${presence.openedAt ? 'bg-[#7ee2a8]/10' : 'bg-white/[.03]'}`}>
             <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${presence.online ? 'bg-[#7ee2a8] shadow-[0_0_8px_#7ee2a8]' : 'bg-white/25'}`} />
             <p className="min-w-0 flex-1 leading-snug text-[#e8f1ff]/85">
-              {presence.openedAt
-                ? <><span className="font-semibold text-[#7ee2a8]">🎁 {childName} abrió el mensaje</span> a las {fmtTime(presence.openedAt)}{presence.online ? '' : ' · ahora no está en el portal'}</>
-                : presence.online
-                  ? <>{childName} está en el portal, esperando a {short}</>
-                  : <>{childName} aún no ha abierto el enlace</>}
+              {cuentaAtras && <span className="font-semibold text-[#f6d77a]">{cuentaAtras} · </span>}
+              {estadoPres === 'abierto'
+                ? <><span className="font-semibold text-[#7ee2a8]">🎁 {childName} abrió el mensaje</span> a las {fmtTime(presence.openedAt!)}{presence.online ? '' : ' · ahora no está en el portal'}</>
+                : estadoPres === 'dentro-sin-abrir'
+                  ? <>{childName} está en su portal ahora · aún no ha abierto su mensaje</>
+                  : estadoPres === 'entro-sin-abrir'
+                    ? <><span className="font-semibold text-[#7ee2a8]">{childName} ya entró en su portal</span> a las {fmtTime(presence.visitedAt!)} · aún no ha abierto su mensaje</>
+                    : <>{childName} aún no ha llegado a su portal</>}
             </p>
             {presence.openedAt && messages.length === 0 && (
               <button type="button" onClick={() => setMomentId('primero')} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#5eead4] px-3.5 text-[12px] font-bold text-[#04302b] active:scale-95">

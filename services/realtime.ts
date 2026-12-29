@@ -11,8 +11,8 @@ export type Audience = 'child' | 'parent';
 export type RoomEvent =
   | { type: 'refresh' }
   | { type: 'typing'; from: Audience }
-  /** El niño entra o sale del portal (solo se avisa a los padres). `openedAt` = cuándo abrió el mensaje de entrada. */
-  | { type: 'presence'; online: boolean; openedAt?: string };
+  /** El niño entra o sale del portal (solo se avisa a los padres). `openedAt` = cuándo abrió el mensaje de entrada; `visitedAt` = cuándo entró en su portal por primera vez (aunque aún no haya abierto el mensaje). */
+  | { type: 'presence'; online: boolean; openedAt?: string; visitedAt?: string };
 
 type Listener = (event: RoomEvent) => void;
 
@@ -28,6 +28,10 @@ const bus = () => (g.__roomBus ??= new Map());
 const gOpened = globalThis as unknown as { __roomOpened?: Map<string, string> };
 const opened = () => (gOpened.__roomOpened ??= new Map());
 
+/** Cuándo entró el niño en su portal por primera vez (en memoria; se pierde al reiniciar). Simétrico a `opened`: permite distinguir «no ha llegado» de «llegó y aún no ha abierto». */
+const gVisited = globalThis as unknown as { __roomVisited?: Map<string, string> };
+const visited = () => (gVisited.__roomVisited ??= new Map());
+
 export const MAX_SUBSCRIBERS_PER_ROOM = 8;
 
 export function subscribe(roomId: string, audience: Audience, listener: Listener): (() => void) | null {
@@ -36,6 +40,7 @@ export function subscribe(roomId: string, audience: Audience, listener: Listener
   if (set.size >= MAX_SUBSCRIBERS_PER_ROOM) return null;
   const sub: Subscriber = { audience, listener };
   const wasOnline = audience === 'child' && childOnline(roomId);
+  if (audience === 'child') markVisited(roomId);
   set.add(sub);
   room.set(roomId, set);
   if (audience === 'child' && !wasOnline) publish(roomId, presenceEvent(roomId, true), 'parent');
@@ -53,7 +58,15 @@ export function childOnline(roomId: string): boolean {
 
 export function presenceEvent(roomId: string, online = childOnline(roomId)): RoomEvent {
   const openedAt = opened().get(roomId);
-  return { type: 'presence', online, ...(openedAt ? { openedAt } : {}) };
+  const visitedAt = visited().get(roomId);
+  return { type: 'presence', online, ...(openedAt ? { openedAt } : {}), ...(visitedAt ? { visitedAt } : {}) };
+}
+
+/** El niño ha entrado en su portal: se anota la primera vez (las siguientes no mueven la hora). */
+export function markVisited(roomId: string): void {
+  if (visited().has(roomId)) return;
+  if (visited().size > 5000) visited().clear();
+  visited().set(roomId, new Date().toISOString());
 }
 
 /** El niño ha abierto el mensaje de entrada: se avisa a los padres. */
