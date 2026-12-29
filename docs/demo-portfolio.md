@@ -67,3 +67,27 @@ Los navegadores no dejan sonar audio sin un primer gesto en la propia vista:
   con el reproductor compartido de siempre).
 - Las notas del peque hacia los padres no suenan solas nunca: se escuchan
   tocándolas, como en el panel de verdad.
+
+## También en la portada de lineamagica.es
+
+La misma sala y las mismas dos vistas viven en la portada, justo tras el bloque
+«Míralo en acción», en la sección «Pruébalo en vivo: escribe como padre,
+escúchalo como tu peque» (`DemoDoble.tsx`). Allí la sección nace como fachada
+ligera (titular, invitación y botón) y los iframes solo se montan al tocar
+«Probar la demo en vivo»: en reposo no se hace ni una petición de la demo.
+
+Medición propia de la portada (detalle/origen `web` en las tres listas de la
+casa, para no mezclarla con la superficie del portfolio):
+
+- `demo_doble_vista`: la fachada entra en pantalla (una por pestaña).
+- `demo_doble_inicio`: se toca el botón y se montan las dos vistas.
+- `demo_doble_ciclo`: con la demo abierta se completa el ciclo (mensaje nuevo
+  del personaje y, después, respuesta del peque). La sección lo detecta
+  sondeando la sala cada 5 s mientras está abierta (máx. 12 min). Como la sala
+  es compartida, el evento certifica que el ciclo ocurrió a la vista de quien
+  mira, no necesariamente que lo hiciera esa misma persona.
+
+El tope diario de respuestas con voz (`DEMO_DAILY_REPLY_LIMIT`, 120/día) es
+ÚNICO para las dos superficies — portada y portfolio comparten contador, además
+de los topes globales de voz de los portales —: entre las dos no pueden gastar
+más de ese techo en audios generados al día.
