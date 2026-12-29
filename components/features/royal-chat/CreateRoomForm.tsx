@@ -155,7 +155,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         const res = await createRoomAction({ ...k.payload, ...(familyToken ? { familyToken } : {}), ...(i === 0 && !familyToken && familyName.trim() ? { familyName: familyName.trim() } : {}) });
         if (!res.ok) {
           if (res.error.code === 'TRIAL_USED') setTrialUsed(true);
-          if (res.error.code === 'PASS_REQUIRED') setPassRequired(true);
+          if (res.error.code === 'PASS_REQUIRED' || res.error.code === 'RATON_PASS_REQUIRED') setPassRequired(true);
           setError(done.length > 0 ? `${res.error.message} (Se han abierto ${done.length} de ${kids.length} portales.)` : res.error.message);
           break;
         }

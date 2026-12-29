@@ -147,6 +147,10 @@ export async function createRoom(
     const pass = input.passToken ? await checkPass(input.passToken) : null;
     if (pass?.state === 'ok' && pass.pass) passId = pass.pass.id;
     else if (familyPassId && (await checkPassById(familyPassId))) passId = familyPassId;
+    // La puerta del Ratoncito con cuota libre NO es «cuota agotada»: error propio con
+    // los seres gratis que aún le quedan al peque, para que el texto diga la verdad
+    // de esta familia (S7). Con la cuota llena manda PASS_REQUIRED, como siempre.
+    else if (ratoncitoNeedsPass(input.characterId, kidBeings, familyRatonPortals) && kidBeings.size < FREE_GROUPS_PER_KID) throw new RoomError('RATON_PASS_REQUIRED', FREE_GROUPS_PER_KID - kidBeings.size);
     else throw new RoomError('PASS_REQUIRED');
   }
   const familySeed = newFamilySeed();
