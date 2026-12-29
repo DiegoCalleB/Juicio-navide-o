@@ -36,7 +36,8 @@ function markSeen(token: string): void {
  * abre el mensaje con un toque (que además desbloquea el sonido). Se ve una
  * sola vez por dispositivo. El chat ya está cargando por debajo.
  */
-export function NorthPoleIntro({ token, character, childName, onOpen }: { token: string; character: Character; childName: string; onOpen: () => void }) {
+export function NorthPoleIntro({ token, apiBase, character, childName, onOpen }: { token: string; apiBase?: string; character: Character; childName: string; onOpen: () => void }) {
+  const base = apiBase ?? `/api/rooms/${token}`;
   const L = useChoose();
   const locale = useLocale();
   const [phase, setPhase] = useState<'connecting' | 'ready' | 'leaving'>('connecting');
@@ -54,7 +55,7 @@ export function NorthPoleIntro({ token, character, childName, onOpen }: { token:
     if (KING_VOICE_ENABLED && (locale === 'es' || locale === 'es-419')) {
       greeting.current = (async () => {
         try {
-          const r = await fetch(`/api/rooms/${token}/greeting`);
+          const r = await fetch(`${base}/greeting`);
           const j = (await r.json()) as { ok: boolean; data?: { speak: boolean; url: string | null; clip: string } };
           if (!j.ok || !j.data?.speak) return [];
           const id = j.data.clip;
@@ -76,7 +77,7 @@ export function NorthPoleIntro({ token, character, childName, onOpen }: { token:
     void greeting.current?.then((clips) => playClips(clips, 0.8));
     vibrate([60, 40, 120]);
     markSeen(token);
-    void fetch(`/api/rooms/${token}/opened`, { method: 'POST' }).catch(() => undefined);
+    void fetch(`${base}/opened`, { method: 'POST' }).catch(() => undefined);
     setPhase('leaving');
     setTimeout(onOpen, 650);
   };
