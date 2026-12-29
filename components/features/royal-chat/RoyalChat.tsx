@@ -7,7 +7,7 @@ import { ARRIVAL, COUNTDOWN_WINDOW, daysUntil } from '@/lib/daysUntil';
 import { playChime } from '@/lib/chime';
 import { vibrate } from '@/lib/haptics';
 import { MAX_VOICE_SECONDS } from '@/lib/royal';
-import { IconBack, IconCamera, IconClose, IconMic, IconPen, IconSeal, IconSend, IconStar } from './icons';
+import { IconBack, IconCamera, IconClose, IconMic, IconSeal, IconSend, IconStar } from './icons';
 import { Garland, MagicScene } from './MagicScene';
 import { voiceFollowUps } from './mapping';
 import { OrientPhoto } from './OrientPhoto';
@@ -148,8 +148,11 @@ export function RoyalChat({
             }}
             className="relative shrink-0 rounded-full active:scale-95"
           >
-            <RoyalAvatar character={character} size={46} />
-            <span aria-hidden className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full border-2 border-[#3a0d12] bg-[#4cd98a] shadow-[0_0_8px_#4cd98a]" style={{ borderColor: theme.headerTo }} />
+            <span aria-hidden className="anim-halo absolute -inset-1.5 rounded-full bg-[radial-gradient(circle,rgba(246,215,122,.55),transparent_70%)] blur-[5px]" />
+            <span className="anim-breathe relative block">
+              <RoyalAvatar character={character} size={58} />
+            </span>
+            <span aria-hidden className="absolute -bottom-0.5 -right-0.5 size-4 rounded-full border-2 border-[#3a0d12] bg-[#4cd98a] shadow-[0_0_8px_#4cd98a]" style={{ borderColor: theme.headerTo }} />
             {tapped > 0 && (
               <span key={tapped} aria-hidden className="anim-tap-line pointer-events-none absolute left-full top-1 z-20 ml-2 whitespace-nowrap rounded-2xl rounded-bl-sm bg-[#fbf5e6] px-3 py-1.5 text-[14px] font-bold text-[#2b1b0e] shadow-lg">
                 {character.avatarTap}
@@ -157,11 +160,11 @@ export function RoyalChat({
             )}
           </button>
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1 font-serif text-[17px] font-semibold leading-tight text-[#fff6dc]">
+            <p className="flex items-center gap-1 font-serif text-[19px] font-semibold leading-tight text-[#fff6dc]">
               {character.name}
               <IconSeal className="size-4 text-[#f2c94c]" aria-label="Personaje verificado" />
             </p>
-            <p className="text-[12.5px] text-[#f6d77a]/90" aria-live="polite">
+            <p className="text-[13px] text-[#f6d77a]/90" aria-live="polite">
               {kingActivity === 'recording' ? L('grabando un audio…', 'recording a voice note…') : kingActivity === 'typing' ? L('escribiendo…', 'typing…') : (character.fromLabel ?? L(`desde ${character.placeLabel}`, `from ${character.placeLabel}`))}
             </p>
           </div>
@@ -210,9 +213,13 @@ export function RoyalChat({
           {busy && (
             <div className="flex animate-pop items-end gap-2">
               <div className="flex w-fit max-w-[88%] items-center gap-2.5 rounded-2xl rounded-bl-md bg-[#fbf5e6] px-3.5 py-2.5 shadow-md">
-                <span className="relative grid size-6 shrink-0 place-items-center">
-                  <span className="absolute inset-0 animate-ping rounded-full opacity-30" style={{ background: theme.robe }} />
-                  {kingActivity === 'recording' ? <IconMic className="relative size-4" style={{ color: theme.robe }} /> : <IconPen className="relative size-4" style={{ color: theme.robe }} />}
+                <span className="anim-breathe relative shrink-0">
+                  <RoyalAvatar character={character} size={30} />
+                  {kingActivity === 'recording' && (
+                    <span aria-hidden className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full bg-[#f2c94c] shadow ring-2 ring-[#fbf5e6]">
+                      <IconMic className="size-[9px] text-[#3a2208]" />
+                    </span>
+                  )}
                 </span>
                 <TypingText character={character} recording={kingActivity === 'recording'} />
                 <span aria-hidden className="flex gap-1">
@@ -364,9 +371,9 @@ function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { m
   return (
     <div className={`flex ${mine ? 'animate-pop justify-end' : 'justify-start'}`}>
       <div className={`relative max-w-[82%] shadow-md ${shell} ${message.kind === 'photo' || message.kind === 'video' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}>
-        {!mine && message.kind === 'text' && <Sparkles />}
-        {message.kind === 'text' && <p className={`whitespace-pre-line leading-snug ${mine ? 'text-[15px]' : 'text-[16.5px]'}`}>{message.text}</p>}
-        {message.kind === 'voice' && <VoiceNote id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={character} src={message.src} />}
+        {!mine && (message.kind === 'text' || message.kind === 'voice') && <Sparkles />}
+        {message.kind === 'text' && <p className={`whitespace-pre-line leading-snug ${mine ? 'text-[15px]' : 'text-[17.5px]'}`}>{message.text}</p>}
+        {message.kind === 'voice' && <VoiceNote kid id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={character} src={message.src} />}
         {message.kind === 'photo' && (
           <figure className="w-64">
             {message.src ? (
@@ -410,9 +417,9 @@ function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps }: { m
 /** Mini destellos que suben cuando llega un mensaje del personaje. */
 function Sparkles() {
   return (
-    <span aria-hidden className="pointer-events-none absolute -top-2 left-2 right-2 h-0">
-      {[8, 38, 70, 92].map((left, i) => (
-        <span key={left} className="anim-spark absolute text-[13px] text-[#f2c94c]" style={{ left: `${left}%`, animationDelay: `${0.15 + i * 0.14}s` }}>✦</span>
+    <span aria-hidden className="pointer-events-none absolute -top-2.5 left-2 right-2 h-0">
+      {[6, 30, 52, 76, 94].map((left, i) => (
+        <span key={left} className="anim-spark absolute text-[15px] text-[#f2c94c]" style={{ left: `${left}%`, animationDelay: `${0.12 + i * 0.13}s` }}>✦</span>
       ))}
     </span>
   );

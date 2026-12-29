@@ -76,6 +76,9 @@ input:focus-visible, textarea:focus-visible { outline-offset: 0; }
 @keyframes sleigh { from { transform: translate3d(-30vw, 0, 0); } to { transform: translate3d(130vw, -16vh, 0); } }
 @keyframes intro-out { to { opacity: 0; transform: scale(1.06); } }
 @keyframes tap-line { 0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(.8); } 15%, 80% { opacity: 1; transform: translate3d(0,0,0) scale(1); } 100% { opacity: 0; transform: translate3d(0, -6px, 0) scale(.95); } }
+@keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+@keyframes eq-bar { 0%,100% { transform: scaleY(.45); } 50% { transform: scaleY(1.2); } }
+@keyframes halo { 0%,100% { opacity: .4; transform: scale(1); } 50% { opacity: .8; transform: scale(1.12); } }
 .anim-twinkle { animation: twinkle 3s ease-in-out infinite; }
 .anim-aurora { animation: aurora-drift 14s ease-in-out infinite; }
 .anim-bulb { animation: bulb 2.4s ease-in-out infinite; }
@@ -89,8 +92,11 @@ input:focus-visible, textarea:focus-visible { outline-offset: 0; }
 .anim-sleigh { animation: sleigh 16s linear infinite; }
 .anim-intro-out { animation: intro-out .7s ease-in forwards; }
 .anim-tap-line { animation: tap-line 1.8s ease-out both; }
+.anim-breathe { animation: breathe 3.8s ease-in-out infinite; }
+.anim-eqbar { transform-origin: center; animation: eq-bar .72s ease-in-out infinite; }
+.anim-halo { animation: halo 3.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .anim-twinkle, .anim-aurora, .anim-bulb, .anim-dot, .anim-spark, .anim-shoot, .anim-seal-pulse, .anim-float, .anim-spin-slow, .anim-sleigh { animation: none !important; }
+  .anim-twinkle, .anim-aurora, .anim-bulb, .anim-dot, .anim-spark, .anim-shoot, .anim-seal-pulse, .anim-float, .anim-spin-slow, .anim-sleigh, .anim-breathe, .anim-eqbar, .anim-halo { animation: none !important; }
   .anim-arrive, .anim-intro-out, .anim-tap-line { animation-duration: .01ms !important; }
 }
 

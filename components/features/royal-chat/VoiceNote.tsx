@@ -3,7 +3,7 @@
 import { useChoose } from '@/components/LocaleProvider';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as player from '@/lib/voicePlayer';
-import { IconPause, IconPlay } from './icons';
+import { IconMic, IconPause, IconPlay } from './icons';
 import { RoyalAvatar } from './RoyalAvatar';
 import type { Character } from './types';
 
@@ -32,10 +32,12 @@ interface VoiceNoteProps {
   character: Character;
   /** URL real del audio. Sin ella, reproducción simulada (demo). */
   src?: string;
+  /** Vista del peque: botón grande, retrato que respira al hablar y onda viva. El panel de los padres no lo usa. */
+  kid?: boolean;
 }
 
 /** Nota de voz: onda determinista; con `src` reproduce audio real (progreso vía rAF). */
-export function VoiceNote({ id, followUps, duration, seed, mine, character, src }: VoiceNoteProps) {
+export function VoiceNote({ id, followUps, duration, seed, mine, character, src, kid = false }: VoiceNoteProps) {
   const L = useChoose();
   const bars = useMemo(() => waveform(seed), [seed]);
   const real = Boolean(src && id);
@@ -93,32 +95,42 @@ export function VoiceNote({ id, followUps, duration, seed, mine, character, src 
   const inkSoftColor = `color-mix(in srgb, ${inkColor} 30%, transparent)`;
 
   return (
-    <div className="flex w-[15.5rem] items-center gap-2.5">
+    <div className={`flex items-center gap-2.5 ${kid ? 'w-[16.5rem]' : 'w-[15.5rem]'}`}>
       {!mine && (
-        <div className="relative">
-          <RoyalAvatar character={character} size={42} />
-          <span className="absolute -bottom-0.5 -right-0.5 grid size-[18px] place-items-center rounded-full bg-[#fbf5e6]">
-            <span className="size-2.5 rounded-full" style={{ background: character.theme.ink }} />
+        <div className="relative shrink-0">
+          {kid && playing && <span aria-hidden className="anim-seal-pulse absolute inset-0 rounded-full border-[2.5px] border-[#f2c94c]" />}
+          <span className={`block ${kid && playing ? 'anim-breathe' : ''}`}>
+            <RoyalAvatar character={character} size={kid ? 48 : 42} />
           </span>
+          {kid ? (
+            <span aria-hidden className="absolute -bottom-0.5 -right-0.5 grid size-[19px] place-items-center rounded-full bg-[#f2c94c] shadow ring-2 ring-[#fbf5e6]">
+              <IconMic className="size-[11px] text-[#3a2208]" />
+            </span>
+          ) : (
+            <span className="absolute -bottom-0.5 -right-0.5 grid size-[18px] place-items-center rounded-full bg-[#fbf5e6]">
+              <span className="size-2.5 rounded-full" style={{ background: character.theme.ink }} />
+            </span>
+          )}
         </div>
       )}
       <button
         type="button"
         onClick={toggle}
         aria-label={playing ? L('Pausar nota de voz', 'Pause voice note') : L('Reproducir nota de voz', 'Play voice note')}
-        className="grid size-9 shrink-0 place-items-center rounded-full transition-transform active:scale-90"
-        style={{ color: inkColor }}
+        className={kid ? 'relative grid size-12 shrink-0 place-items-center rounded-full transition-transform active:scale-90' : 'grid size-9 shrink-0 place-items-center rounded-full transition-transform active:scale-90'}
+        style={kid ? { color: inkColor, background: `color-mix(in srgb, ${inkColor} 14%, transparent)` } : { color: inkColor }}
       >
-        {playing ? <IconPause className="size-7" /> : <IconPlay className="size-7" />}
+        {kid && playing && <span aria-hidden className="anim-seal-pulse absolute inset-0 rounded-full" style={{ background: `color-mix(in srgb, ${inkColor} 22%, transparent)` }} />}
+        {playing ? <IconPause className={kid ? 'relative size-8' : 'size-7'} /> : <IconPlay className={kid ? 'relative size-8' : 'size-7'} />}
       </button>
       <div className="min-w-0 flex-1">
-        <div className="relative flex h-7 items-center gap-[2px]" aria-hidden>
+        <div className={`relative flex items-center gap-[2px] ${kid ? 'h-8' : 'h-7'}`} aria-hidden>
           {bars.map((h, i) => (
-            <span key={i} className="w-[3px] rounded-full transition-colors duration-150" style={{ height: `${h * 100}%`, background: i < played ? inkColor : inkSoftColor }} />
+            <span key={i} className={`w-[3px] rounded-full transition-colors duration-150 ${kid && playing && Math.abs(i - played) <= 2 ? 'anim-eqbar' : ''}`} style={{ height: `${h * 100}%`, background: i < played ? inkColor : inkSoftColor, animationDelay: kid && playing && Math.abs(i - played) <= 2 ? `${(i % 3) * 0.13}s` : undefined }} />
           ))}
           <span className="absolute top-1/2 size-3 -translate-y-1/2 rounded-full shadow" style={{ background: inkColor, left: `calc(${progress * 100}% - 6px)` }} />
         </div>
-        <p className={`mt-0.5 text-[11px] tabular-nums ${mine ? 'text-[#3a2208]/70' : 'text-[#5b3a1e]/70'}`}>
+        <p className={`mt-0.5 tabular-nums ${kid ? 'text-[12px] font-semibold' : 'text-[11px]'} ${mine ? 'text-[#3a2208]/70' : 'text-[#5b3a1e]/70'}`}>
           {failed ? L('Toca otra vez', 'Tap again') : fmt(shown)}
         </p>
       </div>
