@@ -56,8 +56,13 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   // Reserva de huecos del panel (CLS): si este navegador ya vio un mensaje del personaje,
   // la cookie lo dice y el panel pinta desde el servidor el sitio del aviso de correo y de
   // la tarjeta del Pase, para que al cargar los mensajes nada empuje la conversación.
-  const reservaCookie = (await cookies()).get(`lm-reserva-${token}`)?.value;
-  const reservaTrasMensaje = reservaCookie === '1' ? 'tarjetas' : reservaCookie === 'pase' ? 'solo-correo' : 'no';
+  const jar = await cookies();
+  const reservaCookie = jar.get(`lm-reserva-${token}`)?.value;
+  // Tarjeta del Pase descartada (V3): la cookie guarda cuándo se cerró con la ✕; durante
+  // 14 días la tarjeta no vuelve y la reserva baja a «solo-correo» (su hueco no se pinta).
+  const paseNo = jar.get(`lm-pase-no-${token}`)?.value;
+  const paseDescartado = !!paseNo && Date.now() - Date.parse(paseNo) < 14 * 86_400_000;
+  const reservaTrasMensaje = paseDescartado ? 'solo-correo' : reservaCookie === '1' ? 'tarjetas' : reservaCookie === 'pase' ? 'solo-correo' : 'no';
   // El panel de los padres se queda en español aunque el personaje hable en euskera o catalán.
   return (
     <LocaleProvider locale={found.room.locale === 'ca' || found.room.locale === 'eu' ? 'es' : found.room.locale}>
@@ -73,6 +78,7 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
       billing={billingInfo()}
       assistant={assistantEnabled()}
       reservaTrasMensaje={reservaTrasMensaje}
+      paseDescartado={paseDescartado}
     />
     </LocaleProvider>
   );

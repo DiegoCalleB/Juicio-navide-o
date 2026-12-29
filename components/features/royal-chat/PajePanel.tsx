@@ -72,6 +72,8 @@ interface PajePanelProps {
   hasPin?: boolean;
   /** Reserva de huecos (CLS): qué tarjetas saldrán tras el primer mensaje, leído en el servidor de la cookie del panel. */
   reservaTrasMensaje?: 'no' | 'tarjetas' | 'solo-correo';
+  /** La tarjeta del Pase se descartó con su ✕ hace menos de 14 días (cookie leída en el servidor): no vuelve a salir (V3). */
+  paseDescartado?: boolean;
 }
 
 interface Access {
@@ -96,7 +98,7 @@ function timeLeft(iso: string, en = false): string {
 }
 
 /** Panel secreto de los padres: ven lo que escribe el niño y contestan como el personaje. */
-export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false, reservaTrasMensaje = 'no' }: PajePanelProps) {
+export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false, reservaTrasMensaje = 'no', paseDescartado = false }: PajePanelProps) {
   const locale = useLocale();
   useAutoLock(hasPin, token);
   const r = useRegional();
@@ -104,6 +106,8 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [access, setAccess] = useState<Access>({ plan: 'free', trialEndsAt: null, locked: false });
   const [roomCreatedAt, setRoomCreatedAt] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false);
+  /** Línea fina del Pase en los ajustes (V3): la oferta completa se despliega solo al tocarla. */
+  const [paseAjustes, setPaseAjustes] = useState(false);
   const [familyHref, setFamilyHref] = useState<string | null>(null);
   useEffect(() => {
     const f = loadFamily();
@@ -741,6 +745,13 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   };
 
   const activeMoment = character.moments.find((m) => m.id === momentId) ?? character.moments[0];
+  // Un solo sistema de frases para el primer saludo (V5): la pestaña «Primer saludo» de la
+  // hoja de Ideas muestra LAS MISMAS frases que los chips del compositor, de la única fuente
+  // (lib/frases-apertura, con su orden de temporada). Antes la hoja enseñaba otras dos
+  // respuestas distintas del momento 'primero' y había dos listas que mantener.
+  const sheetReplies = activeMoment?.id === 'primero' && (locale === 'es' || locale === 'es-419')
+    ? frasesApertura(character.id, childName, seasonPhase())
+    : (activeMoment?.replies ?? []).map((tpl) => fillChild(tpl, childName));
   // La espera también se vive en el panel (V8): la cuenta atrás de la temporada que ya ve
   // el peque en su portal, en la misma línea de presencia y sin añadir ni un bloque.
   const cuentaAtras = heroFor().countdown;
@@ -761,7 +772,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           <div className="min-w-0 flex-1">
             <p className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest text-[#5eead4]">
               <IconSeal className="size-3.5 shrink-0" />
-              <span className="min-w-0 truncate" title={`${L('Panel de los padres', "Parents' panel")} · ${childName} ${L('no lo ve', 'cannot see this')}`}>{L('Panel de los padres', "Parents' panel")} · {childName} {L('no lo ve', 'cannot see this')}</span>
+              <span className="min-w-0 truncate" title={`${L('Zona de padres', "Parents' zone")} · ${childName} ${L('no lo ve', 'cannot see this')}`}>{L('Zona de padres', "Parents' zone")} · {childName} {L('no lo ve', 'cannot see this')}</span>
             </p>
             <p className="text-[15px] font-semibold leading-snug">{L('Contestas como', 'You reply as')} {character.name} {L('a', 'to')} {childName}</p>
           </div>
@@ -820,7 +831,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         )}
         <NochebuenaShareCard />
         <ReyesShareCard />
-        {billing && access.plan !== 'pass' && hayMensajeDelPersonaje && <RatoncitoPassCard billing={billing} roomToken={token} />}
+        {billing && access.plan !== 'pass' && hayMensajeDelPersonaje && <RatoncitoPassCard billing={billing} roomToken={token} descartadaInicial={paseDescartado} />}
         {billing && access.plan !== 'pass' && !hayMensajeDelPersonaje && reservaTrasMensaje === 'tarjetas' && (
           <section aria-hidden className="min-h-[188px] border-b border-[#f6d77a]/25 bg-[#f6d77a]/[.06] px-4 py-3" />
         )}
@@ -989,6 +1000,26 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               </button>
             </div>
           </section>
+          {billing && access.plan !== 'pass' && (
+            <section className="rounded-2xl border border-[#f6d77a]/25 bg-[#f6d77a]/[.05] p-3.5 text-[13px] leading-relaxed">
+              <div className="flex items-center gap-2">
+                <p className="min-w-0 flex-1">
+                  <span className="font-semibold text-[#f6d77a]">🎟️ Pase anual · {billing.price}</span>{' '}
+                  <span className="text-[#e8f1ff]/70">Todos los seres mágicos, todo el año, con un solo pago.</span>
+                </p>
+                {!paseAjustes && (
+                  <button type="button" onClick={() => setPaseAjustes(true)} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#f6d77a]/60 px-3.5 text-[12px] font-bold text-[#f6d77a] active:scale-95">
+                    Ver el Pase
+                  </button>
+                )}
+              </div>
+              {paseAjustes && (
+                <div className="mt-3">
+                  <PassOffer billing={billing} roomToken={token} childName={childName} title="Pase anual" onUnlocked={() => { versionRef.current = ''; void refresh(); }} />
+                </div>
+              )}
+            </section>
+          )}
               </div>
             </details>
             <details className="group rounded-2xl border border-white/10 bg-white/[.03]">
@@ -1066,10 +1097,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </p>
           )}
 
-          {/* Antes del primer mensaje del personaje: el consejo de grabar la reacción vive en la
-              conversación, tras la guía. En el pie, bajo el compositor, quedaba cortado en pantallas
-              de 740 px y empujaba la vista; aquí se lee entero y no mueve el compositor. */}
-          {!hayMensajeDelPersonaje && <RecordPrepCard roomKey={token} />}
+          {/* El consejo de grabar la reacción vive en su momento (V6): cuando la presencia dice
+              que el peque abrió el mensaje, arriba de la conversación. Antes salía también antes
+              del primer mensaje y dentro del planificador, en dos momentos que no eran ese. */}
+          {presence?.openedAt && <RecordPrepCard roomKey={token} />}
 
           {messages.map((m, i) => (
             <PanelMessage key={m.id} m={m} token={token} character={character} childName={childName} esNuevo={sinLeer.has(m.id)} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
@@ -1116,7 +1147,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           </div>
           {activeMoment?.tip && <p className="text-[12px] leading-snug text-[#5eead4]/85">💡 {activeMoment.tip}</p>}
           <ul className="space-y-1.5" aria-label={L('Mensajes para elegir', 'Messages to choose from')}>
-            {(activeMoment?.replies ?? []).map((tpl) => fillChild(tpl, childName)).map((q) => (
+            {sheetReplies.map((q) => (
               <li key={q}>
                 <button
                   type="button"
@@ -1443,6 +1474,15 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             </span>
             <span aria-hidden className={`transition-transform ${optsOpen ? 'rotate-180' : ''}`}>▾</span>
           </button>
+          {character.plans.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setPlanner(true)}
+              className="min-h-11 shrink-0 rounded-xl border border-[#5eead4]/50 bg-[#5eead4]/10 px-3.5 text-[12.5px] font-bold text-[#5eead4] active:scale-95"
+            >
+              📅 Programar
+            </button>
+          )}
           <button
             type="button"
             aria-expanded={ideasSheet}
@@ -1532,7 +1572,6 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             character={character}
             childName={childName}
             mode={KING_VOICE_ENABLED ? mode : 'text'}
-            aviso={<RecordPrepCard roomKey={token} />}
             onClose={() => setPlanner(false)}
             onDone={(n) => {
               setPlanner(false);
