@@ -45,6 +45,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; det
   demo_doble_vista: { ev: 'demo_doble_vista', detail: ['web'] },
   demo_doble_inicio: { ev: 'demo_doble_inicio', detail: ['web'] },
   demo_doble_ciclo: { ev: 'demo_doble_ciclo', detail: ['web'] },
+  // Tarjeta «Síguenos en Instagram» del panel de padres (tras el primer mensaje): sin detalle.
+  insta_seguir_vista: { ev: 'insta_seguir_vista' },
+  insta_seguir_clic: { ev: 'insta_seguir_clic' },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
   extra_pase_clic: { ev: 'extra_pase_clic' },

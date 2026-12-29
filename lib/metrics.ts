@@ -75,6 +75,8 @@ export const EVENTS = [
   'demo_doble_vista', // ve la fachada de la demo doble en vivo de la portada (origen = superficie: web)
   'demo_doble_inicio', // arranca la demo doble: monta las dos vistas del mismo portal (origen = superficie: web)
   'demo_doble_ciclo', // con la demo doble abierta se completa el ciclo: mensaje del personaje y respuesta del peque (origen = superficie: web)
+  'insta_seguir_vista', // ve la tarjeta «Síguenos en Instagram» en el panel de padres (solo tras el primer mensaje del personaje; una vez por pestaña)
+  'insta_seguir_clic', // pulsa «Seguir en Instagram» en esa tarjeta: abre el perfil y el seguir ocurre dentro de Instagram
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)

@@ -61,6 +61,8 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   // Tarjeta del Pase descartada (V3): la cookie guarda cuándo se cerró con la ✕; durante
   // 14 días la tarjeta no vuelve y la reserva baja a «solo-correo» (su hueco no se pinta).
   const paseNo = jar.get(`lm-pase-no-${token}`)?.value;
+  // Tarjeta de Instagram descartada o pulsada (cookie `lm-insta-no-<token>`): si existe, no vuelve a salir.
+  const instaDescartada = !!jar.get(`lm-insta-no-${token}`)?.value;
   const paseDescartado = !!paseNo && Date.now() - Date.parse(paseNo) < 14 * 86_400_000;
   const reservaTrasMensaje = paseDescartado ? 'solo-correo' : reservaCookie === '1' ? 'tarjetas' : reservaCookie === 'pase' ? 'solo-correo' : 'no';
   // El panel de los padres se queda en español aunque el personaje hable en euskera o catalán.
@@ -79,6 +81,7 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
       assistant={assistantEnabled()}
       reservaTrasMensaje={reservaTrasMensaje}
       paseDescartado={paseDescartado}
+      instaDescartada={instaDescartada}
     />
     </LocaleProvider>
   );
