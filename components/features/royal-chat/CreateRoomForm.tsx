@@ -18,12 +18,11 @@ import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { CHARACTERS, CHARACTER_GROUPS, resolveCharacter, type CharacterId } from '@/lib/characters';
 import { loadRooms, saveRoom } from '@/lib/myRooms';
 import { createRoomSchema } from '@/lib/schemas';
+import { enPlural } from '@/lib/plural';
 import { RoyalAvatar } from './RoyalAvatar';
 import { isChristmasDayArrival } from '@/lib/daysUntil';
 import { DonateCard } from './DonateCard';
 import { InviteFamilies } from './InviteFamilies';
-import { SocialInvite } from './SocialInvite';
-import { InstallApp } from '@/components/features/InstallApp';
 import { R, useLocale, useRegional } from '@/components/LocaleProvider';
 import type { Locale } from '@/lib/i18n';
 
@@ -183,16 +182,24 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
     const multi = created.length > 1;
     const first = created[0];
     const firstChar = first ? resolveCharacter(CHARACTERS[first.characterId], { alias: first.alias, gender: first.gender, locale }) : null;
-    const mailSubject = `Tu enlace de Línea Mágica${familyName.trim() ? ` · ${familyName.trim()}` : ''}`;
     const familyPath = familyLink.replace(/^https?:\/\/[^/]+/, '');
     return (
       <div ref={doneRef} className={`${CARD} scroll-mt-4 space-y-4 animate-pop`}>
         <div className="text-center">
-          <p aria-hidden className="text-4xl">🎉</p>
-          <p className="mt-1 font-serif text-[22px] leading-tight text-[#f6d77a]">{multi ? '¡Los portales están abiertos!' : '¡El portal está abierto!'}</p>
-          <p className="mt-1 text-[13.5px] text-[#fff6dc]/70">
-            {multi ? `${created.map((x) => x.name).join(', ')} ya pueden escribir.` : `${first?.name} ya puede escribir a ${firstChar?.shortName}.`}
-            {plan === 'trial' && ' Prueba gratis de 3 días.'}
+          {firstChar && (
+            <div className="flex justify-center">
+              <RoyalAvatar character={firstChar} size={104} />
+            </div>
+          )}
+          <p className="mt-2 font-serif text-[24px] leading-tight text-[#f6d77a]">{multi ? '¡Los portales están abiertos!' : `¡El portal de ${first?.name} está abierto!`}</p>
+          {firstChar && first && (
+            <p className="mx-auto mt-2.5 max-w-[320px] rounded-2xl rounded-tl-md border border-[#f6d77a]/25 bg-[#f6d77a]/[.06] px-3.5 py-2.5 text-[13.5px] leading-snug text-[#fff6dc]/90">
+              «¡Hola! {firstChar.selfIntro} y ya {enPlural(firstChar.id, 'estoy', 'estamos')} en el portal de {first.name}. Su primer saludo lo escribes tú desde tu panel: {enPlural(firstChar.id, 'te', 'os')} leo en cuanto lo envíes.»
+            </p>
+          )}
+          <p className="mt-2 text-[13px] text-[#fff6dc]/65">
+            {multi && `${created.map((x) => x.name).join(', ')} ya tienen su portal. `}
+            {plan === 'trial' && 'Prueba gratis de 3 días.'}
             {plan === 'pass' && (billing.annual ? ' Con tu Pase anual.' : ' Con tu Pase de Navidad.')}
           </p>
         </div>
@@ -201,7 +208,6 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         <ul className="space-y-2.5" aria-label="Portales abiertos">
           {created.map((room) => {
             const c = resolveCharacter(CHARACTERS[room.characterId], { alias: room.alias, gender: room.gender, locale });
-            const childMsg = `${r(`Abre este enlace en el móvil de ${room.name}`)}: ${room.child}`;
             return (
               <li key={room.parent} data-child-link={room.child} className="rounded-2xl border border-white/10 bg-white/[.04] p-3.5">
                 <div className="flex items-center gap-3">
@@ -212,15 +218,11 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
                   </div>
                 </div>
                 <a href={room.parent} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.99]">
-                  {multi ? `Abrir el panel de ${room.name}` : 'Abrir mi panel de los padres'}
+                  {multi ? `Escribir el primer saludo de ${room.name}` : 'Escribir el primer saludo'}
                 </a>
-                <p className="mt-2.5 text-[12px] text-[#fff6dc]/60"><R>{`Enlace para el móvil de ${room.name}:`}</R></p>
-                <div className="mt-1 flex gap-2 text-[13px]">
-                  <a href={`https://wa.me/?text=${encodeURIComponent(childMsg)}`} target="_blank" rel="noopener noreferrer"
-                    className="grid min-h-10 flex-1 place-items-center rounded-xl bg-white/10 font-semibold text-[#fff6dc] active:scale-[0.98]">
-                    Enviar por WhatsApp
-                  </a>
-                  <CopyButton text={room.child} label="Copiar" />
+                <p className="mt-2.5 text-[12px] text-[#fff6dc]/60"><R>{`Enlace para el móvil de ${room.name} (también lo tienes en tu panel):`}</R></p>
+                <div className="mt-1 flex text-[13px]">
+                  <CopyButton text={room.child} label="Copiar su enlace" />
                 </div>
               </li>
             );
@@ -230,18 +232,17 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         <section data-family-link={familyLink} className="rounded-2xl border-2 border-[#f6d77a] bg-[#f6d77a]/[.09] p-4">
           <p className="text-[15.5px] font-extrabold text-[#f6d77a]">🔑 Guarda el enlace de tu familia ahora</p>
           <p className="mt-1 text-[13px] leading-snug text-[#fff6dc]/80">
-            <R>Es la única llave de vuestros portales: no hay cuenta ni contraseña. Mándatelo y podrás volver desde cualquier móvil.</R>
+            <R>Es la única llave de vuestros portales: no hay cuenta ni contraseña. Guárdalo y podrás volver desde cualquier móvil.</R>
           </p>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-[13px]">
-            <a href={`https://wa.me/?text=${encodeURIComponent(`${mailSubject}: ${familyLink}`)}`} target="_blank" rel="noopener noreferrer" onClick={() => trackClick('enlace_guardar', 'whatsapp')}
-              className="col-span-3 grid min-h-11 place-items-center rounded-xl bg-[#25d366] font-bold text-[#062b14] active:scale-[0.98]">
-              Mandármelo por WhatsApp
-            </a>
-            <div className="col-span-3 flex"><CopyButton text={familyLink} label="Copiar el enlace" onCopy={() => trackClick('enlace_guardar', 'copiar')} /></div>
+          <div className="mt-3 flex text-[13px]">
+            <CopyButton text={familyLink} label="Copiar el enlace" onCopy={() => trackClick('enlace_guardar', 'copiar')} />
           </div>
+          {familyPin !== 'locked' && (
+            <div className="mt-4 border-t border-[#f6d77a]/25 pt-3.5">
+              <EmailLink token={familyLink.split('/familia/')[1] ?? ''} tone="landing" embedded />
+            </div>
+          )}
         </section>
-
-        {familyPin !== 'locked' && <EmailLink token={familyLink.split('/familia/')[1] ?? ''} tone="landing" />}
 
         {familyPin !== 'none' ? (
           <p role="status" className="rounded-2xl border border-[#7ee2a8]/40 bg-[#7ee2a8]/10 p-3 text-center text-[13.5px] leading-snug text-[#7ee2a8]">
@@ -261,10 +262,8 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
         )}
 
 
-        <InstallApp what="tus portales" tone="landing" />
         <InviteFamilies />
         {billing.donations && <DonateCard compact />}
-        <SocialInvite />
 
         <div className="flex flex-col items-center gap-2 pt-1 text-[13.5px]">
           <button
