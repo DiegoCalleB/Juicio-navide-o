@@ -16,3 +16,4 @@ export const AGENDA_NAVARRA_LOGO_SRC = '/logos-medios/agendanavarra.png';
 export const BILBAO_PLANES_LOGO_SRC = '/logos-medios/bilbaoplanes.png';
 export const PEQUESBADAJOZ_LOGO_SRC = '/logos-medios/pequesbadajoz.jpg';
 export const PITURDA_LOGO_SRC = '/logos-medios/piturda.png';
+export const MIMUNDOPLANPEQUES_LOGO_SRC = '/logos-medios/mimundoplanpeques.jpg';

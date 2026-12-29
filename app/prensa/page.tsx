@@ -18,8 +18,8 @@ const G: Guide = {
   mediosStrip: true,
   published: '2026-12-21',
   publishedLabel: '21 de diciembre de 2026',
-  modified: '2026-12-27',
-  modifiedLabel: '27 de diciembre de 2026',
+  modified: '2026-12-29',
+  modifiedLabel: '29 de diciembre de 2026',
   sections: [
     {
       h2: 'Peque Plan Madrid — 18 de diciembre de 2026',
@@ -54,6 +54,7 @@ const G: Guide = {
         'Agenda Navarra (Plan N): la agenda de planes de Navarra publicó la ficha del chat del Olentzero la víspera de Nochebuena, gratis, para que las familias navarras lo descubrieran justo a tiempo.',
         'Bilbao Planes y Ocio: la agenda de planes de Bilbao publicó la ficha del chat del Olentzero para la noche de Nochebuena, gratis, dentro de su agenda de planes con niños, y el 26 de diciembre sumó el evento de los Reyes Magos, que queda en su agenda hasta el 6 de enero.',
         'Piturda: la agenda de eventos y ocio de Jaén publicó el evento «Los Reyes Magos escriben a tu peque por chat» para el 5 de enero, gratis, dentro de su agenda de planes en familia.',
+        'Mi Mundo Plan Peques: la cuenta madrileña de planes con peques abrió el portal de los Reyes para su peque y el 29 de diciembre lo compartió en una historia de su Instagram, enseñando el aviso del mensaje de los Reyes y mencionando a Línea Mágica ante su comunidad.',
       ],
     },
     {
@@ -81,6 +82,7 @@ const G: Guide = {
     { href: 'https://bilbao.planesyocio.com/event/53ad1561-9852-492f-af14-146760285333', label: 'El evento de los Reyes Magos en Bilbao Planes y Ocio' },
     { href: 'https://piturda.com/evento/los-reyes-magos-escriben-a-tu-peque-por-chat-en-casa/', label: 'El evento en la Agenda de Piturda' },
     { href: 'https://www.instagram.com/pequesplanesbadajoz/', label: 'Peques Planes Badajoz (Instagram)' },
+    { href: 'https://www.instagram.com/mimundoplanpeques', label: 'Mi Mundo Plan Peques (Instagram)' },
     { href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat' },
     { href: '/chat-ratoncito-perez', label: 'Chat con el Ratoncito Pérez, para cuando se cae un diente' },
     { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },

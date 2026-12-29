@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import Link from 'next/link';
 import { HomeFaq } from '@/components/seo/HomeFaq';
 import { BRAND, heroFor } from '@/lib/brand';
-import { PLANAZO_LOGO_SRC, PEQUEPLAN_ICON_SRC, LADIVERSIVA_LOGO_SRC, PEQUEPLANES_LOGO_SRC, SORTIRAMBNENS_LOGO_SRC, AGENDA_NAVARRA_LOGO_SRC, BILBAO_PLANES_LOGO_SRC, PEQUESBADAJOZ_LOGO_SRC, PITURDA_LOGO_SRC } from '@/lib/mediosLogos';
+import { PLANAZO_LOGO_SRC, PEQUEPLAN_ICON_SRC, LADIVERSIVA_LOGO_SRC, PEQUEPLANES_LOGO_SRC, SORTIRAMBNENS_LOGO_SRC, AGENDA_NAVARRA_LOGO_SRC, BILBAO_PLANES_LOGO_SRC, PEQUESBADAJOZ_LOGO_SRC, PITURDA_LOGO_SRC, MIMUNDOPLANPEQUES_LOGO_SRC } from '@/lib/mediosLogos';
 import { regionalize, type Locale } from '@/lib/i18n';
 import { CompartirPortada } from './CompartirPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
@@ -231,6 +231,10 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
               </TrackedLink>
               <TrackedLink href="https://piturda.com/evento/los-reyes-magos-escriben-a-tu-peque-por-chat-en-casa/" external ev="prensa_clic" detail="piturda" ariaLabel="Piturda" className="flex min-h-11 w-[calc((100%_-_0.5rem)/2)] items-center lg:w-[calc((100%_-_1rem)/3)] justify-center rounded-full bg-white px-3 py-1.5 active:scale-95">
                 <img src={PITURDA_LOGO_SRC} alt="Piturda" width={300} height={120} className="h-8 w-auto" />
+              </TrackedLink>
+              <TrackedLink href="https://www.instagram.com/mimundoplanpeques" external ev="prensa_clic" detail="mimundoplanpeques" ariaLabel="Mi Mundo Plan Peques" className="flex min-h-11 w-[calc((100%_-_0.5rem)/2)] items-center lg:w-[calc((100%_-_1rem)/3)] justify-center gap-1.5 rounded-full bg-white px-3 py-1.5 active:scale-95">
+                <img src={MIMUNDOPLANPEQUES_LOGO_SRC} alt="" width={150} height={150} className="h-8 w-8 rounded-full" />
+                <span className="text-[13px] font-extrabold text-[#27306e]">Mi Mundo Plan Peques</span>
               </TrackedLink>
             </nav>
             <p className="mt-3 text-[13px] text-[#fff6dc]/70">Todos juntos, en la <Link href="/prensa" className="font-semibold text-[#f6d77a] underline underline-offset-2">página de prensa</Link>.</p>
