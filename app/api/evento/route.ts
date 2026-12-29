@@ -26,7 +26,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; det
   idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu', 'it', 'fr'] },
   video_reel: { ev: 'video_reel', detail: ['r1', 'r2', 'r3', 'r4', 'r5'] },
   contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
-  prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'ladiversiva', 'planazo_murcia', 'planazo_costablanca', 'pequesbadajoz', 'pequeplanes', 'sortirambnens', 'agendanavarra', 'bilbaoplanes', 'piturda'] },
+  prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'ladiversiva', 'planazo_murcia', 'planazo_costablanca', 'pequesbadajoz', 'pequeplanes', 'sortirambnens', 'agendanavarra', 'bilbaoplanes', 'piturda', 'mimundoplanpeques'] },
   trustpilot_clic: { ev: 'trustpilot_clic' },
   prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
   prueba_voz_embed: { ev: 'prueba_voz_embed', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
