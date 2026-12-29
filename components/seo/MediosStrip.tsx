@@ -1,5 +1,5 @@
 import { TrackedLink } from '@/components/features/TrackedLink';
-import { PLANAZO_LOGO_SRC, PEQUEPLAN_ICON_SRC, LADIVERSIVA_LOGO_SRC, SORTIRAMBNENS_LOGO_SRC, AGENDA_NAVARRA_LOGO_SRC, BILBAO_PLANES_LOGO_SRC, PEQUESBADAJOZ_LOGO_SRC, PITURDA_LOGO_SRC } from '@/lib/mediosLogos';
+import { PLANAZO_LOGO_SRC, PEQUEPLAN_ICON_SRC, LADIVERSIVA_LOGO_SRC, SORTIRAMBNENS_LOGO_SRC, AGENDA_NAVARRA_LOGO_SRC, BILBAO_PLANES_LOGO_SRC, PEQUESBADAJOZ_LOGO_SRC, PITURDA_LOGO_SRC, MIMUNDOPLANPEQUES_LOGO_SRC } from '@/lib/mediosLogos';
 
 const PILL = 'inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 active:scale-95';
 const PILL_GAP = 'inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 active:scale-95';
@@ -57,6 +57,10 @@ export function MediosStrip() {
         </TrackedLink>
         <TrackedLink href="https://piturda.com/evento/los-reyes-magos-escriben-a-tu-peque-por-chat-en-casa/" external ev="prensa_clic" detail="piturda" ariaLabel="Piturda" className={PILL}>
           <img src={PITURDA_LOGO_SRC} alt="Piturda" width={300} height={120} className="h-8 w-auto" />
+        </TrackedLink>
+        <TrackedLink href="https://www.instagram.com/mimundoplanpeques" external ev="prensa_clic" detail="mimundoplanpeques" ariaLabel="Mi Mundo Plan Peques" className={PILL_GAP}>
+          <img src={MIMUNDOPLANPEQUES_LOGO_SRC} alt="" width={150} height={150} className="h-8 w-8 rounded-full" />
+          <span className="text-[15px] font-extrabold text-[#27306e]">Mi Mundo Plan Peques</span>
         </TrackedLink>
       </nav>
     </section>

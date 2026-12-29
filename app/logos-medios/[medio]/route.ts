@@ -7,6 +7,7 @@ import { AGENDA_NAVARRA_LOGO_SRC } from '@/lib/agendanavarra-logo';
 import { BILBAO_PLANES_LOGO_SRC } from '@/lib/bilbaoplanes-logo';
 import { PEQUESBADAJOZ_LOGO_SRC } from '@/lib/pequesbadajoz-logo';
 import { PITURDA_LOGO_SRC } from '@/lib/piturda-logo';
+import { MIMUNDOPLANPEQUES_LOGO_SRC } from '@/lib/mimundoplanpeques-logo';
 
 /**
  * Sirve los logos oficiales de los medios desde los data URI de lib/<medio>-logo.ts
@@ -27,6 +28,7 @@ const LOGOS: Record<string, { src: string; type: string }> = {
   'bilbaoplanes.png': { src: BILBAO_PLANES_LOGO_SRC, type: 'image/png' },
   'pequesbadajoz.jpg': { src: PEQUESBADAJOZ_LOGO_SRC, type: 'image/jpeg' },
   'piturda.png': { src: PITURDA_LOGO_SRC, type: 'image/png' },
+  'mimundoplanpeques.jpg': { src: MIMUNDOPLANPEQUES_LOGO_SRC, type: 'image/jpeg' },
 };
 
 export function generateStaticParams() {
