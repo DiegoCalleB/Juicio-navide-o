@@ -63,7 +63,7 @@ export const EVENTS = [
   'cta_crear', // pulsa un botón «Abrir el portal» de la portada (origen = posición: arriba/abajo)
   'red_clic', // pulsa el icono de una red (origen = red: ig, fb, tt, yt, pin; otra = red sin código propio)
   'compartir_red', // comparte el diario (origen = canal: nativo, whatsapp, facebook, x, telegram, pinterest, copiar, imagen)
-  'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, ladiversiva, planazo_murcia, planazo_costablanca, pequesbadajoz, pequeplanes, sortirambnens, agendanavarra, bilbaoplanes, piturda)
+  'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, ladiversiva, planazo_murcia, planazo_costablanca, pequesbadajoz, pequeplanes, sortirambnens, agendanavarra, bilbaoplanes, piturda, mimundoplanpeques)
   'trustpilot_clic', // pulsa «Contarlo en Trustpilot» en la tarjeta del panel de la familia
   'prueba_voz', // escucha la prueba de voz de la portada (origen = personaje: papa_noel, melchor, gaspar, baltasar, duende_chispa, raton_perez)
   'prueba_voz_embed', // escucha la prueba de voz desde el widget embebido en una web externa (origen = personaje, igual que prueba_voz)
