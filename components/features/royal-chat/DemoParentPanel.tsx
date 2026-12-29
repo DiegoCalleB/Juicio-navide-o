@@ -149,7 +149,6 @@ export function DemoParentPanel({ apiBase, dictadoToken, character, childName }:
             followUps={voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined }))}
           />
         ))}
-        {childTyping && <p className="pl-1 text-[12px] italic text-[#e8f1ff]/50">{childName} está escribiendo…</p>}
         <div ref={endRef} />
       </div>
 
