@@ -125,7 +125,7 @@ export function DemoParentPanel({ apiBase, dictadoToken, character, childName }:
       <header className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
         <RoyalAvatar character={character} size={44} />
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-bold uppercase tracking-[.18em] text-[#5eead4]">Panel de los padres · Demo</p>
+          <p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[.16em] text-[#5eead4]">Panel de los padres · Demo</p>
           <p className="truncate text-[15px] font-semibold leading-tight">Escribes como {character.name}</p>
           <p aria-live="polite" className="truncate text-[12px] text-[#e8f1ff]/60">
             {childTyping

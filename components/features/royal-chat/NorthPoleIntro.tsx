@@ -87,12 +87,12 @@ export function NorthPoleIntro({ token, apiBase, character, childName, onOpen }:
       role="dialog"
       aria-modal="true"
       aria-label={`Mensaje de ${character.name}`}
-      className={`kid-font fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6 text-center ${phase === 'leaving' ? 'anim-intro-out' : ''}`}
+      className={`kid-font fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6 pt-14 text-center ${phase === 'leaving' ? 'anim-intro-out' : ''}`}
       style={{ background: `radial-gradient(ellipse at 50% 28%, ${theme.headerFrom}, ${theme.bg} 72%)` }}
     >
       <MagicScene sky={theme.sky} />
       {theme.sky === 'snow' && (
-        <span aria-hidden className="anim-sleigh pointer-events-none absolute left-0 top-[14%] text-3xl">🛷🦌</span>
+        <span aria-hidden className="anim-sleigh pointer-events-none absolute left-0 top-3 text-3xl">🛷🦌</span>
       )}
 
       <div className="relative flex w-full max-w-sm flex-col items-center">
