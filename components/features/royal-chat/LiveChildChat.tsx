@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useChoose, useLocale } from '@/components/LocaleProvider';
 import { playChime } from '@/lib/chime';
+import * as player from '@/lib/voicePlayer';
 import { vibrate } from '@/lib/haptics';
 import type { CharacterProfile } from '@/lib/characters';
 import { compressForChat } from '@/lib/image';
@@ -46,7 +47,9 @@ class FriendlyError extends Error {}
 /** Chat del niño conectado en tiempo real: texto, fotos (y voz si está activada). */
 const CAPS_KEY = 'magic-caps';
 
-export function LiveChildChat({ token, character, childName, initialCaps = false }: { token: string; character: CharacterProfile; childName: string; initialCaps?: boolean }) {
+export function LiveChildChat({ token, apiBase, autoplayVoice = false, character, childName, initialCaps = false }: { token: string; apiBase?: string; autoplayVoice?: boolean; character: CharacterProfile; childName: string; initialCaps?: boolean }) {
+  /** Base de la API de la sala: la de los portales (`/api/rooms/<token>`) o la de la demo pública (sin token). */
+  const base = apiBase ?? `/api/rooms/${token}`;
   const [shown, setShown] = useState<ChatMessage[]>([]);
   const [local, setLocal] = useState<ChatMessage[]>([]);
   const [revealing, setRevealing] = useState<KingActivity>(null);
@@ -105,6 +108,45 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
     clearTimeout(typingTimer.current);
   }, []);
 
+  // ── Demo pública (autoplayVoice): las notas de voz que llegan suenan solas ──
+  // Los navegadores no dejan sonar audio sin un primer gesto en la vista: hasta
+  // ese toque, la nota que llega se anuncia con una invitación grande; desde el
+  // toque (el sello de la entrada, un toque en cualquier sitio o la propia
+  // invitación), las siguientes suenan al llegar, encadenadas como en WhatsApp.
+  const unlockedRef = useRef(false);
+  const pendingListenRef = useRef<ChatMessage[]>([]);
+  const [listenInvite, setListenInvite] = useState(false);
+
+  const playVoices = useCallback((msgs: ChatMessage[]) => {
+    const tracks = msgs.filter((m): m is Extract<ChatMessage, { kind: 'voice' }> => m.kind === 'voice' && m.from === 'king' && typeof m.src === 'string');
+    const first = tracks[0];
+    if (!first) return;
+    const rest = tracks.slice(1);
+    void player.play({ id: first.id, src: first.src as string }, rest.map((m) => ({ id: m.id, src: m.src as string })));
+  }, []);
+
+  const playPendingListen = useCallback(() => {
+    const pendingMsgs = pendingListenRef.current;
+    if (pendingMsgs.length === 0) return;
+    pendingListenRef.current = [];
+    setListenInvite(false);
+    playVoices(pendingMsgs);
+  }, [playVoices]);
+
+  useEffect(() => {
+    if (!autoplayVoice) return;
+    const unlock = () => {
+      unlockedRef.current = true;
+      playPendingListen();
+    };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [autoplayVoice, playPendingListen]);
+
   /** Muestra todo lo pendiente del personaje, en orden, sin perder nada si llegan varios seguidos. */
   const flushPending = useCallback(() => {
     clearTimeout(revealTimer.current);
@@ -122,10 +164,21 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
     setShown((s) => [...s, ...batch]);
     vibrate(180);
     playChime();
-  }, [token]);
+    if (autoplayVoice) {
+      const voices = batch.filter((m) => m.from === 'king' && m.kind === 'voice' && typeof m.src === 'string');
+      if (voices.length > 0) {
+        if (unlockedRef.current) {
+          setTimeout(() => playVoices(voices), 450);
+        } else {
+          pendingListenRef.current = voices;
+          setListenInvite(true);
+        }
+      }
+    }
+  }, [token, autoplayVoice, playVoices]);
 
   const refresh = useCallback(async () => {
-    const res = await fetch(`/api/rooms/${token}/messages?v=${encodeURIComponent(versionRef.current)}`, { cache: 'no-store' });
+    const res = await fetch(`${base}/messages?v=${encodeURIComponent(versionRef.current)}`, { cache: 'no-store' });
     if (res.status === 404) {
       // Los padres han borrado el portal: dejamos de sondear y mostramos el aviso.
       setGone(true);
@@ -198,7 +251,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
         revealTimer.current = setTimeout(flushPending, FAKE_TYPING_MS);
       }
     }
-  }, [token, flushPending]);
+  }, [token, apiBase, flushPending]);
 
   const onPeerTyping = useCallback(() => {
     lastTypingAt.current = Date.now();
@@ -207,7 +260,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
     typingTimer.current = setTimeout(() => setLiveTyping(false), 4500);
   }, []);
 
-  const { connected } = useRoomEvents(token, { onRefresh: refresh, onTyping: onPeerTyping });
+  const { connected } = useRoomEvents(token, { apiBase, onRefresh: refresh, onTyping: onPeerTyping });
 
   // Solo avisamos si la conexión lleva un rato caída (no en los primeros segundos de carga).
   const [offline, setOffline] = useState(false);
@@ -225,8 +278,8 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
     const now = Date.now();
     if (now - lastSignalAt.current < TYPING_SIGNAL_EVERY_MS) return;
     lastSignalAt.current = now;
-    void fetch(`/api/rooms/${token}/typing`, { method: 'POST' }).catch(() => undefined);
-  }, [token]);
+    void fetch(`${base}/typing`, { method: 'POST' }).catch(() => undefined);
+  }, [token, apiBase]);
 
   const L = useChoose();
   const locale = useLocale();
@@ -261,7 +314,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
     void send(
       { id: `local-${Date.now()}`, from: 'child', kind: 'text', text, time: now() },
       () =>
-        fetch(`/api/rooms/${token}/message`, {
+        fetch(`${base}/message`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text }),
@@ -277,7 +330,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
       form.append('image', blob, 'foto');
       await send(
         { id: `local-${Date.now()}`, from: 'child', kind: 'photo', caption: '', src: URL.createObjectURL(blob), time: now() },
-        () => fetch(`/api/rooms/${token}/photo`, { method: 'POST', body: form }),
+        () => fetch(`${base}/photo`, { method: 'POST', body: form }),
       );
     } catch (err) {
       setNotice(oops);
@@ -290,7 +343,7 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
     form.append('duration', String(seconds));
     void send(
       { id: `local-${Date.now()}`, from: 'child', kind: 'voice', duration: Math.round(seconds), seed: Math.round(seconds * 977) || 7, src: URL.createObjectURL(blob), time: now() },
-      () => fetch(`/api/rooms/${token}/voice`, { method: 'POST', body: form }),
+      () => fetch(`${base}/voice`, { method: 'POST', body: form }),
     );
   };
 
@@ -323,7 +376,41 @@ export function LiveChildChat({ token, character, childName, initialCaps = false
       onToggleCaps={toggleCaps}
       closedNote={locked ? (character.kidUi?.closed ?? L(`${character.shortName} se ha ido a preparar la magia. ¡Muy pronto volverá a escribirte!`, `${character.shortName} has gone to get the magic ready. They'll write to you again very soon!`)) : null}
     />
-    {introOpen && <NorthPoleIntro token={token} character={character} childName={childName} onOpen={() => setIntroOpen(false)} />}
+    {autoplayVoice && listenInvite && !introOpen && (
+      <div className="fixed inset-x-0 bottom-28 z-40 flex justify-center px-4">
+        <button
+          type="button"
+          onClick={() => {
+            unlockedRef.current = true;
+            playPendingListen();
+          }}
+          className="kid-font anim-fade-up flex max-w-sm items-center gap-3 rounded-full border-2 border-[#f6d77a]/80 bg-[#2a0f4a]/95 py-3 pl-4 pr-5 text-left shadow-[0_12px_32px_rgba(0,0,0,.5)] backdrop-blur active:scale-95"
+        >
+          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-[#f2c94c] text-[22px]">🔊</span>
+          <span className="text-[15px] font-bold leading-tight text-[#fff6dc]">
+            {L(`¡${character.shortName} te ha dejado un mensaje de voz!`, `${character.shortName} left you a voice message!`)}
+            <span className="block text-[13px] font-semibold text-[#f6d77a]">{L('Toca para escucharlo', 'Tap to listen')}</span>
+          </span>
+        </button>
+      </div>
+    )}
+    {introOpen && (
+      <NorthPoleIntro
+        token={token}
+        apiBase={apiBase}
+        character={character}
+        childName={childName}
+        onOpen={() => {
+          // El toque del sello es el primer gesto en la vista: desde aquí, las notas pueden sonar solas.
+          unlockedRef.current = true;
+          setIntroOpen(false);
+          if (autoplayVoice && pendingListenRef.current.length > 0) {
+            // Se deja acabar el saludo de la entrada antes de encadenar las notas.
+            setTimeout(playPendingListen, 1800);
+          }
+        }}
+      />
+    )}
     {surprise && !introOpen && <SurpriseReveal character={character} childName={childName} text={surprise} onClose={() => setSurprise(null)} />}
     </>
   );
