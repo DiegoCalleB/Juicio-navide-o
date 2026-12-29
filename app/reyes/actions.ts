@@ -1,6 +1,6 @@
 'use server';
 
-import { appError } from '@/lib/errors';
+import { appError, ratonGateError } from '@/lib/errors';
 import { createRoomSchema } from '@/lib/schemas';
 import { getClientFingerprint, rateLimit } from '@/lib/security';
 import { headers } from 'next/headers';
@@ -55,6 +55,10 @@ export async function createRoomAction(raw: unknown): Promise<ActionResult<{ chi
     if (err instanceof RoomError && err.code === 'PASS_REQUIRED') {
       if (!esPrueba) await track('extra_pase_bloqueo', { src: intentoSer ?? 'web' }).catch(() => {});
       return { ok: false, error: appError('PASS_REQUIRED') };
+    }
+    if (err instanceof RoomError && err.code === 'RATON_PASS_REQUIRED') {
+      if (!esPrueba) await track('extra_pase_bloqueo', { src: intentoSer ?? 'web' }).catch(() => {});
+      return { ok: false, error: ratonGateError(err.freeLeft) };
     }
     console.error('[createRoomAction]', err);
     return { ok: false, error: appError('UNKNOWN') };

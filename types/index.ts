@@ -8,6 +8,7 @@ export type ErrorCode =
   | 'SPAM'
   | 'TRIAL_USED'
   | 'PASS_REQUIRED'
+  | 'RATON_PASS_REQUIRED'
   | 'UNKNOWN';
 
 export interface AppError {
