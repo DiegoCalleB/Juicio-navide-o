@@ -24,8 +24,7 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; det
   enlace_guardar: { ev: 'enlace_guardar', detail: ['whatsapp', 'copiar'] },
   instalar: { ev: 'instalar', detail: ['clic', 'hecho'] },
   idioma_cambio: { ev: 'idioma_cambio', detail: ['es', 'es_419', 'en', 'ca', 'eu', 'it', 'fr'] },
-  // «inocentada»: el vídeo de la inocentada a los Reyes de la portada (bloque estacional de la fase 'reyes').
-  video_reel: { ev: 'video_reel', detail: ['r1', 'r2', 'r3', 'r4', 'r5', 'inocentada'] },
+  video_reel: { ev: 'video_reel', detail: ['r1', 'r2', 'r3', 'r4', 'r5'] },
   contacto_clic: { ev: 'contacto_clic', detail: ['pie'] },
   prensa_clic: { ev: 'prensa_clic', detail: ['pequeplan', 'ladiversiva', 'planazo_murcia', 'planazo_costablanca', 'pequesbadajoz', 'pequeplanes', 'sortirambnens', 'agendanavarra', 'bilbaoplanes', 'piturda'] },
   trustpilot_clic: { ev: 'trustpilot_clic' },

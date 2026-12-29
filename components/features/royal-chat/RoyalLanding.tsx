@@ -6,7 +6,6 @@ import { PLANAZO_LOGO_SRC, PEQUEPLAN_ICON_SRC, LADIVERSIVA_LOGO_SRC, PEQUEPLANES
 import { regionalize, type Locale } from '@/lib/i18n';
 import { CompartirPortada } from './CompartirPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
-import { InocentadaReyes } from './InocentadaReyes';
 import { DemoDoble } from './DemoDoble';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
@@ -155,15 +154,6 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
         <div className="mb-10">
           <LandingVideo soloReyes={hero.phase === 'reyes'} />
         </div>
-
-        {/* La inocentada a los Reyes (28-dic), junto a «Míralo en acción»: bloque estacional
-            que solo sale en fase 'reyes'. El 7 de enero, al pasar la portada a 'raton',
-            desaparece solo, sin tocar código. */}
-        {hero.phase === 'reyes' && (locale === 'es' || locale === 'es-419') && (
-          <div className="mb-10">
-            <InocentadaReyes />
-          </div>
-        )}
 
         {/* La demo doble en vivo (la misma sala que se incrusta en el portfolio), tras
             «Míralo en acción»: nace como fachada ligera y los iframes solo se montan al
