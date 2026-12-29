@@ -10,8 +10,8 @@ interface Options {
   onRefresh: () => Promise<void>;
   /** El otro lado está escribiendo. */
   onTyping: () => void;
-  /** Solo los padres: el niño entra/sale del portal o abre el mensaje de entrada. */
-  onPresence?: (p: { online: boolean; openedAt?: string }) => void;
+  /** Solo los padres: el niño entra/sale del portal o abre el mensaje de entrada. `visitedAt` = cuándo entró en su portal por primera vez. */
+  onPresence?: (p: { online: boolean; openedAt?: string; visitedAt?: string }) => void;
 }
 
 const POLL_CONNECTED_MS = 60_000;
@@ -45,7 +45,7 @@ export function useRoomEvents(token: string, { apiBase, onRefresh, onTyping, onP
     es.addEventListener('typing', () => typingRef.current());
     es.addEventListener('presence', (e) => {
       try {
-        presenceRef.current?.(JSON.parse((e as MessageEvent<string>).data) as { online: boolean; openedAt?: string });
+        presenceRef.current?.(JSON.parse((e as MessageEvent<string>).data) as { online: boolean; openedAt?: string; visitedAt?: string });
       } catch {
         /* evento mal formado: se ignora */
       }
