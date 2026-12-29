@@ -33,6 +33,7 @@ import { EmailNudge } from './EmailNudge';
 import { NochebuenaShareCard } from './NochebuenaShareCard';
 import { ReyesShareCard } from './ReyesShareCard';
 import { RatoncitoPassCard } from './RatoncitoPassCard';
+import { InstaFollowCard } from './InstaFollowCard';
 import { FirstMessageNudge } from './FirstMessageNudge';
 import { ShareMomentCard } from './ShareMomentCard';
 import { RecordPrepCard } from './RecordPrepCard';
@@ -74,6 +75,8 @@ interface PajePanelProps {
   reservaTrasMensaje?: 'no' | 'tarjetas' | 'solo-correo';
   /** La tarjeta del Pase se descartó con su ✕ hace menos de 14 días (cookie leída en el servidor): no vuelve a salir (V3). */
   paseDescartado?: boolean;
+  /** La tarjeta de Instagram se descartó con su ✕ o se pulsó su botón (cookie leída en el servidor): no vuelve a salir en este navegador. */
+  instaDescartada?: boolean;
 }
 
 interface Access {
@@ -98,7 +101,7 @@ function timeLeft(iso: string, en = false): string {
 }
 
 /** Panel secreto de los padres: ven lo que escribe el niño y contestan como el personaje. */
-export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false, reservaTrasMensaje = 'no', paseDescartado = false }: PajePanelProps) {
+export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false, reservaTrasMensaje = 'no', paseDescartado = false, instaDescartada = false }: PajePanelProps) {
   const locale = useLocale();
   useAutoLock(hasPin, token);
   const r = useRegional();
@@ -834,6 +837,10 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         {billing && access.plan !== 'pass' && hayMensajeDelPersonaje && <RatoncitoPassCard billing={billing} roomToken={token} descartadaInicial={paseDescartado} />}
         {billing && access.plan !== 'pass' && !hayMensajeDelPersonaje && reservaTrasMensaje === 'tarjetas' && (
           <section aria-hidden className="min-h-[188px] border-b border-[#f6d77a]/25 bg-[#f6d77a]/[.06] px-4 py-3" />
+        )}
+        {hayMensajeDelPersonaje && <InstaFollowCard roomToken={token} descartadaInicial={instaDescartada} />}
+        {!hayMensajeDelPersonaje && reservaTrasMensaje !== 'no' && !instaDescartada && (
+          <section aria-hidden className="min-h-[123px] border-b border-[#f6d77a]/25 bg-[#f6d77a]/[.06] px-4 py-3" />
         )}
         {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
         {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
