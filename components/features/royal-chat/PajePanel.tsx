@@ -218,6 +218,12 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const [recordHere, setRecordHere] = useState(false);
   const [minimized, setMinimized] = useState(false);
   const [presence, setPresence] = useState<{ online: boolean; openedAt?: string; visitedAt?: string } | null>(null);
+  // Señal de respuesta (V1, P3 piso 1): mensajes del peque sin leer por los padres en ESTA
+  // visita. La marca de «visto» vive en localStorage por portal (`lm-visto-<token>` guarda la
+  // hora del último mensaje del peque ya visto); al cargar se calcula lo nuevo, se enseña la
+  // franja y las marcas, y la marca avanza para que la próxima visita parta de ahí.
+  const [sinLeer, setSinLeer] = useState<ReadonlySet<string>>(new Set());
+  const visitaRef = useRef(false);
   const openedSeen = useRef<string | undefined>(undefined);
   const [planner, setPlanner] = useState(false);
   const [ideasOpen, setIdeasOpen] = useState<boolean | 'quick'>(false);
@@ -302,6 +308,9 @@ export function PajePanel({ token, childLink, character, childName, characterAli
       vibrate([120, 80, 120]);
       document.title = `🔔 Nuevo mensaje de ${childName}`;
       setChildTyping(false);
+      // Lo que llega con el panel abierto también es «nuevo» para esta visita (V1).
+      const recien = list.filter((m) => m.from === 'child').slice(childCount.current);
+      if (recien.length > 0) setSinLeer((prev) => new Set([...prev, ...recien.map((m) => m.id)]));
     }
     childCount.current = fromChild;
     setMessages(list);
@@ -369,6 +378,31 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     if (messages.length === 0) return; // sin mensajes se queda arriba, con la guía «Para empezar» a la vista
     endRef.current?.scrollIntoView({ block: 'end' });
   }, [messages.length, childTyping]);
+  // Primera carga de la visita (V1+V2): calcular lo que el peque ha contestado desde la
+  // última visita y dejar la conversación ahí — en su primer mensaje sin leer; sin nada
+  // nuevo, al final del hilo, como en cualquier chat. El posicionado espera a que el
+  // layout se asiente (las tarjetas de arriba terminan de pintarse) para no pelear con él.
+  useEffect(() => {
+    if (!cargado || visitaRef.current) return;
+    visitaRef.current = true;
+    const delPeque = messages.filter((m) => m.from === 'child');
+    let marca = 0;
+    try {
+      marca = Date.parse(localStorage.getItem(`lm-visto-${token}`) ?? '') || 0;
+    } catch { /* sin localStorage: se parte de las últimas 24 h */ }
+    if (marca === 0) marca = Date.now() - 24 * 3600_000;
+    const nuevos = delPeque.filter((m) => Date.parse(m.at) > marca);
+    if (nuevos.length > 0) setSinLeer(new Set(nuevos.map((m) => m.id)));
+    try {
+      const ultimo = delPeque[delPeque.length - 1];
+      localStorage.setItem(`lm-visto-${token}`, ultimo ? ultimo.at : new Date().toISOString());
+    } catch { /* nada */ }
+    const destino = nuevos[0];
+    setTimeout(() => {
+      if (destino) document.getElementById(`msg-${destino.id}`)?.scrollIntoView({ block: 'start' });
+      else endRef.current?.scrollIntoView({ block: 'end' });
+    }, 80);
+  }, [cargado, messages, token]);
   useEffect(() => {
     return () => {
       if (photo) URL.revokeObjectURL(photo.url);
@@ -711,6 +745,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   // el peque en su portal, en la misma línea de presencia y sin añadir ni un bloque.
   const cuentaAtras = heroFor().countdown;
   const estadoPres = presence ? estadoPresencia(presence) : null;
+  const primerSinLeer = messages.find((m) => sinLeer.has(m.id));
   // Prueba gratis: unos pocos mensajes con voz (el servidor también lo comprueba).
   const voiceUsed = messages.filter((m) => m.from === 'king' && m.kind === 'voice').length;
   const trialVoiceLeft = access.plan === 'trial' ? Math.max(0, TRIAL_VOICE_MESSAGES - voiceUsed) : null;
@@ -834,6 +869,24 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               </button>
             )}
           </div>
+        )}
+
+        {!settingsOpen && primerSinLeer && (
+          <button
+            type="button"
+            onClick={() => {
+              document.getElementById(`msg-${primerSinLeer.id}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+              setSinLeer(new Set());
+            }}
+            className="flex min-h-11 items-center gap-2.5 border-b border-[#7ee2a8]/30 bg-[#7ee2a8]/10 px-4 py-2 text-left text-[13px] text-[#e8f1ff] active:bg-[#7ee2a8]/15"
+          >
+            <span aria-hidden className="text-[15px]">🎁</span>
+            <span className="min-w-0 flex-1 leading-snug">
+              <span className="font-bold text-[#7ee2a8]">¡{childName} te ha contestado!</span>
+              {' '}a las {fmtTime(primerSinLeer.at)}{sinLeer.size > 1 ? ` · ${sinLeer.size} mensajes nuevos` : ''}. Toca para leerlo.
+            </span>
+            <span aria-hidden className="shrink-0 font-bold text-[#7ee2a8]">↓</span>
+          </button>
         )}
 
         {settingsOpen ? (
@@ -1019,7 +1072,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
           {!hayMensajeDelPersonaje && <RecordPrepCard roomKey={token} />}
 
           {messages.map((m, i) => (
-            <PanelMessage key={m.id} m={m} token={token} character={character} childName={childName} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
+            <PanelMessage key={m.id} m={m} token={token} character={character} childName={childName} esNuevo={sinLeer.has(m.id)} onOpenPhoto={setLightbox} onCancel={cancelPending} onErase={eraseMessage} onEdit={editMessage} followUps={m.kind === 'voice' ? voiceFollowUps(messages, i, (x) => ({ id: x.id, from: x.from, voiceSrc: x.kind === 'voice' ? x.audioUrl : undefined })) : undefined} />
           ))}
 
           {childTyping && (
@@ -1541,6 +1594,7 @@ function PanelMessage({
   token,
   character,
   childName,
+  esNuevo = false,
   onOpenPhoto,
   onCancel,
   onErase,
@@ -1551,6 +1605,8 @@ function PanelMessage({
   token: string;
   character: CharacterProfile;
   childName: string;
+  /** Respuesta del peque aún sin leer en esta visita (V1): lleva la marca «nuevo». */
+  esNuevo?: boolean;
   onOpenPhoto: (src: string) => void;
   onCancel: (id: string) => void;
   onErase: (id: string) => void;
@@ -1566,9 +1622,9 @@ function PanelMessage({
   }
   const child = m.from === 'child';
   return (
-    <div className={`flex ${child ? 'justify-start' : 'justify-end'}`}>
+    <div id={`msg-${m.id}`} className={`flex scroll-mt-2 ${child ? 'justify-start' : 'justify-end'}`}>
       <div className={`max-w-[88%] rounded-2xl px-3 py-2 shadow lg:max-w-[68%] ${child ? 'rounded-bl-md bg-[#fde68a] text-[#2b1b0e]' : 'rounded-br-md bg-[#eaf2ff] text-[#2b1b0e]'}`}>
-        <p className="mb-1 text-[11px] font-bold uppercase tracking-wide opacity-60">{child ? childName : character.name}</p>
+        <p className="mb-1 text-[11px] font-bold uppercase tracking-wide opacity-60">{child ? childName : character.name}{esNuevo && <span className="ml-1.5 rounded-full bg-[#7ee2a8] px-1.5 py-px align-middle text-[9.5px] font-bold normal-case tracking-normal text-[#0a2a18] opacity-100">nuevo</span>}</p>
         {m.kind === 'voice' && <VoiceNote id={m.id} followUps={followUps} duration={m.duration ?? 5} seed={seedFrom(m.id)} mine={child} character={character} src={m.audioUrl} />}
         {m.kind === 'photo' && m.imageUrl && (
           <button type="button" onClick={() => onOpenPhoto(m.imageUrl!)} className="block w-56 overflow-hidden rounded-xl" aria-label="Ver la foto en grande">
