@@ -1,0 +1,43 @@
+/**
+ * Demo pública de doble vista para webs que la incrustan (hoy, el portfolio de Diego):
+ * el visitante escribe como el personaje en la vista de los padres y el mensaje llega
+ * —y suena— a la vista del peque, que puede responder. Las dos vistas comparten UN
+ * portal demo real (Papá Noel y una peque ficticia), identificado por una sesión fija
+ * en la propia URL, porque la web que incrusta no puede sincronizar los dos iframes
+ * entre sí: la sesión ES la dirección.
+ *
+ * Este módulo es lógica pura (sin servidor): las constantes y las decisiones de
+ * recorte que la sala demo necesita para no acumular mensajes de visitantes.
+ */
+
+/** Sesiones de demo permitidas. Cualquier otra sesión en la URL es un 404. */
+export const DEMO_SESSIONS = ['portfolio'] as const;
+export type DemoSession = (typeof DEMO_SESSIONS)[number];
+
+export function isDemoSession(value: string): value is DemoSession {
+  return (DEMO_SESSIONS as readonly string[]).includes(value);
+}
+
+/** La peque ficticia de la demo (la misma «Lucía» de la demo sin backend). */
+export const DEMO_CHILD_NAME = 'Lucía';
+export const DEMO_CHARACTER_ID = 'papa_noel' as const;
+
+/** Etiqueta que el cliente usa como «token» inofensivo (claves locales, dictado). Nunca es un token real. */
+export const demoClientLabel = (session: string): string => `demo-${session}`;
+
+/** Mensajes que se enseñan como mucho en cada vista de la demo (los más recientes). */
+export const DEMO_VISIBLE_MESSAGES = 40;
+/** Al superar este total de mensajes guardados, la sala demo se recorta sola. */
+export const DEMO_TRIM_THRESHOLD = 80;
+/** Tras el recorte quedan los últimos tantos mensajes (la conversación sigue viva). */
+export const DEMO_KEEP_MESSAGES = 40;
+
+/** Últimos `max` elementos (la ventana visible de la demo), sin mutar la lista. */
+export function sliceVisible<T>(items: readonly T[], max: number = DEMO_VISIBLE_MESSAGES): T[] {
+  return items.length > max ? items.slice(items.length - max) : [...items];
+}
+
+/** Cuántos mensajes sobran al principio para dejar la sala en DEMO_KEEP_MESSAGES (0 = no recortar). */
+export function trimCount(total: number): number {
+  return total > DEMO_TRIM_THRESHOLD ? total - DEMO_KEEP_MESSAGES : 0;
+}
