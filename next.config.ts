@@ -21,7 +21,9 @@ const csp = [
   `connect-src 'self' ${supabaseHost}${isDev ? ' ws:' : ''}`,
   `media-src 'self' blob: ${supabaseHost}`,
   "font-src 'self'",
-  "frame-src https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com",
+  // 'self' en frame-src: la portada incrusta su propia demo doble (/embed/demo/*).
+  // Quien puede incrustar esas vistas lo sigue decidiendo SU frame-ancestors, no este.
+  "frame-src 'self' https://www.instagram.com https://www.youtube-nocookie.com https://www.youtube.com",
   "frame-ancestors https://diegodelacalle.vercel.app",
   "base-uri 'self'",
   "form-action 'self'",
