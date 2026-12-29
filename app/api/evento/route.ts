@@ -40,6 +40,11 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; det
   // Frases de apertura en un toque del panel (P2): el detalle es el personaje de la sala,
   // con el mismo formato seguro que el resto de detalles de personaje (CHARACTER_IDS).
   panel_frase: { ev: 'panel_frase', detail: CHARACTER_IDS },
+  // Demo doble en vivo (portada y portfolio): el detalle es la superficie, para no
+  // mezclar la de la web principal con la misma demo incrustada en webs externas.
+  demo_doble_vista: { ev: 'demo_doble_vista', detail: ['web'] },
+  demo_doble_inicio: { ev: 'demo_doble_inicio', detail: ['web'] },
+  demo_doble_ciclo: { ev: 'demo_doble_ciclo', detail: ['web'] },
   aviso_primero_vista: { ev: 'aviso_primero_vista' },
   aviso_primero_clic: { ev: 'aviso_primero_clic' },
   extra_pase_clic: { ev: 'extra_pase_clic' },

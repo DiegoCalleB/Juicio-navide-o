@@ -7,6 +7,7 @@ import { regionalize, type Locale } from '@/lib/i18n';
 import { CompartirPortada } from './CompartirPortada';
 import { DiarioEnPortada } from './DiarioEnPortada';
 import { InocentadaReyes } from './InocentadaReyes';
+import { DemoDoble } from './DemoDoble';
 import { LandingVideo } from './LandingVideo';
 import { LocaleSwitch } from './LocaleSwitch';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
@@ -163,6 +164,11 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             <InocentadaReyes />
           </div>
         )}
+
+        {/* La demo doble en vivo (la misma sala que se incrusta en el portfolio), tras
+            «Míralo en acción»: nace como fachada ligera y los iframes solo se montan al
+            tocar su botón, así que en reposo no añade ni una petición a la portada. */}
+        {(locale === 'es' || locale === 'es-419') && <DemoDoble crearHref={crearHref} />}
 
         {/* En fase de Reyes, los dos que no salen en la foto quedan en una tarjeta mínima
             (sin segunda demo completa): el Ratoncito (trabaja todo el año) y el Apalpador
