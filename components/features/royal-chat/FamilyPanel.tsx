@@ -15,7 +15,6 @@ import { EmailLink } from './EmailLink';
 import { FeedbackButton } from '@/components/features/FeedbackButton';
 import { PinSettings } from './PinSettings';
 import { useAutoLock } from './useAutoLock';
-import { DeletePortal } from './DeletePortal';
 import { RoyalAvatar } from './RoyalAvatar';
 import QRCode from 'react-qr-code';
 
@@ -218,7 +217,7 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
                   </div>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-[13.5px]">
-                  <Link href={`/paje/${room.parentToken}`} className="grid min-h-11 place-items-center rounded-xl bg-[#5eead4] font-bold text-[#04302b] active:scale-[0.98]">
+                  <Link href={`/paje/${room.parentToken}`} className="flex min-h-11 items-center justify-center rounded-xl bg-[#5eead4] px-2 text-center font-bold leading-tight text-[#04302b] active:scale-[0.98]">
                     Abrir panel de {room.childName}
                   </Link>
                   <button type="button" onClick={() => copy(`c-${room.parentToken}`, childLink)} className="min-h-11 rounded-xl bg-white/10 font-semibold active:scale-[0.98]">
@@ -235,7 +234,8 @@ export function FamilyPanel({ familyToken, family, origin, billing, hasPin = fal
                     Escanea este código con la cámara de la tablet o el iPad y el portal de {room.childName} se abre allí, sin teclear el enlace.
                   </p>
                 </div>
-                <div className="mt-2 border-t border-white/10 pt-2"><DeletePortal token={room.parentToken} childName={room.childName} compact onDeleted={() => window.location.reload()} /></div>
+                {/* Borrar el portal NO vive en esta tarjeta diaria (V9): está en los ajustes
+                    del propio portal («Borrar el portal»), lejos del uso de cada día. */}
               </li>
             );
           })}
