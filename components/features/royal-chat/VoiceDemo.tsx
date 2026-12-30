@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
-import { dictadoExtForMime } from '@/lib/dictado';
+import { dictadoErrorAviso, dictadoExtForMime, DICTADO_ERROR_MENSAJES } from '@/lib/dictado';
 import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, type VoiceDemoCharacterId } from '@/lib/voice-demo';
 import { VOICE_DEMO_SHARE_URL, voiceDemoShareCopyText, voiceDemoShareFileName, voiceDemoShareImageFileName, voiceDemoShareImagePath, voiceDemoShareMethod, voiceDemoShareText } from '@/lib/voice-demo-share';
 import { BTN_PRIMARY } from '../ui';
@@ -426,7 +426,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
   const [duracion, setDuracion] = useState(0);
 
   // Dictado por voz: grabar → transcribir → el texto cae en el campo, editable.
-  const { recording, elapsed, error: errorGrabacion, start, stop } = useVoiceRecorder();
+  const { recording, elapsed, error: errorGrabacion, errorName: errorGrabacionName, start, stop } = useVoiceRecorder();
   const [soportaDictado, setSoportaDictado] = useState(false);
   const [transcribiendo, setTranscribiendo] = useState(false);
   const [errorDictado, setErrorDictado] = useState('');
@@ -439,9 +439,16 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
   }, []);
 
   // Los textos del hook están pensados para el chat del peque; aquí se traduce a un aviso propio.
+  // Caso especial (La Diversiva y Planazo): el embed incrustado en la web de un socio sin
+  // allow="microphone" — el micrófono viene denegado y la culpa es de la página que incrusta,
+  // no del visitante ni de la demo. El aviso lo dice y trae la cura, y el caso se cuenta
+  // ('prueba_voz_micro_bloqueado') para saber a cuántos socios les sigue pasando.
   useEffect(() => {
-    if (errorGrabacion) setErrorDictado('No he podido usar el micrófono. Puedes escribir el mensaje como siempre.');
-  }, [errorGrabacion]);
+    if (!errorGrabacion) return;
+    const aviso = dictadoErrorAviso({ errorName: errorGrabacionName, esEmbed: embed, enIframe: window.self !== window.top });
+    setErrorDictado(DICTADO_ERROR_MENSAJES[aviso]);
+    if (aviso === 'micro_bloqueado') trackClick('prueba_voz_micro_bloqueado');
+  }, [errorGrabacion, errorGrabacionName, embed]);
 
   const pararYTranscribir = useCallback(async () => {
     if (subiendoRef.current) return;
