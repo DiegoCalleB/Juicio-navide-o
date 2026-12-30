@@ -11,9 +11,9 @@
     "test:load": "node e2e/load.cjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
+    "@supabase/supabase-js": "^2.121.0",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.7.1",
     "next": "^15.5.28",
@@ -29,7 +29,7 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "playwright": "^1.66.0"
+    "playwright": "^1.66.1"
   },
   "overrides": {
     "postcss": "^8.5.32"
