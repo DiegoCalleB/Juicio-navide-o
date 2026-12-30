@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
@@ -132,13 +133,12 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
   return (
     <div className="mx-auto mt-5 max-w-xl">
       <div className="flex items-start gap-3 text-left">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={`/icons/characters/${character}-192.png`}
           width={56}
           height={56}
           alt={`Avatar de ${datos.label}`}
-          decoding="async"
+          sizes="48px"
           className="size-12 shrink-0 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)]"
         />
         <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-white/10 bg-[#120822]/60 px-4 py-3">
@@ -373,8 +373,10 @@ function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoC
         <div className="mx-auto mt-3 max-w-[430px] rounded-2xl border border-white/10 bg-white/[.04] p-3 text-left">
           <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#f6d77a]/80">Esto es lo que se comparte</p>
           <div className="mt-2 flex items-start gap-2.5">
-            {/* La pieza visual de la publi: el retrato oficial del personaje que ha hablado. */}
-            <img src={voiceDemoShareImagePath(character)} alt={`Retrato de ${etiqueta}`} width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-xl object-cover" />
+            {/* La pieza visual de la publi: el retrato oficial del personaje que ha hablado.
+                La pieza que se comparte sigue saliendo del -512 (lib/voice-demo-share);
+                aquí solo se optimiza la miniatura de la vista previa. */}
+            <Image src={voiceDemoShareImagePath(character)} alt={`Retrato de ${etiqueta}`} width={56} height={56} loading="lazy" sizes="56px" className="size-14 shrink-0 rounded-xl object-cover" />
             <p className="min-w-0 text-[12.5px] leading-relaxed text-[#fff6dc]/85">
               {voiceDemoShareText(etiqueta)}{' '}
               <span className="break-all font-semibold text-[#f6d77a]">{VOICE_DEMO_SHARE_URL}</span>
@@ -605,14 +607,13 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
                       : 'border border-white/15 bg-white/[.04] text-[#fff6dc] hover:border-[#f6d77a]/40 hover:bg-white/[.08]'
                   }`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={`/icons/characters/${c.id}-192.png`}
                     width={56}
                     height={56}
                     alt={`Avatar de ${c.label}`}
-                    decoding="async"
                     loading={embed ? 'lazy' : 'eager'}
+                    sizes="(min-width: 640px) 56px, 40px"
                     className={`size-10 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)] sm:size-14 ${sel ? 'animate-pop' : ''}`}
                   />
                   <span className="text-[10px] font-bold leading-tight sm:text-[13px]">{c.label}</span>

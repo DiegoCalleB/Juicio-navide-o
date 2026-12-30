@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { trackClient, trackClick } from '@/lib/clientEvents';
 import { SOCIAL } from '@/lib/social';
@@ -34,8 +35,7 @@ export function InstaFollowCard({ roomToken, descartadaInicial = false }: { room
         ✕
       </button>
       <div className="flex items-center gap-3 pr-10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/characters/raton_perez-192.png" alt="Ratoncito Pérez, mascota de Línea Mágica" className="size-11 shrink-0 rounded-full object-cover ring-2 ring-[#f6d77a]/60" />
+        <Image src="/icons/characters/raton_perez-192.png" alt="Ratoncito Pérez, mascota de Línea Mágica" width={44} height={44} sizes="44px" className="size-11 shrink-0 rounded-full object-cover ring-2 ring-[#f6d77a]/60" />
         <div className="min-w-0">
           <p className="font-serif text-[16px] leading-snug">Síguenos en Instagram</p>
           <p className="text-[13px] leading-relaxed text-[#e8f1ff]/75">Cada día, un poco de magia en @lineamagica.es</p>
