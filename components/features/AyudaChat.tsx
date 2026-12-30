@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
 import { trackClick } from '@/lib/clientEvents';
@@ -314,13 +315,12 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
         >
           <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-4 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={MASCOTA_SRC}
                 width={40}
                 height={40}
                 alt={MASCOTA_ALT}
-                decoding="async"
+                sizes="40px"
                 className="size-10 shrink-0 rounded-full border-2 border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)]"
               />
               <div className="min-w-0">
@@ -416,13 +416,12 @@ export function AyudaChat({ superficie, sobreCompartir = false }: { superficie: 
           aria-expanded={abierto}
           className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#f6d77a]/60 bg-[#2a0f4a]/95 py-1.5 pl-2 pr-5 text-[15px] font-bold text-[#f6d77a] shadow-[0_10px_30px_rgba(0,0,0,.5)] backdrop-blur transition hover:bg-[#2a0f4a] active:scale-[0.99]"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={MASCOTA_SRC}
             width={36}
             height={36}
             alt={MASCOTA_ALT}
-            decoding="async"
+            sizes="36px"
             className="size-9 shrink-0 rounded-full border-2 border-[#f2c94c] bg-[#1a0830] object-cover"
           />
           ¿Dudas? Te ayudo

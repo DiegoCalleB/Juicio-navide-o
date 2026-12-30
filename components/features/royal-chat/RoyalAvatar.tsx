@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import type { CharacterProfile } from '@/lib/characters';
 import { AVATAR_SVG } from '@/lib/avatarSvg';
 
@@ -19,21 +21,40 @@ export function RoyalAvatar({ character, size = 40 }: { character: CharacterProf
   if (!character.photoUrl && !PORTRAITS.has(character.id)) return <RoyalAvatarVector character={character} size={size} />;
   const big = size >= 64;
   const ring = size >= 100 ? 4 : size >= 64 ? 3 : 2;
+  const style: CSSProperties = {
+    width: size,
+    height: size,
+    border: `${ring}px solid #f2c94c`,
+    boxShadow: size >= 100 ? '0 0 0 3px rgba(246,215,122,.25), 0 8px 28px rgba(0,0,0,.5), 0 0 34px rgba(246,215,122,.35)' : '0 1px 6px rgba(0,0,0,.45), 0 0 0 1px rgba(255,241,184,.35) inset',
+  };
+  // La foto personalizada que sube la familia se sirve tal cual, como hasta ahora.
+  if (character.photoUrl) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={character.photoUrl}
+        width={size}
+        height={size}
+        alt={`Avatar de ${character.name}`}
+        decoding="async"
+        className="shrink-0 rounded-full bg-[#1a0830] object-cover"
+        style={style}
+      />
+    );
+  }
+  // El retrato oficial pasa por el optimizador de Next: se transfiere un WebP
+  // redimensionado al tamaño real de presentación en vez del PNG entero (192/512).
+  // Los retratos grandes de cabecera (≥100) conservan prioridad de carga.
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={character.photoUrl ?? `/icons/characters/${character.id}-${big ? 512 : 192}.png`}
+    <Image
+      src={`/icons/characters/${character.id}-${big ? 512 : 192}.png`}
       width={size}
       height={size}
       alt={`Avatar de ${character.name}`}
-      decoding="async"
+      sizes={`${size}px`}
+      priority={size >= 100}
       className="shrink-0 rounded-full bg-[#1a0830] object-cover"
-      style={{
-        width: size,
-        height: size,
-        border: `${ring}px solid #f2c94c`,
-        boxShadow: size >= 100 ? '0 0 0 3px rgba(246,215,122,.25), 0 8px 28px rgba(0,0,0,.5), 0 0 34px rgba(246,215,122,.35)' : '0 1px 6px rgba(0,0,0,.45), 0 0 0 1px rgba(255,241,184,.35) inset',
-      }}
+      style={style}
     />
   );
 }
