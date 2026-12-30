@@ -26,7 +26,7 @@ export function DemoDoble({ crearHref }: { crearHref: string }) {
   const [started, setStarted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const cycleRef = useRef<{ base: Set<string>; kingAt: number | null; done: boolean }>({ base: new Set(), kingAt: null, done: false });
-  const papaNoel = resolveCharacter(CHARACTERS.papa_noel);
+  const melchor = resolveCharacter(CHARACTERS.melchor);
 
   // Vista de la fachada (una por pestaña, como el resto de «vistas» de la casa).
   useEffect(() => {
@@ -100,10 +100,10 @@ export function DemoDoble({ crearHref }: { crearHref: string }) {
       {!started ? (
         <div className={`mx-auto max-w-md p-5 text-center lg:max-w-3xl ${CARD}`}>
           <div className="flex justify-center">
-            <RoyalAvatar character={papaNoel} size={72} />
+            <RoyalAvatar character={melchor} size={72} />
           </div>
           <p className="mx-auto mt-3 max-w-xl text-balance text-[15px] leading-relaxed text-[#fff6dc]/85">
-            Esto no es un vídeo: es el portal de verdad, con una peque de mentira, Lucía. Escribe en el panel de los padres y mira —y escucha— lo que le llega a su portal, en directo y con la voz de Papá Noel. Y si ella contesta, su respuesta aparece en tu panel.
+            Esto no es un vídeo: es el portal de verdad, con una peque de mentira, Lucía. Escribe en el panel de los padres y mira —y escucha— lo que le llega a su portal, en directo y con la voz del Rey Melchor. Y si ella contesta, su respuesta aparece en tu panel.
           </p>
           <button type="button" onClick={start} className={`${BTN_PRIMARY} mx-auto mt-4 max-w-sm`}>
             ▶ Probar la demo en vivo
