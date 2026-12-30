@@ -2,7 +2,7 @@
 
 Las dos pantallas del mismo portal a la vez, para incrustar en webs de Diego
 (hoy, su portfolio en `diegodelacalle.vercel.app`): el visitante escribe como
-Papá Noel en la vista de los padres y el mensaje llega —y suena— a la vista del
+Melchor en la vista de los padres y el mensaje llega —y suena— a la vista del
 peque, que puede responder; la respuesta aparece en la de los padres. Es el
 mecanismo real de los portales (mismos servicios, mismo tiempo real por SSE con
 sondeo de respaldo), sobre UN portal demo compartido.
@@ -26,7 +26,13 @@ los padres, parecida. Para que el micrófono funcione dentro del iframe
 
 ## La sala demo
 
-- Papá Noel y una peque ficticia, «Lucía». Jamás un portal de familia.
+- El Rey Melchor y una peque ficticia, «Lucía». Jamás un portal de familia.
+- El personaje lo fija `DEMO_CHARACTER_ID` en `lib/demo.ts` y sigue la
+  temporada (Melchor en Reyes). Al cambiarlo no basta con el código: la sala
+  ya creada conserva su personaje, así que hay que borrarla de la base de
+  datos (la fila de `rooms` con `visit_src = 'demo'` y sus `room_messages`)
+  para que la siguiente visita la vuelva a crear con el personaje nuevo y su
+  mensaje de bienvenida.
 - Sus tokens no están en el código ni en las URLs: se derivan en el servidor
   (HMAC) de un secreto ya presente en el entorno (`CRON_SECRET`, o en su
   defecto `PASS_SECRET` / `FINGERPRINT_SALT`). Sin secreto, la demo se apaga
@@ -34,7 +40,7 @@ los padres, parecida. Para que el micrófono funcione dentro del iframe
   alcanzar tokens reales: la API de la demo (`/api/demo/<sesión>/…`) solo sabe
   hablar de su sala, y no tiene rutas de borrar, editar, pase, PIN ni familia.
 - Se crea sola la primera vez que se pide (con un mensaje de bienvenida de
-  Papá Noel, con voz si se puede), sin prueba que caduque; si algún día
+  Melchor, con voz si se puede), sin prueba que caduque; si algún día
   caduca, la siguiente visita la vuelve a crear igual.
 - **Rotación**: cada vista enseña como mucho los últimos 40 mensajes. Al pasar
   la sala de 80 mensajes guardados, los más antiguos se borran (con sus audios
@@ -59,7 +65,7 @@ los padres, parecida. Para que el micrófono funcione dentro del iframe
 Los navegadores no dejan sonar audio sin un primer gesto en la propia vista:
 
 - Si en la vista del peque aún no ha habido ningún toque y llega una nota de
-  voz, NO suena sola: aparece una invitación grande («¡Papá Noel te ha dejado
+  voz, NO suena sola: aparece una invitación grande («¡Melchor te ha dejado
   un mensaje de voz! Toca para escucharlo»). El toque del sello de la pantalla
   de entrada también cuenta como primer gesto.
 - Tras ese primer toque, las notas que lleguen suenan solas al llegar,
