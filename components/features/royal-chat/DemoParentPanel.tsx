@@ -171,7 +171,7 @@ export function DemoParentPanel({ apiBase, dictadoToken, character, childName }:
           value={text}
           maxLength={MAX_CHARS}
           rows={3}
-          placeholder={`¡Jo, jo, jo! Hola, ${childName}…`}
+          placeholder={`¡Hola, ${childName}! Ya estamos de camino…`}
           onChange={(e) => {
             setText(e.target.value);
             if (e.target.value.trim()) signalTyping();

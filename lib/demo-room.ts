@@ -8,7 +8,7 @@ import { findRoomByToken, type Room } from '@/services/rooms';
 
 /**
  * El portal demo de la doble vista pública (ver lib/demo.ts): UN portal real de
- * Papá Noel con una peque ficticia, compartido por todos los visitantes de la web
+ * Melchor con una peque ficticia, compartido por todos los visitantes de la web
  * que incrusta las dos vistas.
  *
  * Sus tokens NO están en el código ni en las URLs: se derivan en el servidor de un
@@ -42,7 +42,7 @@ function demoTokens(session: string): { familyToken: string; familySeed: string;
 }
 
 const SEED_TEXT =
-  '¡Jo, jo, jo! ¡Hola, Lucía! Soy Papá Noel. Estoy en el Polo Norte preparando los regalos con los duendes. Escríbeme lo que quieras: te leo aquí, en mi portal mágico.';
+  '¡Hola, Lucía! Soy el Rey Melchor. Gaspar, Baltasar y yo ya estamos preparando los camellos para el gran viaje desde Oriente, y la noche del 5 de enero pasaremos por tu casa. Escríbeme lo que quieras: te leo aquí, en mi portal mágico.';
 
 const provisioning = new Map<string, Promise<DemoAccess | null>>();
 
