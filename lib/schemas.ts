@@ -58,6 +58,13 @@ export const messageEditSchema = z.object({ text: z.string().max(300).transform(
 
 export const childTextSchema = z.object({ text: text(1, 300) });
 
+/**
+ * La carta a los Reyes del peque: mismo canal que su texto, pero con la
+ * marca de carta y el tope de la base de datos (600), no el del chat (300).
+ * La composición y los topes por campo viven en lib/carta.ts.
+ */
+export const childLetterSchema = z.object({ text: text(1, 600), letter: z.literal(true) });
+
 export const scheduledAtSchema = z
   .string()
   .datetime()

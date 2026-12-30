@@ -8,6 +8,8 @@ import { playChime } from '@/lib/chime';
 import { vibrate } from '@/lib/haptics';
 import { chainFrom, nextChainId } from '@/lib/listenAll';
 import { MAX_VOICE_SECONDS } from '@/lib/royal';
+import { tituloCarta } from '@/lib/carta';
+import { CartaComposer } from './CartaComposer';
 import { IconBack, IconCamera, IconClose, IconMic, IconSeal, IconSend, IconStar } from './icons';
 import { Garland, MagicScene } from './MagicScene';
 import { OrientPhoto } from './OrientPhoto';
@@ -48,6 +50,10 @@ interface RoyalChatProps {
   countdown?: boolean;
   /** Clave local para recordar qué notas ya se han escuchado en este dispositivo (portal real). Sin ella, solo memoria (demo). */
   heardKey?: string;
+  /** Si se da, aparece la pastilla «Escribe tu carta a los Reyes» y el compositor de la carta. Solo portales de Reyes reales: la demo nunca lo recibe. */
+  onLetter?: (texto: string) => void;
+  /** Token del peque para el dictado dentro del compositor de la carta. */
+  cartaToken?: string;
 }
 
 export type KingActivity = 'recording' | 'typing' | null;
@@ -74,6 +80,8 @@ export function RoyalChat({
   closedNote = null,
   countdown = false,
   heardKey,
+  onLetter,
+  cartaToken,
 }: RoyalChatProps) {
   const L = useChoose();
   const locale = useLocale();
@@ -88,6 +96,7 @@ export function RoyalChat({
   const { recording, elapsed, error, start, stop } = useVoiceRecorder({ simulate: simulateRecording });
   const [hint, setHint] = useState(false);
   const [draft, setDraft] = useState('');
+  const [cartaOpen, setCartaOpen] = useState(false);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [videoBox, setVideoBox] = useState<string | null>(null);
   const kingShort = character.shortName;
@@ -321,6 +330,18 @@ export function RoyalChat({
           </p>
         )}
 
+        {onLetter && !closedNote && (
+          <div className="relative z-10 px-3 pb-1">
+            <button
+              type="button"
+              onClick={() => setCartaOpen(true)}
+              className="kid-font flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-[#f6d77a]/80 bg-[#f6d77a]/10 px-4 text-[14.5px] font-bold text-[#f6d77a] shadow-md transition-transform active:scale-95"
+            >
+              <span aria-hidden>✉️</span> Escribe tu {tituloCarta(character.id).toLowerCase()}
+            </button>
+          </div>
+        )}
+
         {closedNote ? (
           <p role="status" className={`kid-font relative z-10 mx-3 mb-[max(0.8rem,env(safe-area-inset-bottom))] mt-2 rounded-3xl bg-[#fbf5e6] px-4 py-3.5 text-center text-[15px] leading-snug text-[#3a2208] shadow-md ${caps ? 'uppercase tracking-wide' : ''}`}>
             {closedNote}
@@ -415,6 +436,20 @@ export function RoyalChat({
           </div>
         )}
 
+        {cartaOpen && onLetter && (
+          <CartaComposer
+            character={character}
+            childName={childName}
+            token={cartaToken ?? ''}
+            sending={sending}
+            onClose={() => setCartaOpen(false)}
+            onSend={(texto) => {
+              onLetter(texto);
+              setCartaOpen(false);
+            }}
+          />
+        )}
+
         {lightbox && (
           <div role="dialog" aria-modal="true" aria-label="Foto" className="absolute inset-0 z-30 grid place-items-center bg-black/90 p-3" onClick={() => setLightbox(null)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -442,15 +477,26 @@ function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps, onPla
     );
   }
   const mine = message.from === 'child';
+  const esCarta = message.kind === 'text' && message.effect === 'letter';
   const shell = mine
     ? 'ml-auto rounded-2xl rounded-br-md bg-gradient-to-b from-[#f8e08e] to-[#ecc25a] text-[#2b1b0e]'
     : 'mr-auto rounded-2xl rounded-bl-md bg-[#fbf5e6] text-[#2b1b0e] anim-arrive ring-1 ring-[#f6d77a]/60';
 
   return (
     <div className={`flex ${mine ? 'animate-pop justify-end' : 'justify-start'}`}>
-      <div className={`relative max-w-[82%] shadow-md ${shell} ${message.kind === 'photo' || message.kind === 'video' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}>
+      <div className={`relative shadow-md ${esCarta ? 'w-[86%] max-w-[19rem] rounded-lg border-2 border-[#d9a23a]/80 bg-[#fffaf0] px-3.5 py-3' : `max-w-[82%] ${shell} ${message.kind === 'photo' || message.kind === 'video' ? 'overflow-hidden p-1' : 'px-3 py-2'}`}`}>
         {!mine && (message.kind === 'text' || message.kind === 'voice') && <Sparkles />}
-        {message.kind === 'text' && <p className={`whitespace-pre-line leading-snug ${mine ? 'text-[15px]' : 'text-[17.5px]'}`}>{message.text}</p>}
+        {esCarta && (
+          <p className="mb-1.5 flex items-center gap-1.5 font-serif text-[12.5px] font-bold uppercase tracking-wide text-[#8a6d1f]">
+            <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-[#d9a23a] text-[13px] normal-case text-white">✉</span>
+            {tituloCarta(character.id)}
+          </p>
+        )}
+        {message.kind === 'text' && (esCarta ? (
+          <p className="whitespace-pre-line font-serif text-[15.5px] leading-relaxed text-[#3a2a12]">{message.text}</p>
+        ) : (
+          <p className={`whitespace-pre-line leading-snug ${mine ? 'text-[15px]' : 'text-[17.5px]'}`}>{message.text}</p>
+        ))}
         {message.kind === 'voice' && <VoiceNote kid id={message.id} followUps={followUps} duration={message.duration} seed={message.seed} mine={mine} character={character} src={message.src} autoStart={simAutoStart} onPlayStart={onPlayStart} onSimEnd={onSimEnd} />}
         {message.kind === 'photo' && (
           <figure className="w-64">

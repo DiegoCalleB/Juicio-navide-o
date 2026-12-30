@@ -7,10 +7,15 @@ import { DICTADO_PANEL_MAX_SEGUNDOS, dictadoExtForMime } from '@/lib/dictado';
 import { useVoiceRecorder } from './useVoiceRecorder';
 
 interface DictadoBotonProps {
-  /** Token del panel de padres: la transcripción usa el cubo propio de la superficie «panel». */
+  /** Token del portal: la transcripción usa el cubo propio de cada superficie. */
   token: string;
   /** Recibe la transcripción tal cual vuelve; quien llama la añade a su campo con appendDictado. */
   onText: (texto: string) => void;
+  /**
+   * Superficie de /api/transcribe: «panel» (padres, por defecto) o «carta»
+   * (el peque dictando su carta a los Reyes, con su token y sus topes).
+   */
+  surface?: 'panel' | 'carta';
 }
 
 /**
@@ -23,7 +28,7 @@ interface DictadoBotonProps {
  * Solo en portales en castellano (la transcripción es en castellano, como la voz del
  * personaje); en el resto ni se pinta, igual que en el compositor principal.
  */
-export function DictadoBoton({ token, onText }: DictadoBotonProps) {
+export function DictadoBoton({ token, onText, surface = 'panel' }: DictadoBotonProps) {
   const L = useChoose();
   const locale = useLocale();
   const { recording, elapsed, error: errorGrabacion, start, stop } = useVoiceRecorder();
@@ -60,7 +65,7 @@ export function DictadoBoton({ token, onText }: DictadoBotonProps) {
       try {
         const form = new FormData();
         form.set('audio', blob, `dictado.${dictadoExtForMime(blob.type)}`);
-        form.set('surface', 'panel');
+        form.set('surface', surface);
         form.set('room', token);
         const res = await fetch('/api/transcribe', { method: 'POST', body: form });
         const data = (await res.json().catch(() => null)) as { text?: string; error?: { message?: string } } | null;
@@ -69,7 +74,7 @@ export function DictadoBoton({ token, onText }: DictadoBotonProps) {
           return;
         }
         onText(data.text);
-        trackClick('panel_dictado');
+        if (surface === 'panel') trackClick('panel_dictado');
       } catch {
         setErrorDictado(L('El dictado no está disponible ahora mismo. Puedes escribir el mensaje como siempre.', 'Dictation is not available right now. You can type the message as usual.'));
       }
@@ -77,7 +82,7 @@ export function DictadoBoton({ token, onText }: DictadoBotonProps) {
       setTranscribiendo(false);
       subiendoDictadoRef.current = false;
     }
-  }, [stop, token, onText, L]);
+  }, [stop, token, onText, L, surface]);
 
   // Parada automática al llegar al tope del dictado.
   useEffect(() => {

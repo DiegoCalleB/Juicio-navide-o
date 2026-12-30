@@ -72,7 +72,7 @@ export interface MessageRecord {
   imagePath: string | null;
   videoPath: string | null;
   durationS: number | null;
-  effect: 'surprise' | null;
+  effect: 'surprise' | 'letter' | null;
   deliverAt: string;
   createdAt: string;
   /** Última edición del texto (los padres); null si nunca se ha editado. */
@@ -88,7 +88,7 @@ export interface NewMessage {
   imagePath?: string | null;
   videoPath?: string | null;
   durationS?: number | null;
-  effect?: 'surprise' | null;
+  effect?: 'surprise' | 'letter' | null;
   deliverAt?: string;
 }
 

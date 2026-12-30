@@ -285,10 +285,20 @@ async function noteFirstKingMessage(room: Room): Promise<void> {
   }
 }
 
-export async function addChildText(room: Room, text: string): Promise<void> {
+export async function addChildText(room: Room, text: string, opts: { letter?: boolean } = {}): Promise<void> {
   assertOpen(room);
-  const rec = await getRoomStore().insertMessage({ roomId: room.id, sender: 'child', kind: 'text', body: text });
+  const rec = await getRoomStore().insertMessage({ roomId: room.id, sender: 'child', kind: 'text', body: text, effect: opts.letter ? 'letter' : null });
   await notify(room, rec);
+  // La carta se apunta como evento propio (origen = personaje), al estilo de
+  // «primer_mensaje»: dice si la función se usa en la ventana de Reyes.
+  // La medición nunca rompe el envío.
+  if (opts.letter) {
+    try {
+      await track('carta_enviada', { src: room.character });
+    } catch {
+      /* sin medición: la carta ya está enviada */
+    }
+  }
 }
 
 export async function addPhoto(
