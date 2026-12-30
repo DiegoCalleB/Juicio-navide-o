@@ -3,6 +3,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { VistaTracker } from '@/components/seo/VistaTracker';
 import { MediosStrip } from '@/components/seo/MediosStrip';
 import { AyudaChat } from '@/components/features/AyudaChat';
+import { VoiceDemo } from '@/components/features/royal-chat/VoiceDemo';
 import { annualPassActive, paymentsEnabled } from '@/lib/billing';
 import { absUrl, breadcrumbLd, CONTENT_UPDATED, CONTENT_UPDATED_LABEL, faqLd, graphLd, organizationLd, SITE_NAME, webSiteLd } from '@/lib/seo';
 import { UI, freeAnswerLang } from '@/lib/seoLandings';
@@ -58,6 +59,12 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <p className="mt-2 text-[13px] text-[#fff6dc]/60">{ui.freeLine(pay)}</p>
         </header>
 
+        {guide.demoReyes && (
+          <div className="mt-9">
+            <VoiceDemo sampleCharacter="melchor" initialCharacter="melchor" reyesPrimero soloReyes />
+          </div>
+        )}
+
         {guide.mediosStrip && <MediosStrip />}
 
         {guide.sections.map((s, i) => (
@@ -73,8 +80,13 @@ export function GuidePage({ guide }: { guide: Guide }) {
               <ul className="mt-1 grid gap-2.5 lg:grid-cols-2">
                 {s.list.map((x) => (
                   <li key={x.label} className={CARD}>
-                    <span className="block text-[16px] font-bold text-[#fff6dc]">{x.label}</span>
-                    {x.text && <span className="mt-0.5 block text-[14px] leading-snug text-[#fff6dc]/75">{x.text}</span>}
+                    <div className={x.img ? 'flex items-start gap-3' : undefined}>
+                      {x.img && <img src={x.img} alt="" width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-full border-2 border-[#f2c94c]/70 object-cover" />}
+                      <div>
+                        <span className="block text-[16px] font-bold text-[#fff6dc]">{x.label}</span>
+                        {x.text && <span className="mt-0.5 block text-[14px] leading-snug text-[#fff6dc]/75">{x.text}</span>}
+                      </div>
+                    </div>
                   </li>
                 ))}
               </ul>

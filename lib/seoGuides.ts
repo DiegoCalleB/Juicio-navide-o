@@ -4,7 +4,7 @@ import type { Faq } from '@/lib/seo';
  * Guías informativas públicas (SEO de colas largas, 6-dic-2026): nombres del elfo, renos de Papá Noel, cuento del Ratoncito Pérez
  * e historia de los Reyes Magos. Texto propio y revisado: los datos históricos se dicen con cautela («según la tradición»).
  */
-export interface GuideSection { h2: string; paras?: string[]; chips?: string[]; list?: { label: string; text?: string }[] }
+export interface GuideSection { h2: string; paras?: string[]; chips?: string[]; list?: { label: string; text?: string; img?: string }[] }
 export interface Guide {
   id: string;
   /** Idioma de la guía (por defecto español). */
@@ -20,6 +20,8 @@ export interface Guide {
   ctaLabel: string;
   /** Si es true, la página pinta arriba la franja de medios que ya han publicado (solo /prensa). */
   mediosStrip?: boolean;
+  /** Si es true, la página pinta tras el héroe la prueba de voz con los tres Reyes (solo /hablar-con-los-reyes-magos). */
+  demoReyes?: boolean;
   /** Fecha real de publicación/actualización si difiere de CONTENT_UPDATED. */
   published?: string;
   publishedLabel?: string;
@@ -583,6 +585,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     lead: 'Con Línea Mágica, tu peque puede hablar con los Reyes Magos en un chat privado: Melchor, Gaspar y Baltasar —juntos o su Rey favorito— le escriben por su nombre, acusan recibo de su carta y le acompañan hasta la noche del 5 de enero. Los mensajes los escribes tú desde tu panel, así que la magia la controla la familia. No es una llamada en directo.',
     characterId: 'reyes_magos',
     ctaLabel: 'Crear el portal de mi peque',
+    demoReyes: true,
     published: '2026-12-26',
     publishedLabel: '26 de diciembre de 2026',
     sections: [
@@ -596,9 +599,9 @@ export const GUIDES: Record<GuideId, Guide> = {
       {
         h2: 'Los tres Reyes, o el favorito de tu peque',
         list: [
-          { label: 'Melchor', text: 'El de la barba blanca. Según la tradición, su regalo es el oro. Puede acusar recibo de la carta de tu peque y contarle cómo va la travesía desde Oriente.' },
-          { label: 'Gaspar', text: 'Según la tradición, su regalo es el incienso. Puede preguntarle a tu peque cómo se ha portado este año y qué es lo que más ilusión le haría.' },
-          { label: 'Baltasar', text: 'Según la tradición, su regalo es la mirra. Es el que más sabe de camellos: puede contar cómo se preparan para la noche del 5 de enero.' },
+          { label: 'Melchor', img: '/icons/characters/melchor-192.png', text: 'El de la barba blanca. Según la tradición, su regalo es el oro. Puede acusar recibo de la carta de tu peque y contarle cómo va la travesía desde Oriente.' },
+          { label: 'Gaspar', img: '/icons/characters/gaspar-192.png', text: 'Según la tradición, su regalo es el incienso. Puede preguntarle a tu peque cómo se ha portado este año y qué es lo que más ilusión le haría.' },
+          { label: 'Baltasar', img: '/icons/characters/baltasar-192.png', text: 'Según la tradición, su regalo es la mirra. Es el que más sabe de camellos: puede contar cómo se preparan para la noche del 5 de enero.' },
           { label: 'Los tres juntos', text: 'También puedes abrir un portal con los tres Reyes a la vez, que hablan en plural y firman juntos sus mensajes.' },
         ],
       },
