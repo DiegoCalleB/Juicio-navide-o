@@ -12,8 +12,8 @@ export interface RoomMessageDTO {
   imageUrl?: string;
   /** Vídeo que mandan los padres como el personaje (p. ej. la trastada de la noche). */
   videoUrl?: string;
-  /** Efecto especial en el móvil del niño (modo sorpresa). */
-  effect?: 'surprise';
+  /** Efecto especial en el móvil del niño (modo sorpresa) o carta a los Reyes del peque. */
+  effect?: 'surprise' | 'letter';
   duration?: number;
   at: string;
   /** Solo en el panel del Paje: aún no entregado al niño. */

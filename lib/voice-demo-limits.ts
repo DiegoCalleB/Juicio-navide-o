@@ -30,3 +30,19 @@ export function panelDictadoDailyLimit(): number {
 export function consumePanelDictadoDaily(): boolean {
   return rateLimit('panel-dictado:daily', panelDictadoDailyLimit(), DAILY_WINDOW_MS);
 }
+
+/**
+ * Tope diario global del dictado de la CARTA a los Reyes (superficie «carta»
+ * de /api/transcribe): cubo propio, como el del panel, para que ni la demo
+ * pública ni el panel dejen sin dictado al peque que está escribiendo su
+ * carta. Frenos de coste, no cuotas de uso.
+ */
+export function cartaDictadoDailyLimit(): number {
+  const n = Number(process.env.CARTA_DICTADO_DAILY_LIMIT);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 1500;
+}
+
+/** Consume una unidad del tope diario del dictado de la carta; false si ya se alcanzó. */
+export function consumeCartaDictadoDaily(): boolean {
+  return rateLimit('carta-dictado:daily', cartaDictadoDailyLimit(), DAILY_WINDOW_MS);
+}

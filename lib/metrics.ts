@@ -96,6 +96,7 @@ export const EVENTS = [
   'ayuda_pregunta', // el chat de ayuda responde una duda (origen = id de la respuesta: como_funciona, es_gratis, seguridad, seres, crear_portal, voz_no_funciona, coles_ampas, pase; sin_respuesta = no casó ninguna y se ofreció el correo)
   'ayuda_cta', // pulsa un botón dentro de una respuesta del chat de ayuda (origen = destino: crear, prueba, precios, prensa, contacto)
   'primer_mensaje', // primer mensaje del personaje en un portal: el KPI «portal creado → primer mensaje» (origen = personaje)
+  'carta_enviada', // el peque envía su carta a los Reyes desde el chat (origen = personaje; solo servidor, como primer_mensaje)
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
   'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)
   'donar_clic_a', // pulsa «Colaborar» con el titular A

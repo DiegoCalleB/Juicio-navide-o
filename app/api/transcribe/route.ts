@@ -4,7 +4,8 @@ import { fail, guarded, json } from '@/lib/http';
 import { getClientNetwork, rateLimit } from '@/lib/security';
 import { transcribeSpeech, TranscribeError } from '@/lib/transcribe';
 import { VOICE_DEMO_MAX_CHARS, voiceDemoTextBlocked } from '@/lib/voice-demo';
-import { consumePanelDictadoDaily, consumeVoiceDemoDaily } from '@/lib/voice-demo-limits';
+import { consumeCartaDictadoDaily, consumePanelDictadoDaily, consumeVoiceDemoDaily } from '@/lib/voice-demo-limits';
+import { findRoomByToken } from '@/services/rooms';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +15,12 @@ const DEMO_PER_IP_PER_MINUTE = 5;
 const PANEL_PER_IP_PER_MINUTE = 10;
 /** Tope por familia y hora en el panel (la llave es un hash del token, nunca el token). */
 const PANEL_PER_FAMILY_PER_HOUR = 40;
+/** La carta del peque: la misma cadencia por IP que el panel, con su propio cubo. */
+const CARTA_PER_IP_PER_MINUTE = 10;
+/** Tope por portal y hora para el dictado de la carta (llave: hash del token del peque). */
+const CARTA_PER_ROOM_PER_HOUR = 40;
+/** Un campo de la carta dictado de una vez no pasa de aquí (los topes por campo manda el compositor). */
+const CARTA_MAX_CHARS = 300;
 /**
  * Techo combinado del guardián por IP+navegador: es solo un respaldo antiabuso; los límites que
  * de verdad mandan son los de cada superficie, dentro del handler (la demo conserva sus 5/min).
@@ -48,6 +55,11 @@ const EXT_BY_TYPE: Record<string, string> = {
  *   transcripción entra como si la hubiera tecleado. Sus topes son propios (10/min por IP,
  *   40/h por familia y un tope diario separado) para que la demo pública jamás deje sin
  *   dictado a las familias que ya están dentro.
+ * - Carta a los Reyes (`surface=carta`): el peque dicta cada campo de su carta y lo ve
+ *   escrito en el compositor antes de enviarla, así que tampoco lleva el filtro de la
+ *   demo. Es la única superficie autenticada: exige el token del peque de un portal
+ *   real (rol «child», el mismo guardián que el resto de rutas del portal) y tiene sus
+ *   topes propios (10/min por IP, 40/h por portal y un tope diario separado).
  */
 export async function POST(req: NextRequest) {
   return guarded('transcribe', { key: 'transcribe', max: GUARD_PER_MINUTE, windowMs: 60_000 }, async () => {
@@ -66,8 +78,24 @@ export async function POST(req: NextRequest) {
     if (!ext) return fail('VALIDATION', 'Este formato de audio no vale para dictar. Prueba con otro navegador.', 415);
 
     const panel = form?.get('surface') === 'panel';
+    const carta = form?.get('surface') === 'carta';
     const net = await getClientNetwork();
-    if (panel) {
+    if (carta) {
+      if (!rateLimit(`transcribe-carta-ip:${net}`, CARTA_PER_IP_PER_MINUTE, 60_000)) {
+        return fail('RATE_LIMITED', 'Demasiados dictados seguidos. Espera un momento.', 429);
+      }
+      const room = form?.get('room');
+      if (typeof room !== 'string' || room.length === 0) return fail('NOT_FOUND', 'Enlace no encontrado', 404);
+      const found = await findRoomByToken(room);
+      if (!found || found.role !== 'child') return fail('NOT_FOUND', 'Enlace no encontrado', 404);
+      const roomKey = createHash('sha256').update(`carta-dictado|${room}`).digest('hex').slice(0, 32);
+      if (!rateLimit(`transcribe-carta-room:${roomKey}`, CARTA_PER_ROOM_PER_HOUR, 3_600_000)) {
+        return fail('RATE_LIMITED', 'Habéis dictado muchísimo en la última hora. Espera un poco o escribe la carta.', 429);
+      }
+      if (!consumeCartaDictadoDaily()) {
+        return fail('VOICE', 'El dictado está descansando hasta mañana. Puedes escribir la carta como siempre.', 429);
+      }
+    } else if (panel) {
       if (!rateLimit(`transcribe-panel-ip:${net}`, PANEL_PER_IP_PER_MINUTE, 60_000)) {
         return fail('RATE_LIMITED', 'Demasiados dictados seguidos. Espera un momento.', 429);
       }
@@ -96,6 +124,10 @@ export async function POST(req: NextRequest) {
       if (!text) return fail('VALIDATION', 'No se ha entendido bien. Acércate un poco al micrófono y repítelo, por favor.', 400);
       if (panel) {
         const corto = text.length > PANEL_MAX_CHARS ? text.slice(0, PANEL_MAX_CHARS).trimEnd() : text;
+        return json({ text: corto });
+      }
+      if (carta) {
+        const corto = text.length > CARTA_MAX_CHARS ? text.slice(0, CARTA_MAX_CHARS).trimEnd() : text;
         return json({ text: corto });
       }
       const corto = text.length > VOICE_DEMO_MAX_CHARS ? text.slice(0, VOICE_DEMO_MAX_CHARS).trimEnd() : text;

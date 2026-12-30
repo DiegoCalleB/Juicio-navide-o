@@ -8,6 +8,7 @@ import { enPlural, esPersonajePlural } from '@/lib/plural';
 import { heroFor, seasonPhase } from '@/lib/brand';
 import { estadoPresencia } from '@/lib/presencia';
 import { frasesApertura } from '@/lib/frases-apertura';
+import { tituloCarta } from '@/lib/carta';
 import { DictadoBoton } from './DictadoBoton';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
@@ -1681,7 +1682,17 @@ function PanelMessage({
         {m.kind === 'video' && m.videoUrl && (
           <video src={`${m.videoUrl}#t=0.1`} controls playsInline preload="metadata" className="block max-h-72 w-56 rounded-xl bg-black" />
         )}
-        {m.text && (m.kind === 'text' || m.kind === 'photo' || m.kind === 'video') && <p className="mt-1 whitespace-pre-line text-[15px] leading-snug">{m.text}</p>}
+        {m.text && m.kind === 'text' && m.effect === 'letter' ? (
+          <div className="mt-1 rounded-xl border-2 border-[#d9a23a]/70 bg-[#fffaf0] px-3.5 py-3">
+            <p className="mb-1.5 flex items-center gap-1.5 font-serif text-[12.5px] font-bold uppercase tracking-wide text-[#8a6d1f]">
+              <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-[#d9a23a] text-[13px] normal-case text-white">✉</span>
+              {tituloCarta(character.id)}
+            </p>
+            <p className="whitespace-pre-line font-serif text-[15.5px] leading-relaxed text-[#3a2a12]">{m.text}</p>
+          </div>
+        ) : (
+          m.text && (m.kind === 'text' || m.kind === 'photo' || m.kind === 'video') && <p className="mt-1 whitespace-pre-line text-[15px] leading-snug">{m.text}</p>
+        )}
         {m.kind === 'voice' && !child && m.text && <p className="mt-1.5 border-t border-black/10 pt-1.5 text-[13px] leading-snug text-[#5b3a1e]">“{m.text}”</p>}
         <p className="mt-1 text-right text-[10.5px] opacity-60">{m.pending ? `Se entregará ${fmtWhen(m.at)}` : fmtTime(m.at)}</p>
         {m.pending && !child && (

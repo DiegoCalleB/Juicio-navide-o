@@ -177,7 +177,14 @@ async function reply(req: NextRequest, demo: DemoAccess, session: string) {
 
 async function childMessage(req: NextRequest, demo: DemoAccess, session: string) {
   return guarded('demo-message', { key: 'demo-message', max: 20, windowMs: 60_000, scope: session }, async () => {
-    const parsed = childTextSchema.safeParse(await req.json().catch(() => null));
+    const body = await req.json().catch(() => null);
+    // Defensa en profundidad: la sala demo es compartida por todos los que
+    // abren la portada o el portfolio, así que la carta a los Reyes (marca
+    // «letter») no existe aquí aunque alguien la fuerce a mano.
+    if ((body as { letter?: unknown } | null)?.letter === true) {
+      return fail('VALIDATION', 'Mensaje no válido.', 400);
+    }
+    const parsed = childTextSchema.safeParse(body);
     if (!parsed.success) {
       return fail('VALIDATION', parsed.error.flatten().fieldErrors.text?.[0] ?? 'Mensaje no válido.', 400);
     }

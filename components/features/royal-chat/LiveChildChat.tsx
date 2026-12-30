@@ -47,7 +47,7 @@ class FriendlyError extends Error {}
 /** Chat del niño conectado en tiempo real: texto, fotos (y voz si está activada). */
 const CAPS_KEY = 'magic-caps';
 
-export function LiveChildChat({ token, apiBase, autoplayVoice = false, character, childName, initialCaps = false }: { token: string; apiBase?: string; autoplayVoice?: boolean; character: CharacterProfile; childName: string; initialCaps?: boolean }) {
+export function LiveChildChat({ token, apiBase, autoplayVoice = false, character, childName, initialCaps = false, carta = false }: { token: string; apiBase?: string; autoplayVoice?: boolean; character: CharacterProfile; childName: string; initialCaps?: boolean; /** Portal de Reyes real: el peque puede escribir y enviar su carta desde el chat. La demo nunca lo activa. */ carta?: boolean }) {
   /** Base de la API de la sala: la de los portales (`/api/rooms/<token>`) o la de la demo pública (sin token). */
   const base = apiBase ?? `/api/rooms/${token}`;
   const [shown, setShown] = useState<ChatMessage[]>([]);
@@ -322,6 +322,19 @@ export function LiveChildChat({ token, apiBase, autoplayVoice = false, character
     );
   };
 
+  /** La carta a los Reyes: mismo canal que el texto, con su marca y su tope (600). */
+  const onLetter = (text: string) => {
+    void send(
+      { id: `local-${Date.now()}`, from: 'child', kind: 'text', text, effect: 'letter', time: now() },
+      () =>
+        fetch(`${base}/message`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, letter: true }),
+        }),
+    );
+  };
+
   const onPhoto = async (file: File) => {
     setNotice(null);
     try {
@@ -373,6 +386,8 @@ export function LiveChildChat({ token, apiBase, autoplayVoice = false, character
       reconnecting={offline}
       caps={caps}
       countdown
+      onLetter={carta ? onLetter : undefined}
+      cartaToken={token}
       heardKey={`magic-heard:${token.slice(-16)}`}
       onToggleCaps={toggleCaps}
       closedNote={locked ? (character.kidUi?.closed ?? L(`${character.shortName} se ha ido a preparar la magia. ¡Muy pronto volverá a escribirte!`, `${character.shortName} has gone to get the magic ready. They'll write to you again very soon!`)) : null}

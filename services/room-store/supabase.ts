@@ -34,7 +34,7 @@ interface MessageRow {
   image_path: string | null;
   video_path: string | null;
   duration_s: number | null;
-  effect: 'surprise' | null;
+  effect: 'surprise' | 'letter' | null;
   deliver_at: string;
   created_at: string;
   edited_at: string | null;
