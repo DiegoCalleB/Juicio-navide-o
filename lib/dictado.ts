@@ -1,8 +1,9 @@
 /**
  * Lógica pura del dictado por voz de los padres (compositor principal del panel,
  * planificador de mensajes y demo pública): qué extensión de fichero corresponde
- * al tipo MIME que produce MediaRecorder y cómo se añade la transcripción al
- * texto que ya hubiera escrito. Sin efectos ni red: se prueba tal cual en
+ * al tipo MIME que produce MediaRecorder, cómo se añade la transcripción al
+ * texto que ya hubiera escrito y qué aviso merece cada fallo de micrófono en la
+ * demo pública. Sin efectos ni red: se prueba tal cual en
  * tests/unit/dictado.test.ts. El flujo completo (grabar → POST /api/transcribe →
  * texto editable) vive en PajePanel, DictadoBoton y VoiceDemo con este patrón.
  */
@@ -33,4 +34,25 @@ export function appendDictado(prev: string, transcribed: string, maxChars: numbe
   if (!limpio) return prev;
   const base = prev.trim() ? `${prev.replace(/\s+$/, '')} ${limpio}` : limpio;
   return base.slice(0, maxChars);
+}
+
+/**
+ * Qué aviso merece un fallo al abrir el micrófono en la prueba de voz. El caso que
+ * importa: la demo incrustada en la web de un socio SIN el permiso `microphone` en el
+ * iframe (les pasó a La Diversiva y a Planazo). El navegador deniega el micrófono
+ * (NotAllowedError) y el aviso genérico dejaba al visitante —y al socio— sin saber
+ * que el arreglo está en la web que incrusta, no aquí. Si el embed va dentro de un
+ * iframe y el permiso viene denegado, el aviso lo dice y trae la cura; en cualquier
+ * otro caso (uso directo de la demo, otro error, la portada) manda el de siempre.
+ */
+export type DictadoErrorAviso = 'generico' | 'micro_bloqueado';
+
+export const DICTADO_ERROR_MENSAJES: Record<DictadoErrorAviso, string> = {
+  generico: 'No he podido usar el micrófono. Puedes escribir el mensaje como siempre.',
+  micro_bloqueado:
+    'Esta página tiene el micrófono bloqueado, así que el dictado no puede funcionar aquí dentro. Puedes escribir el mensaje como siempre. Y si eres quien ha incrustado la demo: añade allow="microphone" al iframe y el dictado funcionará.',
+};
+
+export function dictadoErrorAviso(opts: { errorName: string | null; esEmbed: boolean; enIframe: boolean }): DictadoErrorAviso {
+  return opts.esEmbed && opts.enIframe && opts.errorName === 'NotAllowedError' ? 'micro_bloqueado' : 'generico';
 }

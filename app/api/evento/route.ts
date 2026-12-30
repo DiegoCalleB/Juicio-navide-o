@@ -35,6 +35,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; det
   // Compartir el audio generado en la prueba de voz: el detalle es el método (hoja nativa,
   // descarga del fichero o enlace copiado); cortos y con «_», como exige metrics_daily.src.
   prueba_voz_compartir: { ev: 'prueba_voz_compartir', detail: ['nativo', 'descarga', 'copiar'] },
+  // Dictado imposible en el embed porque la web que lo incrusta no dio permiso de micrófono
+  // (iframe sin allow="microphone"): el visitante ve el aviso con la cura. Sin detalle.
+  prueba_voz_micro_bloqueado: { ev: 'prueba_voz_micro_bloqueado' },
   panel_dictado: { ev: 'panel_dictado' },
   // Frases de apertura en un toque del panel (P2): el detalle es el personaje de la sala,
   // con el mismo formato seguro que el resto de detalles de personaje (CHARACTER_IDS).

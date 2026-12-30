@@ -22,6 +22,11 @@ export function useVoiceRecorder({ simulate = false }: { simulate?: boolean } = 
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  // El nombre del DOMException que tumbó getUserMedia ('NotAllowedError' si el permiso
+  // viene denegado —también cuando un iframe sin allow="microphone" lo bloquea—):
+  // `error` es el texto para el peque; esto es la causa, para que cada superficie
+  // pueda afinar su aviso (la prueba de voz incrustada lo hace: lib/dictado.ts).
+  const [errorName, setErrorName] = useState<string | null>(null);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -43,6 +48,7 @@ export function useVoiceRecorder({ simulate = false }: { simulate?: boolean } = 
 
   const start = useCallback(async () => {
     setError(null);
+    setErrorName(null);
     cancelledRef.current = false;
     if (!simulate) {
       const mime = pickMime();
@@ -64,7 +70,8 @@ export function useVoiceRecorder({ simulate = false }: { simulate?: boolean } = 
         rec.ondataavailable = (e) => e.data.size > 0 && chunksRef.current.push(e.data);
         rec.start(250);
         recorderRef.current = rec;
-      } catch {
+      } catch (e) {
+        setErrorName(e instanceof DOMException ? e.name : null);
         setError('Pide a un adulto que permita usar el micrófono.');
         return;
       }
@@ -96,5 +103,5 @@ export function useVoiceRecorder({ simulate = false }: { simulate?: boolean } = 
     return { blob, seconds };
   }, [cleanup]);
 
-  return { recording, elapsed, error, start, stop };
+  return { recording, elapsed, error, errorName, start, stop };
 }

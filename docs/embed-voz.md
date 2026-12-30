@@ -33,6 +33,8 @@ El alto de 780 cubre la demo completa incluso en columnas estrechas (a 320 px de
 
 El permiso `microphone` del atributo `allow` es imprescindible: sin él el navegador bloquea el micrófono dentro del iframe y el botón de dictar no funciona (escribir y escuchar sí).
 
+Si el código se pega sin ese permiso, quien pulse el botón de dictar no se encuentra un error genérico: el propio widget le avisa de que la página tiene el micrófono bloqueado y de cómo se arregla (`allow="microphone"` en el iframe). El aviso hace así el trabajo de avisar al socio que lo pegó mal, y cada vez que salta queda contado en las métricas como `prueba_voz_micro_bloqueado`.
+
 No hay que añadir nada más: el propio widget lleva una línea de atribución
 («Hecho con Línea Mágica») que enlaza a la portada, y el enlace «Abre el portal de
 tu peque» que aparece tras escuchar una voz lleva a Línea Mágica en la ventana

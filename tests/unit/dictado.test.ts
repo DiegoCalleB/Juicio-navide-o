@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendDictado, dictadoExtForMime, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
+import { appendDictado, dictadoErrorAviso, dictadoExtForMime, DICTADO_ERROR_MENSAJES, DICTADO_PANEL_MAX_SEGUNDOS } from '@/lib/dictado';
 
 /**
  * La lógica pura del dictado de los padres: la extensión que se manda a
@@ -68,5 +68,43 @@ describe('appendDictado — la transcripción se añade sin pisar lo ya escrito'
 describe('el tope de grabación del panel', () => {
   it('es un minuto: un mensaje entero de padre, no una frase de demo', () => {
     expect(DICTADO_PANEL_MAX_SEGUNDOS).toBe(60);
+  });
+});
+
+/**
+ * El aviso cuando el micrófono falla en la prueba de voz. El caso caro: un socio
+ * incrusta /embed/voz sin allow="microphone" (La Diversiva, Planazo) y el dictado
+ * moría con un «no he podido» genérico que no decía dónde estaba el arreglo.
+ * Solo ese caso —embed, dentro de un iframe, permiso denegado— merece el aviso
+ * nuevo; todo lo demás conserva el genérico de siempre.
+ */
+describe('dictadoErrorAviso — qué aviso merece un fallo de micrófono en la demo', () => {
+  it('embed en iframe con el permiso denegado: la web anfitriona tiene el micrófono bloqueado', () => {
+    expect(dictadoErrorAviso({ errorName: 'NotAllowedError', esEmbed: true, enIframe: true })).toBe('micro_bloqueado');
+  });
+
+  it('el mismo permiso denegado en uso directo (sin iframe) se queda con el genérico', () => {
+    expect(dictadoErrorAviso({ errorName: 'NotAllowedError', esEmbed: true, enIframe: false })).toBe('generico');
+  });
+
+  it('fuera del embed (la portada) nunca sale el aviso de bloqueado, ni en iframe ni denegado', () => {
+    expect(dictadoErrorAviso({ errorName: 'NotAllowedError', esEmbed: false, enIframe: true })).toBe('generico');
+    expect(dictadoErrorAviso({ errorName: 'NotAllowedError', esEmbed: false, enIframe: false })).toBe('generico');
+  });
+
+  it('otro error que no sea denegación, aun en embed e iframe, se queda con el genérico', () => {
+    expect(dictadoErrorAviso({ errorName: 'NotReadableError', esEmbed: true, enIframe: true })).toBe('generico');
+    expect(dictadoErrorAviso({ errorName: 'AbortError', esEmbed: true, enIframe: true })).toBe('generico');
+    expect(dictadoErrorAviso({ errorName: null, esEmbed: true, enIframe: true })).toBe('generico');
+  });
+
+  it('el aviso de bloqueado nombra la causa y trae la cura exacta que el socio puede pegar', () => {
+    expect(DICTADO_ERROR_MENSAJES.micro_bloqueado).toContain('micrófono bloqueado');
+    expect(DICTADO_ERROR_MENSAJES.micro_bloqueado).toContain('allow="microphone"');
+    expect(DICTADO_ERROR_MENSAJES.micro_bloqueado).toContain('escribir el mensaje como siempre');
+  });
+
+  it('el genérico es el texto de siempre, intacto', () => {
+    expect(DICTADO_ERROR_MENSAJES.generico).toBe('No he podido usar el micrófono. Puedes escribir el mensaje como siempre.');
   });
 });

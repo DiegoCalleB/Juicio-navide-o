@@ -70,6 +70,7 @@ export const EVENTS = [
   'prueba_voz_muestra', // escucha la muestra ya escrita del personaje de temporada en el hero, con un solo toque (origen = personaje)
   'prueba_voz_dictado', // dicta la frase de la prueba de voz con el micrófono en vez de escribirla (portada y embed)
   'prueba_voz_compartir', // comparte el audio generado en la prueba de voz (origen = método: nativo, descarga o copiar)
+  'prueba_voz_micro_bloqueado', // intenta dictar en el embed incrustado en una web externa que bloquea el micrófono (sin allow="microphone": La Diversiva, Planazo) y ve el aviso con la cura
   'panel_dictado', // dicta el mensaje en el panel de padres en vez de escribirlo (una por transcripción completada)
   'panel_frase', // toca una frase de apertura en el panel de padres y la inserta en el compositor (origen = personaje de la sala)
   'demo_doble_vista', // ve la fachada de la demo doble en vivo de la portada (origen = superficie: web)
