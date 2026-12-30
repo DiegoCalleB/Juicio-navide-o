@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { sanitizeText } from '@/lib/sanitize';
+import { sanitizeLetterText, sanitizeText } from '@/lib/sanitize';
 import { CHARACTER_IDS } from '@/lib/characters';
 import { REPLY_DELAYS } from '@/lib/royal';
 
@@ -8,6 +8,19 @@ const text = (min: number, max: number) =>
     .string({ error: 'Obligatorio' })
     .max(max * 3, 'Demasiado largo') // corte duro previo a sanear
     .transform(sanitizeText)
+    .pipe(
+      z
+        .string()
+        .min(min, `Mínimo ${min} caracteres`)
+        .max(max, `Máximo ${max} caracteres`),
+    );
+
+/** Igual que text pero conservando los saltos de línea (la carta). */
+const textMultiline = (min: number, max: number) =>
+  z
+    .string({ error: 'Obligatorio' })
+    .max(max * 3, 'Demasiado largo') // corte duro previo a sanear
+    .transform(sanitizeLetterText)
     .pipe(
       z
         .string()
@@ -61,9 +74,11 @@ export const childTextSchema = z.object({ text: text(1, 300) });
 /**
  * La carta a los Reyes del peque: mismo canal que su texto, pero con la
  * marca de carta y el tope de la base de datos (600), no el del chat (300).
+ * Conserva los saltos de línea de la plantilla (saludo, cuerpo y firma en
+ * líneas propias), que el saneado normal aplanaría a un solo párrafo.
  * La composición y los topes por campo viven en lib/carta.ts.
  */
-export const childLetterSchema = z.object({ text: text(1, 600), letter: z.literal(true) });
+export const childLetterSchema = z.object({ text: textMultiline(1, 600), letter: z.literal(true) });
 
 export const scheduledAtSchema = z
   .string()

@@ -128,3 +128,26 @@ describe('cartaTieneContenido y tituloCarta', () => {
     expect(tituloCarta('baltasar')).toBe('Carta al Rey Baltasar');
   });
 });
+
+import { childLetterSchema } from '@/lib/schemas';
+
+describe('childLetterSchema: la carta conserva su forma', () => {
+  const carta = 'Querido Rey Melchor:\nSoy Leo.\nTe pido un juego de mesa.\nUn beso,\nLeo';
+
+  it('acepta la marca de carta y conserva los saltos de línea', () => {
+    const r = childLetterSchema.safeParse({ text: carta, letter: true });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.text).toBe(carta);
+  });
+
+  it('sanea sin aplanar: quita <> y colapsa espacios, no líneas', () => {
+    const r = childLetterSchema.safeParse({ text: 'Hola  <b>Rey</b>\n\n\n\nSoy   Leo', letter: true });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.text).toBe('Hola bRey/b\n\nSoy Leo');
+  });
+
+  it('rechaza más de 600 caracteres y exige la marca literal', () => {
+    expect(childLetterSchema.safeParse({ text: 'a'.repeat(601), letter: true }).success).toBe(false);
+    expect(childLetterSchema.safeParse({ text: carta }).success).toBe(false);
+  });
+});
