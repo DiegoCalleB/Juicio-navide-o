@@ -337,7 +337,7 @@ export function RoyalChat({
               onClick={() => setCartaOpen(true)}
               className="kid-font flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-[#f6d77a]/80 bg-[#f6d77a]/10 px-4 text-[14.5px] font-bold text-[#f6d77a] shadow-md transition-transform active:scale-95"
             >
-              <span aria-hidden>✉️</span> Escribe tu {tituloCarta(character.id).toLowerCase()}
+              <span aria-hidden>✉️</span> Escribe tu {tituloCarta(character.id).charAt(0).toLowerCase() + tituloCarta(character.id).slice(1)}
             </button>
           </div>
         )}
