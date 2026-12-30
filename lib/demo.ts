@@ -2,7 +2,7 @@
  * Demo pública de doble vista para webs que la incrustan (hoy, el portfolio de Diego):
  * el visitante escribe como el personaje en la vista de los padres y el mensaje llega
  * —y suena— a la vista del peque, que puede responder. Las dos vistas comparten UN
- * portal demo real (Papá Noel y una peque ficticia), identificado por una sesión fija
+ * portal demo real (el Rey Melchor y una peque ficticia), identificado por una sesión fija
  * en la propia URL, porque la web que incrusta no puede sincronizar los dos iframes
  * entre sí: la sesión ES la dirección.
  *
@@ -20,7 +20,7 @@ export function isDemoSession(value: string): value is DemoSession {
 
 /** La peque ficticia de la demo (la misma «Lucía» de la demo sin backend). */
 export const DEMO_CHILD_NAME = 'Lucía';
-export const DEMO_CHARACTER_ID = 'papa_noel' as const;
+export const DEMO_CHARACTER_ID = 'melchor' as const;
 
 /** Etiqueta que el cliente usa como «token» inofensivo (claves locales, dictado). Nunca es un token real. */
 export const demoClientLabel = (session: string): string => `demo-${session}`;
