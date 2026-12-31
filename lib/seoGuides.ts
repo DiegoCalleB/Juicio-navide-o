@@ -22,6 +22,8 @@ export interface Guide {
   mediosStrip?: boolean;
   /** Si es true, la página pinta tras el héroe la prueba de voz con los tres Reyes (solo /hablar-con-los-reyes-magos). */
   demoReyes?: boolean;
+  /** Si es true, la página pinta el bloque con el enlace a los otros proyectos de Diego (solo /prensa y /sobre-linea-magica). */
+  portfolioBlock?: boolean;
   /** Fecha real de publicación/actualización si difiere de CONTENT_UPDATED. */
   published?: string;
   publishedLabel?: string;
@@ -472,6 +474,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     path: '/sobre-linea-magica',
     short: 'Qué es Línea Mágica',
     title: 'Qué es Línea Mágica España y cómo funciona',
+    portfolioBlock: true,
     description: 'Chat privado con Papá Noel, los Reyes o el elfo que escriben a tu peque por su nombre. Lo escribe tu familia. No es una llamada en directo. Empezar es gratis.',
     h1: 'Qué es Línea Mágica España',
     lead: 'Línea Mágica España (lineamagica.es; también buscado como «linea magica», sin tilde) es un servicio web español que crea un chat privado entre un niño y un personaje mágico: Papá Noel, los Reyes Magos, el elfo travieso Chispa, el Ratoncito Pérez y personajes regionales como Olentzero, el Tió de Nadal y el Apalpador. Los mensajes los escribe la familia desde un panel privado y pueden llevar la voz del personaje. No es una llamada en directo ni un vídeo en tiempo real: es un chat que la familia prepara. Funciona en el navegador, sin app ni cuentas, con un enlace privado. Empezar es gratis y sin tarjeta: cada peque tiene gratis a dos seres mágicos (diciembre de 2026).',
