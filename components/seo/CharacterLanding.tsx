@@ -8,6 +8,7 @@ import { LANDINGS, LANDING_ORDER, UI, freeAnswerLang, type Landing } from '@/lib
 import { breadcrumbLd, faqLd, graphLd, SITE_NAME } from '@/lib/seo';
 import { VoiceDemo } from '@/components/features/royal-chat/VoiceDemo';
 import { AyudaChat } from '@/components/features/AyudaChat';
+import { PieProyecto } from '@/components/features/PieProyecto';
 import { isVoiceDemoCharacter, type VoiceDemoCharacterId } from '@/lib/voice-demo';
 
 const BTN = 'mx-auto mt-5 flex min-h-14 w-full max-w-sm items-center justify-center rounded-2xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] px-4 text-center text-[17px] font-extrabold text-[#2a0f4a] shadow-lg active:scale-[0.99]';
@@ -196,6 +197,7 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
           {ui.footer.map(([href, label]) => (
             <Link key={href} href={href} className="underline underline-offset-2">{label}</Link>
           ))}
+          {lang === 'es' && <PieProyecto className="w-full text-center" />}
         </footer>
       </div>
       {lang === 'es' && <AyudaChat superficie="landing" />}

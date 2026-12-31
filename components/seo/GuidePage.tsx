@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { VistaTracker } from '@/components/seo/VistaTracker';
 import { MediosStrip } from '@/components/seo/MediosStrip';
+import { BloquePortfolio, PieProyecto } from '@/components/features/PieProyecto';
 import { AyudaChat } from '@/components/features/AyudaChat';
 import { VoiceDemo } from '@/components/features/royal-chat/VoiceDemo';
 import { annualPassActive, paymentsEnabled } from '@/lib/billing';
@@ -94,6 +95,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </section>
         ))}
 
+        {guide.portfolioBlock && <BloquePortfolio detail={guide.id === 'prensa' ? 'prensa' : 'sobre'} conTitulo={guide.id === 'prensa'} />}
+
         <section aria-labelledby="faq" className="mt-10">
           <h2 id="faq" className="mb-3 text-center font-serif text-[24px] text-[#f6d77a]">{ui.faqTitle}</h2>
           <div className="space-y-2.5">
@@ -124,6 +127,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
               <Link key={href} href={href} className="underline-offset-2 hover:underline">{label}</Link>
             ))}
           </nav>
+          {lang === 'es' && <PieProyecto className="mt-3" />}
         </footer>
       </div>
       {lang === 'es' && <AyudaChat superficie="landing" />}
