@@ -16,10 +16,11 @@ const G: Guide = {
   characterId: 'reyes_magos',
   ctaLabel: 'Crear el portal de mi peque',
   mediosStrip: true,
+  portfolioBlock: true,
   published: '2026-12-21',
   publishedLabel: '21 de diciembre de 2026',
-  modified: '2026-12-29',
-  modifiedLabel: '29 de diciembre de 2026',
+  modified: '2026-12-31',
+  modifiedLabel: '31 de diciembre de 2026',
   sections: [
     {
       h2: 'Peque Plan Madrid — 18 de diciembre de 2026',

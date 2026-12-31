@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SERES } from '@/lib/seresMagicos';
+import { PieProyecto } from '@/components/features/PieProyecto';
 import { breadcrumbLd, graphLd, SITE_NAME, absUrl } from '@/lib/seo';
 
 const PATH = '/seres-magicos';
@@ -50,6 +51,9 @@ export default function SeresPage() {
             </li>
           ))}
         </ul>
+        <footer className="mt-10 border-t border-white/10 pt-5 text-center text-[12.5px] text-[#fff6dc]/45">
+          <PieProyecto />
+        </footer>
       </div>
     </div>
   );
