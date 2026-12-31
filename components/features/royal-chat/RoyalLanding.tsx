@@ -16,6 +16,7 @@ import { ShareBar } from '@/components/features/ShareBar';
 import { AyudaChat } from '../AyudaChat';
 import { SrcKeeper } from '../SrcKeeper';
 import { TrackedLink } from '../TrackedLink';
+import { PieProyecto } from '../PieProyecto';
 import { BTN_PRIMARY, CARD, SECTION_TITLE } from '../ui';
 import type { BillingInfo } from './PassOffer';
 
@@ -312,6 +313,7 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
               <a href="https://planazomurcia.com" rel="noopener" className="text-[#fff6dc]/60 underline-offset-2 hover:underline">Planazo</a>
             </p>
           )}
+          {(locale === 'es' || locale === 'es-419') && <PieProyecto />}
           <p>Con cariño, desde el Polo Norte.</p>
         </footer>
       </div>
