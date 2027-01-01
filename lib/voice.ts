@@ -6,11 +6,13 @@ import { recordVoiceSpend, type SpendKind } from '@/lib/spend';
 /**
  * Voces de la biblioteca de ElevenLabs. Se pueden cambiar SIN tocar código con
  * ELEVENLABS_VOICE_PAPA_NOEL, ELEVENLABS_VOICE_MELCHOR, ELEVENLABS_VOICE_GASPAR,
- * ELEVENLABS_VOICE_BALTASAR, ELEVENLABS_VOICE_RATON_PEREZ y ELEVENLABS_VOICE_DUENDE_CHISPA (el valor es el voice_id).
+ * ELEVENLABS_VOICE_BALTASAR, ELEVENLABS_VOICE_RATON_PEREZ, ELEVENLABS_VOICE_DUENDE_CHISPA y
+ * ELEVENLABS_VOICE_TOOTH_FAIRY (el valor es el voice_id).
  */
 /**
  * REGLA DEL PROYECTO: solo voces en castellano de España. Nunca acento latinoamericano.
  * (El Abuelo Charlie y Lulu se descartaron por eso.)
+ * Excepción: la Tooth Fairy habla en inglés, que es su idioma (ver VOICE_LANGUAGE).
  */
 const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
   papa_noel: 'EGuq18jUC3ilTnuBn2wj', // Ezequiel – castellano, sabio y mágico, con ronquera suave (elegido el 15-nov)
@@ -24,9 +26,22 @@ const DEFAULT_VOICE_IDS: Record<CharacterId, string> = {
   apalpador: 'bMo6WuDxu4D3fT4cjxqr', // «Linea Magica - Apalpador»: voz gallega grave (elegida el 24-dic); solo suena en castellano
   raton_perez: '2iFA85v46XiGllPaN1zF', // «Linea Magica - Ratoncito Pérez»: voz aguda diseñada a medida (elegida el 24-dic)
   befana: 'EGuq18jUC3ilTnuBn2wj', // provisional (voz de Papá Noel): sin mensajes de voz en italiano; hay que elegir una propia
-  tooth_fairy: 'gD1IexrzCvsXPHUuT0s3', // provisional (voz del Ratoncito): solo inglés, sin mensajes de voz; hay que elegir una propia
+  tooth_fairy: 'XoCXkGhESdrCEEK4uJOV', // Laura – Scottish Children's Storyteller: cuentacuentos infantil en inglés (elegida el 2-ene)
   san_nicolas: 'EGuq18jUC3ilTnuBn2wj', // provisional (voz de Papá Noel): sin mensajes de voz en francés; hay que elegir una propia
 };
+
+/**
+ * Idioma de síntesis por personaje. Por defecto, castellano ('es'); la Tooth Fairy
+ * habla en inglés ('en'): es su idioma y su voz (Laura) es una voz inglesa.
+ * Los demás personajes quedan exactamente como estaban.
+ */
+const VOICE_LANGUAGE: Partial<Record<CharacterId, string>> = {
+  tooth_fairy: 'en',
+};
+
+export function voiceLanguageFor(character: CharacterId): string {
+  return VOICE_LANGUAGE[character] ?? 'es';
+}
 
 const BITRATE = 64_000;
 const TIMEOUT_MS = 25_000;
@@ -71,14 +86,14 @@ export function voiceModel(): string {
   return process.env.ELEVENLABS_MODEL?.trim() || 'eleven_v3';
 }
 
-async function requestOnce(voiceId: string, text: string): Promise<Response> {
+async function requestOnce(voiceId: string, text: string, languageCode: string): Promise<Response> {
   const model = voiceModel();
   // eleven_v3 solo admite estabilidad 0 / 0,5 / 1 y no usa style ni speaker_boost: se dejan sus valores por defecto.
   const settings = model.startsWith('eleven_v3') ? undefined : { stability: 0.5, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true };
   return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_64`, {
     method: 'POST',
     headers: { 'xi-api-key': getElevenLabsKey(), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, model_id: model, language_code: 'es', ...(settings ? { voice_settings: settings } : {}) }),
+    body: JSON.stringify({ text, model_id: model, language_code: languageCode, ...(settings ? { voice_settings: settings } : {}) }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: 'no-store',
   });
@@ -97,7 +112,7 @@ export async function synthesizeKingVoice(
   let res: Response | undefined;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      res = await requestOnce(voiceIdFor(character, opts?.gender), text);
+      res = await requestOnce(voiceIdFor(character, opts?.gender), text, voiceLanguageFor(character));
     } catch (err) {
       if (attempt === 1) throw new VoiceError('unavailable', err instanceof Error ? err.message : 'red');
       continue;
@@ -124,5 +139,6 @@ export function greetingNameLine(character: CharacterId, childName: string): str
   if (!name) return null;
   if (character === 'papa_noel') return `[risas] ¡Jo, jo, jo! ¡Hola, ${name}!`;
   if (character === 'duende_chispa') return `[susurra] ¡Psss! ¡Hola, ${name}!`;
+  if (character === 'tooth_fairy') return `Hello, ${name}!`;
   return `¡Hola, ${name}!`;
 }
