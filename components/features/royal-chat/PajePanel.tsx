@@ -9,6 +9,7 @@ import { heroFor, seasonPhase } from '@/lib/brand';
 import { estadoPresencia } from '@/lib/presencia';
 import { frasesApertura } from '@/lib/frases-apertura';
 import { tituloCarta } from '@/lib/carta';
+import { claveModoPanel, modoInicialPanel } from '@/lib/modo-panel';
 import { DictadoBoton } from './DictadoBoton';
 import { fillChild, type CharacterProfile } from '@/lib/characters';
 import { KING_VOICE_ENABLED } from '@/lib/features';
@@ -231,7 +232,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
     void stop();
   };
   const [delay, setDelay] = useState<ReplyDelay>(0);
-  const [mode, setMode] = useState<'voice' | 'text'>('text'); // por defecto sin voz (decisión del dueño, 2-dic: ahorra ElevenLabs); la voz se elige a mano
+  const [mode, setMode] = useState<'voice' | 'text'>('voice'); // sin elección guardada nace «Con voz» (decisión del dueño, 2-ene); la guardada se aplica al montar
   const [photo, setPhoto] = useState<{ blob: Blob; url: string } | null>(null);
   const [video, setVideo] = useState<{ file: File; url: string } | null>(null);
   const [sending, setSending] = useState(false);
@@ -301,6 +302,20 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const esPlural = esPersonajePlural(character.id);
   /** La primera carga de mensajes ya volvió: antes de eso el historial enseña «Cargando…», no la guía de empezar (CLS). */
   const [cargado, setCargado] = useState(false);
+  // El modo del compositor: la elección guardada de la familia (localStorage,
+  // por portal) manda sobre el defecto «Con voz»; se lee al montar y se guarda
+  // cada vez que la familia lo cambia en el selector.
+  useEffect(() => {
+    try {
+      setMode(modoInicialPanel(localStorage.getItem(claveModoPanel(token))));
+    } catch { /* sin localStorage: se queda el defecto, «Con voz» */ }
+  }, [token]);
+  const elegirModo = (m: 'voice' | 'text') => {
+    setMode(m);
+    try {
+      localStorage.setItem(claveModoPanel(token), m);
+    } catch { /* sin localStorage: la elección vale solo para esta visita */ }
+  };
   // Entrada A del inicio guiado: la pantalla de portal creado enlaza al panel con
   // ?inicio=1; en cuanto los mensajes cargan (y el portal sigue sin mensaje del
   // personaje), el flujo se abre una sola vez y el parámetro se limpia de la URL.
@@ -1502,7 +1517,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
                         type="button"
                         role="radio"
                         aria-checked={mode === m}
-                        onClick={() => setMode(m)}
+                        onClick={() => elegirModo(m)}
                         className={`flex min-h-11 flex-1 items-center justify-center rounded-lg text-[12.5px] font-semibold transition-colors ${mode === m ? 'bg-[#5eead4] text-[#04302b]' : 'text-[#e8f1ff]/70'}`}
                       >
                         {m === 'voice' ? L('🎙️ Con voz', '🎙️ With voice') : L('✏️ Solo texto', '✏️ Text only')}
