@@ -2,10 +2,10 @@
 
 Las dos pantallas del mismo portal a la vez, para incrustar en webs de Diego
 (hoy, su portfolio en `diegodelacalle.vercel.app`): el visitante escribe como
-Melchor en la vista de los padres y el mensaje llega —y suena— a la vista del
-peque, que puede responder; la respuesta aparece en la de los padres. Es el
-mecanismo real de los portales (mismos servicios, mismo tiempo real por SSE con
-sondeo de respaldo), sobre UN portal demo compartido.
+los Reyes Magos en la vista de los padres y el mensaje llega —y suena— a la
+vista del peque, que puede responder; la respuesta aparece en la de los padres.
+Es el mecanismo real de los portales (mismos servicios, mismo tiempo real por
+SSE con sondeo de respaldo), sobre UN portal demo compartido.
 
 ## URLs (listas para pegar en un iframe)
 
@@ -26,21 +26,51 @@ los padres, parecida. Para que el micrófono funcione dentro del iframe
 
 ## La sala demo
 
-- El Rey Melchor y una peque ficticia, «Lucía». Jamás un portal de familia.
-- El personaje lo fija `DEMO_CHARACTER_ID` en `lib/demo.ts` y sigue la
-  temporada (Melchor en Reyes). Al cambiarlo no basta con el código: la sala
+- Los Reyes Magos (los tres) y una peque ficticia, «Lucía». Jamás un portal de familia.
+- El personaje lo fija `DEMO_CHARACTER_ID` en `lib/demo.ts` (`reyes_magos`).
+  Al cambiarlo no basta con el código: la sala
   ya creada conserva su personaje, así que hay que borrarla de la base de
   datos (la fila de `rooms` con `visit_src = 'demo'` y sus `room_messages`)
   para que la siguiente visita la vuelva a crear con el personaje nuevo y su
   mensaje de bienvenida.
+
+## Las tres voces (solo en la demo)
+
+En los portales de verdad el trío habla con Melchor de portavoz; en la demo,
+no: aquí los tres Reyes hablan, y es el escaparate de las tres voces.
+
+- **El coro de apertura.** La primera nota de la sala es un «¡Hola!» con las
+  tres voces mezcladas en un solo clip: se sintetiza en PCM (las muestras
+  crudas sí se pueden sumar; el MP3, no), cada Rey entra a 0/120/240 ms con la
+  ganancia equilibrada, y el resultado se guarda como WAV en el almacén de
+  voces de la propia sala, como cualquier audio de la demo. Se genera una
+  sola vez, al crear la sala; si el formato PCM no está disponible, no hay
+  coro y la demo abre con la bienvenida, sin más.
+- **Las respuestas, por turnos.** Cada nota de voz que genera la demo (la
+  bienvenida y las respuestas que escriben los visitantes) se trocea por
+  frases y cada frase la dice un Rey — Melchor, Gaspar, Baltasar, y vuelta —,
+  con las síntesis en paralelo y los audios cosidos en UNA sola nota (el
+  modelo de mensajes no cambia: un mensaje, un audio). El Rey que abre rota
+  con cada nota de voz de la sala, así que hasta las respuestas de una sola
+  frase van cambiando de voz. La lógica pura vive en `lib/demo.ts`
+  (`splitSentences`, `assignDemoTurns`) y el camino en `addDemoKingReply`
+  (`lib/demo-room.ts`): si los topes de voz saltan o una síntesis falla, se
+  repliega al camino de siempre (una sola voz o texto) y la demo nunca se
+  queda sin respuesta.
+- **Coste:** una respuesta de N frases cuesta N síntesis (una por frase) en
+  vez de una. Mandan los frenos de siempre: el tope diario de respuestas con
+  voz (120, compartido), los topes globales por sala y de caracteres al día —
+  que se comprueban igual antes de sintetizar — y los ritmos por IP y por
+  navegador de la ruta.
 - Sus tokens no están en el código ni en las URLs: se derivan en el servidor
   (HMAC) de un secreto ya presente en el entorno (`CRON_SECRET`, o en su
   defecto `PASS_SECRET` / `FINGERPRINT_SALT`). Sin secreto, la demo se apaga
   sola (404 y aviso en las páginas). Desde la demo no se puede listar salas ni
   alcanzar tokens reales: la API de la demo (`/api/demo/<sesión>/…`) solo sabe
   hablar de su sala, y no tiene rutas de borrar, editar, pase, PIN ni familia.
-- Se crea sola la primera vez que se pide (con un mensaje de bienvenida de
-  Melchor, con voz si se puede), sin prueba que caduque; si algún día
+- Se crea sola la primera vez que se pide (con el coro de apertura y el
+  mensaje de bienvenida de los Reyes, con voz si se puede), sin prueba que
+  caduque; si algún día
   caduca, la siguiente visita la vuelve a crear igual.
 - **Rotación**: cada vista enseña como mucho los últimos 40 mensajes. Al pasar
   la sala de 80 mensajes guardados, los más antiguos se borran (con sus audios
@@ -65,8 +95,8 @@ los padres, parecida. Para que el micrófono funcione dentro del iframe
 Los navegadores no dejan sonar audio sin un primer gesto en la propia vista:
 
 - Si en la vista del peque aún no ha habido ningún toque y llega una nota de
-  voz, NO suena sola: aparece una invitación grande («¡Melchor te ha dejado
-  un mensaje de voz! Toca para escucharlo»). El toque del sello de la pantalla
+  voz, NO suena sola: aparece una invitación grande («¡Los tres Reyes te han
+  dejado un mensaje de voz! Toca para escucharlo»). El toque del sello de la pantalla
   de entrada también cuenta como primer gesto.
 - Tras ese primer toque, las notas que lleguen suenan solas al llegar,
   encadenadas si vienen varias seguidas del mismo remitente (como en WhatsApp,

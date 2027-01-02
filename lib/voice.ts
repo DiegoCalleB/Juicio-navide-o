@@ -131,6 +131,35 @@ export async function synthesizeKingVoice(
 }
 
 /**
+ * Quita las etiquetas ID3 de un MP3 (la v2 al principio, con su tamaño en el
+ * encabezado; la v1, 128 bytes al final) y deja solo los marcos de audio.
+ */
+function stripId3(buf: Buffer): Buffer {
+  let out = buf;
+  if (out.length > 10 && out.subarray(0, 3).toString('latin1') === 'ID3') {
+    const size = (((out[6] ?? 0) & 0x7f) << 21) | (((out[7] ?? 0) & 0x7f) << 14) | (((out[8] ?? 0) & 0x7f) << 7) | ((out[9] ?? 0) & 0x7f);
+    const footer = ((out[5] ?? 0) & 0x10) !== 0 ? 10 : 0;
+    out = out.subarray(Math.min(out.length, 10 + size + footer));
+  }
+  if (out.length > 128 && out.subarray(out.length - 128, out.length - 125).toString('latin1') === 'TAG') {
+    out = out.subarray(0, out.length - 128);
+  }
+  return out;
+}
+
+/**
+ * Une varios MP3 de la misma codificación (los de ElevenLabs son CBR a
+ * 44,1 kHz/64 kbps: cada marco es independiente) en un solo audio, en orden.
+ * Sirve para coser las frases de varias voces en UNA nota (las respuestas a
+ * tres voces de la demo): sin etiquetas ID3 en mitad del audio, los
+ * reproductores lo leen como un único MP3 seguido. La duración total es la
+ * suma de las duraciones, como calcula el llamante.
+ */
+export function joinMp3Segments(segments: readonly Buffer[]): Buffer {
+  return Buffer.concat(segments.map(stripId3));
+}
+
+/**
  * Primera frase del saludo con el nombre del niño ("¡Hola, Lucía!"). El resto del saludo está grabado
  * una sola vez por personaje en /public/voces/saludo/. El nombre se limpia: solo letras, espacios y guiones.
  */

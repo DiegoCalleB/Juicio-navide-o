@@ -435,8 +435,8 @@ const previewCache = (): Map<string, { synth: Synth; exp: number }> => {
 const previewKey = (room: Room, text: string) =>
   createHash('sha256').update(`${room.id}|${voiceIdFor(room.character, room.characterGender)}|${voiceModel()}|${prepareSpeechText(text)}`).digest('base64url');
 
-/** ¿Puede este portal usar la voz ahora? Devuelve el motivo si no. */
-async function voiceAllowance(room: Room, text: string): Promise<'ok' | 'trial' | 'limit'> {
+/** ¿Puede este portal usar la voz ahora? Devuelve el motivo si no. (Lo usa también la demo a tres voces, para respetar los mismos topes.) */
+export async function voiceAllowance(room: Room, text: string): Promise<'ok' | 'trial' | 'limit'> {
   const store = getRoomStore();
   if (roomAccess(room).plan === 'trial') {
     const used = await store.countVoiceRepliesSince(room.id, new Date(0).toISOString());
