@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { greetingNameLine, voiceIdFor, voiceLanguageFor } from '@/lib/voice';
+import { greetingNameLine, joinMp3Segments, voiceIdFor, voiceLanguageFor } from '@/lib/voice';
 import type { CharacterId } from '@/lib/characters';
 
 /**
@@ -57,6 +57,43 @@ describe('voiceIdFor (tooth_fairy)', () => {
   it('la variable ELEVENLABS_VOICE_TOOTH_FAIRY manda sobre el valor por defecto', () => {
     process.env.ELEVENLABS_VOICE_TOOTH_FAIRY = 'otra-voz';
     expect(voiceIdFor('tooth_fairy')).toBe('otra-voz');
+  });
+});
+
+describe('joinMp3Segments — coser las frases de varias voces en una sola nota', () => {
+  const frames = (n: number, fill = 0xaa) => Buffer.alloc(n, fill);
+
+  const withId3v2 = (payload: Buffer, tagBytes = 20): Buffer => {
+    const header = Buffer.concat([
+      Buffer.from('ID3', 'latin1'),
+      Buffer.from([0x04, 0x00, 0x00, (tagBytes >> 21) & 0x7f, (tagBytes >> 14) & 0x7f, (tagBytes >> 7) & 0x7f, tagBytes & 0x7f]),
+      Buffer.alloc(tagBytes, 0x00),
+    ]);
+    return Buffer.concat([header, payload]);
+  };
+
+  const withId3v1 = (payload: Buffer): Buffer => Buffer.concat([payload, Buffer.from('TAG', 'latin1'), Buffer.alloc(125, 0x00)]);
+
+  it('sin etiquetas, es la concatenación en orden', () => {
+    const a = frames(100, 0x01);
+    const b = frames(50, 0x02);
+    expect(joinMp3Segments([a, b])).toEqual(Buffer.concat([a, b]));
+    expect(joinMp3Segments([a])).toEqual(a);
+    expect(joinMp3Segments([])).toHaveLength(0);
+  });
+
+  it('quita la etiqueta ID3v2 de los segmentos intermedios (en mitad del audio rompería la nota)', () => {
+    const a = frames(100, 0x01);
+    const b = frames(50, 0x02);
+    const joined = joinMp3Segments([a, withId3v2(b)]);
+    expect(joined).toEqual(Buffer.concat([a, b]));
+    expect(joined.includes(Buffer.from('ID3', 'latin1'))).toBe(false);
+  });
+
+  it('quita la etiqueta ID3v1 final y también la ID3v2 del primer segmento', () => {
+    const a = frames(100, 0x01);
+    const b = frames(50, 0x02);
+    expect(joinMp3Segments([withId3v2(a), withId3v1(b)])).toEqual(Buffer.concat([a, b]));
   });
 });
 

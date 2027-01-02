@@ -12,8 +12,8 @@ export const viewport: Viewport = { themeColor: '#0a1220' };
 
 /**
  * Vista de los padres de la demo pública de doble vista (para incrustar en un
- * iframe junto a la del peque): el visitante escribe como Melchor en un portal
- * ficticio y el mensaje llega —con su voz— a la vista del peque de al lado.
+ * iframe junto a la del peque): el visitante escribe como los Reyes Magos en un
+ * portal ficticio y el mensaje llega —con sus voces— a la vista del peque de al lado.
  * Sin cabecera ni pie de la web: la página ES el panel.
  */
 export default async function DemoPadresPage({ params }: { params: Promise<{ session: string }> }) {

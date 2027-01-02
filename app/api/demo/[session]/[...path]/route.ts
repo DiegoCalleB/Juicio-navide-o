@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { isDemoSession, sliceVisible } from '@/lib/demo';
 import { consumeDemoReplyDaily } from '@/lib/demo-limits';
-import { getDemoRoom, maybeTrimDemoRoom, type DemoAccess } from '@/lib/demo-room';
+import { addDemoKingReply, getDemoRoom, maybeTrimDemoRoom, type DemoAccess } from '@/lib/demo-room';
 import { CHILD_AUDIO_ENABLED, KING_VOICE_ENABLED } from '@/lib/features';
 import { fail, guarded, json } from '@/lib/http';
 import { MAX_PHOTO_BYTES, MAX_VOICE_BYTES, MAX_VOICE_SECONDS } from '@/lib/royal';
@@ -14,7 +14,6 @@ import { markOpened, presenceEvent, subscribe, type RoomEvent } from '@/services
 import {
   addChildText,
   addChildVoice,
-  addKingReply,
   addPhoto,
   getMessagesVersion,
   greetingAudioUrl,
@@ -169,7 +168,9 @@ async function reply(req: NextRequest, demo: DemoAccess, session: string) {
     if (parsed.data.mode === 'voice' && !consumeDemoReplyDaily()) {
       return fail('VOICE', 'La demo ya ha hablado mucho por hoy y la voz está descansando. Vuelve mañana.', 429);
     }
-    const outcome = await addKingReply(demo.room, text, 0, parsed.data.mode);
+    // En la demo, la respuesta con voz se reparte por frases entre los tres Reyes
+    // (addDemoKingReply repliega solo al camino de siempre si algo falla).
+    const outcome = await addDemoKingReply(demo.room, text, parsed.data.mode);
     void maybeTrimDemoRoom(demo.room);
     return json({ ok: true, data: outcome }, 201);
   });

@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEMO_KEEP_MESSAGES,
+  DEMO_KING_ORDER,
   DEMO_SESSIONS,
   DEMO_TRIM_THRESHOLD,
   DEMO_VISIBLE_MESSAGES,
+  assignDemoTurns,
   demoClientLabel,
   isDemoSession,
   sliceVisible,
+  splitSentences,
   trimCount,
 } from '@/lib/demo';
 
@@ -58,6 +61,59 @@ describe('sliceVisible — la ventana de la demo son los últimos mensajes', () 
   it('respeta un máximo a medida', () => {
     expect(sliceVisible([1, 2, 3, 4], 2)).toEqual([3, 4]);
     expect(sliceVisible([], 2)).toEqual([]);
+  });
+});
+
+describe('splitSentences — el troceo que reparte la voz entre los tres Reyes', () => {
+  it('separa por la puntuación final y la conserva en cada frase', () => {
+    expect(splitSentences('¡Hola, Lucía! Somos los Reyes Magos. ¿Has sido buena?')).toEqual([
+      '¡Hola, Lucía!',
+      'Somos los Reyes Magos.',
+      '¿Has sido buena?',
+    ]);
+  });
+
+  it('la bienvenida de la sala se trocea en sus cuatro frases', () => {
+    const seed =
+      '¡Hola, Lucía! Somos Melchor, Gaspar y Baltasar, los Reyes Magos. Ya estamos preparando los camellos para el gran viaje desde Oriente, y la noche del 5 de enero pasaremos por tu casa. Escríbenos lo que quieras: te leemos aquí, en nuestro portal mágico.';
+    expect(splitSentences(seed)).toHaveLength(4);
+    expect(splitSentences(seed)[0]).toBe('¡Hola, Lucía!');
+  });
+
+  it('un texto sin puntuación final es una sola frase', () => {
+    expect(splitSentences('Ya estamos de camino')).toEqual(['Ya estamos de camino']);
+  });
+
+  it('los puntos suspensivos cierran frase una sola vez', () => {
+    expect(splitSentences('Estamos llegando… ¡Ya casi estamos!')).toEqual(['Estamos llegando…', '¡Ya casi estamos!']);
+  });
+
+  it('normaliza espacios y descarta lo que no tiene nada que decir', () => {
+    expect(splitSentences('  ¡Hola!   Ya   llegamos. ')).toEqual(['¡Hola!', 'Ya llegamos.']);
+    expect(splitSentences('')).toEqual([]);
+    expect(splitSentences('   ')).toEqual([]);
+    expect(splitSentences('¡! ¿?')).toEqual([]);
+  });
+});
+
+describe('assignDemoTurns — cada frase la dice un Rey, rotando quién abre', () => {
+  it('el orden es Melchor, Gaspar, Baltasar y vuelta a empezar', () => {
+    expect(DEMO_KING_ORDER).toEqual(['melchor', 'gaspar', 'baltasar']);
+    const turns = assignDemoTurns(['Una.', 'Dos.', 'Tres.', 'Cuatro.'], 0);
+    expect(turns.map((t) => t.character)).toEqual(['melchor', 'gaspar', 'baltasar', 'melchor']);
+    expect(turns.map((t) => t.text)).toEqual(['Una.', 'Dos.', 'Tres.', 'Cuatro.']);
+  });
+
+  it('el Rey que abre rota con el índice inicial', () => {
+    expect(assignDemoTurns(['Sola.'], 1)).toEqual([{ character: 'gaspar', text: 'Sola.' }]);
+    expect(assignDemoTurns(['Sola.'], 2)).toEqual([{ character: 'baltasar', text: 'Sola.' }]);
+    expect(assignDemoTurns(['Sola.'], 3)).toEqual([{ character: 'melchor', text: 'Sola.' }]);
+    expect(assignDemoTurns(['Una.', 'Dos.'], 2).map((t) => t.character)).toEqual(['baltasar', 'melchor']);
+  });
+
+  it('sin frases no hay turnos, y un índice negativo no rompe la rotación', () => {
+    expect(assignDemoTurns([], 0)).toEqual([]);
+    expect(assignDemoTurns(['Sola.'], -1)).toEqual([{ character: 'baltasar', text: 'Sola.' }]);
   });
 });
 
