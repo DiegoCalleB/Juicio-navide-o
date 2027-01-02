@@ -1,7 +1,7 @@
 /** Contadores propios desde el navegador (sin datos personales). Nunca rompen nada. */
 
 /** Eventos de «vista» que se cuentan una vez por pestaña. */
-export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase_tarjeta_vista' | 'segundo_ser_tarjeta_vista' | 'compartir_nochebuena_vista' | 'compartir_reyes_vista' | 'ratoncito_tarjeta_vista' | 'landing_vista' | 'guia_vista' | 'seo_origen' | 'demo_doble_vista' | 'insta_seguir_vista', detail?: string): void {
+export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase_tarjeta_vista' | 'segundo_ser_tarjeta_vista' | 'compartir_nochebuena_vista' | 'compartir_reyes_vista' | 'ratoncito_tarjeta_vista' | 'landing_vista' | 'guia_vista' | 'seo_origen' | 'demo_doble_vista' | 'insta_seguir_vista' | 'flujo_paso_mensaje' | 'flujo_paso_previa' | 'flujo_paso_enlaces' | 'flujo_paso_entrega', detail?: string): void {
   try {
     const key = `lm_ev_${ev}${detail ? `_${detail}` : ''}`;
     if (sessionStorage.getItem(key)) return;
@@ -12,7 +12,7 @@ export function trackClient(ev: 'correo_ver' | 'comentarios_abrir' | 'extra_pase
   }
 }
 
-export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'compartir_click' | 'compartir_vista' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'contacto_clic' | 'extra_pase_clic' | 'prensa_clic' | 'portfolio_clic' | 'prueba_voz' | 'prueba_voz_embed' | 'prueba_voz_muestra' | 'prueba_voz_dictado' | 'panel_dictado' | 'panel_frase' | 'extra_pase_tarjeta_clic' | 'segundo_ser_tarjeta_clic' | 'trustpilot_clic' | 'compartir_nochebuena_click' | 'compartir_reyes_click' | 'compartir_portada_click' | 'invitar_clic' | 'ayuda_abrir' | 'ayuda_pregunta' | 'ayuda_cta' | 'ratoncito_tarjeta_clic' | 'prueba_voz_compartir' | 'prueba_voz_micro_bloqueado' | 'demo_doble_inicio' | 'demo_doble_ciclo' | 'insta_seguir_clic';
+export type ClickEvent = 'cta_crear' | 'red_clic' | 'compartir_red' | 'compartir_click' | 'compartir_vista' | 'enlace_guardar' | 'instalar' | 'idioma_cambio' | 'contacto_clic' | 'extra_pase_clic' | 'prensa_clic' | 'portfolio_clic' | 'prueba_voz' | 'prueba_voz_embed' | 'prueba_voz_muestra' | 'prueba_voz_dictado' | 'panel_dictado' | 'panel_frase' | 'extra_pase_tarjeta_clic' | 'segundo_ser_tarjeta_clic' | 'trustpilot_clic' | 'compartir_nochebuena_click' | 'compartir_reyes_click' | 'compartir_portada_click' | 'invitar_clic' | 'ayuda_abrir' | 'ayuda_pregunta' | 'ayuda_cta' | 'ratoncito_tarjeta_clic' | 'prueba_voz_compartir' | 'prueba_voz_micro_bloqueado' | 'demo_doble_inicio' | 'demo_doble_ciclo' | 'insta_seguir_clic' | 'flujo_rescate' | 'flujo_mensaje' | 'flujo_correo' | 'flujo_sin_correo' | 'flujo_fin';
 
 /** Pulsaciones de botones: cada pulsación cuenta. `detail` dice cuál (posición, red, canal…); el servidor solo acepta valores de su lista. */
 export function trackClick(ev: ClickEvent, detail?: string): void {
