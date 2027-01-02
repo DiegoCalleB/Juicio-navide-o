@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { VistaTracker } from '@/components/seo/VistaTracker';
@@ -71,7 +72,7 @@ export function CharacterLanding({ landing }: { landing: Landing }) {
 
         <header className="text-center">
           {esRaton && (
-            <img src="/icons/characters/raton_perez-192.png" alt="El Ratoncito Pérez" width={112} height={112} className="mx-auto mb-4 size-28 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_10px_36px_rgba(242,201,76,.35)]" />
+            <Image src="/icons/characters/raton_perez-192.png" alt="El Ratoncito Pérez" width={112} height={112} sizes="112px" priority className="mx-auto mb-4 size-28 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_10px_36px_rgba(242,201,76,.35)]" />
           )}
           <h1 className="font-serif text-[31px] leading-tight lg:text-[42px]">{landing.h1}</h1>
           <p className="mt-3 text-[16px] leading-relaxed text-[#fff6dc]/80">{landing.lead}</p>
