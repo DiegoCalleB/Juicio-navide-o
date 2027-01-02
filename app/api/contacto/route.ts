@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { CONSENT_VERSION, unsubscribeUrl } from '@/lib/contacts';
 import { fail, guarded, json } from '@/lib/http';
 import { mailEnabled, sendMail } from '@/lib/mail';
-import { savedLinkMail } from '@/lib/mailTemplates';
+import { savedLinkMail, type EnlaceGuardado } from '@/lib/mailTemplates';
+import { deriveChildToken, deriveParentToken, hashToken } from '@/lib/tokens';
 import { rateLimit } from '@/lib/security';
 import { track } from '@/lib/metrics';
 import { originFromHeaders } from '@/lib/site';
@@ -26,7 +27,8 @@ export async function GET() {
 }
 
 /**
- * Manda por correo el enlace guardado (el de la familia o el del panel, el que se esté usando) y, solo si la persona
+ * Manda por correo los enlaces que el token presentado puede abrir (el panel y la pantalla del peque;
+ * desde el enlace de familia, también el de familia y los de cada portal) y, solo si la persona
  * lo acepta expresamente, la apunta para novedades. Nunca se confirma si el correo ya estaba guardado.
  */
 export async function POST(req: NextRequest) {
@@ -50,10 +52,28 @@ export async function POST(req: NextRequest) {
     }
 
     const origin = originFromHeaders(await headers());
-    const link = `${origin}${found.viaParent ? '/paje/' : '/familia/'}${token}`;
+    // Al correo van TODOS los enlaces que este token puede abrir (1-ene-2027: antes iba solo
+    // el enlace en la mano, y la pantalla del peque — la que se le enseña — quedaba fuera).
+    // Desde el panel: su panel y la pantalla de su peque (el token del peque se deriva del
+    // de padres aquí mismo, en el servidor). Desde el enlace de familia: el de familia y,
+    // derivando con el seed de cada portal, el panel y la pantalla de cada uno.
+    const links: EnlaceGuardado[] = [];
+    if (found.viaParent) {
+      links.push({ label: 'Tu panel de padres', url: `${origin}/paje/${token}` });
+      links.push({ label: 'La pantalla de tu peque', url: `${origin}/r/${deriveChildToken(token, found.rec.childLinkVersion)}` });
+    } else {
+      links.push({ label: 'Tu enlace de familia (todos tus portales)', url: `${origin}/familia/${token}` });
+      const fam = await getRoomStore().listRoomsByFamilyHash(hashToken(token));
+      fam.forEach((rec, i) => {
+        if (!rec.familySeed) return;
+        const parent = deriveParentToken(token, rec.familySeed);
+        links.push({ label: `Panel de padres · portal ${i + 1}`, url: `${origin}/paje/${parent}` });
+        links.push({ label: `Pantalla del peque · portal ${i + 1}`, url: `${origin}/r/${deriveChildToken(parent, rec.childLinkVersion)}` });
+      });
+    }
     await getRoomStore().upsertContact({ scope: found.scope, email, marketing: marketing === true, consentVersion: CONSENT_VERSION });
     const unsub = marketing === true ? unsubscribeUrl(origin, email) : undefined;
-    const ok = await sendMail({ to: email, ...savedLinkMail(link, unsub), unsubscribeUrl: unsub });
+    const ok = await sendMail({ to: email, ...savedLinkMail(links, unsub), unsubscribeUrl: unsub });
     if (!ok) return fail('UNKNOWN', 'No hemos podido enviarlo. Inténtalo de nuevo en un rato.', 502);
     await track('correo_enviado', { src: 'web' });
     if (marketing === true) await track('correo_novedades', { src: 'web' });

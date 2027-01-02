@@ -182,6 +182,13 @@ export class SupabaseRoomStore implements RoomStore {
     if (error) throw new Error(`upsertContact: ${error.message}`);
   }
 
+  async findContactByScope(scope: string): Promise<import('./types').ContactRecord | null> {
+    const { data, error } = await getAdminClient().from('parent_contacts').select('scope,email,marketing_opt_in,created_at').eq('scope', scope).limit(1);
+    if (error) throw new Error(`findContactByScope: ${error.message}`);
+    const r = data?.[0];
+    return r ? { scope: r.scope as string, email: r.email as string, marketingOptIn: !!r.marketing_opt_in, createdAt: r.created_at as string } : null;
+  }
+
   async deleteContactsByEmail(email: string): Promise<number> {
     const { data, error } = await getAdminClient().from('parent_contacts').delete().eq('email', email).select('id');
     if (error) throw new Error(`deleteContactsByEmail: ${error.message}`);

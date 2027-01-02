@@ -25,17 +25,36 @@ function footer(unsubscribeUrl?: string): { html: string; text: string } {
   };
 }
 
-/** El enlace guardado (de la familia o del panel) que la persona ha pedido recibir. */
-export function savedLinkMail(link: string, unsubscribeUrl?: string) {
+/** Un enlace del correo de guardado: qué es y adónde lleva. Sin nombres de niños, como todo el correo de la casa. */
+export interface EnlaceGuardado {
+  label: string;
+  url: string;
+}
+
+/**
+ * Los enlaces guardados que la persona ha pedido recibir (desde el 1-ene-2027 van TODOS los
+ * del portal: el panel de padres y la pantalla del peque; desde el enlace de familia, además
+ * el de familia y los de cada portal). Son la llave de la casa: sin cuentas ni contraseñas,
+ * este correo es la única copia que queda fuera del móvil de la familia.
+ */
+export function savedLinkMail(links: EnlaceGuardado[], unsubscribeUrl?: string) {
   const f = footer(unsubscribeUrl);
+  const uno = links.length === 1;
+  const intro = uno
+    ? 'Aquí tienes tu enlace. Guárdalo: quien lo tenga puede entrar, así que no lo compartas con quien no quieras que entre. Si pusiste un PIN, te lo pedirá al entrar.'
+    : 'Aquí tienes tus enlaces. Guárdalos: quien los tenga puede entrar, así que no los compartas con quien no quieras que entre. Si pusiste un PIN, te lo pedirá al entrar.';
+  const bloques = links
+    .map((l) => `<p style="margin:18px 0 0;font-size:13px;font-weight:700;color:#9fb0cf">${esc(l.label)}</p>${button(l.url, uno ? 'Entrar' : l.label)}`)
+    .join('');
+  const texto = links.map((l) => `${l.label}:\n${l.url}`).join('\n\n');
   return {
     subject: 'Tu enlace de Línea Mágica',
     html: shell(
-      'Tu enlace guardado',
-      `<p style="margin:0;font-size:15px;line-height:1.5">Aquí tienes tu enlace. Guárdalo: quien lo tenga puede entrar, así que no lo compartas con quien no quieras que entre. Si pusiste un PIN, te lo pedirá al entrar.</p>${button(link, 'Entrar')}`,
+      uno ? 'Tu enlace guardado' : 'Tus enlaces guardados',
+      `<p style="margin:0;font-size:15px;line-height:1.5">${intro}</p>${bloques}`,
       f.html,
     ),
-    text: `Tu enlace guardado de Línea Mágica:\n${link}\n\nGuárdalo: quien lo tenga puede entrar. Si pusiste un PIN, te lo pedirá al entrar.\n\n${f.text}`,
+    text: `${uno ? 'Tu enlace guardado' : 'Tus enlaces guardados'} de Línea Mágica:\n\n${texto}\n\nGuárdalos: quien los tenga puede entrar. Si pusiste un PIN, te lo pedirá al entrar.\n\n${f.text}`,
   };
 }
 

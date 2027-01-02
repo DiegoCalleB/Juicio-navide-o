@@ -95,6 +95,18 @@ export const EVENTS = [
   'ayuda_cta', // pulsa un botón dentro de una respuesta del chat de ayuda (origen = destino: crear, prueba, precios, prensa, contacto)
   'primer_mensaje', // primer mensaje del personaje en un portal: el KPI «portal creado → primer mensaje» (origen = personaje)
   'carta_enviada', // el peque envía su carta a los Reyes desde el chat (origen = personaje; solo servidor, como primer_mensaje)
+  // El inicio guiado del panel (1-ene-2027): el embudo que lleva del portal creado al primer
+  // mensaje enviado y los enlaces guardados, para comparar el antes y el después del 39 %.
+  // El origen es siempre el personaje de la sala; el paso va en el nombre del evento.
+  'flujo_paso_mensaje', // ve el paso 1 del inicio guiado: «Tu primer mensaje ya está escrito» (una vez por pestaña)
+  'flujo_paso_previa', // ve el paso 2: «Así lo verá tu peque», con el mensaje tal como queda en su pantalla
+  'flujo_paso_enlaces', // ve el paso 3: «Guarda tus enlaces» (el correo, la llave de la casa)
+  'flujo_paso_entrega', // ve el paso 4: «Ahora, a enseñárselo» (el enlace del peque, listo para pasar)
+  'flujo_rescate', // pulsa «Termina de abrir tu portal» (o «Escribirle» del aviso de las 24 h) en un portal sin mensaje del personaje
+  'flujo_mensaje', // envía el primer mensaje DESDE el flujo (el servidor cuenta además su primer_mensaje, el KPI)
+  'flujo_correo', // guarda su correo en el paso de enlaces del flujo: sus dos enlaces salen hacia su bandeja
+  'flujo_sin_correo', // elige seguir SIN correo en el paso de enlaces, tras leer que sin correo no hay recuperación
+  'flujo_fin', // termina el flujo en el paso de entrega y vuelve a su panel
   'donar_vista_a', // ve la tarjeta del donativo con el titular A («¿Cuánto vale la ilusión…?»)
   'donar_vista_b', // …con el titular B («Para tu peque es gratis. Mantenerlo, no.»)
   'donar_clic_a', // pulsa «Colaborar» con el titular A

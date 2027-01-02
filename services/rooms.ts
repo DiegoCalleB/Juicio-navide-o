@@ -197,6 +197,11 @@ export async function findRoomByToken(token: string, opts: { allowLocked?: boole
   };
 }
 
+/** ¿Tiene este ámbito (familia) un correo guardado? Es la llave de la casa: sin correo, perder el enlace es perder el portal. */
+export async function scopeHasEmail(scope: string): Promise<boolean> {
+  return !!(await getRoomStore().findContactByScope(scope));
+}
+
 // ── Lectura ──────────────────────────────────────────────────────────────
 
 /** Versión del estado del portal para el sondeo condicional. */

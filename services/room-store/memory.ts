@@ -219,6 +219,10 @@ export class MemoryRoomStore implements RoomStore {
     else list.push(rec);
   }
 
+  async findContactByScope(scope: string): Promise<import('./types').ContactRecord | null> {
+    return contactsMem().find((x) => x.scope === scope) ?? null;
+  }
+
   async deleteContactsByEmail(email: string): Promise<number> {
     const list = contactsMem();
     const keep = list.filter((x) => x.email !== email);

@@ -464,7 +464,8 @@ export function RoyalChat({
   );
 }
 
-function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps, onPlayStart, simAutoStart, onSimEnd }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[]; onPlayStart?: (id: string) => void; simAutoStart?: boolean; onSimEnd?: (id: string) => void }) {
+/** La burbuja del chat del peque, tal cual la ve él. La exporta también el paso «Así lo verá» del inicio guiado (FlujoInicio), para que el padre vea el mensaje con el MISMO render, no una imitación. */
+export function Bubble({ message, character, onOpenPhoto, onOpenVideo, followUps, onPlayStart, simAutoStart, onSimEnd }: { message: ChatMessage; character: Character; onOpenPhoto: (src: string) => void; onOpenVideo?: (src: string) => void; followUps?: { id: string; src: string }[]; onPlayStart?: (id: string) => void; simAutoStart?: boolean; onSimEnd?: (id: string) => void }) {
   const L = useChoose();
   if (message.from === 'system' && message.kind === 'text') {
     return (
