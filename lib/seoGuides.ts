@@ -176,8 +176,10 @@ export const GUIDES: Record<GuideId, Guide> = {
     id: 'escribir-reyes',
     path: '/como-escribir-carta-reyes-magos',
     short: 'Cómo escribir la carta a los Reyes Magos',
-    title: 'Cómo escribir la carta a los Reyes Magos',
-    description: 'Cómo escribir la carta a los Reyes Magos con tu peque: cuándo se escribe, las partes de la carta y ejemplos por edad, para copiar y adaptar.',
+    title: 'Carta a los Reyes Magos 2027: cómo escribirla, modelo y ejemplos por edad',
+    description: 'Carta a los Reyes Magos 2027: cómo escribirla con tu peque, paso a paso, con modelo para copiar y ejemplos por edad. Y lo nuevo: puede escribirla y enviarla desde su propio portal, y los Reyes le contestan por chat.',
+    modified: '2027-01-02',
+    modifiedLabel: '2 de enero de 2027',
     h1: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos por edad',
     lead: 'La carta a los Reyes Magos se escribe en las semanas previas al 5 de enero y tiene cinco partes: saludo, cómo me he portado, qué pido, agradecimiento y despedida. Aquí tienes la guía paso a paso y ejemplos para peques de 3 a 10 años, listos para adaptar.',
     characterId: 'melchor',
@@ -203,6 +205,10 @@ export const GUIDES: Record<GuideId, Guide> = {
         ],
       },
       {
+        h2: 'Escribirla y enviarla online, dentro de su portal',
+        paras: ['En Línea Mágica, la carta también se escribe dentro del portal de tu peque: la escribe o la dicta en su chat, guiada por las mismas cinco partes, y queda enviada como una carta en la conversación, con forma de tarjeta de papel. No hace falta imprimirla ni echarla a un buzón: los Reyes la «reciben» en el propio chat.', 'Tú ves la carta en tu panel en cuanto la envía, y puedes contestarle como los Reyes —con un mensaje de texto o con la voz del Rey— acusando recibo y comentando lo que ha pedido. Es la manera de que su carta tenga respuesta el mismo día que la escribe.'],
+      },
+      {
         h2: 'Consejos para madres y padres',
         list: [
           { label: 'Que la escriba él o ella', text: 'Si aún no sabe escribir, que dicte y dibuje. La carta es suya aunque la mano sea la tuya.' },
@@ -217,9 +223,11 @@ export const GUIDES: Record<GuideId, Guide> = {
       { q: '¿Cómo se escribe una carta a los Reyes Magos?', a: 'Con cinco partes: saludo, cómo me he portado, qué pido (dos o tres regalos), agradecimiento y despedida con firma.' },
       { q: '¿Cuántos regalos hay que pedir a los Reyes Magos?', a: 'No hay una regla, pero dos o tres suele ser lo mejor. Una idea tradicional: uno para jugar, uno para leer y uno que se necesite.' },
       { q: '¿Qué hago con la carta una vez escrita?', a: 'Se puede dejar junto a los zapatos la noche del 5, entregar en un buzón real o a un paje en la cabalgata, o guardarla como recuerdo y que los Reyes la lean por la noche.' },
+      { q: '¿Se puede escribir y enviar la carta a los Reyes Magos online?', a: 'Sí. En el portal de tu peque, la carta se escribe o se dicta dentro de su chat, guiada por una plantilla con las cinco partes, y queda enviada como una carta en la conversación. Tú la ves en tu panel y puedes responderle como los Reyes, con texto o con su voz. ' + FREE },
       { q: '¿Pueden los Reyes responder a la carta?', a: 'Sí: tienes cartas de respuesta de los Reyes Magos listas para copiar. También pueden escribirle por chat: creas su portal y los mensajes los escribes tú desde tu panel. ' + FREE },
     ],
     links: [
+      { href: '/hablar-con-los-reyes-magos', label: 'Hablar con los Reyes Magos por chat: su carta les llega y le contestan' },
       { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar: respuesta a su carta y más' },
       { href: '/historia-reyes-magos', label: 'La historia de los Reyes Magos contada para niños' },
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos: que le escriban a tu peque' },
@@ -425,14 +433,16 @@ export const GUIDES: Record<GuideId, Guide> = {
     id: 'alternativa-videollamada-reyes',
     path: '/alternativa-videollamada-reyes-magos',
     short: 'Alternativa a la videollamada con los Reyes Magos',
-    title: '¿Videollamada con los Reyes Magos o chat familiar?',
-    description: 'Comparativa honesta: videollamada con los Reyes Magos (Iberia, el 012 de Madrid o una IA de pago) frente a un chat privado donde la familia escribe sus mensajes. Sin cita previa ni cámara.',
+    title: 'Videollamada con los Reyes Magos 2027: opciones y la alternativa sin cita',
+    description: 'Videollamada con los Reyes Magos en 2027: qué opciones hay (Iberia, el 012 de Madrid o una IA de pago), cuándo se agotan las plazas y la alternativa sin cita ni cámara: un chat privado donde la familia escribe sus mensajes.',
     h1: '¿Videollamada con los Reyes Magos o chat controlado por la familia?',
     lead: 'Hay dos formas de que los Reyes Magos «hablen» con tu peque: una videollamada en directo —las que organizan Iberia o el 012 de la Comunidad de Madrid, o un personaje de IA que improvisa y se paga por minutos— o un chat privado donde los mensajes los escribe la familia. Línea Mágica es lo segundo: ningún desconocido ni ninguna IA habla con tu hijo; Melchor, Gaspar y Baltasar dicen exactamente lo que tú escribes, por su nombre y, si quieres, con su voz. Sin cita previa y a cualquier hora, hasta la misma noche del 5 de enero.',
     characterId: 'reyes_magos',
     ctaLabel: 'Crear el portal de mi peque',
     published: '2026-12-26',
     publishedLabel: '26 de diciembre de 2026',
+    modified: '2027-01-02',
+    modifiedLabel: '2 de enero de 2027',
     sections: [
       {
         h2: 'Comparativa de formatos',
@@ -465,6 +475,7 @@ export const GUIDES: Record<GuideId, Guide> = {
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
       { href: '/audio-reyes-magos-personalizado', label: 'Audio de los Reyes Magos personalizado' },
       { href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado' },
+      { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' },
       { href: '/sobre-linea-magica', label: 'Qué es Línea Mágica y qué no es' },
       { href: '/guia', label: 'Guía para padres: cómo funciona y qué datos se guardan' },
     ],
@@ -543,7 +554,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     id: 'mensaje-reyes',
     path: '/mensaje-reyes-magos-personalizado',
     short: 'Mensaje de los Reyes Magos personalizado',
-    title: 'Mensaje de los Reyes Magos personalizado',
+    title: 'Mensaje personalizado de los Reyes Magos: le escriben por su nombre',
     description: 'Los Reyes Magos le escriben a tu peque por su nombre: respuesta a su carta, víspera y mañana del 6 de enero, en un chat privado. Empezar es gratis.',
     h1: 'Un mensaje de los Reyes Magos con el nombre de tu peque',
     lead: 'Con Línea Mágica, Melchor, Gaspar y Baltasar —juntos o el Rey favorito de tu peque— le escriben por su nombre en un chat privado: acusan recibo de su carta, le preguntan cómo se ha portado y le hablan la víspera de Reyes. Los mensajes los escribes tú desde tu panel y pueden llevar la voz del Rey.',
@@ -551,6 +562,8 @@ export const GUIDES: Record<GuideId, Guide> = {
     ctaLabel: 'Crear el portal de mi peque',
     published: '2026-12-12',
     publishedLabel: '12 de diciembre de 2026',
+    modified: '2027-01-02',
+    modifiedLabel: '2 de enero de 2027',
     sections: [
       {
         h2: 'Mensajes de los Reyes para copiar',
@@ -591,6 +604,8 @@ export const GUIDES: Record<GuideId, Guide> = {
     demoReyes: true,
     published: '2026-12-26',
     publishedLabel: '26 de diciembre de 2026',
+    modified: '2027-01-02',
+    modifiedLabel: '2 de enero de 2027',
     sections: [
       {
         h2: 'Cómo funciona el chat con los Reyes Magos',
@@ -629,6 +644,7 @@ export const GUIDES: Record<GuideId, Guide> = {
     links: [
       { href: '/mensaje-reyes-magos-personalizado', label: 'Mensaje de los Reyes Magos personalizado' },
       { href: '/audio-reyes-magos-personalizado', label: 'Audio de los Reyes Magos personalizado' },
+      { href: '/como-escribir-carta-reyes-magos', label: 'Cómo escribir la carta a los Reyes Magos: guía y ejemplos' },
       { href: '/chat-reyes-magos', label: 'Chat con los Reyes Magos' },
       { href: '/alternativa-videollamada-reyes-magos', label: '¿Videollamada con los Reyes Magos o chat controlado por la familia?' },
       { href: '/carta-reyes-magos', label: 'Cartas de los Reyes Magos para copiar' },
