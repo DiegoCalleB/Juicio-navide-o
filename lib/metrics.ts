@@ -50,9 +50,7 @@ export const EVENTS = [
   'extra_pase_pagado', // paga ese Pase (una vez por pago)
   'paje_vista', // unos padres abren el panel de un portal
   'familia_vista', // unos padres abren la página de su familia
-  'video_ver', // pulsa «Ver el vídeo» de la portada (se carga el reel de Instagram)
-  'video_ig_clic', // pulsa «Comenta en Instagram» bajo el vídeo de la portada
-  'video_seguir_clic', // pulsa «Seguir en Instagram» bajo el vídeo de la portada
+  'video_seguir_clic', // pulsa el icono de Instagram del pie (se cuenta vía /api/video «seguir»)
   'correo_ver', // ve el bloque «Guarda tu enlace por correo»
   'correo_enviado', // deja su correo (se le manda el enlace)
   'correo_novedades', // …y además acepta novedades
@@ -82,7 +80,6 @@ export const EVENTS = [
   'enlace_guardar', // guarda el enlace de la familia al abrir un portal (origen = whatsapp o copiar)
   'instalar', // instalar la app (origen = clic o hecho)
   'idioma_cambio', // cambia el idioma (origen = el idioma elegido)
-  'video_reel', // abre un vídeo de la portada (origen = posición en la tira tal como se pinta: r1…r5)
   'contacto_clic', // pulsa «Contacto» en el pie
   'compartir_wa_clic', // pulsa «Compartir por WhatsApp» en la portada
   'compartir_nochebuena_vista', // ve la tarjeta «La magia se comparte» en el panel de los padres (solo el 25 dic)
