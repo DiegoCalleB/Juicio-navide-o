@@ -1715,7 +1715,13 @@ export function PajePanel({ token, childLink, character, childName, characterAli
             childName={childName}
             voiceAvailable={voiceAvailable}
             correoGuardado={!sinCorreo || correoOk}
-            onClose={() => setFlujoAbierto(false)}
+            onClose={() => {
+              setFlujoAbierto(false);
+              // Al cerrar, se relee la marca de correo: si la familia lo guardó dentro
+              // del flujo (markEmailSaved), el aviso de la llave se apaga en el acto,
+              // sin esperar a la próxima visita.
+              setCorreoOk(hasSavedEmail());
+            }}
             onPrimerMensaje={() => { void refresh(); }}
           />
         )}

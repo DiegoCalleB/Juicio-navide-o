@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SERES } from '@/lib/seresMagicos';
@@ -36,7 +37,7 @@ export default function SeresPage() {
           {SERES.map((s) => (
             <li key={s.name} className="rounded-2xl border border-white/10 bg-white/[.05] p-4">
               <div className="flex items-center gap-3">
-                <img src={s.img} alt="" width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-full border-2 border-[#f2c94c]/70 object-cover" />
+                <Image src={s.img} alt="" width={56} height={56} sizes="56px" className="size-14 shrink-0 rounded-full border-2 border-[#f2c94c]/70 object-cover" />
                 <div>
                   <h2 className="font-serif text-[22px] leading-tight text-[#f6d77a]">{s.name}</h2>
                   <p className="text-[13.5px] text-[#fff6dc]/65">{s.region}</p>
