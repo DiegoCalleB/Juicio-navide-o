@@ -135,6 +135,15 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
             así que en reposo no añade ni una petición a la portada. */}
         {(locale === 'es' || locale === 'es-419') && <DemoDoble crearHref={crearHref} />}
 
+        {/* SEO Reyes (ene-2027): bajo la demo, el enlace interno a la guía de la carta,
+            la función de la semana. Solo en fase de Reyes: se apaga solo con el giro. */}
+        {hero.phase === 'reyes' && (locale === 'es' || locale === 'es-419') && (
+          <p className="mx-auto -mt-6 mb-10 max-w-md text-center text-[13.5px] leading-snug text-[#fff6dc]/70 lg:max-w-3xl">
+            Y cuando tu peque quiera escribirles él, dentro de su portal le espera su carta:{' '}
+            <Link href="/como-escribir-carta-reyes-magos" className="font-semibold text-[#f6d77a] underline underline-offset-2">cómo escribir la carta a los Reyes Magos</Link>
+          </p>
+        )}
+
         {locale === 'es' && (
           <section aria-labelledby="reportajes" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
             <h2 id="reportajes" className={SECTION_TITLE}>Reportajes y menciones</h2>
