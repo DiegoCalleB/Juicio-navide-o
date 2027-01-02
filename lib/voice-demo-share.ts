@@ -1,4 +1,4 @@
-import type { VoiceDemoCharacterId } from '@/lib/voice-demo';
+import type { VoiceDemoSelectionId } from '@/lib/voice-demo';
 
 /**
  * Compartir el audio de la prueba de voz: quien escucha la demo puede llevarse LA PUBLI
@@ -46,7 +46,7 @@ const EXTENSIONS: Record<string, string> = {
 };
 
 /** Nombre del fichero de audio al compartir o descargar: la marca viaja en el propio nombre. */
-export function voiceDemoShareFileName(character: VoiceDemoCharacterId, mimeType: string): string {
+export function voiceDemoShareFileName(character: VoiceDemoSelectionId, mimeType: string): string {
   const mime = mimeType.split(';')[0]!.trim().toLowerCase();
   return `voz-de-${character}-lineamagica.${EXTENSIONS[mime] ?? 'mp3'}`;
 }
@@ -56,12 +56,12 @@ export function voiceDemoShareFileName(character: VoiceDemoCharacterId, mimeType
  * (public/icons/characters, el mismo del chat y de la demo, en su tamaño grande).
  * No hay tarjeta diseñada por personaje; el retrato ES la imagen reconocible de la casa.
  */
-export function voiceDemoShareImagePath(character: VoiceDemoCharacterId): string {
+export function voiceDemoShareImagePath(character: VoiceDemoSelectionId): string {
   return `/icons/characters/${character}-512.png`;
 }
 
 /** Nombre del fichero de la pieza visual al compartirla o guardarla: también con marca. */
-export function voiceDemoShareImageFileName(character: VoiceDemoCharacterId): string {
+export function voiceDemoShareImageFileName(character: VoiceDemoSelectionId): string {
   return `retrato-de-${character}-lineamagica.png`;
 }
 

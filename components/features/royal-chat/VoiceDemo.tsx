@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackClick } from '@/lib/clientEvents';
 import { dictadoErrorAviso, dictadoExtForMime, DICTADO_ERROR_MENSAJES } from '@/lib/dictado';
-import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, type VoiceDemoCharacterId } from '@/lib/voice-demo';
+import { VOICE_DEMO_CHARACTERS, VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, VOICE_DEMO_TRIO_ID, VOICE_DEMO_TRIO_LABEL, voiceDemoLabel, type VoiceDemoCharacterId, type VoiceDemoSelectionId } from '@/lib/voice-demo';
 import { VOICE_DEMO_SHARE_URL, voiceDemoShareCopyText, voiceDemoShareFileName, voiceDemoShareImageFileName, voiceDemoShareImagePath, voiceDemoShareMethod, voiceDemoShareText } from '@/lib/voice-demo-share';
 import { BTN_PRIMARY } from '../ui';
 import { useVoiceRecorder } from './useVoiceRecorder';
@@ -66,6 +66,13 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * Con `sampleCharacter` (solo la portada, con el personaje de temporada de `heroFor`) la
  * tarjeta abre con la muestra: un saludo ya escrito de ese personaje que se escucha con
  * un solo toque, antes de la demo libre —«que se oiga antes de leerse»—.
+ *
+ * Con la opción «Los tres Reyes» (cuando la rejilla muestra a los tres Reyes y no es la
+ * tarjeta limitada de `personajesLimitados`): bajo la rejilla aparece una tarjeta ancha
+ * con el retrato del trío; al elegirla se enseña su muestra en plural y tanto la muestra
+ * como el mensaje del visitante los dicen los tres Reyes POR TURNOS —cada frase, un
+ * Rey—, porque el endpoint acepta el personaje 'reyes_magos' con ese reparto. Vale
+ * igual en el embed: es el mismo componente.
  */
 /**
  * La muestra del hero: un saludo ya escrito del personaje de temporada, presentado como
@@ -76,9 +83,9 @@ const fmtTiempo = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 
  * la de texto propio. Si el audio ya está generado, el botón solo reproduce o pausa:
  * no se gasta otra síntesis.
  */
-function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
+function MuestraDeVoz({ character }: { character: VoiceDemoSelectionId }) {
   const texto = VOICE_DEMO_SAMPLES[character];
-  const datos = VOICE_DEMO_CHARACTERS.find((c) => c.id === character);
+  const etiqueta = voiceDemoLabel(character);
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
   const [error, setError] = useState('');
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -92,7 +99,7 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
 
   useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); }, []);
 
-  if (!texto || !datos) return null;
+  if (!texto) return null;
 
   const escuchar = async () => {
     if (estado === 'cargando') return;
@@ -137,12 +144,12 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
           src={`/icons/characters/${character}-192.png`}
           width={56}
           height={56}
-          alt={`Avatar de ${datos.label}`}
+          alt={`Avatar de ${etiqueta}`}
           sizes="48px"
           className="size-12 shrink-0 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)]"
         />
         <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-white/10 bg-[#120822]/60 px-4 py-3">
-          <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#f6d77a]/85">{datos.label}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[.14em] text-[#f6d77a]/85">{etiqueta}</p>
           <p className="mt-0.5 text-[15px] leading-snug text-[#fff6dc]">«{texto}»</p>
         </div>
       </div>
@@ -232,8 +239,8 @@ function MuestraDeVoz({ character }: { character: VoiceDemoCharacterId }) {
  * enlace copiados» visible. Cada salida se cuenta como 'prueba_voz_compartir' con el
  * método como detalle (nativo/descarga/copiar).
  */
-function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoCharacterId }) {
-  const datos = VOICE_DEMO_CHARACTERS.find((c) => c.id === character);
+function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoSelectionId }) {
+  const etiqueta = voiceDemoLabel(character);
   const [alternativas, setAlternativas] = useState(false);
   const [copiado, setCopiado] = useState(false);
   const [avisoDescarga, setAvisoDescarga] = useState<'copiado' | 'a-mano' | null>(null);
@@ -245,9 +252,6 @@ function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoC
     if (copiadoRef.current) clearTimeout(copiadoRef.current);
     if (avisoRef.current) clearTimeout(avisoRef.current);
   }, []);
-
-  if (!datos) return null;
-  const etiqueta = datos.label;
 
   /** El retrato del personaje como blob, pedido una sola vez por montaje. */
   const pedirImagen = (): Promise<Blob | null> => {
@@ -410,7 +414,7 @@ function CompartirAudio({ blob, character }: { blob: Blob; character: VoiceDemoC
 }
 
 export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampleCharacter, reyesPrimero = false, soloReyes = false, personajesLimitados, secundaria = false, titulo, lineasIntro, sinCta = false, idBase = 'prueba-voz' }: { embed?: boolean; initialCharacter?: VoiceDemoCharacterId; sampleCharacter?: VoiceDemoCharacterId; reyesPrimero?: boolean; soloReyes?: boolean; personajesLimitados?: readonly VoiceDemoCharacterId[]; secundaria?: boolean; titulo?: string; lineasIntro?: readonly { nombre: string; texto: string }[]; sinCta?: boolean; idBase?: string }) {
-  const [character, setCharacter] = useState<VoiceDemoCharacterId>(initialCharacter);
+  const [character, setCharacter] = useState<VoiceDemoSelectionId>(initialCharacter);
   const [text, setText] = useState('');
   const [estado, setEstado] = useState<'idle' | 'cargando' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -418,7 +422,7 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
   // El blob en memoria y el personaje que lo generó (puede cambiar el elegido después):
   // son el fichero y el nombre que se comparten con «Compartir este audio».
   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
-  const [audioDe, setAudioDe] = useState<VoiceDemoCharacterId>(initialCharacter);
+  const [audioDe, setAudioDe] = useState<VoiceDemoSelectionId>(initialCharacter);
   const [sonando, setSonando] = useState(false);
   const urlRef = useRef<string | null>(null);
   // Reproductor propio y mínimo (botón redondo + progreso fino), sin los controles nativos
@@ -558,6 +562,10 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
       : reyesPrimero
         ? [...VOICE_DEMO_CHARACTERS.filter((c) => esRey(c.id)), ...VOICE_DEMO_CHARACTERS.filter((c) => !esRey(c.id))]
         : VOICE_DEMO_CHARACTERS;
+  // La opción «Los tres Reyes» acompaña a los tres Reyes cuando están en la rejilla
+  // (la portada y el embed en fase de Reyes, las guías de Reyes, la rejilla completa):
+  // no se fuerza donde el selector no los muestra, ni en la tarjeta limitada.
+  const trioDisponible = !personajesLimitados && (['melchor', 'gaspar', 'baltasar'] as const).every((rey) => personajes.some((c) => c.id === rey));
 
   return (
     <section aria-labelledby={`${idBase}-title`} className={embed ? 'w-full' : secundaria ? 'mx-auto w-full max-w-md' : 'mx-auto max-w-md lg:max-w-3xl'}>
@@ -621,6 +629,35 @@ export function VoiceDemo({ embed = false, initialCharacter = 'papa_noel', sampl
               );
             })}
           </div>
+
+          {trioDisponible && (
+            <button
+              type="button"
+              onClick={() => setCharacter(VOICE_DEMO_TRIO_ID)}
+              aria-pressed={character === VOICE_DEMO_TRIO_ID}
+              className={`mt-1.5 flex w-full items-center justify-center gap-2.5 rounded-2xl px-3 py-2 transition duration-200 active:scale-95 motion-reduce:transition-none sm:mt-2.5 sm:gap-3 sm:py-2.5 ${
+                character === VOICE_DEMO_TRIO_ID
+                  ? 'bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] text-[#2a0f4a] shadow-[0_8px_24px_rgba(246,215,122,.35)]'
+                  : 'border border-white/15 bg-white/[.04] text-[#fff6dc] hover:border-[#f6d77a]/40 hover:bg-white/[.08]'
+              }`}
+            >
+              <Image
+                src={`/icons/characters/${VOICE_DEMO_TRIO_ID}-192.png`}
+                width={56}
+                height={56}
+                alt={`Avatar de ${VOICE_DEMO_TRIO_LABEL}`}
+                loading={embed ? 'lazy' : 'eager'}
+                sizes="(min-width: 640px) 48px, 40px"
+                className={`size-10 shrink-0 rounded-full border-[3px] border-[#f2c94c] bg-[#1a0830] object-cover shadow-[0_2px_10px_rgba(0,0,0,.45)] sm:size-12 ${character === VOICE_DEMO_TRIO_ID ? 'animate-pop' : ''}`}
+              />
+              <span className="text-left leading-tight">
+                <span className="block text-[13px] font-bold sm:text-[15px]">{VOICE_DEMO_TRIO_LABEL}</span>
+                <span className={`block text-[11px] font-medium sm:text-[12px] ${character === VOICE_DEMO_TRIO_ID ? 'text-[#2a0f4a]/75' : 'text-[#fff6dc]/60'}`}>Por turnos: cada frase, un Rey distinto</span>
+              </span>
+            </button>
+          )}
+
+          {character === VOICE_DEMO_TRIO_ID && <MuestraDeVoz character={VOICE_DEMO_TRIO_ID} />}
 
           <div className="mx-auto mt-3 max-w-xl">
             <label htmlFor={`${idBase}-texto`} className="sr-only">Tu mensaje</label>

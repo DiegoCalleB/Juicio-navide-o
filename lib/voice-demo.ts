@@ -30,6 +30,31 @@ export function isVoiceDemoCharacter(value: unknown): value is VoiceDemoCharacte
   return typeof value === 'string' && VOICE_DEMO_CHARACTERS.some((c) => c.id === value);
 }
 
+/**
+ * La opción «Los tres Reyes» del selector: no es un personaje más con voz
+ * propia, sino el trío (reyes_magos) hablando POR TURNOS —cada frase la dice
+ * un Rey, con el reparto de lib/voice-turns.ts—. Vive aparte de
+ * VOICE_DEMO_CHARACTERS para no colarse en los listados de personajes
+ * (landings, rejillas limitadas): el selector la ofrece solo cuando los tres
+ * Reyes están en la rejilla, y el endpoint la trata en su propio camino.
+ * En los portales de verdad el trío sigue con Melchor de portavoz.
+ */
+export const VOICE_DEMO_TRIO_ID = 'reyes_magos' as const;
+export const VOICE_DEMO_TRIO_LABEL = 'Los tres Reyes';
+
+/** Lo que el selector de la prueba puede tener elegido: un personaje o el trío. */
+export type VoiceDemoSelectionId = VoiceDemoCharacterId | typeof VOICE_DEMO_TRIO_ID;
+
+export function isVoiceDemoSelection(value: unknown): value is VoiceDemoSelectionId {
+  return value === VOICE_DEMO_TRIO_ID || isVoiceDemoCharacter(value);
+}
+
+/** Etiqueta visible de lo elegido (un personaje o el trío), para la burbuja de la muestra y la publi al compartir. */
+export function voiceDemoLabel(id: VoiceDemoSelectionId): string {
+  if (id === VOICE_DEMO_TRIO_ID) return VOICE_DEMO_TRIO_LABEL;
+  return VOICE_DEMO_CHARACTERS.find((c) => c.id === id)?.label ?? id;
+}
+
 /** Tope de la demo: un mensaje cortito (la voz se paga por carácter). */
 export const VOICE_DEMO_MAX_CHARS = 140;
 
@@ -38,10 +63,14 @@ export const VOICE_DEMO_MAX_CHARS = 140;
  * (el que trae `heroFor` en lib/brand.ts) que se escucha con un solo toque, sin escribir
  * nada —«que se oiga antes de leerse»—. Cortas (máx. 140, como el resto de la demo) y
  * cálidas; el texto va tal cual al mismo endpoint de la demo, con sus mismas guardas.
+ * La del trío (reyes_magos) es la muestra de la opción «Los tres Reyes» del
+ * selector: está escrita en plural y en varias frases para que el reparto por
+ * turnos se oiga entero (Melchor, Gaspar y Baltasar dicen al menos una cada uno).
  */
-export const VOICE_DEMO_SAMPLES: Partial<Record<VoiceDemoCharacterId, string>> = {
+export const VOICE_DEMO_SAMPLES: Partial<Record<VoiceDemoSelectionId, string>> = {
   papa_noel: '¡Ho, ho, ho! ¡Hola! Llevo toda la noche repartiendo regalos y quería saludarte: ¡Feliz Navidad!',
   melchor: '¡Hola! Soy Melchor. Ya vamos de camino desde Oriente, con los camellos cargados de regalos. ¡Nos vemos la noche de Reyes!',
+  reyes_magos: '¡Hola! Somos Melchor, Gaspar y Baltasar. Venimos de Oriente con los camellos cargados de regalos. ¡Nos vemos la noche de Reyes!',
   raton_perez: '¡Hola! Soy el Ratoncito Pérez. Cuando se te caiga un diente, déjalo bajo la almohada y ven a saludarme a mi castillo.',
   duende_chispa: '¡Psss! ¡Hola! Soy Chispa, el elfo travieso. Ya estoy por casa haciendo de las mías… ¿a que no me descubres?',
 };

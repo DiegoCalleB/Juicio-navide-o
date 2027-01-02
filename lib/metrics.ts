@@ -64,9 +64,9 @@ export const EVENTS = [
   'prensa_clic', // pulsa una pastilla de prensa o colaboraciones de la portada (origen = medio: pequeplan, ladiversiva, planazo_murcia, planazo_costablanca, pequesbadajoz, pequeplanes, sortirambnens, agendanavarra, bilbaoplanes, piturda, mimundoplanpeques)
   'portfolio_clic', // pulsa el enlace a la vista personal del portfolio de Diego (origen = superficie: pie, prensa o sobre)
   'trustpilot_clic', // pulsa «Contarlo en Trustpilot» en la tarjeta del panel de la familia
-  'prueba_voz', // escucha la prueba de voz de la portada (origen = personaje: papa_noel, melchor, gaspar, baltasar, duende_chispa, raton_perez)
+  'prueba_voz', // escucha la prueba de voz de la portada (origen = personaje: papa_noel, melchor, gaspar, baltasar, reyes_magos —el trío por turnos—, duende_chispa, raton_perez)
   'prueba_voz_embed', // escucha la prueba de voz desde el widget embebido en una web externa (origen = personaje, igual que prueba_voz)
-  'prueba_voz_muestra', // escucha la muestra ya escrita del personaje de temporada en el hero, con un solo toque (origen = personaje)
+  'prueba_voz_muestra', // escucha la muestra ya escrita del personaje de temporada en el hero, con un solo toque (origen = personaje; también la del trío al elegir «Los tres Reyes»)
   'prueba_voz_dictado', // dicta la frase de la prueba de voz con el micrófono en vez de escribirla (portada y embed)
   'prueba_voz_compartir', // comparte el audio generado en la prueba de voz (origen = método: nativo, descarga o copiar)
   'prueba_voz_micro_bloqueado', // intenta dictar en el embed incrustado en una web externa que bloquea el micrófono (sin allow="microphone": La Diversiva, Planazo) y ve el aviso con la cura
