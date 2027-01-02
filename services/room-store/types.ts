@@ -214,6 +214,8 @@ export interface RoomStore {
   // ── Correo de los padres (opcional) ──
   /** Guarda (o actualiza) el correo de un ámbito. `marketing` es la última decisión de la persona. */
   upsertContact(c: { scope: string; email: string; marketing: boolean; consentVersion: string }): Promise<void>;
+  /** El contacto guardado de un ámbito (familia), si lo hay: para saber si la llave ya está a salvo en un correo. */
+  findContactByScope(scope: string): Promise<ContactRecord | null>;
   /** Borra todos los registros de ese correo (baja). Devuelve cuántos. */
   deleteContactsByEmail(email: string): Promise<number>;
   /** Borra los correos SIN consentimiento de novedades guardados antes de `beforeIso`. */

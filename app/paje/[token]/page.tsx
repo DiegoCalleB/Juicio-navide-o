@@ -12,7 +12,7 @@ import { deriveChildToken } from '@/lib/tokens';
 import { billingInfo, donationsEnabled } from '@/lib/billing';
 import { assistantEnabled } from '@/lib/assistant';
 import { track } from '@/lib/metrics';
-import { avatarSrc, findRoomByToken } from '@/services/rooms';
+import { avatarSrc, findRoomByToken, scopeHasEmail } from '@/services/rooms';
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
@@ -30,12 +30,15 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
   // Con PIN: sin desbloquear no se envía NINGÚN dato del portal (ni el nombre del peque).
   if (found.locked) return <PinGate token={token} lang={found.room.locale === 'en' ? 'en' : 'es'} />;
   const childLink = `${originFromHeaders(await headers())}/r/${deriveChildToken(token, found.room.childLinkVersion)}`;
+  // La llave de la casa: si la familia no ha guardado ningún correo, el panel avisa de que,
+  // si pierde este enlace, no hay forma de devolvérselo (no hay cuentas ni contraseñas).
+  const sinCorreo = !(await scopeHasEmail(found.room.familyHash ?? found.room.id));
   const character = { ...resolveCharacter(CHARACTERS[found.room.character], { alias: found.room.characterAlias, gender: found.room.characterGender, locale: found.room.locale }), photoUrl: avatarSrc(found.room, token) };
   // Interruptor de pruebas: PANEL_EN_FULL=1 lleva el inglés al panel completo (el mismo que el español). Sin él, sigue PanelEn.
   if (found.room.locale === 'en' && process.env.PANEL_EN_FULL === '1') {
     return (
       <LocaleProvider locale="en">
-        <PajePanel token={token} childLink={childLink} character={character} childName={found.room.childName} characterAlias={found.room.characterAlias} characterGender={found.room.characterGender} readingLevel={found.room.readingLevel} hasPin={found.room.hasPin} billing={billingInfo()} assistant={assistantEnabled()} />
+        <PajePanel token={token} childLink={childLink} character={character} childName={found.room.childName} characterAlias={found.room.characterAlias} characterGender={found.room.characterGender} readingLevel={found.room.readingLevel} hasPin={found.room.hasPin} billing={billingInfo()} assistant={assistantEnabled()} sinCorreo={sinCorreo} />
       </LocaleProvider>
     );
   }
@@ -82,6 +85,7 @@ export default async function PajePage({ params }: { params: Promise<{ token: st
       reservaTrasMensaje={reservaTrasMensaje}
       paseDescartado={paseDescartado}
       instaDescartada={instaDescartada}
+      sinCorreo={sinCorreo}
     />
     </LocaleProvider>
   );

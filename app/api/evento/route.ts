@@ -43,6 +43,17 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; det
   // Frases de apertura en un toque del panel (P2): el detalle es el personaje de la sala,
   // con el mismo formato seguro que el resto de detalles de personaje (CHARACTER_IDS).
   panel_frase: { ev: 'panel_frase', detail: CHARACTER_IDS },
+  // El inicio guiado del panel (1-ene-2027): vistas de cada paso y acciones del embudo;
+  // el detalle es el personaje de la sala, como en panel_frase (formato seguro de metrics_daily).
+  flujo_paso_mensaje: { ev: 'flujo_paso_mensaje', detail: CHARACTER_IDS },
+  flujo_paso_previa: { ev: 'flujo_paso_previa', detail: CHARACTER_IDS },
+  flujo_paso_enlaces: { ev: 'flujo_paso_enlaces', detail: CHARACTER_IDS },
+  flujo_paso_entrega: { ev: 'flujo_paso_entrega', detail: CHARACTER_IDS },
+  flujo_rescate: { ev: 'flujo_rescate', detail: CHARACTER_IDS },
+  flujo_mensaje: { ev: 'flujo_mensaje', detail: CHARACTER_IDS },
+  flujo_correo: { ev: 'flujo_correo', detail: CHARACTER_IDS },
+  flujo_sin_correo: { ev: 'flujo_sin_correo', detail: CHARACTER_IDS },
+  flujo_fin: { ev: 'flujo_fin', detail: CHARACTER_IDS },
   // Demo doble en vivo (portada y portfolio): el detalle es la superficie, para no
   // mezclar la de la web principal con la misma demo incrustada en webs externas.
   demo_doble_vista: { ev: 'demo_doble_vista', detail: ['web'] },

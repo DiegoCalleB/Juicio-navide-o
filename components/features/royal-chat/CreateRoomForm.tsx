@@ -217,7 +217,7 @@ export function CreateRoomForm({ billing, defaultCharacter, initialCharacter, sr
                     <p className="truncate text-[12.5px] text-[#fff6dc]/60">con {c.name}</p>
                   </div>
                 </div>
-                <a href={room.parent} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.99]">
+                <a href={`${room.parent}?inicio=1`} className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.99]">
                   {multi ? `Escribir el primer saludo de ${room.name}` : 'Escribir el primer saludo'}
                 </a>
                 <p className="mt-2.5 text-[12px] text-[#fff6dc]/60"><R>{`Enlace para el móvil de ${room.name} (también lo tienes en tu panel):`}</R></p>

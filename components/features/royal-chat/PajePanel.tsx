@@ -30,6 +30,8 @@ import { SocialInvite } from './SocialInvite';
 import { PassOffer, type BillingInfo } from './PassOffer';
 import { InstallApp } from '@/components/features/InstallApp';
 import { EmailLink } from './EmailLink';
+import { FlujoInicio } from './FlujoInicio';
+import { hasSavedEmail } from '@/lib/myEmail';
 import { EmailNudge } from './EmailNudge';
 import { NochebuenaShareCard } from './NochebuenaShareCard';
 import { ReyesShareCard } from './ReyesShareCard';
@@ -78,6 +80,8 @@ interface PajePanelProps {
   paseDescartado?: boolean;
   /** La tarjeta de Instagram se descartó con su ✕ o se pulsó su botón (cookie leída en el servidor): no vuelve a salir en este navegador. */
   instaDescartada?: boolean;
+  /** La familia no ha guardado ningún correo (leído en el servidor de parent_contacts): sin correo, perder el enlace es perder el portal. */
+  sinCorreo?: boolean;
 }
 
 interface Access {
@@ -102,7 +106,7 @@ function timeLeft(iso: string, en = false): string {
 }
 
 /** Panel secreto de los padres: ven lo que escribe el niño y contestan como el personaje. */
-export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false, reservaTrasMensaje = 'no', paseDescartado = false, instaDescartada = false }: PajePanelProps) {
+export function PajePanel({ token, childLink, character, childName, characterAlias = null, characterGender = null, readingLevel = 'yes', billing, hasPin = false, assistant = false, reservaTrasMensaje = 'no', paseDescartado = false, instaDescartada = false, sinCorreo = false }: PajePanelProps) {
   const locale = useLocale();
   useAutoLock(hasPin, token);
   const r = useRegional();
@@ -145,6 +149,22 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const hayMensajeDelPersonaje = messages.some((m) => m.from === 'king');
   const frasesDisponibles = (locale === 'es' || locale === 'es-419') && !hayMensajeDelPersonaje;
   const frases = frasesDisponibles ? frasesApertura(character.id, childName, seasonPhase()) : [];
+  // El inicio guiado (capa añadida, 1-ene-2027): se abre tras crear el portal — la pantalla
+  // de creado enlaza al panel con ?inicio=1 — o desde la tarjeta de rescate, solo mientras
+  // el portal no tenga ningún mensaje del personaje y solo en castellano, como las frases.
+  const [flujoAbierto, setFlujoAbierto] = useState(false);
+  const flujoAutoRef = useRef(false);
+  const flujoDisponible = (locale === 'es' || locale === 'es-419') && !hayMensajeDelPersonaje;
+  const abrirFlujoRescate = () => {
+    trackClick('flujo_rescate', character.id);
+    setFlujoAbierto(true);
+  };
+  // El aviso «sin correo» (la llave): se apaga en cuanto la familia guarda un correo —
+  // en este navegador lo dice myEmail al momento; el servidor lo confirma en la próxima visita.
+  const [correoOk, setCorreoOk] = useState(false);
+  useEffect(() => {
+    setCorreoOk(hasSavedEmail());
+  }, []);
 
   useEffect(() => {
     setSoportaDictado(!!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined');
@@ -281,6 +301,18 @@ export function PajePanel({ token, childLink, character, childName, characterAli
   const esPlural = esPersonajePlural(character.id);
   /** La primera carga de mensajes ya volvió: antes de eso el historial enseña «Cargando…», no la guía de empezar (CLS). */
   const [cargado, setCargado] = useState(false);
+  // Entrada A del inicio guiado: la pantalla de portal creado enlaza al panel con
+  // ?inicio=1; en cuanto los mensajes cargan (y el portal sigue sin mensaje del
+  // personaje), el flujo se abre una sola vez y el parámetro se limpia de la URL.
+  useEffect(() => {
+    if (!cargado || !flujoDisponible || flujoAutoRef.current) return;
+    if (new URLSearchParams(window.location.search).get('inicio') !== '1') return;
+    flujoAutoRef.current = true;
+    setFlujoAbierto(true);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('inicio');
+    window.history.replaceState(null, '', url);
+  }, [cargado, flujoDisponible]);
   // Reserva de hueco (CLS): si este navegador ya vio un mensaje del personaje en el portal,
   // el aviso de correo (y la tarjeta del Pase, si no hay Pase) van a aparecer en cuanto carguen
   // los mensajes. La página lo lee de la cookie `lm-reserva-<token>` y lo pasa por prop: el
@@ -845,7 +877,7 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         )}
         {apoyoAviso && <ApoyoAviso token={token} onClose={cerrarApoyoAviso} />}
         {roomCreatedAt && !messages.some((m) => m.from === 'king') && Date.now() - Date.parse(roomCreatedAt) > 24 * 3600_000 && (
-          <FirstMessageNudge short={short} onWrite={() => setMomentId('primero')} />
+          <FirstMessageNudge short={short} onWrite={() => { if (flujoDisponible) abrirFlujoRescate(); else setMomentId('primero'); }} />
         )}
 
         {access.plan === 'trial' && !access.locked && access.trialEndsAt && billing?.enabled && (
@@ -1065,6 +1097,30 @@ export function PajePanel({ token, childLink, character, childName, characterAli
         <div role="log" aria-label="Conversación" className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
           {!cargado && messages.length === 0 && (
             <p className="py-8 text-center text-[14px] text-[#e8f1ff]/50">{L('Cargando…', 'Loading…')}</p>
+          )}
+          {/* Entrada B del inicio guiado: el rescate de los portales sin mensaje del personaje
+              (la herida de Reyes: 69 portales vacíos). Una tarjeta, un botón, el flujo. */}
+          {cargado && flujoDisponible && (
+            <section aria-label="Termina de abrir tu portal" className="space-y-2 rounded-2xl border-2 border-[#f6d77a]/60 bg-[#f6d77a]/[.08] p-3.5 text-[13px] leading-relaxed">
+              <p className="text-[15px] font-bold text-[#f6d77a]">👑 Termina de abrir tu portal</p>
+              <p className="text-[#e8f1ff]/85">
+                Aún no has escrito como {short}: su primer mensaje ya está redactado y se envía en un minuto. Es lo que hace que, cuando {childName} abra su portal, {short} ya le esté hablando.
+              </p>
+              <button type="button" onClick={abrirFlujoRescate} className="flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-b from-[#f6d77a] to-[#d9a23a] font-bold text-[#2a0f4a] active:scale-[0.99]">
+                Escribir su primer mensaje
+              </button>
+            </section>
+          )}
+          {/* La llave de la casa, para la base que ya escribe pero nunca guardó correo:
+              aviso en el panel, no bloqueante, con el mismo argumento del flujo. */}
+          {cargado && sinCorreo && !correoOk && hayMensajeDelPersonaje && (
+            <section aria-label="Guarda tu correo" className="space-y-2 rounded-2xl border border-[#f6d77a]/40 bg-[#f6d77a]/[.05] p-3.5 text-[13px] leading-relaxed">
+              <p className="text-[14.5px] font-bold text-[#f6d77a]">🔑 Tu correo es la llave de este portal</p>
+              <p className="text-[#e8f1ff]/85">
+                No hay cuenta ni contraseña: si pierdes este enlace y no tienes correo guardado, no podemos devolvértelo. Déjalo y tus enlaces quedan a salvo en tu bandeja.
+              </p>
+              <EmailLink token={token} embedded onSaved={() => setCorreoOk(true)} />
+            </section>
           )}
           {cargado && messages.length === 0 && (
             <section aria-label="Para empezar" className="space-y-2.5 rounded-2xl border border-[#5eead4]/30 bg-[#5eead4]/[.07] p-3.5 text-[13px] leading-relaxed">
@@ -1630,6 +1686,23 @@ export function PajePanel({ token, childLink, character, childName, characterAli
               <IconClose className="size-6" />
             </button>
           </div>
+        )}
+
+        {/* Ojo: el montaje NO depende de flujoDisponible — en cuanto el primer mensaje
+            aterriza, hayMensajeDelPersonaje pasa a true y el flujo se desmontaría a
+            mitad de camino. La disponibilidad solo gobierna las ENTRADAS (auto-apertura,
+            tarjeta de rescate y el aviso de las 24 h); una vez abierto, el flujo manda. */}
+        {flujoAbierto && (
+          <FlujoInicio
+            token={token}
+            childLink={shareLink}
+            character={character}
+            childName={childName}
+            voiceAvailable={voiceAvailable}
+            correoGuardado={!sinCorreo || correoOk}
+            onClose={() => setFlujoAbierto(false)}
+            onPrimerMensaje={() => { void refresh(); }}
+          />
         )}
       </div>
     </div>
