@@ -2,7 +2,7 @@
 
 import { SOCIAL } from '@/lib/social';
 import { trackClick } from '@/lib/clientEvents';
-import { contar } from './LandingVideo';
+import { contar } from './contar';
 import { BRAND, Icon } from './SocialInvite';
 
 const RED: Record<string, string> = { instagram: 'ig', facebook: 'fb', tiktok: 'tt', youtube: 'yt', pinterest: 'pin' };
