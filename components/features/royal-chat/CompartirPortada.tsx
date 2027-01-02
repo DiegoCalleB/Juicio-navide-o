@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ShareBar } from '@/components/features/ShareBar';
-import { contar } from './LandingVideo';
+import { contar } from './contar';
 
 const TEXTO_WA = 'Mira esto: Papá Noel, los Reyes Magos o el elfo travieso pueden escribirle a tu peque esta Navidad. Sus dos primeros seres mágicos son gratis:';
 

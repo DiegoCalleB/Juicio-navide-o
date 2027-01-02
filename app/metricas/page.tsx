@@ -185,7 +185,6 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
     { title: 'Iconos de redes', event: 'red_clic', names: { ig: 'Instagram', fb: 'Facebook', tt: 'TikTok', yt: 'YouTube', otra: 'Otra' } },
     { title: 'Compartir el diario', event: 'compartir_red', names: { nativo: 'Menú del móvil', whatsapp: 'WhatsApp', facebook: 'Facebook', x: 'X', telegram: 'Telegram', pinterest: 'Pinterest', copiar: 'Copiar enlace', imagen: 'Guardar imagen' } },
     { title: 'Guardar el enlace de la familia', event: 'enlace_guardar', names: { whatsapp: 'Por WhatsApp', copiar: 'Copiar' } },
-    { title: 'Vídeos de la portada', event: 'video_reel', names: { r1: 'Vídeo 1', r2: 'Vídeo 2' } },
     { title: 'Instalar la app', event: 'instalar', names: { clic: 'Pulsan «Instalar»', hecho: 'App instalada' } },
     { title: 'Cambiar de idioma', event: 'idioma_cambio', names: { es: 'Español', es_419: 'Español (Latinoamérica)', en: 'English', ca: 'Català', eu: 'Euskara' } },
     { title: 'Contacto', event: 'contacto_clic', names: { pie: 'Enlace del pie de la portada' } },
@@ -632,7 +631,7 @@ export default async function MetricasPage({ searchParams }: { searchParams: Pro
           <h2 className="mb-1 text-[18px] font-semibold">Compartir y redes</h2>
           <p className="mb-2 text-[13px] text-white/55">Pulsaciones de los botones de la portada: personas distintas y total en {days} días.</p>
           <ul className="space-y-1.5">
-            {([['Compartir por WhatsApp', 'compartir_wa_clic'], ['Ver un vídeo', 'video_ver'], ['Comentar en Instagram', 'video_ig_clic'], ['Seguir en Instagram', 'video_seguir_clic']] as const).map(([label, ev]) => (
+            {([['Compartir por WhatsApp', 'compartir_wa_clic'], ['Seguir en Instagram', 'video_seguir_clic']] as const).map(([label, ev]) => (
               <li key={ev} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[.03] px-4 py-3">
                 <span className="text-[16px]">{label}</span>
                 <span className="text-right text-[14px] tabular-nums text-white/80"><strong className="text-[20px] text-white">{sum(ev, 'uniq')}</strong> personas · {sum(ev, 'total')} pulsaciones</span>
