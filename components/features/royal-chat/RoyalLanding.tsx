@@ -11,7 +11,6 @@ import { LocaleSwitch } from './LocaleSwitch';
 import { PresenciaEnVivo } from './PresenciaEnVivo';
 import { RedesPie } from './RedesPie';
 import { VoiceDemo } from './VoiceDemo';
-import { ShareBar } from '@/components/features/ShareBar';
 import { AyudaChat } from '../AyudaChat';
 import { SrcKeeper } from '../SrcKeeper';
 import { TrackedLink } from '../TrackedLink';
@@ -102,10 +101,6 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           {/* Marie Kondo: el primer pantallazo lleva ya su botón de crear, bajo la prueba social. */}
           <div className="mx-auto mt-5 max-w-sm lg:mx-0 lg:mt-7">
             <TrackedLink href={crearHref} ev="cta_crear" detail="heroe" className={BTN_COMPACT}>Abre el portal de tu peque</TrackedLink>
-          </div>
-          {/* Compartir la portada, secundario bajo el CTA: el enlace lleva ?src=web_compartir para medir el boca a boca. */}
-          <div className="mx-auto mt-3 max-w-sm lg:mx-0">
-            <ShareBar variant="single" portada path="/?src=web_compartir" title="Línea Mágica" text="Te paso esto, que es precioso: los Reyes Magos le escriben y le hablan a tu peque por su nombre, en un chat privado que controlas tú 👑" label="Comparte la magia con tus seres queridos" />
           </div>
         </header>
 
