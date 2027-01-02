@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, isVoiceDemoCharacter, voiceDemoTextBlocked } from '@/lib/voice-demo';
+import { VOICE_DEMO_MAX_CHARS, VOICE_DEMO_SAMPLES, VOICE_DEMO_TRIO_ID, isVoiceDemoCharacter, isVoiceDemoSelection, voiceDemoLabel, voiceDemoTextBlocked } from '@/lib/voice-demo';
+import { assignTurns, splitSentences } from '@/lib/voice-turns';
 import { panelDictadoDailyLimit, voiceDemoDailyLimit } from '@/lib/voice-demo-limits';
 
 /**
@@ -101,5 +102,36 @@ describe('topes diarios de coste de la voz', () => {
     expect(voiceDemoDailyLimit()).toBe(200);
     process.env.PANEL_DICTADO_DAILY_LIMIT = '0';
     expect(panelDictadoDailyLimit()).toBe(3000);
+  });
+});
+
+describe('la opción «Los tres Reyes» de la prueba de voz', () => {
+  it('el trío no es un personaje de voz propia, pero sí una selección válida', () => {
+    expect(isVoiceDemoCharacter('reyes_magos')).toBe(false);
+    expect(isVoiceDemoSelection('reyes_magos')).toBe(true);
+    for (const id of ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'tio_nadal', 'apalpador']) {
+      expect(isVoiceDemoSelection(id)).toBe(true);
+    }
+    expect(isVoiceDemoSelection('santa_claus')).toBe(false);
+    expect(isVoiceDemoSelection('REYES_MAGOS')).toBe(false);
+    expect(isVoiceDemoSelection('')).toBe(false);
+    expect(isVoiceDemoSelection(null)).toBe(false);
+    expect(isVoiceDemoSelection(undefined)).toBe(false);
+  });
+
+  it('su etiqueta es «Los tres Reyes» y las de los personajes no cambian', () => {
+    expect(voiceDemoLabel(VOICE_DEMO_TRIO_ID)).toBe('Los tres Reyes');
+    expect(voiceDemoLabel('melchor')).toBe('Rey Melchor');
+    expect(voiceDemoLabel('raton_perez')).toBe('Ratoncito Pérez');
+  });
+
+  it('su muestra se reparte entre los tres Reyes: cada uno dice al menos una frase', () => {
+    const muestra = VOICE_DEMO_SAMPLES[VOICE_DEMO_TRIO_ID];
+    expect(muestra).toBeTruthy();
+    const turns = assignTurns(splitSentences(muestra!), 0);
+    expect(turns.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(turns.map((t) => t.character))).toEqual(new Set(['melchor', 'gaspar', 'baltasar']));
+    // Y las frases cosidas en orden devuelven la muestra entera, sin perder ni una palabra.
+    expect(turns.map((t) => t.text).join(' ')).toBe(muestra);
   });
 });

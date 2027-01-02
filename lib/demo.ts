@@ -9,7 +9,7 @@
  * Este módulo es lógica pura (sin servidor): las constantes y las decisiones de
  * recorte que la sala demo necesita para no acumular mensajes de visitantes.
  */
-import type { CharacterId } from '@/lib/characters';
+import { KING_TURN_ORDER, assignTurns, splitSentences } from '@/lib/voice-turns';
 
 /** Sesiones de demo permitidas. Cualquier otra sesión en la URL es un 404. */
 export const DEMO_SESSIONS = ['portfolio'] as const;
@@ -25,36 +25,15 @@ export const DEMO_CHARACTER_ID = 'reyes_magos' as const;
 
 /**
  * Los tres Reyes en su orden de palabra en la demo: las notas de voz se reparten
- * por frases entre Melchor, Gaspar y Baltasar (ver assignDemoTurns). SOLO en la
- * demo: en los portales de verdad el trío sigue hablando con Melchor de portavoz.
+ * por frases entre Melchor, Gaspar y Baltasar (ver assignDemoTurns). La lógica
+ * vive en lib/voice-turns.ts —compartida con la prueba de voz de la portada—
+ * y se reexporta aquí con los nombres de la demo para no tocar a sus
+ * llamantes. SOLO en la demo: en los portales de verdad el trío sigue
+ * hablando con Melchor de portavoz.
  */
-export const DEMO_KING_ORDER: readonly CharacterId[] = ['melchor', 'gaspar', 'baltasar'];
-
-/**
- * Trocea un texto en frases para repartirlas entre voces, conservando la
- * puntuación final de cada una («¡Hola, Lucía! Somos…» → [«¡Hola, Lucía!», «Somos…»]).
- * Es un corte sencillo pensado para textos cortos de portal (≤300 caracteres):
- * corta tras . ! ? … y se queda el resto como última frase. No entiende
- * abreviaturas ni decimales («Sr. Pérez», «3.5»): en la demo se acepta, porque
- * un corte de más solo cambia qué Rey dice cada trozo, nunca el texto que suena.
- */
-export function splitSentences(text: string): string[] {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (!clean) return [];
-  const parts = clean.match(/[^.!?…]+[.!?…]+["»”']?|[^.!?…]+$/g) ?? [clean];
-  return parts.map((p) => p.trim()).filter((p) => /[\p{L}\p{N}]/u.test(p));
-}
-
-/**
- * Reparte las frases entre los tres Reyes por turnos (Melchor → Gaspar →
- * Baltasar → Melchor…), empezando por el Rey que toque según `startIndex`:
- * quien llama pasa cuántas notas de voz lleva ya la sala, así el Rey que abre
- * va rotando de respuesta en respuesta y hasta las de una sola frase varían.
- */
-export function assignDemoTurns(sentences: readonly string[], startIndex = 0): { character: CharacterId; text: string }[] {
-  const base = ((startIndex % DEMO_KING_ORDER.length) + DEMO_KING_ORDER.length) % DEMO_KING_ORDER.length;
-  return sentences.map((text, i) => ({ character: DEMO_KING_ORDER[(base + i) % DEMO_KING_ORDER.length] ?? 'melchor', text }));
-}
+export const DEMO_KING_ORDER = KING_TURN_ORDER;
+export { splitSentences };
+export const assignDemoTurns = assignTurns;
 
 /** Etiqueta que el cliente usa como «token» inofensivo (claves locales, dictado). Nunca es un token real. */
 export const demoClientLabel = (session: string): string => `demo-${session}`;

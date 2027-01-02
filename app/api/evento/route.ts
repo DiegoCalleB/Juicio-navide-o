@@ -29,9 +29,9 @@ const ALLOWED: Record<string, { ev: MetricEvent; detail?: readonly string[]; det
   // Enlace a la vista personal del portfolio de Diego: el detalle es la superficie (pie público, bloque de /prensa o bloque de /sobre-linea-magica).
   portfolio_clic: { ev: 'portfolio_clic', detail: ['pie', 'prensa', 'sobre'] },
   trustpilot_clic: { ev: 'trustpilot_clic' },
-  prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
-  prueba_voz_embed: { ev: 'prueba_voz_embed', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
-  prueba_voz_muestra: { ev: 'prueba_voz_muestra', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
+  prueba_voz: { ev: 'prueba_voz', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'reyes_magos', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
+  prueba_voz_embed: { ev: 'prueba_voz_embed', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'reyes_magos', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
+  prueba_voz_muestra: { ev: 'prueba_voz_muestra', detail: ['papa_noel', 'melchor', 'gaspar', 'baltasar', 'reyes_magos', 'duende_chispa', 'raton_perez', 'olentzero', 'apalpador', 'tio_nadal'] },
   prueba_voz_dictado: { ev: 'prueba_voz_dictado' },
   // Compartir el audio generado en la prueba de voz: el detalle es el método (hoja nativa,
   // descarga del fichero o enlace copiado); cortos y con «_», como exige metrics_daily.src.
