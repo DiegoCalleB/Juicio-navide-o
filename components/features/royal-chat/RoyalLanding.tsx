@@ -128,47 +128,12 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           )}
         </div>
 
-        {(
-          <section aria-labelledby="pasos-title" className="mb-10">
-            <h2 id="pasos-title" className={SECTION_TITLE}>Así de fácil</h2>
-            <ol className="mx-auto grid max-w-md gap-3 lg:max-w-4xl lg:grid-cols-3">
-              {([
-                ['1', 'Abres su portal', 'Solo el nombre de pila de tu peque y quién quieres que le escriba. Un minuto.'],
-                ['2', 'Le das su enlace', 'Un enlace privado, solo suyo. El elfo o Papá Noel le saludan por su nombre.'],
-                ['3', 'Tú pones lo que le cuentan', 'Con su nombre, sus gustos y sus anécdotas. Tú eliges cuándo llega y si lleva voz.'],
-              ] as const).map(([n, t, d]) => (
-                <li key={n} className={`flex gap-3 p-4 ${CARD}`}>
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f6d77a] text-[17px] font-extrabold text-[#2a0f4a]">{n}</span>
-                  <span>
-                    <span className="block text-[16px] font-bold text-[#fff6dc]">{t}</span>
-                    <span className="mt-0.5 block text-[13.5px] leading-snug text-[#fff6dc]/75">{d}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <div className="mx-auto mt-5 max-w-md"><TrackedLink href={crearHref} ev="cta_crear" detail="abajo" className={BTN_PRIMARY}>Crear el portal de mi peque</TrackedLink></div>
-            <p className="mt-2 text-center text-[13px] text-[#fff6dc]/60">Privado y sin cuentas. <Link href="/prueba" className="underline underline-offset-2">Cómo funciona y por qué es privado</Link></p>
-          </section>
-        )}
-
+        {/* Kondo 2 (ene-2027): tras el CTA la portada va prueba → confianza → explicación:
+            la demo en vivo y los reportajes suben; los pasos y la definición bajan detrás. */}
         {/* La demo doble en vivo (la misma sala que se incrusta en el portfolio):
             nace como fachada ligera y los iframes solo se montan al tocar su botón,
             así que en reposo no añade ni una petición a la portada. */}
         {(locale === 'es' || locale === 'es-419') && <DemoDoble crearHref={crearHref} />}
-
-        {/* En fase de Reyes, los dos que no salen en la foto quedan en una tarjeta mínima
-            (sin segunda demo completa): el Ratoncito (trabaja todo el año) y el Apalpador
-            (también baja en Nochevieja), cada uno con enlace a su página. El 7-ene la demo
-            del Ratoncito pasa a ser la principal y esta tarjeta deja de salir sola. */}
-        {hero.phase === 'reyes' && (locale === 'es' || locale === 'es-419') && (
-          <section aria-labelledby="otros-seres-title" className={`mx-auto mb-10 max-w-md p-5 lg:max-w-3xl ${CARD}`}>
-            <h2 id="otros-seres-title" className="text-center font-serif text-[20px] leading-tight text-[#f6d77a]">Dos que no salen en la foto… pero también trabajan</h2>
-            <div className="mt-3 space-y-2.5 text-[14.5px] leading-relaxed text-[#fff6dc]/85">
-              <p><Link href="/chat-ratoncito-perez" className="font-bold text-[#f6d77a] underline-offset-2 hover:underline">Ratoncito Pérez</Link>: él no tiene temporada: si se cae un diente, aparece. Todo el año.</p>
-              <p><Link href="/chat-apalpador" className="font-bold text-[#f6d77a] underline-offset-2 hover:underline">El Apalpador</Link>: en Galicia baja también en Nochevieja, a ver si los peques han comido bien.</p>
-            </div>
-          </section>
-        )}
 
         {locale === 'es' && (
           <section aria-labelledby="reportajes" className="mx-auto mb-10 max-w-md rounded-3xl border border-white/15 bg-white/[.04] p-5 text-center lg:max-w-3xl">
@@ -227,6 +192,29 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           </section>
         )}
 
+        {(
+          <section aria-labelledby="pasos-title" className="mb-10">
+            <h2 id="pasos-title" className={SECTION_TITLE}>Así de fácil</h2>
+            <ol className="mx-auto grid max-w-md gap-3 lg:max-w-4xl lg:grid-cols-3">
+              {([
+                ['1', 'Abres su portal', 'Solo el nombre de pila de tu peque y quién quieres que le escriba. Un minuto.'],
+                ['2', 'Le das su enlace', 'Un enlace privado, solo suyo. El elfo o Papá Noel le saludan por su nombre.'],
+                ['3', 'Tú pones lo que le cuentan', 'Con su nombre, sus gustos y sus anécdotas. Tú eliges cuándo llega y si lleva voz.'],
+              ] as const).map(([n, t, d]) => (
+                <li key={n} className={`flex gap-3 p-4 ${CARD}`}>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f6d77a] text-[17px] font-extrabold text-[#2a0f4a]">{n}</span>
+                  <span>
+                    <span className="block text-[16px] font-bold text-[#fff6dc]">{t}</span>
+                    <span className="mt-0.5 block text-[13.5px] leading-snug text-[#fff6dc]/75">{d}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="mx-auto mt-5 max-w-md"><TrackedLink href={crearHref} ev="cta_crear" detail="abajo" className={BTN_PRIMARY}>Crear el portal de mi peque</TrackedLink></div>
+            <p className="mt-2 text-center text-[13px] text-[#fff6dc]/60">Privado y sin cuentas. <Link href="/prueba" className="underline underline-offset-2">Cómo funciona y por qué es privado</Link></p>
+          </section>
+        )}
+
         {(locale === 'es' || locale === 'es-419') && (
           <section aria-labelledby="que-es-title" className="mx-auto mb-10 max-w-md text-center lg:max-w-3xl">
             <h2 id="que-es-title" className={SECTION_TITLE}>¿Qué es Línea Mágica?</h2>
@@ -238,14 +226,29 @@ export function RoyalLanding({ billing, locale, now, portales = 0, familias = 0,
           </section>
         )}
 
+        {/* En fase de Reyes, los dos que no salen en la foto quedan en una tarjeta mínima
+            (sin segunda demo completa): el Ratoncito (trabaja todo el año) y el Apalpador
+            (también baja en Nochevieja), cada uno con enlace a su página. El 7-ene la demo
+            del Ratoncito pasa a ser la principal y esta tarjeta deja de salir sola. */}
+        {hero.phase === 'reyes' && (locale === 'es' || locale === 'es-419') && (
+          <section aria-labelledby="otros-seres-title" className={`mx-auto mb-10 max-w-md p-5 lg:max-w-3xl ${CARD}`}>
+            <h2 id="otros-seres-title" className="text-center font-serif text-[20px] leading-tight text-[#f6d77a]">Dos que no salen en la foto… pero también trabajan</h2>
+            <div className="mt-3 space-y-2.5 text-[14.5px] leading-relaxed text-[#fff6dc]/85">
+              <p><Link href="/chat-ratoncito-perez" className="font-bold text-[#f6d77a] underline-offset-2 hover:underline">Ratoncito Pérez</Link>: él no tiene temporada: si se cae un diente, aparece. Todo el año.</p>
+              <p><Link href="/chat-apalpador" className="font-bold text-[#f6d77a] underline-offset-2 hover:underline">El Apalpador</Link>: en Galicia baja también en Nochevieja, a ver si los peques han comido bien.</p>
+            </div>
+          </section>
+        )}
+
+        {/* Kondo 2 (ene-2027): el precio se explica completo una sola vez, en la pregunta
+            «¿Cuánto cuesta?» de las FAQ (que además sostiene el schema FAQPage). Esta nota se
+            queda solo con lo que la FAQ no dice: quién sostiene Línea Mágica y que lo ya
+            creado sigue siendo de la familia, gratis y sin cambios. */}
         {billing?.extraPortals && (locale === 'es' || locale === 'es-419') && (
           <section aria-labelledby="nota-familias" className="mx-auto mb-10 max-w-md rounded-3xl border-2 border-[#f6d77a]/50 bg-[#f6d77a]/[.06] p-5 text-center lg:max-w-3xl">
             <h2 id="nota-familias" className={SECTION_TITLE}>Una nota para las familias 💛</h2>
             <p className="mx-auto max-w-2xl text-[15px] leading-relaxed text-[#fff6dc]/85">
               Línea Mágica la sostiene una familia como la vuestra, y quiero que la magia siga llegando a más casas.
-              Empezar sigue siendo gratis y sin tarjeta: cada peque tiene gratis a sus dos primeros seres mágicos{billing.annual ? ', con una sola excepción: el Ratoncito Pérez, que trabaja todo el año, se abre con el Pase anual desde el primer día, también en Navidad' : ''}.
-              Si queréis que os escriban todos, el {billing.annual ? 'Pase anual' : 'Pase de Navidad'} ({billing.price}, un solo pago, sin suscripción)
-              los abre para todos vuestros peques {billing.annual ? 'durante 12 meses' : 'hasta el 20 de enero'}.
             </p>
             <p className="mx-auto mt-3 max-w-2xl text-[15px] font-semibold leading-relaxed text-[#fff6dc]">
               Y tranquilos: lo que ya tengáis creado sigue siendo vuestro y gratis, sin cambios.
